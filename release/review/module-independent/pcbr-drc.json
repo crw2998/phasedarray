@@ -1,0 +1,60 @@
+{
+  "count": 2,
+  "errors": 2,
+  "warnings": 0,
+  "unrouted": 0,
+  "unconnected": 0,
+  "complete": true,
+  "shown": 2,
+  "truncated": false,
+  "limit": 50,
+  "by_type": {
+    "hole_clearance": 1,
+    "solder_mask_bridge": 1
+  },
+  "scope": {
+    "counts": "all_violations",
+    "types": null,
+    "includes_unconnected": true,
+    "quick": false,
+    "region": null
+  },
+  "violations": [
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "hole_clearance",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+      "at": [
+        {
+          "what": "Pad 5 of MK1 on F.Cu",
+          "x": 14.68,
+          "y": 22.19
+        },
+        {
+          "what": "NPTH pad of MK1",
+          "x": 14.68,
+          "y": 23.0
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "solder_mask_bridge",
+      "message": "Front solder mask aperture bridges items with different nets",
+      "at": [
+        {
+          "what": "NPTH pad of MK1",
+          "x": 14.68,
+          "y": 23.0
+        },
+        {
+          "what": "Pad 5 of MK1 on F.Cu",
+          "x": 14.68,
+          "y": 22.19
+        }
+      ]
+    }
+  ]
+}

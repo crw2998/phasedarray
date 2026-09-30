@@ -1,0 +1,150 @@
+{
+  "connections": 26,
+  "routed": 26,
+  "unconnected": 0,
+  "track_len_mm": 108.1438778976474,
+  "vias": 6,
+  "drc_errors": 2,
+  "drc_warnings": 0,
+  "drc_by_type": {
+    "hole_clearance": 1,
+    "solder_mask_bridge": 1
+  },
+  "clean": false,
+  "clean_blockers": [
+    {
+      "what": "drc_errors",
+      "count": 2,
+      "detail": "hole_clearance, solder_mask_bridge — see `drc`"
+    }
+  ],
+  "by_net": {
+    "/MIC_CLK": {
+      "net": 1,
+      "name": "/MIC_CLK",
+      "pads": 4,
+      "unconnected": 0,
+      "total": 3,
+      "routed": 3,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "J1.1",
+          "MK1.3",
+          "R1.1",
+          "TP1.1"
+        ]
+      ]
+    },
+    "GND": {
+      "net": 2,
+      "name": "GND",
+      "pads": 13,
+      "unconnected": 0,
+      "total": 12,
+      "routed": 12,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "C1.2",
+          "C2.2",
+          "C3.2",
+          "J1.2",
+          "J1.5",
+          "J1.6",
+          "J1.8",
+          "MK1.5",
+          "R1.2",
+          "R3.2",
+          "TP4.1",
+          "TP5.1",
+          "TP6.1"
+        ]
+      ]
+    },
+    "Net-(J1-DATA)": {
+      "net": 3,
+      "name": "Net-(J1-DATA)",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "J1.3",
+          "R2.2"
+        ]
+      ]
+    },
+    "+1V8_MIC": {
+      "net": 4,
+      "name": "+1V8_MIC",
+      "pads": 5,
+      "unconnected": 0,
+      "total": 4,
+      "routed": 4,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "C1.1",
+          "C2.1",
+          "J1.4",
+          "MK1.2",
+          "TP3.1"
+        ]
+      ]
+    },
+    "Net-(J1-LR)": {
+      "net": 5,
+      "name": "Net-(J1-LR)",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "J1.7",
+          "MK1.4"
+        ]
+      ]
+    },
+    "Net-(J1-SHELL)": {
+      "net": 6,
+      "name": "Net-(J1-SHELL)",
+      "pads": 4,
+      "unconnected": 0,
+      "total": 3,
+      "routed": 3,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "C3.1",
+          "J1.SH#1",
+          "J1.SH#2",
+          "R3.1"
+        ]
+      ]
+    },
+    "/MIC_DATA": {
+      "net": 7,
+      "name": "/MIC_DATA",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "MK1.1",
+          "R2.1",
+          "TP2.1"
+        ]
+      ]
+    }
+  },
+  "split_nets": [],
+  "offboard_decisions": [],
+  "drc_errors_on_declared_offboard": 0
+}
