@@ -1,11 +1,13 @@
 {
-  "revision": "controller E2 / module D1",
+  "revision": "controller E3 / module D1",
   "selected_layout": "B",
   "status": "Ready for prototype fabrication on specified process",
+  "supersedes": "controller E2 / module D1",
+  "change": "Remove the unnecessary +1V8_MIC supply dogleg; update controller revision labels to E3.",
   "boards": {
     "controller": {
-      "native_sha256": "32071bb01c449367c56b3e75678adccbfdccc04866cde8a634fc918017197075",
-      "KiCad9_sha256": "512366191922dd60e452034069fbd2f860c73dd63356fb7b3d9510930f47b14c",
+      "native_sha256": "015ed3dd50b52afc3000af73e5b733db2534461c56a61d2f97f2eef5779e84dd",
+      "KiCad9_sha256": "68a63c781195cdc6434beec930196289b5e2006dba495ad0aeb588fd38cb09a2",
       "official_DRC_violations": 0,
       "official_unconnected_items": 0,
       "verified_production_files": 13,
@@ -20,5 +22,7 @@
       "SMT_placements": 7
     }
   },
-  "order_placed": false
+  "order_placed": false,
+  "package_revision": "documentation correction 1",
+  "supersedes_archive": "release-E3-D1-2026-09-30.zip"
 }

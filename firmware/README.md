@@ -1,0 +1,13 @@
+# Native PDM acquisition component
+
+Target ESP32-S3; API reference is ESP-IDF v5.5.1. Copy this directory as a component in the application. The source has not been built with an ESP toolchain in this workspace and has not run on hardware.
+
+`native_pdm_start(port_mask, dma_index_by_port, usb_supply_qualified)` always captures all eight slots at 48 kHz, 16 bits, 64x decimation, with `bclk_div=16`. Firmware discards channels not selected by `port_mask`, so any of the 255 nonempty subsets uses the same electrical clock configuration. The application must call `native_pdm_read` continuously and provision the recorder for 768 kB/s input, regardless of selected channel count. The component registers its own `on_recv_q_ovf` callback before capture begins. A latched receive-queue overflow causes `NATIVE_PDM_ERR_DROPPED_FRAME`, stops capture, and returns no frames from that read. Startup and shutdown also surface this error. Reject the current recording and restart explicitly; downstream recorder/storage overflow remains the application’s responsibility.
+
+The physical port mask uses bits 0..7 for 1A, 1B, 2A, 2B, 3A, 3B, 4A, 4B. Pass a measured permutation of DMA sample indexes for those ports; the interface validates that it is a complete 0..7 permutation. The IDF slot-mask enum numbers put RIGHT before LEFT; enum bit number alone is not proof of DMA word order. Perform a single-populated-port stimulus test for each connector and record the mapping. Unpopulated microphone half-slots are invalid data and may contain noise or filter state.
+
+`usb_supply_qualified` must come from the existing board's USB-C CC/current policy. The component deliberately does not guess the connected source capability. Startup enables the power rail, checks fault, starts the common clock, and drains 100 ms before returning. GPIO12 high disables clocks; each microphone CLOCK has a 100k pulldown. Shutdown also pulls TPS7A20 EN low so its active discharge operates.
+
+Reference: [Espressif multi-line PDM example](https://github.com/espressif/esp-idf/blob/master/examples/peripherals/i2s/i2s_basic/i2s_pdm/main/i2s_pdm_rx.c),[pinned v5.5.1 API](https://github.com/espressif/esp-idf/blob/v5.5.1/components/esp_driver_i2s/include/driver/i2s_pdm.h),[slot definitions](https://github.com/espressif/esp-idf/blob/v5.5.1/components/hal/include/hal/i2s_types.h).
+
+Host behavior check: `bash firmware/tests/run.sh` from this revision directory compiles the actual component source against mock IDF interfaces. It checks all 255 microphone masks, channel/frame ordering, partial reads, and overflow during startup, reading and shutdown. It does not validate ESP ABI, target compilation, ISR placement or electrical timing.
