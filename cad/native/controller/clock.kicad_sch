@@ -7,19 +7,16 @@
 	(title_block
 		(title "8-ch mic controller: Clock distribution")
 		(date "2026-09-29")
-		(rev "E1")
+		(rev "E2")
 		(company "NFC array localization")
 		(comment 1 "ESP32-S3 native PDM, eight 1.8 V microphone ports")
-		(comment 2 "Controller E1 / module D; cables < 0.20 m")
-	)
+		(comment 2 "Controller E2 / module D1; cables < 0.20 m"))
 	(lib_symbols
 		(symbol "Device:C"
 			(pin_numbers
-				(hide yes)
-			)
+				(hide yes))
 			(pin_names
-				(offset 0.254)
-			)
+				(offset 0.254))
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -31,22 +28,16 @@
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
+						(size 1.27 1.27))
+					(justify left)))
 			(property "Value" "C"
 				(at 0.635 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
+						(size 1.27 1.27))
+					(justify left)))
 			(property "Footprint" ""
 				(at 0.9652 -3.81 0)
 				(show_name no)
@@ -54,10 +45,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Datasheet" ""
 				(at 0 0 0)
 				(show_name no)
@@ -65,10 +53,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Description" "Unpolarized capacitor"
 				(at 0 0 0)
 				(show_name no)
@@ -76,10 +61,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "ki_keywords" "cap capacitor"
 				(at 0 0 0)
 				(show_name no)
@@ -87,10 +69,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "ki_fp_filters" "C_*"
 				(at 0 0 0)
 				(show_name no)
@@ -98,36 +77,26 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(symbol "C_0_1"
 				(polyline
 					(pts
-						(xy -2.032 0.762) (xy 2.032 0.762)
-					)
+						(xy -2.032 0.762)
+						(xy 2.032 0.762))
 					(stroke
 						(width 0.508)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(polyline
 					(pts
-						(xy -2.032 -0.762) (xy 2.032 -0.762)
-					)
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762))
 					(stroke
 						(width 0.508)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
-			)
+						(type none))))
 			(symbol "C_1_1"
 				(pin passive line
 					(at 0 3.81 270)
@@ -135,46 +104,28 @@
 					(name ""
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "1"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+								(size 1.27 1.27)))))
 				(pin passive line
 					(at 0 -3.81 90)
 					(length 2.794)
 					(name ""
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "2"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
 		(symbol "Device:R"
 			(pin_numbers
-				(hide yes)
-			)
+				(hide yes))
 			(pin_names
-				(offset 0)
-			)
+				(offset 0))
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -186,20 +137,14 @@
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Value" "R"
 				(at 0 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Footprint" ""
 				(at -1.778 0 90)
 				(show_name no)
@@ -207,10 +152,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Datasheet" ""
 				(at 0 0 0)
 				(show_name no)
@@ -218,10 +160,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Description" "Resistor"
 				(at 0 0 0)
 				(show_name no)
@@ -229,10 +168,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "ki_keywords" "R res resistor"
 				(at 0 0 0)
 				(show_name no)
@@ -240,10 +176,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "ki_fp_filters" "R_*"
 				(at 0 0 0)
 				(show_name no)
@@ -251,23 +184,16 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(symbol "R_0_1"
 				(rectangle
 					(start -1.016 -2.54)
 					(end 1.016 2.54)
 					(stroke
 						(width 0.254)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
-			)
+						(type none))))
 			(symbol "R_1_1"
 				(pin passive line
 					(at 0 3.81 270)
@@ -275,39 +201,23 @@
 					(name ""
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "1"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+								(size 1.27 1.27)))))
 				(pin passive line
 					(at 0 -3.81 90)
 					(length 1.27)
 					(name ""
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "2"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
 		(symbol "power:+1V8_MIC"
 			(power global)
 			(exclude_from_sim no)
@@ -322,20 +232,14 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Value" "+1V8_MIC"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Footprint" ""
 				(at 0 0 0)
 				(show_name no)
@@ -343,10 +247,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Datasheet" ""
 				(at 0 0 0)
 				(show_name no)
@@ -354,10 +255,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Description" ""
 				(at 0 0 0)
 				(show_name no)
@@ -365,59 +263,44 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(symbol "+1V8_MIC_0_0"
 				(polyline
 					(pts
-						(xy 0 2.54) (xy -0.762 1.27)
-					)
+						(xy 0 2.54)
+						(xy -0.762 1.27))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(polyline
 					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
-					)
+						(xy 0 2.54)
+						(xy 0.762 1.27))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(polyline
 					(pts
-						(xy 0 1.27) (xy 0 2.54)
-					)
+						(xy 0 1.27)
+						(xy 0 2.54))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 1.27)
-					)
+						(xy 0 0)
+						(xy 0 1.27))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -425,21 +308,12 @@
 					(name "+1V8_MIC"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "1"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
 		(symbol "power:+3V3"
 			(power global)
 			(exclude_from_sim no)
@@ -454,20 +328,14 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Value" "+3V3"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Footprint" ""
 				(at 0 0 0)
 				(show_name no)
@@ -475,10 +343,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Datasheet" ""
 				(at 0 0 0)
 				(show_name no)
@@ -486,10 +351,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Description" ""
 				(at 0 0 0)
 				(show_name no)
@@ -497,59 +359,44 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(symbol "+3V3_0_0"
 				(polyline
 					(pts
-						(xy 0 2.54) (xy -0.762 1.27)
-					)
+						(xy 0 2.54)
+						(xy -0.762 1.27))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(polyline
 					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
-					)
+						(xy 0 2.54)
+						(xy 0.762 1.27))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(polyline
 					(pts
-						(xy 0 1.27) (xy 0 2.54)
-					)
+						(xy 0 1.27)
+						(xy 0 2.54))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 1.27)
-					)
+						(xy 0 0)
+						(xy 0 1.27))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -557,21 +404,12 @@
 					(name "+3V3"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "1"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
 		(symbol "power:GND"
 			(power global)
 			(exclude_from_sim no)
@@ -586,20 +424,14 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Value" "GND"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Footprint" ""
 				(at 0 0 0)
 				(show_name no)
@@ -607,10 +439,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Datasheet" ""
 				(at 0 0 0)
 				(show_name no)
@@ -618,10 +447,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Description" ""
 				(at 0 0 0)
 				(show_name no)
@@ -629,59 +455,44 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(symbol "GND_0_0"
 				(polyline
 					(pts
-						(xy -1.27 -1.27) (xy 1.27 -1.27)
-					)
+						(xy -1.27 -1.27)
+						(xy 1.27 -1.27))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(polyline
 					(pts
-						(xy -0.762 -1.905) (xy 0.762 -1.905)
-					)
+						(xy -0.762 -1.905)
+						(xy 0.762 -1.905))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(polyline
 					(pts
-						(xy -0.254 -2.286) (xy 0.254 -2.286)
-					)
+						(xy -0.254 -2.286)
+						(xy 0.254 -2.286))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 -1.27)
-					)
+						(xy 0 0)
+						(xy 0 -1.27))
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(pin power_in line
 					(at 0 0 270)
 					(length 0)
@@ -689,21 +500,12 @@
 					(name "GND"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "1"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
 		(symbol "trailcam:NATIVE_CLK"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -716,20 +518,14 @@
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Value" "NATIVE_CLK"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Footprint" ""
 				(at 0 0 0)
 				(show_name no)
@@ -737,10 +533,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Datasheet" ""
 				(at 0 0 0)
 				(show_name no)
@@ -748,10 +541,7 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(property "Description" ""
 				(at 0 0 0)
 				(show_name no)
@@ -759,1064 +549,809 @@
 				(hide yes)
 				(effects
 					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+						(size 1.27 1.27))))
 			(symbol "NATIVE_CLK_0_0"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
 					(stroke
 						(width 0.1524)
-						(type default)
-					)
+						(type default))
 					(fill
-						(type none)
-					)
-				)
+						(type none)))
 				(pin input line
 					(at -10.16 -2.54 0)
 					(length 2.54)
 					(name "~{OE}"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "1"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+								(size 1.27 1.27)))))
 				(pin input line
 					(at -10.16 2.54 0)
 					(length 2.54)
 					(name "A"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "2"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+								(size 1.27 1.27)))))
 				(pin power_in line
 					(at 0 -7.62 90)
 					(length 2.54)
 					(name "GND"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "3"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+								(size 1.27 1.27)))))
 				(pin output line
 					(at 10.16 0 180)
 					(length 2.54)
 					(name "Y"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "4"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+								(size 1.27 1.27)))))
 				(pin power_in line
 					(at 0 7.62 270)
 					(length 2.54)
 					(name "VCC"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+								(size 1.27 1.27))))
 					(number "5"
 						(effects
 							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-	)
+								(size 1.27 1.27))))))
+			(embedded_fonts no)))
 	(text "3.072 MHz from ESP32-S3 GPIO10. Eight independent 1.8 V outputs; one source resistor per cable."
 		(exclude_from_sim no)
 		(at 20.32 26.67 0)
 		(effects
 			(font
-				(size 1.5 1.5)
-			)
-			(justify left top)
-		)
-		(uuid "2bc68bd1-e1ef-4ad9-92d7-ede598672b73")
-	)
+				(size 1.5 1.5))
+			(justify left top))
+		(uuid "2bc68bd1-e1ef-4ad9-92d7-ede598672b73"))
 	(text "Place buffers at cable connectors. Verify 48-52% duty and rise/fall <= 13 ns at each microphone; load <= 30 pF per branch."
 		(exclude_from_sim no)
 		(at 20.32 276.86 0)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "518c976c-1ec0-45fc-b748-481e04d4d045")
-	)
+				(size 1.27 1.27))
+			(justify left top))
+		(uuid "518c976c-1ec0-45fc-b748-481e04d4d045"))
 	(text "MICROPHONE CLOCK DISTRIBUTION"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
 			(font
 				(size 2.5 2.5)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "ba9510e7-6177-4c6d-9c27-eff8e00c2cd3")
-	)
+				(bold yes))
+			(justify left top))
+		(uuid "ba9510e7-6177-4c6d-9c27-eff8e00c2cd3"))
 	(junction
 		(at 266.7 137.16)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "17d04ee8-623f-4b3b-a929-940103872683")
-	)
+		(uuid "17d04ee8-623f-4b3b-a929-940103872683"))
 	(junction
 		(at 76.2 182.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "36cd177f-23bc-4027-a2dd-481d5e5d21b0")
-	)
+		(uuid "36cd177f-23bc-4027-a2dd-481d5e5d21b0"))
 	(junction
 		(at 76.2 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "499320b7-07aa-4345-8221-ba6b41dad892")
-	)
+		(uuid "499320b7-07aa-4345-8221-ba6b41dad892"))
 	(junction
 		(at 266.7 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "7385a226-7564-441f-9b73-49751fb7e57d")
-	)
+		(uuid "7385a226-7564-441f-9b73-49751fb7e57d"))
 	(junction
 		(at 266.7 182.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8a34fe5f-029c-40e0-b684-0712d2dda0ad")
-	)
+		(uuid "8a34fe5f-029c-40e0-b684-0712d2dda0ad"))
 	(junction
 		(at 76.2 137.16)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8e12b5f6-f5ac-454d-87ae-c356ab6e6e93")
-	)
+		(uuid "8e12b5f6-f5ac-454d-87ae-c356ab6e6e93"))
 	(junction
 		(at 76.2 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a7d3bd2f-a042-4f1c-9b95-b7153a419116")
-	)
+		(uuid "a7d3bd2f-a042-4f1c-9b95-b7153a419116"))
 	(junction
 		(at 266.7 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "da651c00-4898-43fb-850b-c92ed6f5d331")
-	)
+		(uuid "da651c00-4898-43fb-850b-c92ed6f5d331"))
 	(wire
 		(pts
-			(xy 266.7 116.84) (xy 266.7 119.38)
-		)
+			(xy 266.7 116.84)
+			(xy 266.7 119.38))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "04c77bb4-ae15-4cb9-b72b-b72383e2874c")
-	)
+			(type default))
+		(uuid "04c77bb4-ae15-4cb9-b72b-b72383e2874c"))
 	(wire
 		(pts
-			(xy 104.14 109.22) (xy 111.76 109.22)
-		)
+			(xy 104.14 109.22)
+			(xy 111.76 109.22))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "058016be-0069-4d50-89d9-167eedee661e")
-	)
+			(type default))
+		(uuid "058016be-0069-4d50-89d9-167eedee661e"))
 	(wire
 		(pts
-			(xy 66.04 106.68) (xy 58.42 106.68)
-		)
+			(xy 66.04 106.68)
+			(xy 58.42 106.68))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "08458bff-2e35-40df-ab6e-9d9a94885f45")
-	)
+			(type default))
+		(uuid "08458bff-2e35-40df-ab6e-9d9a94885f45"))
 	(wire
 		(pts
-			(xy 276.86 200.66) (xy 287.02 200.66)
-		)
+			(xy 276.86 200.66)
+			(xy 287.02 200.66))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "0cab6b58-c20c-4667-9c62-67d89a7dba9d")
-	)
+			(type default))
+		(uuid "0cab6b58-c20c-4667-9c62-67d89a7dba9d"))
 	(wire
 		(pts
-			(xy 66.04 198.12) (xy 58.42 198.12)
-		)
+			(xy 66.04 198.12)
+			(xy 58.42 198.12))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "1705b9ed-bae6-4713-a959-bbacff75ba5d")
-	)
+			(type default))
+		(uuid "1705b9ed-bae6-4713-a959-bbacff75ba5d"))
 	(wire
 		(pts
-			(xy 66.04 111.76) (xy 58.42 111.76)
-		)
+			(xy 66.04 111.76)
+			(xy 58.42 111.76))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "1b8099b7-5b42-4138-8ac3-73dbb5e9971a")
-	)
+			(type default))
+		(uuid "1b8099b7-5b42-4138-8ac3-73dbb5e9971a"))
 	(wire
 		(pts
-			(xy 266.7 208.28) (xy 266.7 210.82)
-		)
+			(xy 266.7 208.28)
+			(xy 266.7 210.82))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "1ccaf9b7-e334-4fb9-97d3-bba4446f29c6")
-	)
+			(type default))
+		(uuid "1ccaf9b7-e334-4fb9-97d3-bba4446f29c6"))
 	(wire
 		(pts
-			(xy 66.04 152.4) (xy 58.42 152.4)
-		)
+			(xy 66.04 152.4)
+			(xy 58.42 152.4))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "263e75a0-333b-401a-9e6d-274a834604d9")
-	)
+			(type default))
+		(uuid "263e75a0-333b-401a-9e6d-274a834604d9"))
 	(wire
 		(pts
-			(xy 76.2 101.6) (xy 76.2 91.44)
-		)
+			(xy 76.2 101.6)
+			(xy 76.2 91.44))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "27a63da1-1425-47f0-aa1e-fd6cebbc6db3")
-	)
+			(type default))
+		(uuid "27a63da1-1425-47f0-aa1e-fd6cebbc6db3"))
 	(wire
 		(pts
-			(xy 276.86 154.94) (xy 287.02 154.94)
-		)
+			(xy 276.86 154.94)
+			(xy 287.02 154.94))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "2e3eb226-1144-4a00-b64b-715067b264a7")
-	)
+			(type default))
+		(uuid "2e3eb226-1144-4a00-b64b-715067b264a7"))
 	(wire
 		(pts
-			(xy 294.64 200.66) (xy 302.26 200.66)
-		)
+			(xy 294.64 200.66)
+			(xy 302.26 200.66))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "2e838e28-62ef-46ff-95fc-c9b585d54198")
-	)
+			(type default))
+		(uuid "2e838e28-62ef-46ff-95fc-c9b585d54198"))
 	(wire
 		(pts
-			(xy 266.7 55.88) (xy 266.7 45.72)
-		)
+			(xy 266.7 55.88)
+			(xy 266.7 45.72))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "309bc9fa-e854-4de4-af69-8a876a36cf8c")
-	)
+			(type default))
+		(uuid "309bc9fa-e854-4de4-af69-8a876a36cf8c"))
 	(wire
 		(pts
-			(xy 66.04 60.96) (xy 58.42 60.96)
-		)
+			(xy 66.04 60.96)
+			(xy 58.42 60.96))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "4d74fac2-24c6-4863-85fe-8283d25e4630")
-	)
+			(type default))
+		(uuid "4d74fac2-24c6-4863-85fe-8283d25e4630"))
 	(wire
 		(pts
-			(xy 180.34 251.46) (xy 193.04 251.46)
-		)
+			(xy 180.34 251.46)
+			(xy 193.04 251.46))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "4f22861c-5414-437a-8bb9-55e82a51c5b0")
-	)
+			(type default))
+		(uuid "4f22861c-5414-437a-8bb9-55e82a51c5b0"))
 	(wire
 		(pts
-			(xy 266.7 101.6) (xy 266.7 91.44)
-		)
+			(xy 266.7 101.6)
+			(xy 266.7 91.44))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "51d205c0-d06a-46d3-8f3d-d7a126936a84")
-	)
+			(type default))
+		(uuid "51d205c0-d06a-46d3-8f3d-d7a126936a84"))
 	(wire
 		(pts
-			(xy 66.04 66.04) (xy 58.42 66.04)
-		)
+			(xy 66.04 66.04)
+			(xy 58.42 66.04))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "5447b421-3b56-4551-8d72-4b28c2b52692")
-	)
+			(type default))
+		(uuid "5447b421-3b56-4551-8d72-4b28c2b52692"))
 	(wire
 		(pts
-			(xy 266.7 71.12) (xy 266.7 73.66)
-		)
+			(xy 266.7 71.12)
+			(xy 266.7 73.66))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "544afeca-ab01-4ab6-80bc-b2fbd507f1ea")
-	)
+			(type default))
+		(uuid "544afeca-ab01-4ab6-80bc-b2fbd507f1ea"))
 	(wire
 		(pts
-			(xy 76.2 55.88) (xy 76.2 45.72)
-		)
+			(xy 76.2 55.88)
+			(xy 76.2 45.72))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "559e8ac0-2963-44ad-8beb-a48f23a08b10")
-	)
+			(type default))
+		(uuid "559e8ac0-2963-44ad-8beb-a48f23a08b10"))
 	(wire
 		(pts
-			(xy 76.2 193.04) (xy 76.2 182.88)
-		)
+			(xy 76.2 193.04)
+			(xy 76.2 182.88))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "58a84ee0-510e-40c3-b7b1-bdeeef666b84")
-	)
+			(type default))
+		(uuid "58a84ee0-510e-40c3-b7b1-bdeeef666b84"))
 	(wire
 		(pts
-			(xy 294.64 109.22) (xy 302.26 109.22)
-		)
+			(xy 294.64 109.22)
+			(xy 302.26 109.22))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "60096aee-8bf5-4a73-8d72-d82cb5281702")
-	)
+			(type default))
+		(uuid "60096aee-8bf5-4a73-8d72-d82cb5281702"))
 	(wire
 		(pts
-			(xy 266.7 147.32) (xy 266.7 137.16)
-		)
+			(xy 266.7 147.32)
+			(xy 266.7 137.16))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "661b18f1-cbed-4ce1-85eb-e91cfe5852b2")
-	)
+			(type default))
+		(uuid "661b18f1-cbed-4ce1-85eb-e91cfe5852b2"))
 	(wire
 		(pts
-			(xy 86.36 63.5) (xy 96.52 63.5)
-		)
+			(xy 86.36 63.5)
+			(xy 96.52 63.5))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "6984229c-204a-4556-91be-1a064dbb1ef4")
-	)
+			(type default))
+		(uuid "6984229c-204a-4556-91be-1a064dbb1ef4"))
 	(wire
 		(pts
-			(xy 266.7 137.16) (xy 284.48 137.16)
-		)
+			(xy 266.7 137.16)
+			(xy 284.48 137.16))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "6b4f653f-f565-47a8-9025-6a4c63b20735")
-	)
+			(type default))
+		(uuid "6b4f653f-f565-47a8-9025-6a4c63b20735"))
 	(wire
 		(pts
-			(xy 294.64 154.94) (xy 302.26 154.94)
-		)
+			(xy 294.64 154.94)
+			(xy 302.26 154.94))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "6f37351c-0215-440d-9c1d-acec9568622a")
-	)
+			(type default))
+		(uuid "6f37351c-0215-440d-9c1d-acec9568622a"))
 	(wire
 		(pts
-			(xy 276.86 63.5) (xy 287.02 63.5)
-		)
+			(xy 276.86 63.5)
+			(xy 287.02 63.5))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "749fe250-6562-4723-99be-74db315585b5")
-	)
+			(type default))
+		(uuid "749fe250-6562-4723-99be-74db315585b5"))
 	(wire
 		(pts
-			(xy 266.7 162.56) (xy 266.7 165.1)
-		)
+			(xy 266.7 162.56)
+			(xy 266.7 165.1))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "76a60cb2-73d9-4e38-8a66-431cebfc8ccb")
-	)
+			(type default))
+		(uuid "76a60cb2-73d9-4e38-8a66-431cebfc8ccb"))
 	(wire
 		(pts
-			(xy 276.86 109.22) (xy 287.02 109.22)
-		)
+			(xy 276.86 109.22)
+			(xy 287.02 109.22))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "7c8b61ba-cbd6-41ec-8310-a737cd52e75b")
-	)
+			(type default))
+		(uuid "7c8b61ba-cbd6-41ec-8310-a737cd52e75b"))
 	(wire
 		(pts
-			(xy 256.54 157.48) (xy 248.92 157.48)
-		)
+			(xy 256.54 157.48)
+			(xy 248.92 157.48))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "7dd1f67f-5918-49d6-ab83-6f105d406544")
-	)
+			(type default))
+		(uuid "7dd1f67f-5918-49d6-ab83-6f105d406544"))
 	(wire
 		(pts
-			(xy 256.54 60.96) (xy 248.92 60.96)
-		)
+			(xy 256.54 60.96)
+			(xy 248.92 60.96))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "7fb4cefe-07f7-463b-a0be-b7c21b9a6206")
-	)
+			(type default))
+		(uuid "7fb4cefe-07f7-463b-a0be-b7c21b9a6206"))
 	(wire
 		(pts
-			(xy 266.7 45.72) (xy 284.48 45.72)
-		)
+			(xy 266.7 45.72)
+			(xy 284.48 45.72))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "80544cce-304a-470b-9e40-c34f2fbc1497")
-	)
+			(type default))
+		(uuid "80544cce-304a-470b-9e40-c34f2fbc1497"))
 	(wire
 		(pts
-			(xy 76.2 137.16) (xy 93.98 137.16)
-		)
+			(xy 76.2 137.16)
+			(xy 93.98 137.16))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "808bae56-78b6-4919-9bd9-48da94362a59")
-	)
+			(type default))
+		(uuid "808bae56-78b6-4919-9bd9-48da94362a59"))
 	(wire
 		(pts
-			(xy 76.2 251.46) (xy 88.9 251.46)
-		)
+			(xy 76.2 251.46)
+			(xy 88.9 251.46))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "82b79c7a-ce37-4a73-944f-8064c4bce6ce")
-	)
+			(type default))
+		(uuid "82b79c7a-ce37-4a73-944f-8064c4bce6ce"))
 	(wire
 		(pts
-			(xy 256.54 111.76) (xy 248.92 111.76)
-		)
+			(xy 256.54 111.76)
+			(xy 248.92 111.76))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "86125041-f82d-4c60-9f76-749c288da9fa")
-	)
+			(type default))
+		(uuid "86125041-f82d-4c60-9f76-749c288da9fa"))
 	(wire
 		(pts
-			(xy 86.36 200.66) (xy 96.52 200.66)
-		)
+			(xy 86.36 200.66)
+			(xy 96.52 200.66))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "867e067d-b434-4ef7-8edf-60e32b0fa375")
-	)
+			(type default))
+		(uuid "867e067d-b434-4ef7-8edf-60e32b0fa375"))
 	(wire
 		(pts
-			(xy 76.2 116.84) (xy 76.2 119.38)
-		)
+			(xy 76.2 116.84)
+			(xy 76.2 119.38))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "917123d4-d1da-431f-8a73-ebe0b3e40b48")
-	)
+			(type default))
+		(uuid "917123d4-d1da-431f-8a73-ebe0b3e40b48"))
 	(wire
 		(pts
-			(xy 256.54 152.4) (xy 248.92 152.4)
-		)
+			(xy 256.54 152.4)
+			(xy 248.92 152.4))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "a32c9bcd-9da1-46d7-b186-f8e6f7ad8ee2")
-	)
+			(type default))
+		(uuid "a32c9bcd-9da1-46d7-b186-f8e6f7ad8ee2"))
 	(wire
 		(pts
-			(xy 104.14 63.5) (xy 111.76 63.5)
-		)
+			(xy 104.14 63.5)
+			(xy 111.76 63.5))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "b06030b2-93dd-4fa2-b97c-5f8bc110212d")
-	)
+			(type default))
+		(uuid "b06030b2-93dd-4fa2-b97c-5f8bc110212d"))
 	(wire
 		(pts
-			(xy 76.2 91.44) (xy 93.98 91.44)
-		)
+			(xy 76.2 91.44)
+			(xy 93.98 91.44))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "b251b0a2-c534-431b-b9ae-21433574b412")
-	)
+			(type default))
+		(uuid "b251b0a2-c534-431b-b9ae-21433574b412"))
 	(wire
 		(pts
-			(xy 294.64 63.5) (xy 302.26 63.5)
-		)
+			(xy 294.64 63.5)
+			(xy 302.26 63.5))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "b2c9dcd4-43c3-4bc8-8a21-ee4ae453d5eb")
-	)
+			(type default))
+		(uuid "b2c9dcd4-43c3-4bc8-8a21-ee4ae453d5eb"))
 	(wire
 		(pts
-			(xy 104.14 200.66) (xy 111.76 200.66)
-		)
+			(xy 104.14 200.66)
+			(xy 111.76 200.66))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "b55bf312-d46d-4b33-af56-c5f0de800485")
-	)
+			(type default))
+		(uuid "b55bf312-d46d-4b33-af56-c5f0de800485"))
 	(wire
 		(pts
-			(xy 266.7 182.88) (xy 284.48 182.88)
-		)
+			(xy 266.7 182.88)
+			(xy 284.48 182.88))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "b8cf6ee2-fe63-481c-bbda-fadb0e47d6e5")
-	)
+			(type default))
+		(uuid "b8cf6ee2-fe63-481c-bbda-fadb0e47d6e5"))
 	(wire
 		(pts
-			(xy 256.54 106.68) (xy 248.92 106.68)
-		)
+			(xy 256.54 106.68)
+			(xy 248.92 106.68))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "bbe7d9fd-e5be-4798-9bae-132ba391aa99")
-	)
+			(type default))
+		(uuid "bbe7d9fd-e5be-4798-9bae-132ba391aa99"))
 	(wire
 		(pts
-			(xy 66.04 203.2) (xy 58.42 203.2)
-		)
+			(xy 66.04 203.2)
+			(xy 58.42 203.2))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "be9f90ab-e7bb-42ef-ab78-8d416824ab6f")
-	)
+			(type default))
+		(uuid "be9f90ab-e7bb-42ef-ab78-8d416824ab6f"))
 	(wire
 		(pts
-			(xy 86.36 109.22) (xy 96.52 109.22)
-		)
+			(xy 86.36 109.22)
+			(xy 96.52 109.22))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "bee3ccd7-e519-4133-a456-3a3a051ba52a")
-	)
+			(type default))
+		(uuid "bee3ccd7-e519-4133-a456-3a3a051ba52a"))
 	(wire
 		(pts
-			(xy 76.2 208.28) (xy 76.2 210.82)
-		)
+			(xy 76.2 208.28)
+			(xy 76.2 210.82))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "bf22483f-a682-44fa-a612-354192d470ca")
-	)
+			(type default))
+		(uuid "bf22483f-a682-44fa-a612-354192d470ca"))
 	(wire
 		(pts
-			(xy 76.2 71.12) (xy 76.2 73.66)
-		)
+			(xy 76.2 71.12)
+			(xy 76.2 73.66))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "bfa65d40-6091-4c8b-b5bb-6a17f2792518")
-	)
+			(type default))
+		(uuid "bfa65d40-6091-4c8b-b5bb-6a17f2792518"))
 	(wire
 		(pts
-			(xy 256.54 198.12) (xy 248.92 198.12)
-		)
+			(xy 256.54 198.12)
+			(xy 248.92 198.12))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "c02fa739-762d-43ae-b042-7d7a227d927a")
-	)
+			(type default))
+		(uuid "c02fa739-762d-43ae-b042-7d7a227d927a"))
 	(wire
 		(pts
-			(xy 76.2 162.56) (xy 76.2 165.1)
-		)
+			(xy 76.2 162.56)
+			(xy 76.2 165.1))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "c0416866-5798-470c-a2a3-f24b9f5ec6c5")
-	)
+			(type default))
+		(uuid "c0416866-5798-470c-a2a3-f24b9f5ec6c5"))
 	(wire
 		(pts
-			(xy 86.36 154.94) (xy 96.52 154.94)
-		)
+			(xy 86.36 154.94)
+			(xy 96.52 154.94))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "cf9ba12a-0ff4-4ebd-9f8a-d747eb79a3ea")
-	)
+			(type default))
+		(uuid "cf9ba12a-0ff4-4ebd-9f8a-d747eb79a3ea"))
 	(wire
 		(pts
-			(xy 66.04 157.48) (xy 58.42 157.48)
-		)
+			(xy 66.04 157.48)
+			(xy 58.42 157.48))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "d184e9d5-93f0-4d29-b956-814eb6570a4b")
-	)
+			(type default))
+		(uuid "d184e9d5-93f0-4d29-b956-814eb6570a4b"))
 	(wire
 		(pts
-			(xy 256.54 66.04) (xy 248.92 66.04)
-		)
+			(xy 256.54 66.04)
+			(xy 248.92 66.04))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "d1f61478-c3a3-4180-abff-9251ed5b76be")
-	)
+			(type default))
+		(uuid "d1f61478-c3a3-4180-abff-9251ed5b76be"))
 	(wire
 		(pts
-			(xy 76.2 182.88) (xy 93.98 182.88)
-		)
+			(xy 76.2 182.88)
+			(xy 93.98 182.88))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "d4d8fe00-c9e9-45b9-9199-62895254dc68")
-	)
+			(type default))
+		(uuid "d4d8fe00-c9e9-45b9-9199-62895254dc68"))
 	(wire
 		(pts
-			(xy 256.54 203.2) (xy 248.92 203.2)
-		)
+			(xy 256.54 203.2)
+			(xy 248.92 203.2))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "dd984ce2-ff58-4a2b-ba96-45b3a0fa2be3")
-	)
+			(type default))
+		(uuid "dd984ce2-ff58-4a2b-ba96-45b3a0fa2be3"))
 	(wire
 		(pts
-			(xy 266.7 193.04) (xy 266.7 182.88)
-		)
+			(xy 266.7 193.04)
+			(xy 266.7 182.88))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "dfd05089-c4fa-48b2-a606-249f78e6792d")
-	)
+			(type default))
+		(uuid "dfd05089-c4fa-48b2-a606-249f78e6792d"))
 	(wire
 		(pts
-			(xy 104.14 154.94) (xy 111.76 154.94)
-		)
+			(xy 104.14 154.94)
+			(xy 111.76 154.94))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "e9b079e1-0ff8-4b09-a896-6f9687e6c8f6")
-	)
+			(type default))
+		(uuid "e9b079e1-0ff8-4b09-a896-6f9687e6c8f6"))
 	(wire
 		(pts
-			(xy 76.2 147.32) (xy 76.2 137.16)
-		)
+			(xy 76.2 147.32)
+			(xy 76.2 137.16))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "fb44053e-5941-4129-af90-24efdabedd6a")
-	)
+			(type default))
+		(uuid "fb44053e-5941-4129-af90-24efdabedd6a"))
 	(wire
 		(pts
-			(xy 76.2 45.72) (xy 93.98 45.72)
-		)
+			(xy 76.2 45.72)
+			(xy 93.98 45.72))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "ffc8b39b-317d-415e-a280-3c8e25bfd32c")
-	)
+			(type default))
+		(uuid "ffc8b39b-317d-415e-a280-3c8e25bfd32c"))
 	(wire
 		(pts
-			(xy 266.7 91.44) (xy 284.48 91.44)
-		)
+			(xy 266.7 91.44)
+			(xy 284.48 91.44))
 		(stroke
 			(width 0)
-			(type default)
-		)
-		(uuid "ffe43668-d155-41cb-b86d-f9e98fedb337")
-	)
+			(type default))
+		(uuid "ffe43668-d155-41cb-b86d-f9e98fedb337"))
 	(hierarchical_label "MIC_CLK_OE_N"
 		(shape input)
 		(at 58.42 157.48 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "05a48a6c-aeba-4afc-b0d0-6a39c390a5e3")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "05a48a6c-aeba-4afc-b0d0-6a39c390a5e3"))
 	(hierarchical_label "PDM_CLK"
 		(shape input)
 		(at 248.92 198.12 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "15312851-262c-4921-b4e0-ad5dc0fa9d15")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "15312851-262c-4921-b4e0-ad5dc0fa9d15"))
 	(hierarchical_label "MIC_CLK_OE_N"
 		(shape input)
 		(at 248.92 203.2 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "15ff2b0e-13cc-48b7-8900-4575c7024ff0")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "15ff2b0e-13cc-48b7-8900-4575c7024ff0"))
 	(hierarchical_label "PDM_CLK"
 		(shape input)
 		(at 58.42 106.68 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "30ca4939-dd29-4d81-a97c-bfb53d0ddff7")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "30ca4939-dd29-4d81-a97c-bfb53d0ddff7"))
 	(hierarchical_label "CLK_3B"
 		(shape output)
 		(at 302.26 109.22 0)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "4e9b89ec-7fea-4ec3-8f3a-e84f7762b86d")
-	)
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "4e9b89ec-7fea-4ec3-8f3a-e84f7762b86d"))
 	(hierarchical_label "MIC_CLK_OE_N"
 		(shape input)
 		(at 58.42 111.76 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5008dcd7-450d-4c6e-9478-b6ae150ab480")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "5008dcd7-450d-4c6e-9478-b6ae150ab480"))
 	(hierarchical_label "CLK_1B"
 		(shape output)
 		(at 111.76 109.22 0)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "51eae9d8-133e-469c-94be-82633151fe85")
-	)
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "51eae9d8-133e-469c-94be-82633151fe85"))
 	(hierarchical_label "CLK_4A"
 		(shape output)
 		(at 302.26 154.94 0)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6fbb094a-28e3-4bab-83c9-448537f9109a")
-	)
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "6fbb094a-28e3-4bab-83c9-448537f9109a"))
 	(hierarchical_label "PDM_CLK"
 		(shape input)
 		(at 248.92 106.68 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "72560cac-9918-4a3a-918a-4772c8353eff")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "72560cac-9918-4a3a-918a-4772c8353eff"))
 	(hierarchical_label "PDM_CLK"
 		(shape input)
 		(at 248.92 60.96 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "78f0ee41-0341-43a9-9466-fe7d23953593")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "78f0ee41-0341-43a9-9466-fe7d23953593"))
 	(hierarchical_label "PDM_CLK"
 		(shape input)
 		(at 58.42 60.96 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "79997aa6-9d04-43b4-b804-5569adc78b98")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "79997aa6-9d04-43b4-b804-5569adc78b98"))
 	(hierarchical_label "CLK_4B"
 		(shape output)
 		(at 302.26 200.66 0)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "82d1e82b-f62d-470e-90ac-11b2391bdc05")
-	)
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "82d1e82b-f62d-470e-90ac-11b2391bdc05"))
 	(hierarchical_label "CLK_1A"
 		(shape output)
 		(at 111.76 63.5 0)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "942435d3-cd09-43a5-8b4f-56eb0db94f38")
-	)
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "942435d3-cd09-43a5-8b4f-56eb0db94f38"))
 	(hierarchical_label "CLK_2B"
 		(shape output)
 		(at 111.76 200.66 0)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "964589b6-6213-4a1d-9dab-8008fc2ec348")
-	)
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "964589b6-6213-4a1d-9dab-8008fc2ec348"))
 	(hierarchical_label "MIC_CLK_OE_N"
 		(shape input)
 		(at 248.92 66.04 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "970d04c4-338e-4458-8450-cb04ded5ab37")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "970d04c4-338e-4458-8450-cb04ded5ab37"))
 	(hierarchical_label "PDM_CLK"
 		(shape input)
 		(at 180.34 251.46 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "aa10fabb-031b-49ec-9041-b22752048f20")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "aa10fabb-031b-49ec-9041-b22752048f20"))
 	(hierarchical_label "MIC_CLK_OE_N"
 		(shape input)
 		(at 58.42 203.2 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b714cba5-1b6f-4b68-8536-785902c6e029")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "b714cba5-1b6f-4b68-8536-785902c6e029"))
 	(hierarchical_label "CLK_2A"
 		(shape output)
 		(at 111.76 154.94 0)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "baea1b3b-90af-4187-aa0a-1444c5f16ca6")
-	)
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "baea1b3b-90af-4187-aa0a-1444c5f16ca6"))
 	(hierarchical_label "MIC_CLK_OE_N"
 		(shape input)
 		(at 58.42 66.04 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bb032092-7012-4b57-8879-e112cb9c14d8")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "bb032092-7012-4b57-8879-e112cb9c14d8"))
 	(hierarchical_label "MIC_CLK_OE_N"
 		(shape input)
 		(at 248.92 111.76 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c471cc8d-197b-4622-9cba-2dabcf1be8c7")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "c471cc8d-197b-4622-9cba-2dabcf1be8c7"))
 	(hierarchical_label "CLK_3A"
 		(shape output)
 		(at 302.26 63.5 0)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c51fb71f-f45d-41e1-9fbc-b4958c1f54ba")
-	)
+				(size 1.27 1.27))
+			(justify left))
+		(uuid "c51fb71f-f45d-41e1-9fbc-b4958c1f54ba"))
 	(hierarchical_label "MIC_CLK_OE_N"
 		(shape input)
 		(at 76.2 251.46 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d3db9294-9653-4048-8f6c-02bb19c2b775")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "d3db9294-9653-4048-8f6c-02bb19c2b775"))
 	(hierarchical_label "PDM_CLK"
 		(shape input)
 		(at 248.92 152.4 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d468d409-026a-4e45-9450-ced8012f147e")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "d468d409-026a-4e45-9450-ced8012f147e"))
 	(hierarchical_label "MIC_CLK_OE_N"
 		(shape input)
 		(at 248.92 157.48 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "da7fe745-2186-416b-8bba-bae6104cc59e")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "da7fe745-2186-416b-8bba-bae6104cc59e"))
 	(hierarchical_label "PDM_CLK"
 		(shape input)
 		(at 58.42 198.12 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e007e605-4a95-4539-be7c-5b0b5daded95")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "e007e605-4a95-4539-be7c-5b0b5daded95"))
 	(hierarchical_label "PDM_CLK"
 		(shape input)
 		(at 58.42 152.4 180)
 		(effects
 			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e22c90c1-a27c-4cdf-b304-43408faf4da6")
-	)
+				(size 1.27 1.27))
+			(justify right))
+		(uuid "e22c90c1-a27c-4cdf-b304-43408faf4da6"))
 	(symbol
 		(lib_id "Device:C")
 		(at 93.98 95.25 0)
@@ -1834,20 +1369,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "100nF"
 			(at 99.8242 96.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 93.98 95.25 0)
 			(hide yes)
@@ -1855,30 +1384,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "CL05B104KO5NNNC"
 			(at 99.8242 96.45 0)
 			(hide yes)
@@ -1886,10 +1406,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C1525"
 			(at 99.8242 96.45 0)
 			(hide yes)
@@ -1897,10 +1414,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Voltage" "16V"
 			(at 99.8242 96.45 0)
 			(hide yes)
@@ -1908,10 +1422,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Dielectric" "X7R"
 			(at 99.8242 96.45 0)
 			(hide yes)
@@ -1919,10 +1430,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Tolerance" "10%"
 			(at 99.8242 96.45 0)
 			(hide yes)
@@ -1930,25 +1438,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "f93ede5e-a591-4d0d-ba66-a0defcc61bcf")
-		)
+			(uuid "f93ede5e-a591-4d0d-ba66-a0defcc61bcf"))
 		(pin "2"
-			(uuid "4c198004-d4f8-44eb-b4a8-4dc1c38b2ed3")
-		)
+			(uuid "4c198004-d4f8-44eb-b4a8-4dc1c38b2ed3"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "C20")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
 		(at 290.83 200.66 90)
@@ -1966,20 +1465,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "33R"
 			(at 290.83 203.46 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 290.83 200.66 0)
 			(hide yes)
@@ -1987,30 +1480,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "0402WGF330JTCE"
 			(at 290.83 203.46 0)
 			(hide yes)
@@ -2018,10 +1502,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C25105"
 			(at 290.83 203.46 0)
 			(hide yes)
@@ -2029,25 +1510,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "48612bde-731d-449d-8ec7-38cc8abf3050")
-		)
+			(uuid "48612bde-731d-449d-8ec7-38cc8abf3050"))
 		(pin "2"
-			(uuid "e85845bc-d29a-4b93-a48a-e816cad17668")
-		)
+			(uuid "e85845bc-d29a-4b93-a48a-e816cad17668"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "R33")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 93.98 53.34 0)
@@ -2066,20 +1538,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 93.98 56.896 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 93.98 53.34 0)
 			(hide yes)
@@ -2087,42 +1553,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "10b467a8-e133-473f-b440-86f16978815b")
-		)
+			(uuid "10b467a8-e133-473f-b440-86f16978815b"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR87")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 266.7 119.38 0)
@@ -2141,20 +1593,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 266.7 122.936 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 266.7 119.38 0)
 			(hide yes)
@@ -2162,42 +1608,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "08bda422-fca7-418f-ad7f-0aa8099d1644")
-		)
+			(uuid "08bda422-fca7-418f-ad7f-0aa8099d1644"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR101")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 76.2 210.82 0)
@@ -2216,20 +1648,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 76.2 214.376 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 76.2 210.82 0)
 			(hide yes)
@@ -2237,42 +1663,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "a4162f6c-0a72-4946-a5aa-77d436fcc67d")
-		)
+			(uuid "a4162f6c-0a72-4946-a5aa-77d436fcc67d"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR95")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
 		(at 100.33 154.94 90)
@@ -2290,20 +1702,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "33R"
 			(at 100.33 157.74 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 100.33 154.94 0)
 			(hide yes)
@@ -2311,30 +1717,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "0402WGF330JTCE"
 			(at 100.33 157.74 0)
 			(hide yes)
@@ -2342,10 +1739,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C25105"
 			(at 100.33 157.74 0)
 			(hide yes)
@@ -2353,25 +1747,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "6a431006-23e4-40c3-b76a-303c9a0b9b6e")
-		)
+			(uuid "6a431006-23e4-40c3-b76a-303c9a0b9b6e"))
 		(pin "2"
-			(uuid "e463a2dc-0a08-4046-883a-ca7e349c4c65")
-		)
+			(uuid "e463a2dc-0a08-4046-883a-ca7e349c4c65"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "R19")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
 		(at 193.04 255.27 0)
@@ -2389,20 +1774,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "100k"
 			(at 198.2795 256.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 193.04 255.27 0)
 			(hide yes)
@@ -2410,30 +1789,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "0402WGF1003TCE"
 			(at 198.2795 256.47 0)
 			(hide yes)
@@ -2441,10 +1811,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C25741"
 			(at 198.2795 256.47 0)
 			(hide yes)
@@ -2452,25 +1819,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "f2683392-655b-47bf-b1fe-43bcc07d0534")
-		)
+			(uuid "f2683392-655b-47bf-b1fe-43bcc07d0534"))
 		(pin "2"
-			(uuid "b871d735-9ee1-455f-ae86-406ada8b5a15")
-		)
+			(uuid "b871d735-9ee1-455f-ae86-406ada8b5a15"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "R38")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "trailcam:NATIVE_CLK")
 		(at 266.7 109.22 0)
@@ -2488,20 +1846,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "SN74AUC1G125"
 			(at 295.7 100.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 266.7 109.22 0)
 			(hide yes)
@@ -2509,10 +1861,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74auc1g125.pdf"
 			(at 266.7 109.22 0)
 			(hide yes)
@@ -2520,20 +1869,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "SN74AUC1G125DBVR"
 			(at 295.7 100.72 0)
 			(hide yes)
@@ -2541,34 +1884,22 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "2"
-			(uuid "b894c287-37e6-493a-912f-df4122637ea3")
-		)
+			(uuid "b894c287-37e6-493a-912f-df4122637ea3"))
 		(pin "1"
-			(uuid "04587121-145e-486e-b5b0-f12836022647")
-		)
+			(uuid "04587121-145e-486e-b5b0-f12836022647"))
 		(pin "4"
-			(uuid "67712244-7f26-4aed-bb0d-483863f9d916")
-		)
+			(uuid "67712244-7f26-4aed-bb0d-483863f9d916"))
 		(pin "5"
-			(uuid "94f6e7bc-5b90-49bc-9bab-fd82928bb49c")
-		)
+			(uuid "94f6e7bc-5b90-49bc-9bab-fd82928bb49c"))
 		(pin "3"
-			(uuid "891db66d-3931-4eb4-a2d6-aad9f1594e40")
-		)
+			(uuid "891db66d-3931-4eb4-a2d6-aad9f1594e40"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "U37")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 266.7 210.82 0)
@@ -2587,20 +1918,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 266.7 214.376 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 266.7 210.82 0)
 			(hide yes)
@@ -2608,42 +1933,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "b1d34d8c-6aba-4459-8ab4-8b450001af72")
-		)
+			(uuid "b1d34d8c-6aba-4459-8ab4-8b450001af72"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR107")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:+1V8_MIC")
 		(at 76.2 91.44 0)
@@ -2662,20 +1973,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "+1V8_MIC"
 			(at 76.2 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 76.2 91.44 0)
 			(hide yes)
@@ -2683,42 +1988,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "340ee361-70a7-4e80-a1dc-e8c986d74fc6")
-		)
+			(uuid "340ee361-70a7-4e80-a1dc-e8c986d74fc6"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR91")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
 		(at 88.9 247.65 0)
@@ -2736,20 +2027,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "10k"
 			(at 93.5347 248.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 88.9 247.65 0)
 			(hide yes)
@@ -2757,30 +2042,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "0402WGF1002TCE"
 			(at 93.5347 248.85 0)
 			(hide yes)
@@ -2788,10 +2064,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C25744"
 			(at 93.5347 248.85 0)
 			(hide yes)
@@ -2799,25 +2072,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "af402d3b-0471-4b8a-b507-a8430a91bd1f")
-		)
+			(uuid "af402d3b-0471-4b8a-b507-a8430a91bd1f"))
 		(pin "2"
-			(uuid "66fc7f9d-fa63-437d-99e1-073f20ce148e")
-		)
+			(uuid "66fc7f9d-fa63-437d-99e1-073f20ce148e"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "R36")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 76.2 73.66 0)
@@ -2836,20 +2100,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 76.2 77.216 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 76.2 73.66 0)
 			(hide yes)
@@ -2857,42 +2115,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "bcc8703d-2904-4f64-a8ba-2df91a1473af")
-		)
+			(uuid "bcc8703d-2904-4f64-a8ba-2df91a1473af"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR86")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:+3V3")
 		(at 88.9 243.84 0)
@@ -2911,20 +2155,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "+3V3"
 			(at 88.9 240.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 88.9 243.84 0)
 			(hide yes)
@@ -2932,42 +2170,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "770eb259-63c8-42c6-8206-008c604036af")
-		)
+			(uuid "770eb259-63c8-42c6-8206-008c604036af"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR110")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 284.48 190.5 0)
@@ -2986,20 +2210,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 284.48 194.056 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 284.48 190.5 0)
 			(hide yes)
@@ -3007,42 +2225,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "cd1362a4-c1e7-4e62-a40c-5fbe1595bf18")
-		)
+			(uuid "cd1362a4-c1e7-4e62-a40c-5fbe1595bf18"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR108")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:+1V8_MIC")
 		(at 266.7 91.44 0)
@@ -3061,20 +2265,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "+1V8_MIC"
 			(at 266.7 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 266.7 91.44 0)
 			(hide yes)
@@ -3082,42 +2280,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "2f2d75be-4a70-49b4-9dc2-7dc28d5be5b0")
-		)
+			(uuid "2f2d75be-4a70-49b4-9dc2-7dc28d5be5b0"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR103")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:+1V8_MIC")
 		(at 266.7 182.88 0)
@@ -3136,20 +2320,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "+1V8_MIC"
 			(at 266.7 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 266.7 182.88 0)
 			(hide yes)
@@ -3157,42 +2335,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "73bf4f11-65cd-42c7-816d-210dfc967dbc")
-		)
+			(uuid "73bf4f11-65cd-42c7-816d-210dfc967dbc"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR109")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
 		(at 93.98 186.69 0)
@@ -3210,20 +2374,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "100nF"
 			(at 99.8242 187.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 93.98 186.69 0)
 			(hide yes)
@@ -3231,30 +2389,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "CL05B104KO5NNNC"
 			(at 99.8242 187.89 0)
 			(hide yes)
@@ -3262,10 +2411,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C1525"
 			(at 99.8242 187.89 0)
 			(hide yes)
@@ -3273,10 +2419,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Voltage" "16V"
 			(at 99.8242 187.89 0)
 			(hide yes)
@@ -3284,10 +2427,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Dielectric" "X7R"
 			(at 99.8242 187.89 0)
 			(hide yes)
@@ -3295,10 +2435,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Tolerance" "10%"
 			(at 99.8242 187.89 0)
 			(hide yes)
@@ -3306,25 +2443,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "48b3a08a-ddaf-4833-b555-9d6db402f027")
-		)
+			(uuid "48b3a08a-ddaf-4833-b555-9d6db402f027"))
 		(pin "2"
-			(uuid "dd288b11-7c5a-467a-83c7-5d4d073ae759")
-		)
+			(uuid "dd288b11-7c5a-467a-83c7-5d4d073ae759"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "C22")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
 		(at 290.83 109.22 90)
@@ -3342,20 +2470,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "33R"
 			(at 290.83 112.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 290.83 109.22 0)
 			(hide yes)
@@ -3363,30 +2485,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "0402WGF330JTCE"
 			(at 290.83 112.02 0)
 			(hide yes)
@@ -3394,10 +2507,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C25105"
 			(at 290.83 112.02 0)
 			(hide yes)
@@ -3405,25 +2515,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "e5606cbe-ed58-4bf5-a1a3-fd37db7571ee")
-		)
+			(uuid "e5606cbe-ed58-4bf5-a1a3-fd37db7571ee"))
 		(pin "2"
-			(uuid "42babdad-1cad-40ba-bddd-d516cdd1effe")
-		)
+			(uuid "42babdad-1cad-40ba-bddd-d516cdd1effe"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "R16")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
 		(at 284.48 140.97 0)
@@ -3441,20 +2542,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "100nF"
 			(at 290.3242 142.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 284.48 140.97 0)
 			(hide yes)
@@ -3462,30 +2557,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "CL05B104KO5NNNC"
 			(at 290.3242 142.17 0)
 			(hide yes)
@@ -3493,10 +2579,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C1525"
 			(at 290.3242 142.17 0)
 			(hide yes)
@@ -3504,10 +2587,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Voltage" "16V"
 			(at 290.3242 142.17 0)
 			(hide yes)
@@ -3515,10 +2595,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Dielectric" "X7R"
 			(at 290.3242 142.17 0)
 			(hide yes)
@@ -3526,10 +2603,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Tolerance" "10%"
 			(at 290.3242 142.17 0)
 			(hide yes)
@@ -3537,25 +2611,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "b69a993b-8455-488e-a44e-8eadb6c73f59")
-		)
+			(uuid "b69a993b-8455-488e-a44e-8eadb6c73f59"))
 		(pin "2"
-			(uuid "f682e6a7-d214-40a2-87ec-bf1e4c73f1dc")
-		)
+			(uuid "f682e6a7-d214-40a2-87ec-bf1e4c73f1dc"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "C28")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:+1V8_MIC")
 		(at 76.2 137.16 0)
@@ -3574,20 +2639,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "+1V8_MIC"
 			(at 76.2 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 76.2 137.16 0)
 			(hide yes)
@@ -3595,42 +2654,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "a90f9a99-9d8b-4924-847f-6b6a163c5cc0")
-		)
+			(uuid "a90f9a99-9d8b-4924-847f-6b6a163c5cc0"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR94")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
 		(at 284.48 186.69 0)
@@ -3648,20 +2693,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "100nF"
 			(at 290.3242 187.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 284.48 186.69 0)
 			(hide yes)
@@ -3669,30 +2708,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "CL05B104KO5NNNC"
 			(at 290.3242 187.89 0)
 			(hide yes)
@@ -3700,10 +2730,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C1525"
 			(at 290.3242 187.89 0)
 			(hide yes)
@@ -3711,10 +2738,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Voltage" "16V"
 			(at 290.3242 187.89 0)
 			(hide yes)
@@ -3722,10 +2746,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Dielectric" "X7R"
 			(at 290.3242 187.89 0)
 			(hide yes)
@@ -3733,10 +2754,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Tolerance" "10%"
 			(at 290.3242 187.89 0)
 			(hide yes)
@@ -3744,25 +2762,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "bea5ef92-89cb-4a98-88b1-536e88edf40a")
-		)
+			(uuid "bea5ef92-89cb-4a98-88b1-536e88edf40a"))
 		(pin "2"
-			(uuid "a10a8308-2b47-48b2-9756-c836803e3ca9")
-		)
+			(uuid "a10a8308-2b47-48b2-9756-c836803e3ca9"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "C29")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 93.98 144.78 0)
@@ -3781,20 +2790,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 93.98 148.336 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 93.98 144.78 0)
 			(hide yes)
@@ -3802,42 +2805,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "66e22d8f-756e-49b8-a73b-58cf470b3e15")
-		)
+			(uuid "66e22d8f-756e-49b8-a73b-58cf470b3e15"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR93")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 284.48 99.06 0)
@@ -3856,20 +2845,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 284.48 102.616 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 284.48 99.06 0)
 			(hide yes)
@@ -3877,42 +2860,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "8723adf8-0ccf-4b2d-9a3b-f65aecf5403b")
-		)
+			(uuid "8723adf8-0ccf-4b2d-9a3b-f65aecf5403b"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR102")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "trailcam:NATIVE_CLK")
 		(at 76.2 154.94 0)
@@ -3930,20 +2899,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "SN74AUC1G125"
 			(at 105.2 146.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 76.2 154.94 0)
 			(hide yes)
@@ -3951,10 +2914,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74auc1g125.pdf"
 			(at 76.2 154.94 0)
 			(hide yes)
@@ -3962,20 +2922,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "SN74AUC1G125DBVR"
 			(at 105.2 146.44 0)
 			(hide yes)
@@ -3983,34 +2937,22 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "2"
-			(uuid "6a9a57a9-0e04-4bbb-a3b8-4dcae64a0f3f")
-		)
+			(uuid "6a9a57a9-0e04-4bbb-a3b8-4dcae64a0f3f"))
 		(pin "1"
-			(uuid "ff09aa8a-48a2-421c-abde-81302af61b11")
-		)
+			(uuid "ff09aa8a-48a2-421c-abde-81302af61b11"))
 		(pin "4"
-			(uuid "1c29c094-97d9-4dde-9111-f064675df761")
-		)
+			(uuid "1c29c094-97d9-4dde-9111-f064675df761"))
 		(pin "5"
-			(uuid "b96fe593-60f0-4e36-87dc-be0df6e6d236")
-		)
+			(uuid "b96fe593-60f0-4e36-87dc-be0df6e6d236"))
 		(pin "3"
-			(uuid "cf068c70-4513-48a4-8f7e-3882721d7ac5")
-		)
+			(uuid "cf068c70-4513-48a4-8f7e-3882721d7ac5"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "U34")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
 		(at 290.83 154.94 90)
@@ -4028,20 +2970,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "33R"
 			(at 290.83 157.74 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 290.83 154.94 0)
 			(hide yes)
@@ -4049,30 +2985,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "0402WGF330JTCE"
 			(at 290.83 157.74 0)
 			(hide yes)
@@ -4080,10 +3007,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C25105"
 			(at 290.83 157.74 0)
 			(hide yes)
@@ -4091,25 +3015,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "1d2a5244-e3c3-47ec-b441-92156a7eac38")
-		)
+			(uuid "1d2a5244-e3c3-47ec-b441-92156a7eac38"))
 		(pin "2"
-			(uuid "6e85ffe1-c955-4dd8-b47a-b2e87862ece9")
-		)
+			(uuid "6e85ffe1-c955-4dd8-b47a-b2e87862ece9"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "R32")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:+1V8_MIC")
 		(at 266.7 137.16 0)
@@ -4128,20 +3043,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "+1V8_MIC"
 			(at 266.7 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 266.7 137.16 0)
 			(hide yes)
@@ -4149,42 +3058,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "ea1ba7b6-7234-4948-b733-99f1a96f7ef6")
-		)
+			(uuid "ea1ba7b6-7234-4948-b733-99f1a96f7ef6"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR106")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:+1V8_MIC")
 		(at 76.2 182.88 0)
@@ -4203,20 +3098,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "+1V8_MIC"
 			(at 76.2 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 76.2 182.88 0)
 			(hide yes)
@@ -4224,42 +3113,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "2ef6e03f-2de9-4e05-ba00-63295a46d3a9")
-		)
+			(uuid "2ef6e03f-2de9-4e05-ba00-63295a46d3a9"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR97")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
 		(at 100.33 200.66 90)
@@ -4277,20 +3152,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "33R"
 			(at 100.33 203.46 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 100.33 200.66 0)
 			(hide yes)
@@ -4298,30 +3167,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "0402WGF330JTCE"
 			(at 100.33 203.46 0)
 			(hide yes)
@@ -4329,10 +3189,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C25105"
 			(at 100.33 203.46 0)
 			(hide yes)
@@ -4340,25 +3197,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "e45db918-dab7-40b6-a9b0-aa33cf3a6539")
-		)
+			(uuid "e45db918-dab7-40b6-a9b0-aa33cf3a6539"))
 		(pin "2"
-			(uuid "a7be5bd1-9d61-4146-9ff0-8f52d8bc7358")
-		)
+			(uuid "a7be5bd1-9d61-4146-9ff0-8f52d8bc7358"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "R20")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 76.2 165.1 0)
@@ -4377,20 +3225,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 76.2 168.656 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 76.2 165.1 0)
 			(hide yes)
@@ -4398,42 +3240,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "b0c6ad7a-c917-4ec2-a20e-e690de378c82")
-		)
+			(uuid "b0c6ad7a-c917-4ec2-a20e-e690de378c82"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR92")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:+1V8_MIC")
 		(at 266.7 45.72 0)
@@ -4452,20 +3280,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "+1V8_MIC"
 			(at 266.7 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 266.7 45.72 0)
 			(hide yes)
@@ -4473,42 +3295,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "d4108b4c-bff8-4ed5-945c-7a84cfab035f")
-		)
+			(uuid "d4108b4c-bff8-4ed5-945c-7a84cfab035f"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR100")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 266.7 73.66 0)
@@ -4527,20 +3335,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 266.7 77.216 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 266.7 73.66 0)
 			(hide yes)
@@ -4548,42 +3350,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "8f358678-28e9-4dba-843a-f75c320bb424")
-		)
+			(uuid "8f358678-28e9-4dba-843a-f75c320bb424"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR98")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "trailcam:NATIVE_CLK")
 		(at 266.7 200.66 0)
@@ -4601,20 +3389,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "SN74AUC1G125"
 			(at 295.7 192.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 266.7 200.66 0)
 			(hide yes)
@@ -4622,10 +3404,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74auc1g125.pdf"
 			(at 266.7 200.66 0)
 			(hide yes)
@@ -4633,20 +3412,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "SN74AUC1G125DBVR"
 			(at 295.7 192.16 0)
 			(hide yes)
@@ -4654,34 +3427,22 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "2"
-			(uuid "f80e2c0e-2063-4632-99d5-85d129167fdf")
-		)
+			(uuid "f80e2c0e-2063-4632-99d5-85d129167fdf"))
 		(pin "1"
-			(uuid "3ab4a266-4d80-4de8-a5b6-b5fc4e86d753")
-		)
+			(uuid "3ab4a266-4d80-4de8-a5b6-b5fc4e86d753"))
 		(pin "4"
-			(uuid "741db5a1-f1b6-4fd9-98dc-733d474c4d00")
-		)
+			(uuid "741db5a1-f1b6-4fd9-98dc-733d474c4d00"))
 		(pin "5"
-			(uuid "d14dea06-0949-4604-ba31-52cd896ad8cf")
-		)
+			(uuid "d14dea06-0949-4604-ba31-52cd896ad8cf"))
 		(pin "3"
-			(uuid "2e7ca8ee-e8b6-46fb-b8e1-b5d0391b4db0")
-		)
+			(uuid "2e7ca8ee-e8b6-46fb-b8e1-b5d0391b4db0"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "U39")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 93.98 99.06 0)
@@ -4700,20 +3461,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 93.98 102.616 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 93.98 99.06 0)
 			(hide yes)
@@ -4721,42 +3476,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "3c125510-ebc0-4f2e-865c-eb97de29570e")
-		)
+			(uuid "3c125510-ebc0-4f2e-865c-eb97de29570e"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR90")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "trailcam:NATIVE_CLK")
 		(at 76.2 200.66 0)
@@ -4774,20 +3515,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "SN74AUC1G125"
 			(at 105.2 192.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 76.2 200.66 0)
 			(hide yes)
@@ -4795,10 +3530,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74auc1g125.pdf"
 			(at 76.2 200.66 0)
 			(hide yes)
@@ -4806,20 +3538,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "SN74AUC1G125DBVR"
 			(at 105.2 192.16 0)
 			(hide yes)
@@ -4827,34 +3553,22 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "2"
-			(uuid "5b906ba2-8d5c-485d-98f2-c8c406330e4c")
-		)
+			(uuid "5b906ba2-8d5c-485d-98f2-c8c406330e4c"))
 		(pin "1"
-			(uuid "3cf0b163-fecb-491b-8395-b186f4e4262b")
-		)
+			(uuid "3cf0b163-fecb-491b-8395-b186f4e4262b"))
 		(pin "4"
-			(uuid "b9fb83a3-f21d-4f70-921b-47f4b350b735")
-		)
+			(uuid "b9fb83a3-f21d-4f70-921b-47f4b350b735"))
 		(pin "5"
-			(uuid "ab47753c-bf22-428b-b863-70967dd84e92")
-		)
+			(uuid "ab47753c-bf22-428b-b863-70967dd84e92"))
 		(pin "3"
-			(uuid "73858f65-64d5-4417-99df-012e9b9c54e3")
-		)
+			(uuid "73858f65-64d5-4417-99df-012e9b9c54e3"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "U35")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 266.7 165.1 0)
@@ -4873,20 +3587,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 266.7 168.656 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 266.7 165.1 0)
 			(hide yes)
@@ -4894,42 +3602,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "1ebf5c72-6a79-462a-9691-afac14d10856")
-		)
+			(uuid "1ebf5c72-6a79-462a-9691-afac14d10856"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR104")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 284.48 53.34 0)
@@ -4948,20 +3642,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 284.48 56.896 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 284.48 53.34 0)
 			(hide yes)
@@ -4969,42 +3657,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "dcd9769c-2e2b-4b97-ba5d-c26cebd67e05")
-		)
+			(uuid "dcd9769c-2e2b-4b97-ba5d-c26cebd67e05"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR99")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
 		(at 284.48 49.53 0)
@@ -5022,20 +3696,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "100nF"
 			(at 290.3242 50.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 284.48 49.53 0)
 			(hide yes)
@@ -5043,30 +3711,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "CL05B104KO5NNNC"
 			(at 290.3242 50.73 0)
 			(hide yes)
@@ -5074,10 +3733,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C1525"
 			(at 290.3242 50.73 0)
 			(hide yes)
@@ -5085,10 +3741,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Voltage" "16V"
 			(at 290.3242 50.73 0)
 			(hide yes)
@@ -5096,10 +3749,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Dielectric" "X7R"
 			(at 290.3242 50.73 0)
 			(hide yes)
@@ -5107,10 +3757,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Tolerance" "10%"
 			(at 290.3242 50.73 0)
 			(hide yes)
@@ -5118,25 +3765,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "d1d5bf6a-cd6e-4847-ae6b-718d9cc77114")
-		)
+			(uuid "d1d5bf6a-cd6e-4847-ae6b-718d9cc77114"))
 		(pin "2"
-			(uuid "d164534b-b30b-49ef-ba47-de8bdf33ef69")
-		)
+			(uuid "d164534b-b30b-49ef-ba47-de8bdf33ef69"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "C23")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 76.2 119.38 0)
@@ -5155,20 +3793,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 76.2 122.936 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 76.2 119.38 0)
 			(hide yes)
@@ -5176,42 +3808,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "3ba572fa-a4ea-49f8-b442-3e498da6b234")
-		)
+			(uuid "3ba572fa-a4ea-49f8-b442-3e498da6b234"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR89")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "trailcam:NATIVE_CLK")
 		(at 266.7 154.94 0)
@@ -5229,20 +3847,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "SN74AUC1G125"
 			(at 295.7 146.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 266.7 154.94 0)
 			(hide yes)
@@ -5250,10 +3862,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74auc1g125.pdf"
 			(at 266.7 154.94 0)
 			(hide yes)
@@ -5261,20 +3870,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "SN74AUC1G125DBVR"
 			(at 295.7 146.44 0)
 			(hide yes)
@@ -5282,34 +3885,22 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "2"
-			(uuid "9ce304c2-2235-4f88-b2a7-6268d6ffb989")
-		)
+			(uuid "9ce304c2-2235-4f88-b2a7-6268d6ffb989"))
 		(pin "1"
-			(uuid "98894ccf-122a-4d3f-a86d-79b45a1dac65")
-		)
+			(uuid "98894ccf-122a-4d3f-a86d-79b45a1dac65"))
 		(pin "4"
-			(uuid "30b70ecc-cf94-47d0-a06c-21751d644c1c")
-		)
+			(uuid "30b70ecc-cf94-47d0-a06c-21751d644c1c"))
 		(pin "5"
-			(uuid "a364ace0-0de7-4a79-a1f6-e1c192367624")
-		)
+			(uuid "a364ace0-0de7-4a79-a1f6-e1c192367624"))
 		(pin "3"
-			(uuid "21ce23e3-3742-4dc9-a4be-66e000ab3864")
-		)
+			(uuid "21ce23e3-3742-4dc9-a4be-66e000ab3864"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "U38")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 284.48 144.78 0)
@@ -5328,20 +3919,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 284.48 148.336 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 284.48 144.78 0)
 			(hide yes)
@@ -5349,42 +3934,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "53b97a16-2049-4624-a29b-eaf4adcf3ebb")
-		)
+			(uuid "53b97a16-2049-4624-a29b-eaf4adcf3ebb"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR105")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
 		(at 93.98 140.97 0)
@@ -5402,20 +3973,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "100nF"
 			(at 99.8242 142.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 93.98 140.97 0)
 			(hide yes)
@@ -5423,30 +3988,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "CL05B104KO5NNNC"
 			(at 99.8242 142.17 0)
 			(hide yes)
@@ -5454,10 +4010,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C1525"
 			(at 99.8242 142.17 0)
 			(hide yes)
@@ -5465,10 +4018,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Voltage" "16V"
 			(at 99.8242 142.17 0)
 			(hide yes)
@@ -5476,10 +4026,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Dielectric" "X7R"
 			(at 99.8242 142.17 0)
 			(hide yes)
@@ -5487,10 +4034,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Tolerance" "10%"
 			(at 99.8242 142.17 0)
 			(hide yes)
@@ -5498,25 +4042,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "669c4450-f365-42ec-8e46-289d67650796")
-		)
+			(uuid "669c4450-f365-42ec-8e46-289d67650796"))
 		(pin "2"
-			(uuid "cc00b678-0cba-4cb8-9ea2-bd9d19a2ecbe")
-		)
+			(uuid "cc00b678-0cba-4cb8-9ea2-bd9d19a2ecbe"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "C21")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:+1V8_MIC")
 		(at 76.2 45.72 0)
@@ -5535,20 +4070,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "+1V8_MIC"
 			(at 76.2 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 76.2 45.72 0)
 			(hide yes)
@@ -5556,42 +4085,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "702c2075-4984-45fe-9160-19500ba88e5e")
-		)
+			(uuid "702c2075-4984-45fe-9160-19500ba88e5e"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR88")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 93.98 190.5 0)
@@ -5610,20 +4125,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 93.98 194.056 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 93.98 190.5 0)
 			(hide yes)
@@ -5631,42 +4140,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "4135f9fe-3683-4810-be49-217f0c7efbb1")
-		)
+			(uuid "4135f9fe-3683-4810-be49-217f0c7efbb1"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR96")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
 		(at 284.48 95.25 0)
@@ -5684,20 +4179,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "100nF"
 			(at 290.3242 96.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 284.48 95.25 0)
 			(hide yes)
@@ -5705,30 +4194,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "CL05B104KO5NNNC"
 			(at 290.3242 96.45 0)
 			(hide yes)
@@ -5736,10 +4216,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C1525"
 			(at 290.3242 96.45 0)
 			(hide yes)
@@ -5747,10 +4224,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Voltage" "16V"
 			(at 290.3242 96.45 0)
 			(hide yes)
@@ -5758,10 +4232,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Dielectric" "X7R"
 			(at 290.3242 96.45 0)
 			(hide yes)
@@ -5769,10 +4240,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Tolerance" "10%"
 			(at 290.3242 96.45 0)
 			(hide yes)
@@ -5780,25 +4248,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "ba2faee9-29a8-42c1-b7d7-ac0442d08783")
-		)
+			(uuid "ba2faee9-29a8-42c1-b7d7-ac0442d08783"))
 		(pin "2"
-			(uuid "118eec91-be53-489e-afd5-06dd6c87d4de")
-		)
+			(uuid "118eec91-be53-489e-afd5-06dd6c87d4de"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "C24")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
 		(at 290.83 63.5 90)
@@ -5816,20 +4275,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "33R"
 			(at 290.83 66.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 290.83 63.5 0)
 			(hide yes)
@@ -5837,30 +4290,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "0402WGF330JTCE"
 			(at 290.83 66.3 0)
 			(hide yes)
@@ -5868,10 +4312,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C25105"
 			(at 290.83 66.3 0)
 			(hide yes)
@@ -5879,25 +4320,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "78455aab-68ed-4c78-9b10-324bd30cffbf")
-		)
+			(uuid "78455aab-68ed-4c78-9b10-324bd30cffbf"))
 		(pin "2"
-			(uuid "2f1df609-c119-4cba-aad2-ae9db216168f")
-		)
+			(uuid "2f1df609-c119-4cba-aad2-ae9db216168f"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "R22")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "trailcam:NATIVE_CLK")
 		(at 76.2 63.5 0)
@@ -5915,20 +4347,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "SN74AUC1G125"
 			(at 105.2 55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 76.2 63.5 0)
 			(hide yes)
@@ -5936,10 +4362,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74auc1g125.pdf"
 			(at 76.2 63.5 0)
 			(hide yes)
@@ -5947,20 +4370,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "SN74AUC1G125DBVR"
 			(at 105.2 55 0)
 			(hide yes)
@@ -5968,34 +4385,22 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "2"
-			(uuid "f55cf105-0254-4ae1-a59d-768c6cb83a12")
-		)
+			(uuid "f55cf105-0254-4ae1-a59d-768c6cb83a12"))
 		(pin "1"
-			(uuid "6616c176-3b3c-4e65-8dc0-1e990066cd56")
-		)
+			(uuid "6616c176-3b3c-4e65-8dc0-1e990066cd56"))
 		(pin "4"
-			(uuid "bd542347-dae4-4713-ae6e-2c4bc7f5bccc")
-		)
+			(uuid "bd542347-dae4-4713-ae6e-2c4bc7f5bccc"))
 		(pin "5"
-			(uuid "b05aad00-164e-47bd-b889-a0b6e235b45a")
-		)
+			(uuid "b05aad00-164e-47bd-b889-a0b6e235b45a"))
 		(pin "3"
-			(uuid "a676f7f1-6358-45a0-98b5-cc697d946185")
-		)
+			(uuid "a676f7f1-6358-45a0-98b5-cc697d946185"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "U32")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:C")
 		(at 93.98 49.53 0)
@@ -6013,20 +4418,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "100nF"
 			(at 99.8242 50.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 93.98 49.53 0)
 			(hide yes)
@@ -6034,30 +4433,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "CL05B104KO5NNNC"
 			(at 99.8242 50.73 0)
 			(hide yes)
@@ -6065,10 +4455,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C1525"
 			(at 99.8242 50.73 0)
 			(hide yes)
@@ -6076,10 +4463,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Voltage" "16V"
 			(at 99.8242 50.73 0)
 			(hide yes)
@@ -6087,10 +4471,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Dielectric" "X7R"
 			(at 99.8242 50.73 0)
 			(hide yes)
@@ -6098,10 +4479,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Tolerance" "10%"
 			(at 99.8242 50.73 0)
 			(hide yes)
@@ -6109,25 +4487,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "6cdb7875-538b-447c-98bf-39e638875ab4")
-		)
+			(uuid "6cdb7875-538b-447c-98bf-39e638875ab4"))
 		(pin "2"
-			(uuid "2fdab72a-7579-4111-ad5d-594eddd87318")
-		)
+			(uuid "2fdab72a-7579-4111-ad5d-594eddd87318"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "C19")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "power:GND")
 		(at 193.04 259.08 0)
@@ -6146,20 +4515,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "GND"
 			(at 193.04 262.636 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" ""
 			(at 193.04 259.08 0)
 			(hide yes)
@@ -6167,42 +4530,28 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "aa111f98-7d95-4934-91f3-3ae173079216")
-		)
+			(uuid "aa111f98-7d95-4934-91f3-3ae173079216"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "#PWR111")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
 		(at 100.33 63.5 90)
@@ -6220,20 +4569,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "33R"
 			(at 100.33 66.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 100.33 63.5 0)
 			(hide yes)
@@ -6241,30 +4584,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "0402WGF330JTCE"
 			(at 100.33 66.3 0)
 			(hide yes)
@@ -6272,10 +4606,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C25105"
 			(at 100.33 66.3 0)
 			(hide yes)
@@ -6283,25 +4614,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "53426115-d9d9-45d8-8239-b19df71136d9")
-		)
+			(uuid "53426115-d9d9-45d8-8239-b19df71136d9"))
 		(pin "2"
-			(uuid "406c3a7a-176e-4851-a64a-4b1444dc1d5c")
-		)
+			(uuid "406c3a7a-176e-4851-a64a-4b1444dc1d5c"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "R17")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "trailcam:NATIVE_CLK")
 		(at 76.2 109.22 0)
@@ -6319,20 +4641,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "SN74AUC1G125"
 			(at 105.2 100.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 76.2 109.22 0)
 			(hide yes)
@@ -6340,10 +4656,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74auc1g125.pdf"
 			(at 76.2 109.22 0)
 			(hide yes)
@@ -6351,20 +4664,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "SN74AUC1G125DBVR"
 			(at 105.2 100.72 0)
 			(hide yes)
@@ -6372,34 +4679,22 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "2"
-			(uuid "8e7d9bc2-f440-42da-8cd2-c9c04617cf3d")
-		)
+			(uuid "8e7d9bc2-f440-42da-8cd2-c9c04617cf3d"))
 		(pin "1"
-			(uuid "43cd4886-02a2-42fe-9d88-f7806062f300")
-		)
+			(uuid "43cd4886-02a2-42fe-9d88-f7806062f300"))
 		(pin "4"
-			(uuid "329e9157-3124-4bac-9fd5-3f1b655c44c4")
-		)
+			(uuid "329e9157-3124-4bac-9fd5-3f1b655c44c4"))
 		(pin "5"
-			(uuid "981704e5-d888-4fea-a617-f21406544579")
-		)
+			(uuid "981704e5-d888-4fea-a617-f21406544579"))
 		(pin "3"
-			(uuid "a47796d5-f392-4e4e-bdf4-2e7c5b6ce214")
-		)
+			(uuid "a47796d5-f392-4e4e-bdf4-2e7c5b6ce214"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "U33")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "Device:R")
 		(at 100.33 109.22 90)
@@ -6417,20 +4712,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "33R"
 			(at 100.33 112.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 100.33 109.22 0)
 			(hide yes)
@@ -6438,30 +4727,21 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "0402WGF330JTCE"
 			(at 100.33 112.02 0)
 			(hide yes)
@@ -6469,10 +4749,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "LCSC" "C25105"
 			(at 100.33 112.02 0)
 			(hide yes)
@@ -6480,25 +4757,16 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "1"
-			(uuid "611fe827-2220-449f-86c5-54627602029a")
-		)
+			(uuid "611fe827-2220-449f-86c5-54627602029a"))
 		(pin "2"
-			(uuid "c3884b7a-bc42-4ebc-b7ee-3b7fe0fa56c9")
-		)
+			(uuid "c3884b7a-bc42-4ebc-b7ee-3b7fe0fa56c9"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "R18")
-					(unit 1)
-				)
-			)
-		)
-	)
+					(unit 1)))))
 	(symbol
 		(lib_id "trailcam:NATIVE_CLK")
 		(at 266.7 63.5 0)
@@ -6516,20 +4784,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Value" "SN74AUC1G125"
 			(at 295.7 55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 266.7 63.5 0)
 			(hide yes)
@@ -6537,10 +4799,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74auc1g125.pdf"
 			(at 266.7 63.5 0)
 			(hide yes)
@@ -6548,20 +4807,14 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "Description" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(property "MPN" "SN74AUC1G125DBVR"
 			(at 295.7 55 0)
 			(hide yes)
@@ -6569,33 +4822,20 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+					(size 1.27 1.27))))
 		(pin "2"
-			(uuid "6c1b9659-0fc3-4be1-8db0-d9b25fd2011a")
-		)
+			(uuid "6c1b9659-0fc3-4be1-8db0-d9b25fd2011a"))
 		(pin "1"
-			(uuid "934c7ae5-4329-41cb-99ac-b3e86d73208e")
-		)
+			(uuid "934c7ae5-4329-41cb-99ac-b3e86d73208e"))
 		(pin "4"
-			(uuid "b71bf716-e5df-400b-aac2-77141d9412c8")
-		)
+			(uuid "b71bf716-e5df-400b-aac2-77141d9412c8"))
 		(pin "5"
-			(uuid "d320afe4-6905-409d-a45f-49f5319b3f21")
-		)
+			(uuid "d320afe4-6905-409d-a45f-49f5319b3f21"))
 		(pin "3"
-			(uuid "7316e219-f04e-4de3-87e0-e2d46598e5d6")
-		)
+			(uuid "7316e219-f04e-4de3-87e0-e2d46598e5d6"))
 		(instances
 			(project "mic-controller"
 				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f"
 					(reference "U36")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(embedded_fonts no)
-)
+					(unit 1)))))
+	(embedded_fonts no))
