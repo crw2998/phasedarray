@@ -22,7 +22,7 @@ This directory contains **two separate PCB+SMT assembly orders**, not one combin
 ## Required order-preview checks
 
 1. Verify board dimensions, layer count, notch, edge cuts, and **both PTH and NPTH drill sets** on each board. The SVG drill maps are inspection references only; the Gerber ZIP contains the actual drill files.
-2. Confirm all SMT designators in the BOM were selected with the exact MPN, footprint and orientation. `PARTS-TO-MATCH.csv` lists rows still lacking a JLC code; arrange exact parts through JLC public stock, pre-order, Global Sourcing, or consignment before paying. Do not leave an intended SMT site unpopulated.
+2. Confirm all SMT designators in the BOM were selected with the exact MPN, footprint and orientation. `PARTS-TO-MATCH.csv` lists C25/C49, the two rows still lacking a JLC code. `PARTS-SOURCING.md` records the exact D1 and U32–U39 matches; public C163715 stock was only four against eight needed per controller at the 2026-09-30 check. Arrange enough exact parts through JLC public stock, pre-order, Global Sourcing, or consignment before paying. Do not leave an intended SMT site unpopulated.
 3. Compare JLC's placement preview to the supplied `assembly-reference.pdf` for each board, especially MK1 pin 1 and the TVS polarity. Check its rendered rotation convention, not merely the CPL number.
 4. Get written acceptance of the process-sensitive requirements in the order remark / engineering review. If their process cannot preserve the microphone aperture, stencil pattern, ESP paste windows, BMP390 standoff, board datums or required stackup, pause the order and revise the process or board.
 
