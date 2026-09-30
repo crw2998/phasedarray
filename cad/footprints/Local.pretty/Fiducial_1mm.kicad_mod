@@ -1,0 +1,26 @@
+(footprint "Fiducial_1mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(layer "F.Cu")
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(property "Reference" "REF**"
+		(at 0 -1.8)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness .15))))
+	(property "Value" "FIDUCIAL"
+		(at 0 1.8)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness .15))))
+	(pad "" smd circle
+		(at 0 0)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask")
+		(solder_mask_margin .5)
+		(clearance .75)))

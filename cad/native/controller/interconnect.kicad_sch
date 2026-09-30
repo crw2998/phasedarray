@@ -1,0 +1,1116 @@
+(kicad_sch
+	(version 20260512)
+	(generator "eeschema")
+	(generator_version "10.99")
+	(uuid "a65671f0-a44d-43a8-a07f-0d05e5627abe")
+	(paper "A3")
+	(title_block
+		(title "8-ch mic controller: Native PDM acquisition")
+		(date "2026-09-29")
+		(rev "E1")
+		(company "NFC array localization")
+		(comment 1 "ESP32-S3 native PDM, eight 1.8 V microphone ports")
+		(comment 2 "Controller E1 / module D; cables < 0.20 m")
+	)
+	(lib_symbols)
+	(text "CONTROLLER E / MODULE D PINOUT"
+		(exclude_from_sim no)
+		(at 20.32 214.63 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "0987df25-431f-4cbf-9367-6efb8219b6d9")
+	)
+	(text "shield"
+		(exclude_from_sim no)
+		(at 41.91 242.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "112a1163-486a-470b-8e77-4d15c1335602")
+	)
+	(text "4"
+		(exclude_from_sim no)
+		(at 20.32 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "12aa13a0-f94f-4cfd-856e-f35fa3c411a2")
+	)
+	(text "NATIVE PDM ACQUISITION INTERCONNECT"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "1d5caee3-4705-459d-b0c5-0ef1fd45e8cc")
+	)
+	(text "2,5,6,8"
+		(exclude_from_sim no)
+		(at 20.32 226.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "2a2d9daa-6c1e-44b1-a08b-e1475d2a2937")
+	)
+	(text "Clock outputs are separate; only opposite-L/R microphone DATA returns are joined."
+		(exclude_from_sim no)
+		(at 20.32 176.53 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "33444037-5bfa-4344-a624-369f13e47b2e")
+	)
+	(text "+1V8_MIC"
+		(exclude_from_sim no)
+		(at 41.91 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "3dda0512-5609-4ef1-8f81-13a52afa19af")
+	)
+	(text "LR: A=GND / B=1.8 V"
+		(exclude_from_sim no)
+		(at 41.91 238.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "3fed7ef2-134d-4393-bff0-e1fa123e7f38")
+	)
+	(text "native DATA 1.8 V"
+		(exclude_from_sim no)
+		(at 41.91 229.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "76355682-fa1a-4e09-83b2-0d3b4f13149f")
+	)
+	(text "GND"
+		(exclude_from_sim no)
+		(at 41.91 226.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "789f5ba2-1b79-4ec0-8609-72ce27f8c2dd")
+	)
+	(text "CLK 1.8 V"
+		(exclude_from_sim no)
+		(at 41.91 222.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "7fb17447-49bd-490f-a122-db04cc6deb6a")
+	)
+	(text "8 slots x 48 kHz x 16 bits = 768 kB/s PCM. I2S0 master, 64x PDM decimation, BCLK divider fixed at 16."
+		(exclude_from_sim no)
+		(at 20.32 181.61 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "8fb8c3d8-d3d6-4376-8b70-a266426ef608")
+	)
+	(text "Four shared 1.8 V buses feed four fixed-direction level translators. No external sampling clock, register or mux."
+		(exclude_from_sim no)
+		(at 20.32 179.07 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "b8c97933-a3f8-434e-9957-547e3b643ee0")
+	)
+	(text "1"
+		(exclude_from_sim no)
+		(at 20.32 222.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "db18893d-296b-42be-86d8-2d7c22f29555")
+	)
+	(text "7"
+		(exclude_from_sim no)
+		(at 20.32 238.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "e23aba59-c39c-4127-8181-54e88362c349")
+	)
+	(text "3"
+		(exclude_from_sim no)
+		(at 20.32 229.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "e3e2d9f9-b9ac-4cd8-b630-ed98a22d526c")
+	)
+	(text "SH"
+		(exclude_from_sim no)
+		(at 20.32 242.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ec086edd-a63e-4507-be0f-ae869636bf97")
+	)
+	(junction
+		(at 271.78 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "03935564-24be-47de-b8cc-7fb0c4de450f")
+	)
+	(junction
+		(at 297.18 123.19)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "104471cd-b790-48e3-a155-69bc7c4ca158")
+	)
+	(junction
+		(at 259.08 77.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1f78c882-06a4-4505-b75d-64d2cfdeac41")
+	)
+	(junction
+		(at 284.48 107.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5f09e5be-39ad-4e63-b0b4-4e2b625ee859")
+	)
+	(wire
+		(pts
+			(xy 106.68 104.14) (xy 167.64 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "053f86b7-911d-484f-8021-21cffd1bc6a8")
+	)
+	(wire
+		(pts
+			(xy 45.72 81.28) (xy 35.56 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09b1f49a-0d14-4256-987e-2b1d2f3c0650")
+	)
+	(wire
+		(pts
+			(xy 106.68 96.52) (xy 167.64 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "224156ab-df0e-4678-9184-02d3bc96ddaa")
+	)
+	(wire
+		(pts
+			(xy 284.48 111.76) (xy 228.6 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "267bb1c4-5b85-4be6-9271-933c553f80d3")
+	)
+	(wire
+		(pts
+			(xy 297.18 123.19) (xy 297.18 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "290085f5-3f04-4231-9481-2806d1f13419")
+	)
+	(wire
+		(pts
+			(xy 284.48 107.95) (xy 327.66 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41307f71-c913-4390-b4ce-e4a7c62d96a9")
+	)
+	(wire
+		(pts
+			(xy 284.48 104.14) (xy 284.48 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46bc7ea1-a179-41a2-9d54-3ba81850f4e1")
+	)
+	(wire
+		(pts
+			(xy 271.78 96.52) (xy 228.6 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f42effa-2d08-42c4-8914-679104d064d9")
+	)
+	(wire
+		(pts
+			(xy 337.82 63.5) (xy 337.82 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "530201af-b78d-4eb7-ae0e-75d9da83dd50")
+	)
+	(wire
+		(pts
+			(xy 350.52 63.5) (xy 350.52 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c295647-2781-4b58-ba24-8cf9be54c8f3")
+	)
+	(wire
+		(pts
+			(xy 106.68 88.9) (xy 167.64 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65484703-2f1b-4db2-9e6f-53c419727cbb")
+	)
+	(wire
+		(pts
+			(xy 375.92 63.5) (xy 375.92 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6628ed3f-0503-44dc-ba20-70b94304a396")
+	)
+	(wire
+		(pts
+			(xy 259.08 77.47) (xy 259.08 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6635df1d-fdf4-46ed-b074-975c9d1fa8bf")
+	)
+	(wire
+		(pts
+			(xy 284.48 107.95) (xy 284.48 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72c71dc0-a944-4c3a-b0dd-b50cf7d991fc")
+	)
+	(wire
+		(pts
+			(xy 228.6 73.66) (xy 259.08 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "837e9aec-7ac7-4158-8a8a-f4c201cca9ff")
+	)
+	(wire
+		(pts
+			(xy 259.08 77.47) (xy 327.66 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "864845d8-8b4d-4322-b690-7d1a37db91aa")
+	)
+	(wire
+		(pts
+			(xy 259.08 73.66) (xy 259.08 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89b54d87-f44d-4888-b86c-5afa6a25f2fc")
+	)
+	(wire
+		(pts
+			(xy 259.08 81.28) (xy 228.6 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "926e4122-c584-47f2-b52e-2994d7e5c7f0")
+	)
+	(wire
+		(pts
+			(xy 106.68 73.66) (xy 167.64 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92e778b4-068c-4e09-836b-59d620e343a3")
+	)
+	(wire
+		(pts
+			(xy 271.78 92.71) (xy 327.66 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9897480e-ad2d-4b1b-812d-388dcc387233")
+	)
+	(wire
+		(pts
+			(xy 106.68 119.38) (xy 167.64 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98f23d54-1d75-4063-8aa5-6c33b5bc16bb")
+	)
+	(wire
+		(pts
+			(xy 228.6 104.14) (xy 284.48 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ab654ca-f215-4563-a7a1-62844b566e59")
+	)
+	(wire
+		(pts
+			(xy 297.18 119.38) (xy 297.18 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a17e0656-2268-40b1-a2f4-d753cd603834")
+	)
+	(wire
+		(pts
+			(xy 228.6 88.9) (xy 271.78 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a59aa834-657c-45ac-8357-fce5ecf7f272")
+	)
+	(wire
+		(pts
+			(xy 297.18 123.19) (xy 327.66 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b04dbdcb-1bfc-4f3c-81a3-6c7bcdac108a")
+	)
+	(wire
+		(pts
+			(xy 297.18 127) (xy 228.6 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5a3c66a-4990-4fc4-b290-12a8284f0dd7")
+	)
+	(wire
+		(pts
+			(xy 271.78 88.9) (xy 271.78 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b95f14bc-f9a4-4efa-ac5d-961ee1415bdb")
+	)
+	(wire
+		(pts
+			(xy 106.68 81.28) (xy 167.64 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c581f3d9-ce09-44e2-b4e9-3df538d28d25")
+	)
+	(wire
+		(pts
+			(xy 106.68 127) (xy 167.64 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da958b98-c659-4654-9ae3-24258eb5994d")
+	)
+	(wire
+		(pts
+			(xy 106.68 111.76) (xy 167.64 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ded91187-0a64-4d47-9982-2a37c6196df4")
+	)
+	(wire
+		(pts
+			(xy 45.72 73.66) (xy 35.56 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3692d43-d983-40aa-8dbc-4d7a72daa74e")
+	)
+	(wire
+		(pts
+			(xy 363.22 63.5) (xy 363.22 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec41de53-e76e-41b2-a8c8-a546fb94862e")
+	)
+	(wire
+		(pts
+			(xy 228.6 119.38) (xy 297.18 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec5c8ad9-5d45-403c-a788-90162363711f")
+	)
+	(wire
+		(pts
+			(xy 271.78 92.71) (xy 271.78 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed2d96b5-e413-4840-bd7c-d42845435e5e")
+	)
+	(hierarchical_label "MIC_CLK_OE_N"
+		(shape input)
+		(at 35.56 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0dae29b6-3a40-4b7e-a6e7-2ab93e2cef3e")
+	)
+	(hierarchical_label "PDM_D0"
+		(shape output)
+		(at 337.82 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "389af1ca-2680-4d48-a062-54bb20e8d78a")
+	)
+	(hierarchical_label "PDM_D1"
+		(shape output)
+		(at 350.52 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6551b874-890c-4eb4-ad26-e307f3d40830")
+	)
+	(hierarchical_label "PDM_CLK"
+		(shape input)
+		(at 35.56 73.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6df4e29c-7aaf-4ee7-a683-8327332fb6e4")
+	)
+	(hierarchical_label "PDM_D2"
+		(shape output)
+		(at 363.22 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9f30f082-3b0b-4d3c-8336-8d40e58d80bb")
+	)
+	(hierarchical_label "PDM_D3"
+		(shape output)
+		(at 375.92 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "aa0b8ee8-6bdc-4df1-b2f1-4853c806a4fe")
+	)
+	(sheet
+		(at 327.66 63.5)
+		(size 60.96 86.36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2b340e8e-69a3-4ad1-ae07-eeea00e5066f")
+		(property "Sheetname" "Data translation"
+			(at 327.66 62.8646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "data.kicad_sch"
+			(at 327.66 150.3684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "PAIR1_DATA" input
+			(at 327.66 77.47 180)
+			(uuid "57bb439b-f6bd-4118-a921-c164db64f30a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PAIR2_DATA" input
+			(at 327.66 92.71 180)
+			(uuid "bbd6518e-6001-401f-b406-6f458b896753")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PAIR3_DATA" input
+			(at 327.66 107.95 180)
+			(uuid "30572440-544c-4c5e-a150-056c78389c52")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PAIR4_DATA" input
+			(at 327.66 123.19 180)
+			(uuid "89c6df8a-4fa2-4b5a-b609-c2ae6b187116")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PDM_D0" output
+			(at 337.82 63.5 90)
+			(uuid "b33f0202-9e1b-4bb5-af09-91b08e4cbb07")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PDM_D1" output
+			(at 350.52 63.5 90)
+			(uuid "3bfd81d3-577e-457c-b2f2-6d89bb9adda7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PDM_D2" output
+			(at 363.22 63.5 90)
+			(uuid "5b9eeec4-d43a-4e96-b477-6c37cc4e35c7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PDM_D3" output
+			(at 375.92 63.5 90)
+			(uuid "f9518edb-20f3-40fb-9845-e4c3373fd7e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "mic-controller"
+				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 167.64 63.5)
+		(size 60.96 86.36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "56e03ba2-c6a7-4fa1-ba6f-0dcf2881443d")
+		(property "Sheetname" "Microphone ports"
+			(at 167.64 62.8646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ports.kicad_sch"
+			(at 167.64 150.3684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "CLK_1A" input
+			(at 167.64 73.66 180)
+			(uuid "0b5c5cc0-f5a9-41b8-8701-a5824eb6ff38")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CLK_1B" input
+			(at 167.64 81.28 180)
+			(uuid "30e67d37-6570-4833-bda1-f30f269e5926")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CLK_2A" input
+			(at 167.64 88.9 180)
+			(uuid "ca03ed1b-4ff4-4f8a-919a-00df5463744f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CLK_2B" input
+			(at 167.64 96.52 180)
+			(uuid "aa9cd07e-d588-4365-a764-c65c6bea130b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CLK_3A" input
+			(at 167.64 104.14 180)
+			(uuid "76d86305-f94c-4c40-9a9c-5b6959341d17")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CLK_3B" input
+			(at 167.64 111.76 180)
+			(uuid "2215f94a-cfe5-4f39-b65f-1fc7d727afda")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CLK_4A" input
+			(at 167.64 119.38 180)
+			(uuid "bf8b2250-8c47-4928-b8c3-74021c9c3420")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CLK_4B" input
+			(at 167.64 127 180)
+			(uuid "898f614b-e178-4443-b430-1a5b22f34d66")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DATA_1A" output
+			(at 228.6 73.66 0)
+			(uuid "db8b8f42-4f5f-47e5-8b8b-e3cbe97b0719")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DATA_1B" output
+			(at 228.6 81.28 0)
+			(uuid "eca443b3-c5dd-4839-a0f1-ac00b13cbd1c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DATA_2A" output
+			(at 228.6 88.9 0)
+			(uuid "fa328fe7-20ba-4614-aab7-67d540216437")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DATA_2B" output
+			(at 228.6 96.52 0)
+			(uuid "c2f8d305-e0cc-45d9-9997-cab9e9bec984")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DATA_3A" output
+			(at 228.6 104.14 0)
+			(uuid "c99247ac-c01f-40b2-9352-eb3bac3d36b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DATA_3B" output
+			(at 228.6 111.76 0)
+			(uuid "a1cbfd40-cfa7-447a-842f-363f537b86e0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DATA_4A" output
+			(at 228.6 119.38 0)
+			(uuid "605ba4ed-2bdc-48f9-89b1-c4452f468525")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DATA_4B" output
+			(at 228.6 127 0)
+			(uuid "5784aeeb-2dfd-4781-9203-e62b1dc3fccf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "mic-controller"
+				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 45.72 63.5)
+		(size 60.96 86.36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "87a2d520-fd9b-4242-8362-31fa5dfc024f")
+		(property "Sheetname" "Clock distribution"
+			(at 45.72 62.8646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "clock.kicad_sch"
+			(at 45.72 150.3684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "PDM_CLK" input
+			(at 45.72 73.66 180)
+			(uuid "5fc55723-eda7-43f3-acb3-f4605f7f5b71")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MIC_CLK_OE_N" input
+			(at 45.72 81.28 180)
+			(uuid "85666070-c836-4701-8e72-393915169262")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CLK_1A" output
+			(at 106.68 73.66 0)
+			(uuid "6d4455dd-9f5b-4690-b43e-589d7a8591cd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CLK_1B" output
+			(at 106.68 81.28 0)
+			(uuid "6d9ab964-e67d-4747-bb34-cfab94b18c02")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CLK_2A" output
+			(at 106.68 88.9 0)
+			(uuid "00a8629a-3abc-4d5f-9ee9-a64e77baa371")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CLK_2B" output
+			(at 106.68 96.52 0)
+			(uuid "60567056-ce3c-4ab8-bfb9-5e6768002ee8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CLK_3A" output
+			(at 106.68 104.14 0)
+			(uuid "45ea1b1a-13ab-44ed-8fa0-638b0f022452")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CLK_3B" output
+			(at 106.68 111.76 0)
+			(uuid "974bb601-bda8-4e1b-beef-f88a1333e22a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CLK_4A" output
+			(at 106.68 119.38 0)
+			(uuid "8afb73cb-60e2-4001-aab9-49b5afa216ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CLK_4B" output
+			(at 106.68 127 0)
+			(uuid "d4cd0ba7-2301-4ec7-b7c8-8da8ac30822e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "mic-controller"
+				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4"
+					(page "6")
+				)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

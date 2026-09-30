@@ -1,0 +1,45 @@
+(footprint "Datum_H1"
+	(version 20241229)
+	(generator "pcbnew")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at -2.5 0.0 0)
+		(layer "F.SilkS")
+		(uuid "b436c68e-70bc-43ec-9613-cf6c59f5acdd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15))))
+	(property "Value" "H1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5a119a8a-b485-4a10-9c66-6eb48aa88dd3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15))))
+	(property "Datasheet" ""
+		(at -4 -25 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a4a5d15a-b573-40f3-a82f-7b2e094c863e")
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Description" ""
+		(at -4 -25 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6dd18aa2-ab38-4e06-aab5-d046ad222bc7")
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(attr exclude_from_pos_files exclude_from_bom)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 2 2)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "d75a6a5e-f3bc-4ddb-932e-a85a7a4bda93"))
+	(embedded_fonts no))
