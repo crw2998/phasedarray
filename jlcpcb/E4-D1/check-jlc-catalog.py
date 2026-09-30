@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read JLCPCB's public component catalog for the the E4 replacement and source-selected MPNs.
+"""Read JLCPCB's public component catalog for E4 replacement and source-selected MPNs.
 
 The endpoint and request schema were obtained from JLCPCB's public parts-page
 JavaScript on 2026-09-30. This is a read-only catalog lookup, not an order or a
@@ -12,7 +12,8 @@ from urllib.request import Request, urlopen
 
 API = ('https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/'
        'smtGood/selectSmtComponentList/v2')
-MPNS = ('CL05A475MO5NUNC', 'SMF5.0A', 'SN74AUC1G125DCKR')
+MPNS = ('CL05A475MO5NUNC', 'SMF5.0A', 'SN74AUC1G125DCKR',
+        '19-217/GHC-YR1S2/3T', 'CTL0603FGR3T', 'BMP390', 'BMP388')
 
 
 def lookup(mpn):
@@ -45,6 +46,8 @@ def lookup(mpn):
                 'description': p.get('describe'),
                 'public_stock': p.get('stockCount'),
                 'available_for_purchase': p.get('canPresaleNumber'),
+                'least_patch_quantity': p.get('leastPatchNumber'),
+                'loss_number': p.get('lossNumber'),
             }
             for p in page.get('list') or []
         ],

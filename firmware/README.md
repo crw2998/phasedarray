@@ -11,3 +11,6 @@ The physical port mask uses bits 0..7 for 1A, 1B, 2A, 2B, 3A, 3B, 4A, 4B. Pass a
 Reference: [Espressif multi-line PDM example](https://github.com/espressif/esp-idf/blob/master/examples/peripherals/i2s/i2s_basic/i2s_pdm/main/i2s_pdm_rx.c),[pinned v5.5.1 API](https://github.com/espressif/esp-idf/blob/v5.5.1/components/esp_driver_i2s/include/driver/i2s_pdm.h),[slot definitions](https://github.com/espressif/esp-idf/blob/v5.5.1/components/hal/include/hal/i2s_types.h).
 
 Host behavior check: `bash firmware/tests/run.sh` from this revision directory compiles the actual component source against mock IDF interfaces. It checks all 255 microphone masks, channel/frame ordering, partial reads, and overflow during startup, reading and shutdown. It does not validate ESP ABI, target compilation, ISR placement or electrical timing.
+
+
+Pressure sensing is not implemented in this component. The E4 controller BOM now selects BMP388 (JLC C779278); this repository has no BMP390 or BMP388 I²C initialization/readout driver. Application firmware must use the Bosch BMP3 API family, identify CHIP_ID 0x50 for BMP388 (0x60 for BMP390), apply the appropriate sensor setup/calibration and validate pressure readings before using the sensor. The hardware connects the sensor at I²C address 0x77.

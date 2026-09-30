@@ -1339,7 +1339,7 @@
 							(font
 								(size 1.27 1.27))))))
 			(embedded_fonts no))
-		(symbol "trailcam:BMP390"
+		(symbol "trailcam:BMP388"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1352,7 +1352,7 @@
 				(effects
 					(font
 						(size 1.27 1.27))))
-			(property "Value" "BMP390"
+			(property "Value" "BMP388"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1383,7 +1383,7 @@
 				(effects
 					(font
 						(size 1.27 1.27))))
-			(symbol "BMP390_0_0"
+			(symbol "BMP388_0_0"
 				(rectangle
 					(start -10.16 7.62)
 					(end 10.16 -7.62)
@@ -1512,7 +1512,7 @@
 				(bold yes))
 			(justify left top))
 		(uuid "3497abe8-8193-462b-a4f3-dcdc649fb045"))
-	(text "U24 footprint: nfc-mic:Bosch_BMP390_LGA-10_2x2mm. Keep the vent hole clear."
+	(text "U24 footprint: nfc-mic:Bosch_BMP3xx_LGA-10_2x2mm. Keep the vent hole clear."
 		(exclude_from_sim no)
 		(at 163.83 125.73 0)
 		(effects
@@ -1536,7 +1536,7 @@
 				(size 1.27 1.27))
 			(justify left top))
 		(uuid "b975f5d2-9f9d-43a2-8e50-662376453b1e"))
-	(text "I2C: U24 BMP390 0x77, external SHT45 0x44. 100 kHz."
+	(text "I2C: U24 BMP388 0x77, external SHT45 0x44. 100 kHz."
 		(exclude_from_sim no)
 		(at 163.83 120.65 0)
 		(effects
@@ -3452,7 +3452,7 @@
 					(reference "R57")
 					(unit 1)))))
 	(symbol
-		(lib_id "trailcam:BMP390")
+		(lib_id "trailcam:BMP388")
 		(at 187.96 77.47 0)
 		(unit 1)
 		(body_style 1)
@@ -3469,14 +3469,14 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Value" "BMP390"
+		(property "Value" "BMP388"
 			(at 199.96 86.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "Footprint" "nfc-mic:Bosch_BMP390_LGA-10_2x2mm"
+		(property "Footprint" "nfc-mic:Bosch_BMP3xx_LGA-10_2x2mm"
 			(at 187.96 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -3499,7 +3499,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "MPN" "BMP390"
+		(property "MPN" "BMP388"
 			(at 199.96 86.97 0)
 			(hide yes)
 			(show_name no)
@@ -3507,7 +3507,7 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "LCSC" "C5124834"
+		(property "LCSC" "C779278"
 			(at 199.96 86.97 0)
 			(hide yes)
 			(show_name no)

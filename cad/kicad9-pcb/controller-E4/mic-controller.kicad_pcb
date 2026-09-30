@@ -17009,12 +17009,12 @@
 			)
 		)
 	)
-	(footprint "nfc-mic:Bosch_BMP390_LGA-10_2x2mm"
+	(footprint "nfc-mic:Bosch_BMP3xx_LGA-10_2x2mm"
 		(layer "F.Cu")
 		(uuid "77accc37-96c6-42fd-bfa2-1498248bfcf0")
 		(at 56 59)
-		(descr "Bosch BMP390 pressure sensor, 10-pin metal-lid LGA 2.0x2.0x0.75 mm. Land pattern = package pad outline per BST-BMP390-DS002 rev 1.7 section 7.1/7.2 (p.49): 6x 0.275x0.250 side pads, 4x 0.250x0.275 top/bottom pads, 0.5 mm pitch, pad rows 1.525 mm apart, pads 0.1 mm from the package edge. Pad numbering counter-clockwise in top view, pin 1 top-right (DS fig. 23). Vent hole at (+0.4, -0.4) from centre.")
-		(tags "Bosch BMP390 BMP388 LGA-10 pressure sensor")
+		(descr "Bosch BMP388 pressure sensor, 10-pin metal-lid LGA 2.0x2.0x0.75 mm. Land pattern = package pad outline per BST-BMP388-DS001 rev. 1.7 sections 7.1/7.2 (pp. 49–50): 6x 0.275x0.250 side pads, 4x 0.250x0.275 top/bottom pads, 0.5 mm pitch, pad rows 1.525 mm apart, pads 0.1 mm from the package edge. Pad numbering counter-clockwise in top view, pin 1 top-right (DS fig. 23). Vent hole at (+0.4, -0.4) from centre.")
+		(tags "Bosch BMP388 BMP390 LGA-10 pressure sensor")
 		(property "Reference" "U24"
 			(at 0 -2.1 0)
 			(layer "F.Fab")
@@ -17026,7 +17026,7 @@
 				)
 			)
 		)
-		(property "Value" "BMP390"
+		(property "Value" "BMP388"
 			(at 0 2.1 0)
 			(layer "F.Fab")
 			(uuid "a7c3a93f-cedb-449b-bc65-02dde3dfa967")
@@ -17049,7 +17049,7 @@
 				)
 			)
 		)
-		(property "Description" "Bosch BMP390 LGA-10 2x2 mm"
+		(property "Description" "Bosch BMP388 LGA-10 2x2 mm"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
