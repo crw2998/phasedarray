@@ -1,0 +1,19 @@
+{
+  "scope": "Independent parent review of kicad-rs geometry and supplier pad fits. Supplier pad fits alone do not validate JLC CPL zero-degree conventions.",
+  "source_hashes": {
+    "cad/native/controller-E4/mic-controller.kicad_pcb": "307445ee63ec15c6af99dbdbbd2c1143b541a5fb2a2964308d9126058bc689b1",
+    "cad/kicad9-pcb/controller-E4/mic-controller.kicad_pcb": "307445ee63ec15c6af99dbdbbd2c1143b541a5fb2a2964308d9126058bc689b1",
+    "jlcpcb/E4-D1/controller/jlc-smt-cpl.csv": "8f3e5c7d13c6cf376ed954bf27e2a7004196692a5c6075db45f34b5c33574c43",
+    "jlcpcb/E4-D1/module/jlc-smt-cpl.csv": "d2ab77f1b24c79df344ea0d8e0649df5ff277b3fe3a4823f3167037e29684b36"
+  },
+  "geometry_result": "23 component origins/angles and 213 pad centers/angles match official pcbnew; F.Cu/F.Paste/F.Silkscreen plotted primitive multisets match official KiCad; component-tagged F.Fab outlines for all23 match.",
+  "comparison_limit": "Full F.Fab primitive comparison encountered a gerbonara zero-radius stroke-arc error in unrelated R66/J15 text; component-tagged package geometry comparison is complete for reviewed23 components.",
+  "kicad_rs_binaries": {
+    "/root/workspace/kicad-rs/target/wasm-diff/pcbr": "78bf65ca784b47ead9c2eb5fe480733b1d9b748de6c24badfe07324745e243ae",
+    "/tmp/kicad-cli-e4-target/debug/kicad-cli-rs": "e5fdfaf366e6074aa6cbe83788bdc1e46ec46b922bcef483108bdb761d940d25"
+  },
+  "assembly_readiness": "BLOCKED pending verified JLC origin and pin-1 preview for corrected CPL",
+  "original_preview_sha256": "33d4bc20f07f02f6761d3d5487bbc3e7c486685d05a598987e95f293ddd47110",
+  "module_geometry_result": "All7 module SMT component origins/angles and28 pad centers/angles match official pcbnew after equivalent angle normalization.",
+  "kicad_rs_checkout": "4f93714c93e579aa6c87c7e0fd30129d92197239"
+}

@@ -1,0 +1,3507 @@
+{
+  "status": "BLOCKED_PENDING_JLC_DFM_PLACEMENT_PREVIEW",
+  "ready_for_order": false,
+  "source": "JLCEDA/EasyEDA Official Library",
+  "source_links": [
+    "https://lceda.cn/",
+    "https://easyeda.com"
+  ],
+  "mapping_evidence": "review/jlc-placement/supplier-mappings.json",
+  "method": "Apply supplier-library numbered-pad-to-CAD local rotation and translation. Rotate the local origin translation by the CAD footprint angle, then convert board Y to the JLC negative-Y convention. Candidate rotations are supplier-pad mapping candidates; final JLC pin-1/model baseline must be checked in a fresh order DFM preview.",
+  "unresolved_pin1_previews": [
+    "controller/D1",
+    "controller/D2",
+    "controller/J1",
+    "controller/J12",
+    "controller/J13",
+    "controller/U1",
+    "controller/U2",
+    "controller/U4",
+    "controller/U5",
+    "controller/U24",
+    "controller/U25",
+    "controller/U26",
+    "controller/U31",
+    "controller/U32",
+    "controller/U33",
+    "controller/U34",
+    "controller/U35",
+    "controller/U36",
+    "controller/U37",
+    "controller/U38",
+    "controller/U39",
+    "controller/U40",
+    "controller/U41",
+    "controller/U42",
+    "controller/U43",
+    "module/MK1"
+  ],
+  "unresolved_body_alignment_previews": [
+    "controller/F1",
+    "controller/L1",
+    "controller/SW1",
+    "controller/SW2"
+  ],
+  "required_review": [
+    "Upload these candidate CPL files in a fresh JLC order preview for both boards.",
+    "For every polarized IC, diode/LED, connector and microphone, verify the rendered pin-1 mark against the numbered CAD pad and assembly reference.",
+    "Check all component bodies against copper pads and the approved assembly reference, including U5, U32-U39, U1/U2/U4/U25/U26/U31/U40-U43, J1/J12/J13 and MK1.",
+    "Save the JLC DFM result and preview screenshots for both boards; replace this gate only after those exact candidate files pass review."
+  ],
+  "evidence": {
+    "controller": {
+      "raw_cpl": "jlcpcb/E4-D1/controller/jlc-smt-cpl.csv",
+      "raw_cpl_sha256": "8f3e5c7d13c6cf376ed954bf27e2a7004196692a5c6075db45f34b5c33574c43",
+      "candidate_cpl": "review/jlc-placement/candidate/controller/jlc-smt-cpl.csv",
+      "candidate_cpl_sha256": "2dbf8c0f1203d17490201863dc099e291deb55887d8ad68db19140ea80a9e3e6",
+      "source_board": "cad/kicad9-pcb/controller-E4/mic-controller.kicad_pcb",
+      "source_board_sha256": "307445ee63ec15c6af99dbdbbd2c1143b541a5fb2a2964308d9126058bc689b1",
+      "source_bom": "jlcpcb/E4-D1/controller/jlc-smt-bom.csv",
+      "source_bom_sha256": "64b7805c02c986810fce3d1f8e94984d3f4f2e5debe5af86b2d675576598bc4f",
+      "placements": [
+        {
+          "ref": "C1",
+          "supplier_code": "C45783",
+          "cad_footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "raw_cpl": {
+            "Mid X": "34.0",
+            "Mid Y": "-25.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "34mm",
+            "Mid Y": "-25mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C2",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "40.0",
+            "Mid Y": "-83.0",
+            "Rotation": "270.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "40mm",
+            "Mid Y": "-83mm",
+            "Rotation": "-90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C3",
+          "supplier_code": "C15850",
+          "cad_footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "raw_cpl": {
+            "Mid X": "41.0",
+            "Mid Y": "-72.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "41mm",
+            "Mid Y": "-72mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C4",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "41.0",
+            "Mid Y": "-68.95",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "41mm",
+            "Mid Y": "-68.95mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C5",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "47.2",
+            "Mid Y": "-66.85",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "47.2mm",
+            "Mid Y": "-66.85mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C6",
+          "supplier_code": "C45783",
+          "cad_footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "raw_cpl": {
+            "Mid X": "54.0",
+            "Mid Y": "-70.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "54mm",
+            "Mid Y": "-70mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C7",
+          "supplier_code": "C45783",
+          "cad_footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "raw_cpl": {
+            "Mid X": "55.5",
+            "Mid Y": "-74.5",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "55.5mm",
+            "Mid Y": "-74.5mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C8",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "53.0",
+            "Mid Y": "-74.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "53mm",
+            "Mid Y": "-74mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C10",
+          "supplier_code": "C12530",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "46.0",
+            "Mid Y": "-90.0",
+            "Rotation": "270.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "46mm",
+            "Mid Y": "-90mm",
+            "Rotation": "-90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C11",
+          "supplier_code": "C15850",
+          "cad_footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "raw_cpl": {
+            "Mid X": "38.0",
+            "Mid Y": "-81.0",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "38mm",
+            "Mid Y": "-81mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C12",
+          "supplier_code": "C45783",
+          "cad_footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "raw_cpl": {
+            "Mid X": "48.0",
+            "Mid Y": "-88.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "48mm",
+            "Mid Y": "-88mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C13",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "49.0",
+            "Mid Y": "-84.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "49mm",
+            "Mid Y": "-84mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C14",
+          "supplier_code": "C45783",
+          "cad_footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "raw_cpl": {
+            "Mid X": "31.0",
+            "Mid Y": "-3.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "31mm",
+            "Mid Y": "-3mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C15",
+          "supplier_code": "C15850",
+          "cad_footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "raw_cpl": {
+            "Mid X": "34.0",
+            "Mid Y": "-3.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "34mm",
+            "Mid Y": "-3mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C16",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "33.5",
+            "Mid Y": "-6.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "33.5mm",
+            "Mid Y": "-6mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C17",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "33.5",
+            "Mid Y": "-9.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "33.5mm",
+            "Mid Y": "-9mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C18",
+          "supplier_code": "C52923",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "34.0",
+            "Mid Y": "-15.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "34mm",
+            "Mid Y": "-15mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C19",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "28.0",
+            "Mid Y": "-45.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "28mm",
+            "Mid Y": "-45mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C20",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "28.0",
+            "Mid Y": "-49.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "28mm",
+            "Mid Y": "-49mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C21",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "28.0",
+            "Mid Y": "-53.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "28mm",
+            "Mid Y": "-53mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C22",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "28.0",
+            "Mid Y": "-57.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "28mm",
+            "Mid Y": "-57mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C23",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "63.0",
+            "Mid Y": "-47.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "63mm",
+            "Mid Y": "-47mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C24",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "63.0",
+            "Mid Y": "-51.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "63mm",
+            "Mid Y": "-51mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C25",
+          "supplier_code": "C318563",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "41.53",
+            "Mid Y": "-87.3",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "41.53mm",
+            "Mid Y": "-87.3mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C28",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "63.0",
+            "Mid Y": "-55.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "63mm",
+            "Mid Y": "-55mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C29",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "63.0",
+            "Mid Y": "-59.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "63mm",
+            "Mid Y": "-59mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C30",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "26.0",
+            "Mid Y": "-30.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "26mm",
+            "Mid Y": "-30mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C31",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "32.0",
+            "Mid Y": "-30.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "32mm",
+            "Mid Y": "-30mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C32",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "20.0",
+            "Mid Y": "-56.5",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "20mm",
+            "Mid Y": "-56.5mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C33",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "26.0",
+            "Mid Y": "-56.5",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "26mm",
+            "Mid Y": "-56.5mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C34",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "64.0",
+            "Mid Y": "-29.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "64mm",
+            "Mid Y": "-29mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C43",
+          "supplier_code": "C115052",
+          "cad_footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "raw_cpl": {
+            "Mid X": "71.0",
+            "Mid Y": "-65.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "71mm",
+            "Mid Y": "-65mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C45",
+          "supplier_code": "C15850",
+          "cad_footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "raw_cpl": {
+            "Mid X": "43.2",
+            "Mid Y": "-25.45",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "43.2mm",
+            "Mid Y": "-25.45mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C46",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "54.0",
+            "Mid Y": "-57.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "54mm",
+            "Mid Y": "-57mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C47",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "56.9",
+            "Mid Y": "-56.8",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "56.9mm",
+            "Mid Y": "-56.8mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C48",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "25.0",
+            "Mid Y": "-25.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "25mm",
+            "Mid Y": "-25mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C49",
+          "supplier_code": "C318563",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "24.7",
+            "Mid Y": "-26.5",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "24.7mm",
+            "Mid Y": "-26.5mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C50",
+          "supplier_code": "C1523",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "31.2",
+            "Mid Y": "-28.5",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "31.2mm",
+            "Mid Y": "-28.5mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C54",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "44.475",
+            "Mid Y": "-28.2",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "44.475mm",
+            "Mid Y": "-28.2mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C55",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "58.0",
+            "Mid Y": "-30.47",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "58mm",
+            "Mid Y": "-30.47mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C56",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "70.0",
+            "Mid Y": "-53.5",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "70mm",
+            "Mid Y": "-53.5mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C57",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "66.0",
+            "Mid Y": "-57.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "66mm",
+            "Mid Y": "-57mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C59",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "19.8",
+            "Mid Y": "-12.8",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "19.8mm",
+            "Mid Y": "-12.8mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "D1",
+          "supplier_code": "C151296",
+          "cad_footprint": "nfc-review:SMF_Littelfuse_SOD-123FL",
+          "raw_cpl": {
+            "Mid X": "26.05",
+            "Mid Y": "-21.0",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "26.05mm",
+            "Mid Y": "-21mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            -0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "polarized_protection_diode",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 2,
+            "fit_translation_local_mm": [
+              -5.773159728050814e-14,
+              0.0
+            ],
+            "fit_rms_mm": 0.20000940000001766
+          }
+        },
+        {
+          "ref": "D2",
+          "supplier_code": "C5579781",
+          "cad_footprint": "LED_SMD:LED_0603_1608Metric",
+          "raw_cpl": {
+            "Mid X": "44.5",
+            "Mid Y": "-22.8",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "44.5mm",
+            "Mid Y": "-22.8mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            -0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "polarized_LED",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 2,
+            "fit_translation_local_mm": [
+              5.773159728050814e-14,
+              -5.775291540572464e-14
+            ],
+            "fit_rms_mm": 0.038505009440878
+          }
+        },
+        {
+          "ref": "F1",
+          "supplier_code": "C209721",
+          "cad_footprint": "nfc-review:Polytronics_SMD1812P150TF_8",
+          "raw_cpl": {
+            "Mid X": "26.0",
+            "Mid Y": "-17.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "26mm",
+            "Mid Y": "-17mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "nonpolar_polyfuse",
+          "mapping_status": "explicit nonpolar Polytronics PTC whitelist; preview still required for body-to-pad alignment",
+          "pin1_preview_status": "not_polar; body-axis review required",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "J1",
+          "supplier_code": "C165948",
+          "cad_footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+          "raw_cpl": {
+            "Mid X": "13.0",
+            "Mid Y": "-3.19",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "12.999968mm",
+            "Mid Y": "-4.385913mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            3.175e-05,
+            -1.195913
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "asymmetric_USB-C_connector",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 8,
+            "fit_translation_local_mm": [
+              3.174999997759831e-05,
+              -1.1959130000000293
+            ],
+            "fit_rms_mm": 0.00012337518997703777
+          }
+        },
+        {
+          "ref": "J12",
+          "supplier_code": "C114218",
+          "cad_footprint": "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5",
+          "raw_cpl": {
+            "Mid X": "45.0",
+            "Mid Y": "-38.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "44.924998mm",
+            "Mid Y": "-37.825023mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            -0.075002,
+            -0.174977
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "asymmetric_microSD_socket",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 8,
+            "fit_translation_local_mm": [
+              -0.07500199999996814,
+              -0.17497700000004812
+            ],
+            "fit_rms_mm": 6.796322534821876e-05
+          }
+        },
+        {
+          "ref": "J13",
+          "supplier_code": "C160404",
+          "cad_footprint": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+          "raw_cpl": {
+            "Mid X": "69.0",
+            "Mid Y": "-87.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "68.999746mm",
+            "Mid Y": "-86.937766mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            -0.000254,
+            -0.062234
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "asymmetric_4-pin_connector",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 4,
+            "fit_translation_local_mm": [
+              -0.00025400000005172674,
+              -0.06223399999996615
+            ],
+            "fit_rms_mm": 0.0002830936240839331
+          }
+        },
+        {
+          "ref": "L1",
+          "supplier_code": "C354583",
+          "cad_footprint": "Inductor_SMD:L_Cenker_CKCS4020",
+          "raw_cpl": {
+            "Mid X": "50.0",
+            "Mid Y": "-70.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "50mm",
+            "Mid Y": "-70mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "nonpolar_power_inductor",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "not_polar; body-axis review required",
+          "numbered_pad_fit": {
+            "matched_pins": 2,
+            "fit_translation_local_mm": [
+              0.0,
+              0.0
+            ],
+            "fit_rms_mm": 0.24994599999999445
+          }
+        },
+        {
+          "ref": "R1",
+          "supplier_code": "C25905",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "20.0",
+            "Mid Y": "-5.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "20mm",
+            "Mid Y": "-5mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R2",
+          "supplier_code": "C25905",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "20.0",
+            "Mid Y": "-7.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "20mm",
+            "Mid Y": "-7mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R3",
+          "supplier_code": "C17168",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "49.0",
+            "Mid Y": "-74.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "49mm",
+            "Mid Y": "-74mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R4",
+          "supplier_code": "C25741",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "40.0",
+            "Mid Y": "-86.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "40mm",
+            "Mid Y": "-86mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R5",
+          "supplier_code": "C25897",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "47.0",
+            "Mid Y": "-83.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "47mm",
+            "Mid Y": "-83mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R6",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "43.0",
+            "Mid Y": "-87.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "43mm",
+            "Mid Y": "-87mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R7",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "34.0",
+            "Mid Y": "-13.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "34mm",
+            "Mid Y": "-13mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R8",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "57.5",
+            "Mid Y": "-15.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "57.5mm",
+            "Mid Y": "-15mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R10",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "37.0",
+            "Mid Y": "-24.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "37mm",
+            "Mid Y": "-24mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R11",
+          "supplier_code": "C11702",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "39.0",
+            "Mid Y": "-24.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "39mm",
+            "Mid Y": "-24mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R14",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "64.5",
+            "Mid Y": "-53.0",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "64.5mm",
+            "Mid Y": "-53mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R16",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "63.0",
+            "Mid Y": "-52.95",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "63mm",
+            "Mid Y": "-52.95mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R17",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "28.0",
+            "Mid Y": "-43.05",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "28mm",
+            "Mid Y": "-43.05mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R18",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "28.0",
+            "Mid Y": "-47.05",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "28mm",
+            "Mid Y": "-47.05mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R19",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "28.0",
+            "Mid Y": "-51.05",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "28mm",
+            "Mid Y": "-51.05mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R20",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "28.0",
+            "Mid Y": "-55.05",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "28mm",
+            "Mid Y": "-55.05mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R21",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "58.0",
+            "Mid Y": "-29.05",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "58mm",
+            "Mid Y": "-29.05mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R22",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "63.0",
+            "Mid Y": "-48.95",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "63mm",
+            "Mid Y": "-48.95mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R32",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "63.0",
+            "Mid Y": "-56.95",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "63mm",
+            "Mid Y": "-56.95mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R33",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "63.0",
+            "Mid Y": "-60.83",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "63mm",
+            "Mid Y": "-60.83mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R34",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "32.0",
+            "Mid Y": "-31.95",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "32mm",
+            "Mid Y": "-31.95mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R35",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "26.0",
+            "Mid Y": "-58.45",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "26mm",
+            "Mid Y": "-58.45mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R36",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "50.0",
+            "Mid Y": "-24.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "50mm",
+            "Mid Y": "-24mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R38",
+          "supplier_code": "C25741",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "41.0",
+            "Mid Y": "-22.8",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "41mm",
+            "Mid Y": "-22.8mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R50",
+          "supplier_code": "C26083",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "71.0",
+            "Mid Y": "-68.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "71mm",
+            "Mid Y": "-68mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R53",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "45.575",
+            "Mid Y": "-27.0",
+            "Rotation": "270.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "45.575mm",
+            "Mid Y": "-27mm",
+            "Rotation": "-90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R54",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "41.175",
+            "Mid Y": "-27.0",
+            "Rotation": "270.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "41.175mm",
+            "Mid Y": "-27mm",
+            "Rotation": "-90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R55",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "40.075",
+            "Mid Y": "-27.0",
+            "Rotation": "270.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "40.075mm",
+            "Mid Y": "-27mm",
+            "Rotation": "-90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R56",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "47.775",
+            "Mid Y": "-27.0",
+            "Rotation": "270.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "47.775mm",
+            "Mid Y": "-27mm",
+            "Rotation": "-90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R57",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "46.675",
+            "Mid Y": "-27.0",
+            "Rotation": "270.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "46.675mm",
+            "Mid Y": "-27mm",
+            "Rotation": "-90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R58",
+          "supplier_code": "C25092",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "56.0",
+            "Mid Y": "-12.9",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "56mm",
+            "Mid Y": "-12.9mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R59",
+          "supplier_code": "C25744",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "38.975",
+            "Mid Y": "-27.0",
+            "Rotation": "270.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "38.975mm",
+            "Mid Y": "-27mm",
+            "Rotation": "-90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R60",
+          "supplier_code": "C25879",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "58.0",
+            "Mid Y": "-65.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "58mm",
+            "Mid Y": "-65mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R61",
+          "supplier_code": "C25879",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "61.0",
+            "Mid Y": "-65.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "61mm",
+            "Mid Y": "-65mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R62",
+          "supplier_code": "C25741",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "19.0",
+            "Mid Y": "-14.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "19mm",
+            "Mid Y": "-14mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R63",
+          "supplier_code": "C25741",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "22.0",
+            "Mid Y": "-14.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "22mm",
+            "Mid Y": "-14mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R64",
+          "supplier_code": "C17168",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "25.0",
+            "Mid Y": "-11.45",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "25mm",
+            "Mid Y": "-11.45mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R65",
+          "supplier_code": "C17168",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "25.0",
+            "Mid Y": "-9.55",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "25mm",
+            "Mid Y": "-9.55mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R66",
+          "supplier_code": "C25741",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "25.0",
+            "Mid Y": "-28.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "25mm",
+            "Mid Y": "-28mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "SW1",
+          "supplier_code": "C2886898",
+          "cad_footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+          "raw_cpl": {
+            "Mid X": "32.0",
+            "Mid Y": "-38.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "32mm",
+            "Mid Y": "-38mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "nonpolar_mechanical_switch",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "not_polar; body-axis review required",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "SW2",
+          "supplier_code": "C2886898",
+          "cad_footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+          "raw_cpl": {
+            "Mid X": "58.0",
+            "Mid Y": "-42.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "58mm",
+            "Mid Y": "-42mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "nonpolar_mechanical_switch",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "not_polar; body-axis review required",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "U1",
+          "supplier_code": "C7519",
+          "cad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "raw_cpl": {
+            "Mid X": "21.0",
+            "Mid Y": "-10.5",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "21mm",
+            "Mid Y": "-10.5mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 6,
+            "fit_translation_local_mm": [
+              0.0,
+              0.0
+            ],
+            "fit_rms_mm": 0.01159604599275154
+          }
+        },
+        {
+          "ref": "U2",
+          "supplier_code": "C780769",
+          "cad_footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+          "raw_cpl": {
+            "Mid X": "44.0",
+            "Mid Y": "-68.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "44mm",
+            "Mid Y": "-68mm",
+            "Rotation": "270"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 6,
+            "fit_translation_local_mm": [
+              0.0,
+              0.0
+            ],
+            "fit_rms_mm": 0.06239600854759666
+          }
+        },
+        {
+          "ref": "U4",
+          "supplier_code": "C55266",
+          "cad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "raw_cpl": {
+            "Mid X": "43.0",
+            "Mid Y": "-83.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "43mm",
+            "Mid Y": "-83mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            -0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 180,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 6,
+            "fit_translation_local_mm": [
+              0.0,
+              -3.852473895449293e-14
+            ],
+            "fit_rms_mm": 0.21251000250969979
+          }
+        },
+        {
+          "ref": "U5",
+          "supplier_code": "C2913202",
+          "cad_footprint": "RF_Module:ESP32-S3-WROOM-1",
+          "raw_cpl": {
+            "Mid X": "45.0",
+            "Mid Y": "-8.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "45mm",
+            "Mid Y": "-11.626731mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            3.6267305
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "all-40-pad least-squares origin fit; candidate only; fresh JLC preview required",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 40,
+            "fit_translation_local_mm": [
+              0.0,
+              3.626730499999956
+            ],
+            "fit_rms_mm": 0.013354531581102471
+          }
+        },
+        {
+          "ref": "U24",
+          "supplier_code": "C779278",
+          "cad_footprint": "nfc-mic:Bosch_BMP3xx_LGA-10_2x2mm",
+          "raw_cpl": {
+            "Mid X": "56.0",
+            "Mid Y": "-59.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "56mm",
+            "Mid Y": "-58.999949mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            -5.08e-05
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 10,
+            "fit_translation_local_mm": [
+              5.777600620149314e-14,
+              -5.080000001035367e-05
+            ],
+            "fit_rms_mm": 0.1075054346354166
+          }
+        },
+        {
+          "ref": "U25",
+          "supplier_code": "C13612",
+          "cad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "raw_cpl": {
+            "Mid X": "64.2",
+            "Mid Y": "-63.4",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "64.2mm",
+            "Mid Y": "-63.4mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            -0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 180,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 6,
+            "fit_translation_local_mm": [
+              0.0,
+              -3.852473895449293e-14
+            ],
+            "fit_rms_mm": 0.21251000250969979
+          }
+        },
+        {
+          "ref": "U26",
+          "supplier_code": "C131941",
+          "cad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "raw_cpl": {
+            "Mid X": "28.0",
+            "Mid Y": "-27.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "28mm",
+            "Mid Y": "-27mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            -0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 180,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 6,
+            "fit_translation_local_mm": [
+              0.0,
+              -3.852473895449293e-14
+            ],
+            "fit_rms_mm": 0.21251000250969979
+          }
+        },
+        {
+          "ref": "U31",
+          "supplier_code": "C963430",
+          "cad_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "raw_cpl": {
+            "Mid X": "43.0",
+            "Mid Y": "-90.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "43.002014mm",
+            "Mid Y": "-90mm",
+            "Rotation": "270"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0020144,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 5,
+            "fit_translation_local_mm": [
+              0.002014400000001482,
+              4.216111129773406e-17
+            ],
+            "fit_rms_mm": 0.009868569128305624
+          }
+        },
+        {
+          "ref": "U32",
+          "supplier_code": "C2675511",
+          "cad_footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "raw_cpl": {
+            "Mid X": "31.0",
+            "Mid Y": "-44.0",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "31mm",
+            "Mid Y": "-44mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 5,
+            "fit_translation_local_mm": [
+              -0.04341920000000006,
+              3.243736672663183e-17
+            ],
+            "fit_rms_mm": 0.21270977044828032
+          }
+        },
+        {
+          "ref": "U33",
+          "supplier_code": "C2675511",
+          "cad_footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "raw_cpl": {
+            "Mid X": "31.0",
+            "Mid Y": "-48.0",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "31mm",
+            "Mid Y": "-48mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 5,
+            "fit_translation_local_mm": [
+              -0.04341920000000006,
+              3.243736672663183e-17
+            ],
+            "fit_rms_mm": 0.21270977044828032
+          }
+        },
+        {
+          "ref": "U34",
+          "supplier_code": "C2675511",
+          "cad_footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "raw_cpl": {
+            "Mid X": "31.0",
+            "Mid Y": "-52.0",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "31mm",
+            "Mid Y": "-52mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 5,
+            "fit_translation_local_mm": [
+              -0.04341920000000006,
+              3.243736672663183e-17
+            ],
+            "fit_rms_mm": 0.21270977044828032
+          }
+        },
+        {
+          "ref": "U35",
+          "supplier_code": "C2675511",
+          "cad_footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "raw_cpl": {
+            "Mid X": "31.0",
+            "Mid Y": "-56.0",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "31mm",
+            "Mid Y": "-56mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 5,
+            "fit_translation_local_mm": [
+              -0.04341920000000006,
+              3.243736672663183e-17
+            ],
+            "fit_rms_mm": 0.21270977044828032
+          }
+        },
+        {
+          "ref": "U36",
+          "supplier_code": "C2675511",
+          "cad_footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "raw_cpl": {
+            "Mid X": "60.0",
+            "Mid Y": "-48.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "60mm",
+            "Mid Y": "-48mm",
+            "Rotation": "270"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 5,
+            "fit_translation_local_mm": [
+              -0.04341920000000006,
+              3.243736672663183e-17
+            ],
+            "fit_rms_mm": 0.21270977044828032
+          }
+        },
+        {
+          "ref": "U37",
+          "supplier_code": "C2675511",
+          "cad_footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "raw_cpl": {
+            "Mid X": "60.0",
+            "Mid Y": "-52.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "60mm",
+            "Mid Y": "-52mm",
+            "Rotation": "270"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 5,
+            "fit_translation_local_mm": [
+              -0.04341920000000006,
+              3.243736672663183e-17
+            ],
+            "fit_rms_mm": 0.21270977044828032
+          }
+        },
+        {
+          "ref": "U38",
+          "supplier_code": "C2675511",
+          "cad_footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "raw_cpl": {
+            "Mid X": "60.0",
+            "Mid Y": "-56.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "60mm",
+            "Mid Y": "-56mm",
+            "Rotation": "270"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 5,
+            "fit_translation_local_mm": [
+              -0.04341920000000006,
+              3.243736672663183e-17
+            ],
+            "fit_rms_mm": 0.21270977044828032
+          }
+        },
+        {
+          "ref": "U39",
+          "supplier_code": "C2675511",
+          "cad_footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "raw_cpl": {
+            "Mid X": "60.0",
+            "Mid Y": "-60.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "60mm",
+            "Mid Y": "-60mm",
+            "Rotation": "270"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 5,
+            "fit_translation_local_mm": [
+              -0.04341920000000006,
+              3.243736672663183e-17
+            ],
+            "fit_rms_mm": 0.21270977044828032
+          }
+        },
+        {
+          "ref": "U40",
+          "supplier_code": "C2677376",
+          "cad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "raw_cpl": {
+            "Mid X": "29.0",
+            "Mid Y": "-31.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "29mm",
+            "Mid Y": "-31mm",
+            "Rotation": "270"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 6,
+            "fit_translation_local_mm": [
+              0.0,
+              0.0
+            ],
+            "fit_rms_mm": 0.06249760853366126
+          }
+        },
+        {
+          "ref": "U41",
+          "supplier_code": "C2677376",
+          "cad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "raw_cpl": {
+            "Mid X": "23.0",
+            "Mid Y": "-57.5",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "23mm",
+            "Mid Y": "-57.5mm",
+            "Rotation": "270"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 6,
+            "fit_translation_local_mm": [
+              0.0,
+              0.0
+            ],
+            "fit_rms_mm": 0.06249760853366126
+          }
+        },
+        {
+          "ref": "U42",
+          "supplier_code": "C2677376",
+          "cad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "raw_cpl": {
+            "Mid X": "61.0",
+            "Mid Y": "-30.0",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "61mm",
+            "Mid Y": "-30mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 6,
+            "fit_translation_local_mm": [
+              0.0,
+              0.0
+            ],
+            "fit_rms_mm": 0.06249760853366126
+          }
+        },
+        {
+          "ref": "U43",
+          "supplier_code": "C2677376",
+          "cad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "raw_cpl": {
+            "Mid X": "67.1",
+            "Mid Y": "-54.5",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "67.1mm",
+            "Mid Y": "-54.5mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 270,
+          "placement_class": "pin1_sensitive_IC",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 6,
+            "fit_translation_local_mm": [
+              0.0,
+              0.0
+            ],
+            "fit_rms_mm": 0.06249760853366126
+          }
+        }
+      ],
+      "pin1_checks": [
+        {
+          "Board": "controller",
+          "Designator": "D1",
+          "LCSC Part #": "C151296",
+          "CAD footprint": "nfc-review:SMF_Littelfuse_SOD-123FL",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "180",
+          "Expected CAD pin X mm": "27.5",
+          "Expected CAD pin Y mm": "21",
+          "Mapped supplier pin X mm": "27.700009",
+          "Mapped supplier pin Y mm": "21",
+          "Pad-center residual mm": "0.200009",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "D2",
+          "LCSC Part #": "C5579781",
+          "CAD footprint": "LED_SMD:LED_0603_1608Metric",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "0",
+          "Expected CAD pin X mm": "43.7125",
+          "Expected CAD pin Y mm": "22.8",
+          "Mapped supplier pin X mm": "43.751005",
+          "Mapped supplier pin Y mm": "22.800127",
+          "Pad-center residual mm": "0.038505",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "J1",
+          "LCSC Part #": "C165948",
+          "CAD footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+          "Expected CAD pin": "A1",
+          "Candidate Rotation": "180",
+          "Expected CAD pin X mm": "16.2",
+          "Expected CAD pin Y mm": "6.86",
+          "Mapped supplier pin X mm": "16.19986",
+          "Mapped supplier pin Y mm": "6.86",
+          "Pad-center residual mm": "0.00014",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "J1",
+          "LCSC Part #": "C165948",
+          "CAD footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+          "Expected CAD pin": "B1",
+          "Candidate Rotation": "180",
+          "Expected CAD pin X mm": "9.8",
+          "Expected CAD pin Y mm": "6.86",
+          "Mapped supplier pin X mm": "9.799822",
+          "Mapped supplier pin Y mm": "6.86",
+          "Pad-center residual mm": "0.000178",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "J12",
+          "LCSC Part #": "C114218",
+          "CAD footprint": "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "0",
+          "Expected CAD pin X mm": "47.775",
+          "Expected CAD pin Y mm": "30.275",
+          "Mapped supplier pin X mm": "47.775005",
+          "Mapped supplier pin Y mm": "30.275",
+          "Pad-center residual mm": "0.000005",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "J13",
+          "LCSC Part #": "C160404",
+          "CAD footprint": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "0",
+          "Expected CAD pin X mm": "67.5",
+          "Expected CAD pin Y mm": "85",
+          "Mapped supplier pin X mm": "67.499876",
+          "Mapped supplier pin Y mm": "84.999746",
+          "Pad-center residual mm": "0.000283",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U1",
+          "LCSC Part #": "C7519",
+          "CAD footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "90",
+          "Expected CAD pin X mm": "22.1375",
+          "Expected CAD pin Y mm": "11.45",
+          "Mapped supplier pin X mm": "22.149096",
+          "Mapped supplier pin Y mm": "11.44996",
+          "Pad-center residual mm": "0.011596",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U2",
+          "LCSC Part #": "C780769",
+          "CAD footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "270",
+          "Expected CAD pin X mm": "42.8625",
+          "Expected CAD pin Y mm": "67.05",
+          "Mapped supplier pin X mm": "42.800104",
+          "Mapped supplier pin Y mm": "67.05004",
+          "Pad-center residual mm": "0.062396",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U4",
+          "LCSC Part #": "C55266",
+          "CAD footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "180",
+          "Expected CAD pin X mm": "41.8625",
+          "Expected CAD pin Y mm": "82.05",
+          "Mapped supplier pin X mm": "41.64999",
+          "Mapped supplier pin Y mm": "82.05004",
+          "Pad-center residual mm": "0.21251",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U5",
+          "LCSC Part #": "C2913202",
+          "CAD footprint": "RF_Module:ESP32-S3-WROOM-1",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "0",
+          "Expected CAD pin X mm": "36.25",
+          "Expected CAD pin Y mm": "2.74",
+          "Mapped supplier pin X mm": "36.249954",
+          "Mapped supplier pin Y mm": "2.731778",
+          "Pad-center residual mm": "0.008222",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U24",
+          "LCSC Part #": "C779278",
+          "CAD footprint": "nfc-mic:Bosch_BMP3xx_LGA-10_2x2mm",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "0",
+          "Expected CAD pin X mm": "56.25",
+          "Expected CAD pin Y mm": "58.2375",
+          "Mapped supplier pin X mm": "56.249936",
+          "Mapped supplier pin Y mm": "58.128729",
+          "Pad-center residual mm": "0.108771",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U25",
+          "LCSC Part #": "C13612",
+          "CAD footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "180",
+          "Expected CAD pin X mm": "63.0625",
+          "Expected CAD pin Y mm": "62.45",
+          "Mapped supplier pin X mm": "62.84999",
+          "Mapped supplier pin Y mm": "62.45004",
+          "Pad-center residual mm": "0.21251",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U26",
+          "LCSC Part #": "C131941",
+          "CAD footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "180",
+          "Expected CAD pin X mm": "26.8625",
+          "Expected CAD pin Y mm": "26.05",
+          "Mapped supplier pin X mm": "26.64999",
+          "Mapped supplier pin Y mm": "26.05004",
+          "Pad-center residual mm": "0.21251",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U31",
+          "LCSC Part #": "C963430",
+          "CAD footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "270",
+          "Expected CAD pin X mm": "41.8625",
+          "Expected CAD pin Y mm": "89.05",
+          "Mapped supplier pin X mm": "41.854442",
+          "Mapped supplier pin Y mm": "89.05004",
+          "Pad-center residual mm": "0.008058",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U32",
+          "LCSC Part #": "C2675511",
+          "CAD footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "90",
+          "Expected CAD pin X mm": "32.1",
+          "Expected CAD pin Y mm": "44.65",
+          "Mapped supplier pin X mm": "31.882904",
+          "Mapped supplier pin Y mm": "44.649986",
+          "Pad-center residual mm": "0.217096",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U33",
+          "LCSC Part #": "C2675511",
+          "CAD footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "90",
+          "Expected CAD pin X mm": "32.1",
+          "Expected CAD pin Y mm": "48.65",
+          "Mapped supplier pin X mm": "31.882904",
+          "Mapped supplier pin Y mm": "48.649986",
+          "Pad-center residual mm": "0.217096",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U34",
+          "LCSC Part #": "C2675511",
+          "CAD footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "90",
+          "Expected CAD pin X mm": "32.1",
+          "Expected CAD pin Y mm": "52.65",
+          "Mapped supplier pin X mm": "31.882904",
+          "Mapped supplier pin Y mm": "52.649986",
+          "Pad-center residual mm": "0.217096",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U35",
+          "LCSC Part #": "C2675511",
+          "CAD footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "90",
+          "Expected CAD pin X mm": "32.1",
+          "Expected CAD pin Y mm": "56.65",
+          "Mapped supplier pin X mm": "31.882904",
+          "Mapped supplier pin Y mm": "56.649986",
+          "Pad-center residual mm": "0.217096",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U36",
+          "LCSC Part #": "C2675511",
+          "CAD footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "270",
+          "Expected CAD pin X mm": "58.9",
+          "Expected CAD pin Y mm": "47.35",
+          "Mapped supplier pin X mm": "59.117096",
+          "Mapped supplier pin Y mm": "47.350014",
+          "Pad-center residual mm": "0.217096",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U37",
+          "LCSC Part #": "C2675511",
+          "CAD footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "270",
+          "Expected CAD pin X mm": "58.9",
+          "Expected CAD pin Y mm": "51.35",
+          "Mapped supplier pin X mm": "59.117096",
+          "Mapped supplier pin Y mm": "51.350014",
+          "Pad-center residual mm": "0.217096",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U38",
+          "LCSC Part #": "C2675511",
+          "CAD footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "270",
+          "Expected CAD pin X mm": "58.9",
+          "Expected CAD pin Y mm": "55.35",
+          "Mapped supplier pin X mm": "59.117096",
+          "Mapped supplier pin Y mm": "55.350014",
+          "Pad-center residual mm": "0.217096",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U39",
+          "LCSC Part #": "C2675511",
+          "CAD footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "270",
+          "Expected CAD pin X mm": "58.9",
+          "Expected CAD pin Y mm": "59.35",
+          "Mapped supplier pin X mm": "59.117096",
+          "Mapped supplier pin Y mm": "59.350014",
+          "Pad-center residual mm": "0.217096",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U40",
+          "LCSC Part #": "C2677376",
+          "CAD footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "270",
+          "Expected CAD pin X mm": "27.8625",
+          "Expected CAD pin Y mm": "30.05",
+          "Mapped supplier pin X mm": "27.800002",
+          "Mapped supplier pin Y mm": "30.05004",
+          "Pad-center residual mm": "0.062498",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U41",
+          "LCSC Part #": "C2677376",
+          "CAD footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "270",
+          "Expected CAD pin X mm": "21.8625",
+          "Expected CAD pin Y mm": "56.55",
+          "Mapped supplier pin X mm": "21.800002",
+          "Mapped supplier pin Y mm": "56.55004",
+          "Pad-center residual mm": "0.062498",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U42",
+          "LCSC Part #": "C2677376",
+          "CAD footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "90",
+          "Expected CAD pin X mm": "62.1375",
+          "Expected CAD pin Y mm": "30.95",
+          "Mapped supplier pin X mm": "62.199998",
+          "Mapped supplier pin Y mm": "30.94996",
+          "Pad-center residual mm": "0.062498",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        },
+        {
+          "Board": "controller",
+          "Designator": "U43",
+          "LCSC Part #": "C2677376",
+          "CAD footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "90",
+          "Expected CAD pin X mm": "68.2375",
+          "Expected CAD pin Y mm": "55.45",
+          "Mapped supplier pin X mm": "68.299998",
+          "Mapped supplier pin Y mm": "55.44996",
+          "Pad-center residual mm": "0.062498",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        }
+      ]
+    },
+    "module": {
+      "raw_cpl": "jlcpcb/E4-D1/module/jlc-smt-cpl.csv",
+      "raw_cpl_sha256": "d2ab77f1b24c79df344ea0d8e0649df5ff277b3fe3a4823f3167037e29684b36",
+      "candidate_cpl": "review/jlc-placement/candidate/module/jlc-smt-cpl.csv",
+      "candidate_cpl_sha256": "57319ed42f1b0829f81cefaaa5848d158d4e1e86941d25e791cc367f9bad5131",
+      "source_board": "cad/kicad9-pcb/module/mic-module.kicad_pcb",
+      "source_board_sha256": "c93cde10f9fc0dfc9647c74d383bb54ede736c36f1c77c758b87a24aac60e962",
+      "source_bom": "jlcpcb/E4-D1/module/jlc-smt-bom.csv",
+      "source_bom_sha256": "ac52423cbd30ac50589a7a7a6be060954d835002bc141540d662dd86f8e2cf49",
+      "placements": [
+        {
+          "ref": "C1",
+          "supplier_code": "C1525",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "12.9",
+            "Mid Y": "-20.2",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "12.9mm",
+            "Mid Y": "-20.2mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C2",
+          "supplier_code": "C52923",
+          "cad_footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "14.4",
+            "Mid Y": "-20.2",
+            "Rotation": "90.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "14.4mm",
+            "Mid Y": "-20.2mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "C3",
+          "supplier_code": "C115052",
+          "cad_footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "raw_cpl": {
+            "Mid X": "4.0",
+            "Mid Y": "-19.5",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "4mm",
+            "Mid Y": "-19.5mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "MK1",
+          "supplier_code": "C5563886",
+          "cad_footprint": "nfc-mic:Infineon_IM73D122_PG-LLGA-5-3",
+          "raw_cpl": {
+            "Mid X": "14.0",
+            "Mid Y": "-23.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "13.870064mm",
+            "Mid Y": "-23mm",
+            "Rotation": "90"
+          },
+          "candidate_origin_translation_local_mm": [
+            -0.129936,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 90,
+          "placement_class": "pin1_sensitive_microphone",
+          "mapping_status": "supplier numbered-pad fit; provisional JLC CPL candidate only",
+          "pin1_preview_status": "pending_fresh_JLC_DFM_preview",
+          "numbered_pad_fit": {
+            "matched_pins": 4,
+            "fit_translation_local_mm": [
+              -0.12993600000003835,
+              5.551115123125783e-17
+            ],
+            "fit_rms_mm": 1.6278820600994025e-05
+          }
+        },
+        {
+          "ref": "R1",
+          "supplier_code": "C25741",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "9.7",
+            "Mid Y": "-24.36",
+            "Rotation": "270.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "9.7mm",
+            "Mid Y": "-24.36mm",
+            "Rotation": "270"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R2",
+          "supplier_code": "C25105",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "9.5",
+            "Mid Y": "-22.15",
+            "Rotation": "180.0"
+          },
+          "candidate_cpl": {
+            "Mid X": "9.5mm",
+            "Mid Y": "-22.15mm",
+            "Rotation": "180"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        },
+        {
+          "ref": "R3",
+          "supplier_code": "C26083",
+          "cad_footprint": "Resistor_SMD:R_0402_1005Metric",
+          "raw_cpl": {
+            "Mid X": "4.0",
+            "Mid Y": "-21.0",
+            "Rotation": "0"
+          },
+          "candidate_cpl": {
+            "Mid X": "4mm",
+            "Mid Y": "-21mm",
+            "Rotation": "0"
+          },
+          "candidate_origin_translation_local_mm": [
+            0.0,
+            0.0
+          ],
+          "supplier_to_CAD_local_rotation_deg": 0,
+          "placement_class": "symmetric_nonpolar_passive",
+          "mapping_status": "raw_CAD_origin_and_axis_preserved; two-pad electrical polarity is symmetric; supplier model baseline is not separately mapped",
+          "pin1_preview_status": "not_polar; axis copied from CAD",
+          "numbered_pad_fit": null
+        }
+      ],
+      "pin1_checks": [
+        {
+          "Board": "module",
+          "Designator": "MK1",
+          "LCSC Part #": "C5563886",
+          "CAD footprint": "nfc-mic:Infineon_IM73D122_PG-LLGA-5-3",
+          "Expected CAD pin": "1",
+          "Candidate Rotation": "90",
+          "Expected CAD pin X mm": "12.5",
+          "Expected CAD pin Y mm": "22.15",
+          "Mapped supplier pin X mm": "12.499988",
+          "Mapped supplier pin Y mm": "22.149989",
+          "Pad-center residual mm": "0.000016",
+          "Check status": "numbered-pad geometry only; not JLC preview approval",
+          "Release gate": "pending fresh JLC placement preview and pin-1 visual check"
+        }
+      ]
+    }
+  }
+}
