@@ -1,5 +1,9 @@
 # NFC array localization — research library
 
+This repository preserves the six `review/` plans. The browser, source catalog,
+and full-text library described below remain in the separate persistent source
+tree at `/mnt/agent/research/nfc-array-localization/`.
+
 Acoustic localization / 3D tracking of nocturnal flight calls with microphone arrays,
 plus signal-processing, hardware/sync and adjacent-field literature.
 
