@@ -6,4 +6,6 @@ One eight-channel array uses one four-layer 90 × 94 mm controller and eight two
 
 The complete E3/D1 prototype manufacturing archive is stored at `/mnt/agent/research/nfc-array-localization/review/hardware-E3-D1-2026-09-30/release-E3-D1-2026-09-30-doc1.zip` (SHA-256 `df1bf01bae29dc82aed4de5ebd687901132b8ea7ad9c616fb132107482c57b26`). Generated Gerbers, drills, PDFs, and placement files live in that archive; this Git repository tracks the editable source, firmware, review documents, and reproducibility scripts.
 
+`jlcpcb/E3-D1-handoff.zip` is the two-order JLCPCB upload bundle. Unzip it before uploading; use each board's own `jlc-gerbers.zip`, SMT BOM, and CPL. Read `jlcpcb/E3-D1/README.md` and resolve its part-matching/process-review items before checkout.
+
 `firmware/` is the ESP32-S3 native four-DATA-line capture implementation and its host-side tests. On-target timing and full-array capture still require prototype validation.
