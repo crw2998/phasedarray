@@ -1,5 +1,7 @@
 # JLCPCB fabrication and assembly review — controller E4 / microphone module D1
 
+The subsequent [JLCONE review](../../review/jlc-placement/live-preview/REVIEW.md) passes the available preorder checks for both supplier-mapped CPLs. Download [E4-D1-placement-reviewed.zip](../E4-D1-placement-reviewed.zip) for the corrected uploads and evidence. Final production DFM/assembly-process acceptance remain required. The raw CPL files in this directory and old handoff ZIP remain preserved. The historical description below predates the live review.
+
 This directory contains **two separate PCB+SMT assembly orders**, not one combined board. The source boards and Gerbers remain available for review, but the existing `jlc-smt-cpl.csv` files are raw CAD-origin exports and are **not approved for PCBA checkout**. Do not place either assembly order with the existing handoff ZIP. The [supplier-mapped candidate files](../../review/jlc-placement/candidate/) and [blocked candidate bundle](../../review/jlc-placement/JLC-placement-candidate-BLOCKED.zip) are for a fresh JLC placement preview only; their pin-1 and model-orientation checks are still pending. Read the [placement review](../../review/jlc-placement/PLACEMENT-REVIEW.md) and [candidate gate](../../review/jlc-placement/README-BLOCKED.md) before using any placement file. The through-hole connectors are listed in `HAND-SOLDER-AFTER-SMT.csv` for post-reflow work. A complete eight-channel array needs one controller and eight microphone modules.
 
 ## Controller order

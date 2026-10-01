@@ -1,8 +1,8 @@
-# JLC placement export review — blocked pending fresh DFM preview
+# JLC placement export review — preorder preview checked
 
-The current upload CPL files are raw KiCad footprint-origin exports. A separate, supplier-mapped candidate now covers both boards, but the candidate is **not cleared for order** until a new JLC placement preview confirms the rendered model orientation and pin-1 marks on both the controller and microphone module.
+The supplier-mapped controller and microphone CPLs now pass the live JLCONE preorder visual review. See [the dated review and screenshots](live-preview/REVIEW.md) and [hash-bound review record](live-preview/review.json). Final supplier production placement/DFM and assembly-process acceptance remain pending. The new [placement-reviewed upload ZIP](../../jlcpcb/E4-D1-placement-reviewed.zip) includes those exact CPLs, unchanged Gerbers/BOMs and process notes.
 
-The candidate files are [controller CPL](candidate/controller/jlc-smt-cpl.csv) and [module CPL](candidate/module/jlc-smt-cpl.csv), packaged with their inputs and audit data in [JLC-placement-candidate-BLOCKED.zip](JLC-placement-candidate-BLOCKED.zip). The [manifest](candidate/candidate-manifest.json) hashes the raw CPLs, board files, and BOMs. The [pin-1 coordinate table](candidate/pin1-checks.csv) compares numbered supplier pads to expected CAD-world pad centers. These numerical checks do not replace the required JLC preview.
+The original handoff and blocked candidate bundle remain historical artifacts. The numerical mapping analysis below records how the candidate was derived; statements about a future fresh preview are superseded by the dated live review.
 
 ## Root cause
 

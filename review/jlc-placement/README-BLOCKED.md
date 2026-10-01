@@ -1,4 +1,6 @@
-# JLC placement candidate — BLOCKED
+# Historical JLC placement candidate — BLOCKED
+
+A subsequent [live preorder review](live-preview/REVIEW.md) checked these exact candidate CPLs. Use the new [placement-reviewed bundle](../../jlcpcb/E4-D1-placement-reviewed.zip) for current uploads. This document and the original blocked candidate ZIP retain the earlier gate state; final supplier DFM/process approval is still pending.
 
 This separate candidate export does not replace the published raw CPL files or the historical outer handoff ZIP. Do not place an assembly order with it. For a new, unsubmitted JLC placement preview, use the existing controller/module Gerber ZIPs and unchanged SMT BOMs from the release directory, replacing only the CPL with the corresponding candidate CSV under `candidate/`.
 
