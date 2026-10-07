@@ -10,4 +10,4 @@ The complete E3/D1 prototype manufacturing archive is stored at `/mnt/agent/rese
 
 `firmware/` is the ESP32-S3 native four-DATA-line capture implementation and its host-side tests. On-target timing and full-array capture still require prototype validation.
 
-`mechanical/prototype-fixture-v1/` contains a FreeCAD model and printable prototype frame for eight D1 modules and the E4 controller. Read its fit-coupon and measurement instructions before printing; nominal CAD coordinates do not replace an assembled position survey.
+`mechanical/prototype-fixture-v2/` contains the current FreeCAD prototype fixture for eight D1 modules and the E4 controller, with replaceable microphone cartridges, risers, cable anchors and keys. V1 remains in `mechanical/prototype-fixture-v1/` for reference. Print the v2 test coupon and station test base first; nominal CAD coordinates do not replace an assembled position survey.

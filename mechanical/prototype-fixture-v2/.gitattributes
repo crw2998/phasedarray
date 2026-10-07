@@ -1,0 +1,4 @@
+# STEP is generated CAD geometry; review the model/source rather than its serialization.
+output/*.step binary
+# Python's CSV writer uses the conventional CRLF record separator.
+output/*.csv whitespace=cr-at-eol
