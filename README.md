@@ -9,3 +9,5 @@ The complete E3/D1 prototype manufacturing archive is stored at `/mnt/agent/rese
 `jlcpcb/E3-D1-handoff.zip` is the two-order JLCPCB upload bundle. Unzip it before uploading; use each board's own `jlc-gerbers.zip`, SMT BOM, and CPL. Read `jlcpcb/E3-D1/README.md` and resolve its part-matching/process-review items before checkout.
 
 `firmware/` is the ESP32-S3 native four-DATA-line capture implementation and its host-side tests. On-target timing and full-array capture still require prototype validation.
+
+`mechanical/prototype-fixture-v1/` contains a FreeCAD model and printable prototype frame for eight D1 modules and the E4 controller. Read its fit-coupon and measurement instructions before printing; nominal CAD coordinates do not replace an assembled position survey.

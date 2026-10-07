@@ -1,0 +1,5 @@
+# Select this macro in FreeCAD, then choose Execute.
+from pathlib import Path
+import runpy
+folder = Path(__file__).resolve().parent
+runpy.run_path(str(folder / 'build_fixture.py'), run_name='__main__')
