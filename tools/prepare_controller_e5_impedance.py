@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Generate the E5 impedance table in the supplier template and matching location map."""
+"""Generate a controller impedance table in the supplier template and matching location map."""
 from pathlib import Path
 import zipfile,xml.etree.ElementTree as ET,csv,hashlib,html,math,json
 import pcbnew,cairosvg
+import os
+REVISION = os.environ.get('CONTROLLER_REVISION', 'E5')
+assert REVISION in ('E5','E6')
 ROOT=Path(__file__).resolve().parent.parent
-out=ROOT/'jlcpcb/E5-D1/controller/impedance'
+out=ROOT/(f'jlcpcb/{REVISION}-D1/controller/impedance')
 out.mkdir(parents=True,exist_ok=True)
-boardfile=ROOT/'cad/kicad9-pcb/controller-E5/mic-controller.kicad_pcb'
-assert hashlib.sha256(boardfile.read_bytes()).hexdigest()=='374acf1254b576f6f9d265ec79d8045c388db4554f9bb5506a8d851df27e7aad'
+boardfile=ROOT/(f'cad/kicad9-pcb/controller-{REVISION}/mic-controller.kicad_pcb')
+EXPECTED = {'E5':'374acf1254b576f6f9d265ec79d8045c388db4554f9bb5506a8d851df27e7aad', 'E6':'5e109b439c1f0b7bce010c81432ef6c5937dec33e8c6750b4a6024ae7dece547'}
+assert hashlib.sha256(boardfile.read_bytes()).hexdigest()==EXPECTED[REVISION]
 b=pcbnew.LoadBoard(str(boardfile))
 usb={'/ESP32-S3 MCU/USB_DP','/ESP32-S3 MCU/USB_DN','/USB power/USB_CONN_DP','/USB power/USB_CONN_DN'}
 sd={f'/ESP32-S3 MCU/SD_{n}' for n in ['D0','D1','D2','D3','CMD','CLK']}|{'Net-(J12-CLK)'}
@@ -26,11 +30,11 @@ rows=[
  ['L1','L2','Single-ended (Non coplanar)',6.0,'N/A',50,'C on map: SD_D0..SD_D3, SD_CMD, SD_CLK and Net-(J12-CLK), U5/R58/J12 top segments. Representative SD_D0: X=41.175 mm, Y=27.510..30.275 mm. Width 0.1524 mm.'],
  ['L4','L3','Single-ended (Non coplanar)',6.0,'N/A',50,'D on map: SD_D0..SD_D3, SD_CMD and Net-(J12-CLK), bottom runs. Representative SD_D1 diagonal (55.000,10.360) to (40.075,25.285) mm. Width 0.1524 mm.'],
 ]
-with (out/'Required_impedance_control_E5.csv').open('w',newline='') as f:
+with (out/(f'Required_impedance_control_{REVISION}.csv')).open('w',newline='') as f:
  w=csv.writer(f);w.writerow(headers);w.writerows(rows)
 ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';ET.register_namespace('',ns)
 q=lambda n:'{'+ns+'}'+n
-with zipfile.ZipFile(ROOT/'review/controller-E5/impedance-template.xlsx') as z:
+with zipfile.ZipFile(ROOT/(f'review/controller-{REVISION}/impedance-template.xlsx')) as z:
  styles=ET.fromstring(z.read('xl/styles.xml'))
  for xf in styles.find(q('cellXfs')):
   align=xf.find(q('alignment'))
@@ -55,7 +59,7 @@ with zipfile.ZipFile(ROOT/'review/controller-E5/impedance-template.xlsx') as z:
  merges=ET.Element(q('mergeCells'),{'count':'5'})
  for ri in range(1,6):ET.SubElement(merges,q('mergeCell'),{'ref':f'D{ri}:E{ri}'})
  root.insert(6,merges)
- with zipfile.ZipFile(out/'Required_impedance_control_E5.xlsx','w',zipfile.ZIP_DEFLATED) as dst:
+ with zipfile.ZipFile(out/(f'Required_impedance_control_{REVISION}.xlsx'),'w',zipfile.ZIP_DEFLATED) as dst:
   for info in z.infolist():
    payload=ET.tostring(root,encoding='utf-8',xml_declaration=True) if info.filename=='xl/worksheets/sheet1.xml' else ET.tostring(styles,encoding='utf-8',xml_declaration=True) if info.filename=='xl/styles.xml' else z.read(info.filename)
    dst.writestr(info,payload)
@@ -63,7 +67,7 @@ with zipfile.ZipFile(ROOT/'review/controller-E5/impedance-template.xlsx') as z:
 svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="950" viewBox="0 0 1400 950">','<rect width="1400" height="950" fill="white"/>']
 def text(x,y,s,size=19,color='#111'):
  svg.append(f'<text x="{x}" y="{y}" font-family="sans-serif" font-size="{size}" fill="{color}">{html.escape(s)}</text>')
-text(30,38,'Controller E5 - revised impedance locations - new controller order',26)
+text(30,38,(f'Controller {REVISION} - revised impedance locations - new controller order'),26)
 text(30,68,'Prior controller order cancelled | dimensions in mm; origin at unit top-left; X right, Y down',18)
 for layer,xoff,title in [(pcbnew.F_Cu,30,'L1 / F.Cu (top): reference L2 GND'),(pcbnew.B_Cu,730,'L4 / B.Cu (bottom, viewed from TOP): reference L3 GND')]:
  text(xoff,110,title,20)
@@ -75,7 +79,11 @@ for layer,xoff,title in [(pcbnew.F_Cu,30,'L1 / F.Cu (top): reference L2 GND'),(p
    if 0<=pos[0]<=68 and 0<=pos[1]<=35:
     svg.append(f'<circle cx="{pos[0]}" cy="{pos[1]}" r="0.22" fill="#ddd"/>')
  if layer==pcbnew.F_Cu:
-  pts=json.loads((ROOT/'review/controller-E5/design-changes.json').read_text())['top_copper_pour_keepout_polygon_mm']
+  pts=json.loads((ROOT/(f'review/controller-{REVISION}/design-changes.json')).read_text())['top_copper_pour_keepout_polygon_mm']
+  if REVISION == 'E6':
+   launch=json.loads((ROOT/'review/controller-E6/design-changes.json').read_text())['launch_pour_keepout_polygon_mm']
+   launch_coords=' '.join(f'{x},{y}' for x,y in launch)
+   svg.append(f'<polygon points="{launch_coords}" fill="#e5eefd" stroke="#7897c0" stroke-width="0.06"/>')
   coords=' '.join(f'{x},{y}' for x,y in pts)
   svg.append(f'<polygon points="{coords}" fill="#e5eefd" stroke="#7897c0" stroke-width="0.06"/>')
  for t in b.GetTracks():
@@ -114,24 +122,27 @@ notes=[
  'C/D: SD width 0.1524 mm (6 mil). SD card-detect SD_CD is excluded from controlled-impedance scope.',
  'Table rows A-D describe uniform sections for calculation/coupons. All spacing values are edge-to-edge.',
  'Short J1/U1/pad/via launches vary in spacing. Do not apply A/B spacing globally; flag any CAM concerns.',
- 'A pale blue area: top pour keepout spans pair + 0.50 mm outside; other outer pour clearance >=0.30 mm.',
+ ('A pale blue area: main USB pour keepout; E6 also trims U1-to-resistor pour, retaining a short explicit GND bond.' if REVISION=='E6' else 'A pale blue area: top pour keepout spans pair + 0.50 mm outside; other outer pour clearance >=0.30 mm.'),
  'Please provide proposed coupon geometry / calculation and report any nonconformance before fabrication.',
  'Do not substitute stackup or alter routing, spacing, or trace widths without customer approval.',
  'Uploaded Gerbers govern exact geometry; table dimensions rounded to 0.001 mil. No blanket CAM changes authorized.',
 ]
 for i,n in enumerate(notes):text(30,600+i*29,n,18)
 svg.append('</svg>')
-(out/'impedance-map-E5.svg').write_text('\n'.join(svg))
-cairosvg.svg2pdf(bytestring='\n'.join(svg).encode(),write_to=str(out/'impedance-map-E5.pdf'))
-cairosvg.svg2png(bytestring='\n'.join(svg).encode(),write_to=str(out/'impedance-map-E5.png'))
-(out/'review-request.txt').write_text("""Controller E5 replaces the cancelled E4 controller; the microphone order is unchanged.
+(out/(f'impedance-map-{REVISION}.svg')).write_text('\n'.join(svg))
+cairosvg.svg2pdf(bytestring='\n'.join(svg).encode(),write_to=str(out/(f'impedance-map-{REVISION}.pdf')))
+cairosvg.svg2png(bytestring='\n'.join(svg).encode(),write_to=str(out/(f'impedance-map-{REVISION}.png')))
+(out/'review-request.txt').write_text((f"""Controller {REVISION} replaces the cancelled E4 controller; the microphone order is unchanged.
 
-Please recalculate controlled impedance on the supplied E5 Gerbers using JLC04161H-3313, nominal 1.6 mm, L2/L3 GND references, and your actual finished copper/etch and solder-mask parameters. Targets: USB 90 ohm differential +/-10%; SD 50 ohm single-ended +/-10%. The CSV and original-format XLSX contain the same four rows; the map marks A-D.
+Please recalculate controlled impedance on the supplied {REVISION} Gerbers using JLC04161H-3313, nominal 1.6 mm, L2/L3 GND references, and your actual finished copper/etch and solder-mask parameters. Targets: USB 90 ohm differential +/-10%; SD 50 ohm single-ended +/-10%. The CSV and original-format XLSX contain the same four rows; the map marks A-D.
 
 We applied the previous recommendation: top USB 7.2 mil, bottom USB 6.9 mil and SD 6 mil. Centerlines remain unchanged; actual representative edge gaps are 42.8 mil top and 15.37108 mil bottom (within 0.03 and 0.00108 mil of your earlier proposed 42.77 and 15.37 mil). The source PCB contains a persistent top-layer pour keepout across the main post-resistor USB pair and 0.50 mm outside its edges; the internal GND reference planes remain intact. Short connector/protection, series-resistor and pad/via transitions vary in spacing. Do not impose the representative pair spacing on all launches. Existing outer pour elsewhere has minimum 0.30 mm clearance and is not uniformly coplanar.
 
-Please confirm the finished E5 geometry meets the targets and provide proposed coupon dimensions/results. Flag any launch, reference-plane or nearby-copper concerns separately. Any further trace/spacing/stackup/CAM edits require our review before production; retain manual production-file and placement confirmation. This package is a request for engineering review, not production approval.
-""")
-with zipfile.ZipFile(out/'impedance-review-E5.zip','w',zipfile.ZIP_DEFLATED) as z:
- for name in ['Required_impedance_control_E5.xlsx','Required_impedance_control_E5.csv','impedance-map-E5.pdf','review-request.txt']:z.write(out/name,name)
-print('Created E5 XLSX, CSV, PDF/PNG map and unsent review request.')
+Please confirm the finished {REVISION} geometry meets the targets and provide proposed coupon dimensions/results. Flag any launch, reference-plane or nearby-copper concerns separately. Any further trace/spacing/stackup/CAM edits require our review before production; retain manual production-file and placement confirmation. This package is a request for engineering review, not production approval.
+"""))
+if REVISION=='E6':
+ with (out/'review-request.txt').open('a') as request:
+  request.write('\nE6 additionally removes excess F.Cu pour between U1 and R64/R65. A 0.50 mm wide, 1.104 mm long explicit GND bond connects U1.2 to the existing GND via at (23.237,10.400) mm. Keep this ESD return, its via, component pads and inner GND planes; these are short launch discontinuities.\n')
+with zipfile.ZipFile(out/(f'impedance-review-{REVISION}.zip'),'w',zipfile.ZIP_DEFLATED) as z:
+ for name in [(f'Required_impedance_control_{REVISION}.xlsx'),(f'Required_impedance_control_{REVISION}.csv'),(f'impedance-map-{REVISION}.pdf'),'review-request.txt']:z.write(out/name,name)
+print((f'Created {REVISION} XLSX, CSV, PDF/PNG map and unsent review request.'))

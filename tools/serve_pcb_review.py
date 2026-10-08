@@ -1,4 +1,4 @@
-"""Read-only kicad-rs viewer for the corrected E5 controller review snapshot."""
+"""Read-only kicad-rs viewer for the corrected controller review snapshot."""
 import argparse
 import base64
 import hashlib
@@ -12,11 +12,11 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--board', type=Path, default=ROOT/'cad/kicad9-pcb/controller-E5/mic-controller.kicad_pcb')
+parser.add_argument('--board', type=Path, default=ROOT/'cad/kicad9-pcb/controller-E6/mic-controller.kicad_pcb')
 parser.add_argument('--assets', type=Path, default=Path('/root/workspace/kicad-rs/web/dist'))
 parser.add_argument('--host', default='127.0.0.1')
 parser.add_argument('--port', type=int, default=8334)
-parser.add_argument('--label', default='Controller E5 review')
+parser.add_argument('--label', default='Controller E6 review')
 parser.add_argument('--preview', action='append', default=[], metavar='NAME=FILE')
 args = parser.parse_args()
 DIST = args.assets.resolve()
@@ -63,9 +63,9 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             return
         if path == '/api/state':
-            self.respond(json.dumps({'board': str(BOARD), 'sha256': SHA, 'mode': 'E5 review snapshot; JLCPCB impedance recalculation pending'}).encode())
+            self.respond(json.dumps({'board': str(BOARD), 'sha256': SHA, 'mode': args.label+' snapshot; JLCPCB impedance recalculation pending'}).encode())
             return
-        if path in ('/controller-E5.kicad_pcb', '/board.kicad_pcb'):
+        if path in ('/'+BOARD.parent.name+'.kicad_pcb', '/board.kicad_pcb'):
             self.respond(DATA, 'application/octet-stream')
             return
         if path.lstrip('/') in EXTRA:
@@ -121,7 +121,7 @@ class Handler(BaseHTTPRequestHandler):
 
         try:
             send(2, DATA)
-            message({'type':'board', 'name':args.label+' '+SHA[:12], 'sha':SHA, 'tag':'E5 corrected copper — fresh impedance review pending', 'ts':int(time.time()*1000), 'seq':1, 'bytes':len(DATA), 'tags':[]})
+            message({'type':'board', 'name':args.label+' '+SHA[:12], 'sha':SHA, 'tag':args.label+' — fresh impedance review pending', 'ts':int(time.time()*1000), 'seq':1, 'bytes':len(DATA), 'tags':[]})
             while True:
                 a, n = read(2)
                 op = a & 15
@@ -143,7 +143,7 @@ class Handler(BaseHTTPRequestHandler):
                         message({'type':'drc','error':'This lightweight release viewer does not run DRC; use the release audit reports.', 'count':0,'errors':0,'warnings':0,'markers':[]})
                     elif msg.get('type') == 'cmd':
                         if msg.get('cmd') in ('board','fit'):
-                            message({'type':'present','seq':1,'view':{'kind':'board'},'title':args.label,'target':{'kind':'fit'},'focus':None,'note':'Corrected E5. Main USB top pour removed; USB/SD widths revised. Final manufacturer impedance review pending.'})
+                            message({'type':'present','seq':1,'view':{'kind':'board'},'title':args.label,'target':{'kind':'fit'},'focus':None,'note':'Corrected USB pour; ESD ground bond retained. USB/SD widths revised. Final manufacturer impedance review pending.'})
                         else:
                             message({'type':'cmdResult','ok':False,'error':'Only board/fit commands are provided here. Pan, zoom and layers remain available.'})
         except (EOFError, BrokenPipeError, ConnectionResetError, ValueError, socket.timeout):

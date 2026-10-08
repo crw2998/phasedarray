@@ -1,0 +1,678 @@
+(kicad_sch
+	(version 20260512)
+	(generator "eeschema")
+	(generator_version "10.99")
+	(uuid "4e09f0bf-ac27-487b-a8a9-8ccf33529cdd")
+	(paper "A3")
+	(title_block
+		(title "NFC array - 8-ch mic controller")
+		(date "2026-10-08")
+		(rev "E6")
+		(company "NFC array localization")
+		(comment 1 "ESP32-S3 native PDM, eight 1.8 V microphone ports")
+		(comment 2 "Controller E6 / module D1; cables < 0.20 m"))
+	(lib_symbols)
+	(text "Eight interchangeable 1.8 V modules; port A/B wiring assigns opposite L/R selections. Any 1-8 ports may be populated."
+		(exclude_from_sim no)
+		(at 20.32 222.25 0)
+		(effects
+			(font
+				(size 1.5 1.5))
+			(justify left top))
+		(uuid "1ef7f5d4-1920-4705-b5ed-23bf01a42baa"))
+	(text "SDMMC + I2C"
+		(exclude_from_sim no)
+		(at 83.82 156.21 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes))
+			(justify left top))
+		(uuid "5295a08c-2cfe-4e0b-8aeb-1a301418eabb"))
+	(text "NFC ARRAY - NATIVE 8-CHANNEL PDM CONTROLLER, REV E"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes))
+			(justify left top))
+		(uuid "71ff132a-892e-47e5-a304-ebf4979d83ab"))
+	(text "4 PDM data inputs"
+		(exclude_from_sim no)
+		(at 184.15 63.5 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes))
+			(justify left top))
+		(uuid "7560df28-76e7-419c-b267-eb5b311ce057"))
+	(text "Clock + disable"
+		(exclude_from_sim no)
+		(at 184.15 49.53 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes))
+			(justify left top))
+		(uuid "8ccc3cbd-188d-4abd-a2f5-a99aae663ec4"))
+	(text "Start: qualify USB supply, enable mic power, start I2S, enable clock buffers, discard >= 50 ms."
+		(exclude_from_sim no)
+		(at 20.32 242.57 0)
+		(effects
+			(font
+				(size 1.5 1.5))
+			(justify left top))
+		(uuid "b8d4fbc4-a787-44a9-a130-25e4948f1e39"))
+	(text "Qualification and firmware: revisions/2026-09-29-revE-native/README.md"
+		(exclude_from_sim no)
+		(at 20.32 248.92 0)
+		(effects
+			(font
+				(size 1.5 1.5))
+			(justify left top))
+		(uuid "c394f9f0-4a95-47b2-85d1-6c3e992f72b4"))
+	(text "Stop: disable clock buffers, stop I2S, remove mic power. Change connected microphones only with power off."
+		(exclude_from_sim no)
+		(at 20.32 246.38 0)
+		(effects
+			(font
+				(size 1.5 1.5))
+			(justify left top))
+		(uuid "f069e718-e3b9-4803-adfd-867a8b91d686"))
+	(text "Use module D and straight shielded cables shorter than 20 cm. Earlier LVDS modules are incompatible."
+		(exclude_from_sim no)
+		(at 20.32 224.79 0)
+		(effects
+			(font
+				(size 1.5 1.5))
+			(justify left top))
+		(uuid "f5dd46fa-72ea-4f9d-8a7c-cade5f6b0f36"))
+	(text "48 kHz PCM, 16 bits, eight slots. ESP32-S3 I2S0 generates the 3.072 MHz microphone clock."
+		(exclude_from_sim no)
+		(at 20.32 218.44 0)
+		(effects
+			(font
+				(size 1.5 1.5))
+			(justify left top))
+		(uuid "f7447f1f-25fd-4ea9-993b-47b515a8c553"))
+	(wire
+		(pts
+			(xy 81.28 83.82)
+			(xy 119.38 83.82))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "05ac30d6-c6b3-4aa1-8209-2e7998c73782"))
+	(wire
+		(pts
+			(xy 81.28 78.74)
+			(xy 119.38 78.74))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "132dc58f-a0ea-413b-a95c-d0d1b7faa763"))
+	(wire
+		(pts
+			(xy 180.34 55.88)
+			(xy 238.76 55.88))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "1a5b64d1-0ca0-4ed6-9ff7-e84d3d68bb1b"))
+	(wire
+		(pts
+			(xy 81.28 88.9)
+			(xy 119.38 88.9))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "1da74ce9-743d-4c9d-9a8f-7a8697eb15b2"))
+	(wire
+		(pts
+			(xy 127 144.78)
+			(xy 127 175.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "3188a681-23fc-4ddb-8a41-b02c416f2cf4"))
+	(wire
+		(pts
+			(xy 132.08 144.78)
+			(xy 132.08 175.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "3655e7f8-5575-4baf-b378-4398e0aacdf8"))
+	(wire
+		(pts
+			(xy 81.28 93.98)
+			(xy 119.38 93.98))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "430d4aa0-8d2f-466b-b62c-d01365a28124"))
+	(wire
+		(pts
+			(xy 180.34 60.96)
+			(xy 238.76 60.96))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "4316ad3f-acf2-475b-9e6e-fba35b4366b0"))
+	(wire
+		(pts
+			(xy 167.64 144.78)
+			(xy 167.64 175.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "72a4eec1-657f-4e50-9e6f-8f8bb0d66a96"))
+	(wire
+		(pts
+			(xy 180.34 91.44)
+			(xy 238.76 91.44))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "76fd63b0-e952-4959-ae42-d3cc02a4aebf"))
+	(wire
+		(pts
+			(xy 180.34 81.28)
+			(xy 238.76 81.28))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "87fcddba-c42a-4bc9-a848-ff5e91c7d764"))
+	(wire
+		(pts
+			(xy 142.24 144.78)
+			(xy 142.24 175.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "ad0deaf2-c6ad-429b-9707-258efdaa7dd0"))
+	(wire
+		(pts
+			(xy 147.32 144.78)
+			(xy 147.32 175.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "af91eb43-a7ec-4262-bcb8-f5a0e73b4300"))
+	(wire
+		(pts
+			(xy 180.34 86.36)
+			(xy 238.76 86.36))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "afce800d-4e4d-4691-899e-8181996a50fc"))
+	(wire
+		(pts
+			(xy 152.4 144.78)
+			(xy 152.4 175.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "c7ef01d3-7b58-49e1-9576-a8bfa4fb25ab"))
+	(wire
+		(pts
+			(xy 137.16 144.78)
+			(xy 137.16 175.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "cd0aa4d5-6e11-4b34-a30e-5edd15b5b38e"))
+	(wire
+		(pts
+			(xy 81.28 73.66)
+			(xy 119.38 73.66))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "d2a2605b-9b03-44a4-89f8-d821466672cb"))
+	(wire
+		(pts
+			(xy 162.56 144.78)
+			(xy 162.56 175.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "d36202ad-ee4b-4c6f-82bd-5588dfc6cecb"))
+	(wire
+		(pts
+			(xy 157.48 144.78)
+			(xy 157.48 175.26))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "d5d15f53-3a8b-451b-8d9f-2f450bb9ed9b"))
+	(wire
+		(pts
+			(xy 180.34 76.2)
+			(xy 238.76 76.2))
+		(stroke
+			(width 0)
+			(type default))
+		(uuid "f81a887a-5e21-4689-a57e-28ad3da7750e"))
+	(sheet
+		(at 119.38 45.72)
+		(size 60.96 99.06)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid))
+		(fill
+			(color 0 0 0 0))
+		(uuid "20f991b6-ad4d-4a9b-9d21-ea71accb4648")
+		(property "Sheetname" "ESP32-S3 MCU"
+			(at 119.38 45.0846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 119.38 145.2884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top)))
+		(pin "USB_DP" bidirectional
+			(at 119.38 73.66 180)
+			(uuid "d1e0945e-3530-4f45-a4b6-fd357972e98c")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "USB_DN" bidirectional
+			(at 119.38 78.74 180)
+			(uuid "ae0c71a5-0de0-4e45-b974-d388ce5bf45d")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "USB_CC_SENSE" input
+			(at 119.38 83.82 180)
+			(uuid "6b0ee6b8-55ac-45c1-81c1-8adfebd6e70d")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "MIC_PWR_EN" output
+			(at 119.38 88.9 180)
+			(uuid "c5c71ca0-6e58-47eb-b9fe-ef210f4eba18")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "MIC_PWR_FLT" input
+			(at 119.38 93.98 180)
+			(uuid "bc5b18ed-5e18-4693-b8da-1f5ab6307e28")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "PDM_CLK" output
+			(at 180.34 55.88 0)
+			(uuid "13d291f9-b448-4d47-a939-3fa9ebe3fa02")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "MIC_CLK_OE_N" output
+			(at 180.34 60.96 0)
+			(uuid "0cf95c9d-68ac-4a20-95f8-435d2bb9ad73")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "PDM_D0" input
+			(at 180.34 76.2 0)
+			(uuid "b8958f03-b99f-425f-9e53-f5ea3feddf12")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "PDM_D1" input
+			(at 180.34 81.28 0)
+			(uuid "930787f0-f62c-4951-879f-76935db95e5c")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "PDM_D2" input
+			(at 180.34 86.36 0)
+			(uuid "0a12391c-2170-4dc6-bd50-b16b35c3915b")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "PDM_D3" input
+			(at 180.34 91.44 0)
+			(uuid "6067ff94-f2ec-42ee-b28f-38e752c218d5")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "SD_CMD" bidirectional
+			(at 127 144.78 270)
+			(uuid "f76debd4-5e6d-4409-85b5-d937c7952530")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "SD_CLK" output
+			(at 132.08 144.78 270)
+			(uuid "aaff3aea-9611-4a56-9e25-d42c55e436b4")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "SD_D0" bidirectional
+			(at 137.16 144.78 270)
+			(uuid "ae37ec91-4ff2-415f-9fe9-72d323c17b6a")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "SD_D1" bidirectional
+			(at 142.24 144.78 270)
+			(uuid "3bbd0d08-68c8-4017-a671-bfcb83425310")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "SD_D2" bidirectional
+			(at 147.32 144.78 270)
+			(uuid "4d42fc78-4dcd-4aa3-8fc6-adc02566fa12")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "SD_D3" bidirectional
+			(at 152.4 144.78 270)
+			(uuid "6692a594-d9f1-4a26-80c4-16a880be6510")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "SD_CD" input
+			(at 157.48 144.78 270)
+			(uuid "25966560-b186-426c-9fe4-ea97174f8c60")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "I2C_SDA" bidirectional
+			(at 162.56 144.78 270)
+			(uuid "24180994-17c3-4bae-a01e-e967ab5c22eb")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "I2C_SCL" bidirectional
+			(at 167.64 144.78 270)
+			(uuid "f2fa6ffc-0267-4322-a857-a4306c037cb8")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(instances
+			(project "mic-controller"
+				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd"
+					(page "3")))))
+	(sheet
+		(at 119.38 175.26)
+		(size 60.96 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid))
+		(fill
+			(color 0 0 0 0))
+		(uuid "6b07a076-fc08-4ad0-9488-30967f0db566")
+		(property "Sheetname" "Storage and environment sensors"
+			(at 119.38 174.6246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "storage_env.kicad_sch"
+			(at 119.38 206.2484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top)))
+		(pin "SD_CMD" bidirectional
+			(at 127 175.26 90)
+			(uuid "0cc6712f-aa1c-47b6-a29d-1e2a92b4f31e")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "SD_CLK" input
+			(at 132.08 175.26 90)
+			(uuid "b5109230-5910-4f68-881b-b319cdffa4d0")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "SD_D0" bidirectional
+			(at 137.16 175.26 90)
+			(uuid "92802a96-181b-41f4-87bb-815448b64e92")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "SD_D1" bidirectional
+			(at 142.24 175.26 90)
+			(uuid "57eb9ede-0795-4489-b3ce-c459f1158071")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "SD_D2" bidirectional
+			(at 147.32 175.26 90)
+			(uuid "4d5a6eba-8353-428b-af15-e9f9bd8225a8")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "SD_D3" bidirectional
+			(at 152.4 175.26 90)
+			(uuid "3a0eba68-c413-4d88-b784-dbdf6d9845b1")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "SD_CD" output
+			(at 157.48 175.26 90)
+			(uuid "4a79321b-3482-4f99-9bcc-870a1da0478a")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "I2C_SDA" bidirectional
+			(at 162.56 175.26 90)
+			(uuid "21531555-d456-44f2-908b-4b333245ac36")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "I2C_SCL" bidirectional
+			(at 167.64 175.26 90)
+			(uuid "ec5e39aa-776d-4ee8-aa5a-bfaccc33a3a2")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(instances
+			(project "mic-controller"
+				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd"
+					(page "4")))))
+	(sheet
+		(at 238.76 45.72)
+		(size 76.2 99.06)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid))
+		(fill
+			(color 0 0 0 0))
+		(uuid "7c9acaff-29cc-4b6f-85a4-0165553a70e4")
+		(property "Sheetname" "Native PDM acquisition"
+			(at 238.76 45.0846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "interconnect.kicad_sch"
+			(at 238.76 145.2884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top)))
+		(pin "PDM_CLK" input
+			(at 238.76 55.88 180)
+			(uuid "db532d1c-10a6-4b50-afa5-57145e9d1991")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "MIC_CLK_OE_N" input
+			(at 238.76 60.96 180)
+			(uuid "a21291cb-4339-427a-ab6e-9e7f2027447b")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "PDM_D0" output
+			(at 238.76 76.2 180)
+			(uuid "407ec130-7b2b-43e5-a5c0-09ed7aa32487")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "PDM_D1" output
+			(at 238.76 81.28 180)
+			(uuid "bf67d0b1-3e2f-4452-85a2-4a3163cdb131")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "PDM_D2" output
+			(at 238.76 86.36 180)
+			(uuid "d5277a75-28ae-4cef-b5c9-1f92c5ce77f2")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(pin "PDM_D3" output
+			(at 238.76 91.44 180)
+			(uuid "60b3204c-11c1-4ccb-a291-5c1a83378def")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left)))
+		(instances
+			(project "mic-controller"
+				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd"
+					(page "5")))))
+	(sheet
+		(at 25.4 60.96)
+		(size 55.88 45.72)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid))
+		(fill
+			(color 0 0 0 0))
+		(uuid "8f9435bb-d788-4a29-87c3-1f224d176a84")
+		(property "Sheetname" "USB power"
+			(at 25.4 60.3246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "power_usb.kicad_sch"
+			(at 25.4 107.1884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top)))
+		(pin "USB_DP" bidirectional
+			(at 81.28 73.66 0)
+			(uuid "fd3f1f31-7b40-40b8-9403-bc4895b5e69f")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "USB_DN" bidirectional
+			(at 81.28 78.74 0)
+			(uuid "5952f1c9-01b7-422d-9568-02412b2f7428")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "USB_CC_SENSE" output
+			(at 81.28 83.82 0)
+			(uuid "999c6da9-201b-4bb8-ba13-17b53bc25275")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "MIC_PWR_EN" input
+			(at 81.28 88.9 0)
+			(uuid "34671773-d5ca-4f8c-a1da-84bde5db979b")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(pin "MIC_PWR_FLT" output
+			(at 81.28 93.98 0)
+			(uuid "539fce71-bdb8-47f6-91d7-d9c213c0cc0d")
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify right)))
+		(instances
+			(project "mic-controller"
+				(path "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd"
+					(page "2")))))
+	(sheet_instances
+		(path "/"
+			(page "1")))
+	(embedded_fonts no))
