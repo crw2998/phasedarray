@@ -92,11 +92,11 @@ def main():
                            'Optimized acoustic proposal; printed supports and actual harness bends remain unqualified.']}
     save(OUT/'assessment.json',report)
     with (OUT/'heldout-summary.csv').open('w',newline='') as handle:
-        writer=csv.writer(handle);writer.writerow(['geometry','snr_db','call_type','samples','p50_deg','p95_deg','p99_deg','rms_deg','rate_ge20','p95_95lo','p95_95hi','rate_ge20_95lo','rate_ge20_95hi'])
+        writer=csv.writer(handle,lineterminator='\n');writer.writerow(['geometry','snr_db','call_type','samples','p50_deg','p95_deg','p99_deg','rms_deg','rate_ge20','p95_95lo','p95_95hi','rate_ge20_95lo','rate_ge20_95hi'])
         for r in summaries:
             writer.writerow([r['geometry'],r['snr_db'],r['type'],r['samples'],*[r['error_deg'][k] for k in ['p50','p95','p99']],r['rms_deg'],r['large_error']['20']['fraction'],*r['bootstrap_95_intervals']['p95_deg'],*r['bootstrap_95_intervals']['rate_ge20']])
     with (OUT/'optimizer-summary.csv').open('w',newline='') as handle:
-        writer=csv.writer(handle);writer.writerow(['id','start_family','initial_local_rad2','final_local_rad2','local_fraction_improvement','physical_feasible','coarse_ambiguity_feasible','dense_ambiguity_feasible','stages_solver_success','max_cable_allowance_mm'])
+        writer=csv.writer(handle,lineterminator='\n');writer.writerow(['id','start_family','initial_local_rad2','final_local_rad2','local_fraction_improvement','physical_feasible','coarse_ambiguity_feasible','dense_ambiguity_feasible','stages_solver_success','max_cable_allowance_mm'])
         dense={r['id']:r for r in json.loads((OUT/'dense-ambiguity.json').read_text())['geometries']}
         starts={r['id']:r for r in json.loads((OUT/'starts-60.json').read_text())['candidates']}
         for r in json.loads((OUT/'optimization.json').read_text())['completed_starts']:

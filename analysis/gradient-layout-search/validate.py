@@ -67,7 +67,7 @@ def main():
     assert len(audit['capture_checks'])>=15*len(final['settings']['geometries'])
     assert len(audit['noiseless_boundary_checks'])==45*len(final['settings']['geometries'])
     manifest={str(p.relative_to(HERE)):digest(p) for p in sorted(HERE.rglob('*')) if p.is_file() and
-              p.suffix not in ['.log','.pending','.pyc'] and p.name not in ['validation.json','pipeline-status.json'] and
+              p.suffix not in ['.log','.pending','.pyc','.pid'] and p.name not in ['validation.json','pipeline-status.json'] and
               '-part0.json.gz' not in p.name and '-part1.json.gz' not in p.name and '__pycache__' not in p.parts}
     result={'passed':True,'starts':60,'independent_global_random':30,'constraint_archives_reconstructed':archives,
             'training_loss_calls':3000,'capture_populations':populations,'fresh_holdout':True,
