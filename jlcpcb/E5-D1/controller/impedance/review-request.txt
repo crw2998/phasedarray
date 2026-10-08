@@ -1,0 +1,7 @@
+Controller E5 replaces the cancelled E4 controller; the microphone order is unchanged.
+
+Please recalculate controlled impedance on the supplied E5 Gerbers using JLC04161H-3313, nominal 1.6 mm, L2/L3 GND references, and your actual finished copper/etch and solder-mask parameters. Targets: USB 90 ohm differential +/-10%; SD 50 ohm single-ended +/-10%. The CSV and original-format XLSX contain the same four rows; the map marks A-D.
+
+We applied the previous recommendation: top USB 7.2 mil, bottom USB 6.9 mil and SD 6 mil. Centerlines remain unchanged; actual representative edge gaps are 42.8 mil top and 15.37108 mil bottom (within 0.03 and 0.00108 mil of your earlier proposed 42.77 and 15.37 mil). The source PCB contains a persistent top-layer pour keepout across the main post-resistor USB pair and 0.50 mm outside its edges; the internal GND reference planes remain intact. Short connector/protection, series-resistor and pad/via transitions vary in spacing. Do not impose the representative pair spacing on all launches. Existing outer pour elsewhere has minimum 0.30 mm clearance and is not uniformly coplanar.
+
+Please confirm the finished E5 geometry meets the targets and provide proposed coupon dimensions/results. Flag any launch, reference-plane or nearby-copper concerns separately. Any further trace/spacing/stackup/CAM edits require our review before production; retain manual production-file and placement confirmation. This package is a request for engineering review, not production approval.

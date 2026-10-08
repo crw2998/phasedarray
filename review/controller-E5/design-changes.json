@@ -1,0 +1,1658 @@
+{
+  "revision": "Controller E5 / unchanged microphone D1",
+  "baseline_board_sha256": "307445ee63ec15c6af99dbdbbd2c1143b541a5fb2a2964308d9126058bc689b1",
+  "board_sha256": "374acf1254b576f6f9d265ec79d8045c388db4554f9bb5506a8d851df27e7aad",
+  "supplier_widths_status": "Applied as proposed; fresh manufacturer calculation/acceptance required",
+  "trace_centerlines_and_vias": "Unchanged",
+  "main_top_usb_normal_center_pitch_mm": 1.27,
+  "main_top_usb_edge_gap_mm": 1.08712,
+  "main_bottom_usb_normal_center_pitch_mm": 0.565685424949238,
+  "main_bottom_usb_edge_gap_mm": 0.39042542494923804,
+  "spacing_note": "Narrowing alone gives 42.8 mil top / 15.37108 mil bottom, within 0.03 / 0.00108 mil of supplier proposal. No sub-micron centerline edits; report actual geometry for fresh calculation.",
+  "top_copper_pour_keepout_polygon_mm": [
+    [
+      24.918560000000003,
+      8.95856
+    ],
+    [
+      24.918560000000003,
+      12.04144
+    ],
+    [
+      26.108966530670056,
+      12.04144
+    ],
+    [
+      33.90896653067005,
+      19.84144
+    ],
+    [
+      36.84144,
+      19.84144
+    ],
+    [
+      36.84144,
+      17.388560000000002
+    ],
+    [
+      34.92498246932995,
+      17.388560000000002
+    ],
+    [
+      26.494982469329944,
+      8.95856
+    ],
+    [
+      24.918560000000003,
+      8.95856
+    ]
+  ],
+  "keepout_scope": "F.Cu pours only; copper pads, explicit traces, vias and both internal GND planes retained. Short protection/connector launches remain separate transitions.",
+  "trace_width_changes": [
+    {
+      "uuid": "16ea7354-c9d4-40ca-8b71-cab6ef1e879b",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        12.25,
+        6.86
+      ],
+      "end_mm": [
+        12.25,
+        5.9
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "26b11e2e-f422-48ad-96cc-5a8204102a4e",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        12.25,
+        5.9
+      ],
+      "end_mm": [
+        12.45,
+        5.7
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "2e14cc5d-93ce-4ecb-8a04-9a56ffe59f19",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        18.4,
+        10.6
+      ],
+      "end_mm": [
+        19.25,
+        11.45
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "3e1d8972-65e6-41f4-a037-aa2bd5b433d1",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        19.8625,
+        11.45
+      ],
+      "end_mm": [
+        22.1375,
+        11.45
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "6825fe45-91a2-44df-a03c-0eed49a8f0b5",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        19.25,
+        11.45
+      ],
+      "end_mm": [
+        19.8625,
+        11.45
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "a13ab931-a100-4a4b-b7a3-679c2eef45af",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        13.05,
+        5.7
+      ],
+      "end_mm": [
+        13.25,
+        5.9
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "e3dc8fc7-50ee-4732-bf32-d81aa208f658",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        22.1375,
+        11.45
+      ],
+      "end_mm": [
+        24.49,
+        11.45
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "f115c5f4-e4f4-43c1-a069-3a551fdf104b",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        13.25,
+        5.9
+      ],
+      "end_mm": [
+        13.25,
+        7.85
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "f1b4d09a-acb6-46d7-b908-b1c70888ed38",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        12.45,
+        5.7
+      ],
+      "end_mm": [
+        13.05,
+        5.7
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "0e13be0b-051c-4483-a394-c450e7fd0dc7",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "B.Cu",
+      "start_mm": [
+        13.4,
+        8.0
+      ],
+      "end_mm": [
+        13.4,
+        10.1
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.17526
+    },
+    {
+      "uuid": "15449166-1fd7-4a94-b5f4-9f2ccbb3ae55",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "B.Cu",
+      "start_mm": [
+        13.4,
+        10.1
+      ],
+      "end_mm": [
+        13.8,
+        10.5
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.17526
+    },
+    {
+      "uuid": "70244be1-4c1d-4674-b84f-e69f1dffc996",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "B.Cu",
+      "start_mm": [
+        13.25,
+        7.85
+      ],
+      "end_mm": [
+        13.4,
+        8.0
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.17526
+    },
+    {
+      "uuid": "81085f24-019a-4239-afbc-6df14d30ff44",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "B.Cu",
+      "start_mm": [
+        16.05,
+        8.25
+      ],
+      "end_mm": [
+        18.4,
+        10.6
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.17526
+    },
+    {
+      "uuid": "edb71fc2-79f5-4311-a493-ed5e38747f1c",
+      "net": "/USB power/USB_CONN_DP",
+      "layer": "B.Cu",
+      "start_mm": [
+        13.8,
+        10.5
+      ],
+      "end_mm": [
+        16.05,
+        8.25
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.17526
+    },
+    {
+      "uuid": "083e5645-160d-4ffa-a287-c5e101428401",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        13.5,
+        8.5
+      ],
+      "end_mm": [
+        13.75,
+        8.25
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "343465fe-7318-4f73-9856-e5d4c3893e33",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        12.75,
+        6.86
+      ],
+      "end_mm": [
+        12.75,
+        8.25
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "4a4007de-c70a-42b3-b309-a658aafdbfb8",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        13.0,
+        8.5
+      ],
+      "end_mm": [
+        13.5,
+        8.5
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "577842e2-fa58-4f68-9a93-aee1c66ad843",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        12.75,
+        8.25
+      ],
+      "end_mm": [
+        13.0,
+        8.5
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "6f91904d-8f65-4c38-a0c8-6dcddd7018d8",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        18.4,
+        9.8
+      ],
+      "end_mm": [
+        18.65,
+        9.55
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "7406f6bd-3c2c-4d54-9931-f9863be47009",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        19.8625,
+        9.55
+      ],
+      "end_mm": [
+        22.1375,
+        9.55
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "b238839f-01c9-44df-918e-9fe28b7d8e66",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        13.75,
+        8.25
+      ],
+      "end_mm": [
+        13.75,
+        6.86
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "bc8d1bcd-2823-40ce-9b93-0cf5ff578847",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        22.1375,
+        9.55
+      ],
+      "end_mm": [
+        24.49,
+        9.55
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "befd780f-ad74-46d5-a4a8-d15472035301",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        18.65,
+        9.55
+      ],
+      "end_mm": [
+        19.8625,
+        9.55
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "ce7d4b11-c0dc-4f54-877e-d56e1d774d95",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        12.75,
+        8.25
+      ],
+      "end_mm": [
+        12.75,
+        8.95
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "0bae1871-8edd-487a-967c-0812d3a61ba6",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "B.Cu",
+      "start_mm": [
+        12.35,
+        6.9
+      ],
+      "end_mm": [
+        15.5,
+        6.9
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.17526
+    },
+    {
+      "uuid": "1e6ff2d8-2017-442d-8ec7-fa20cf87620b",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "B.Cu",
+      "start_mm": [
+        12.2,
+        7.05
+      ],
+      "end_mm": [
+        12.35,
+        6.9
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.17526
+    },
+    {
+      "uuid": "4d4feea5-28ab-415c-afcb-f6ba4632bf91",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "B.Cu",
+      "start_mm": [
+        12.75,
+        8.95
+      ],
+      "end_mm": [
+        12.2,
+        8.4
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.17526
+    },
+    {
+      "uuid": "84ba773e-f1ac-4c2c-97c6-b27e47201525",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "B.Cu",
+      "start_mm": [
+        15.5,
+        6.9
+      ],
+      "end_mm": [
+        18.4,
+        9.8
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.17526
+    },
+    {
+      "uuid": "d0f16adc-a885-46c3-bbbb-b7a070fe0d25",
+      "net": "/USB power/USB_CONN_DN",
+      "layer": "B.Cu",
+      "start_mm": [
+        12.2,
+        8.4
+      ],
+      "end_mm": [
+        12.2,
+        7.05
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.17526
+    },
+    {
+      "uuid": "33b62a1c-f3f9-43cb-b3f9-2aa1f9aff5e8",
+      "net": "/ESP32-S3 MCU/USB_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        25.51,
+        11.45
+      ],
+      "end_mm": [
+        26.353949,
+        11.45
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "c92e3312-0609-49c7-84c4-0c31a141290d",
+      "net": "/ESP32-S3 MCU/USB_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        34.153949,
+        19.25
+      ],
+      "end_mm": [
+        36.25,
+        19.25
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "f998119c-ea4f-45ab-a8c2-acac9cbcd8e9",
+      "net": "/ESP32-S3 MCU/USB_DP",
+      "layer": "F.Cu",
+      "start_mm": [
+        26.353949,
+        11.45
+      ],
+      "end_mm": [
+        34.153949,
+        19.25
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "3479a4ea-3d1f-46da-b764-d477c88793ca",
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "layer": "F.Cu",
+      "start_mm": [
+        36.25,
+        16.71
+      ],
+      "end_mm": [
+        38.3,
+        16.71
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "41477eb2-7435-4906-8379-10af8211af4e",
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "layer": "F.Cu",
+      "start_mm": [
+        46.675,
+        29.2
+      ],
+      "end_mm": [
+        46.675,
+        30.275
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "c962cd70-31a0-463a-88ac-c8f3ecd5c658",
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "layer": "F.Cu",
+      "start_mm": [
+        46.675,
+        30.275
+      ],
+      "end_mm": [
+        46.675,
+        27.51
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "21067a1f-3000-49e0-be23-c4ae58388962",
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "layer": "B.Cu",
+      "start_mm": [
+        39.7,
+        19.598676
+      ],
+      "end_mm": [
+        38.3,
+        20.998676
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "36896bc3-4c3e-4e3f-9e5b-5eddcc4ab0b1",
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "layer": "B.Cu",
+      "start_mm": [
+        38.3,
+        16.71
+      ],
+      "end_mm": [
+        38.3,
+        17.751324
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "3abf0264-68ff-41e0-a90a-c00aafc941d6",
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "layer": "B.Cu",
+      "start_mm": [
+        46.675,
+        30.95
+      ],
+      "end_mm": [
+        46.675,
+        29.2
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "3dfb1008-0262-4416-9cf1-8fe3be5c693a",
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "layer": "B.Cu",
+      "start_mm": [
+        38.3,
+        20.998676
+      ],
+      "end_mm": [
+        38.3,
+        30.95
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "8478e508-d39c-4339-944d-331fdb64ccd9",
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "layer": "B.Cu",
+      "start_mm": [
+        38.3,
+        30.95
+      ],
+      "end_mm": [
+        46.675,
+        30.95
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "868c737e-933f-43a0-8d82-a96233b9c2bd",
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "layer": "B.Cu",
+      "start_mm": [
+        39.7,
+        19.151324
+      ],
+      "end_mm": [
+        39.7,
+        19.598676
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "ca99c30c-0025-452a-9ec2-b1109ec6ad44",
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "layer": "B.Cu",
+      "start_mm": [
+        38.3,
+        17.751324
+      ],
+      "end_mm": [
+        39.7,
+        19.151324
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "331e8e0f-da0e-4c4d-b5c0-6d7803bb7c50",
+      "net": "/ESP32-S3 MCU/USB_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        25.51,
+        9.55
+      ],
+      "end_mm": [
+        26.25,
+        9.55
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "7a4561ae-9d96-475d-96aa-e7c3da686fbe",
+      "net": "/ESP32-S3 MCU/USB_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        26.25,
+        9.55
+      ],
+      "end_mm": [
+        34.68,
+        17.98
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "d1a7b8d6-7267-46b6-b8cb-85c8ecb80dc0",
+      "net": "/ESP32-S3 MCU/USB_DN",
+      "layer": "F.Cu",
+      "start_mm": [
+        34.68,
+        17.98
+      ],
+      "end_mm": [
+        36.25,
+        17.98
+      ],
+      "old_width_mm": 0.2,
+      "new_width_mm": 0.18288
+    },
+    {
+      "uuid": "072f91b0-030b-4334-aff0-1facfd883eea",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "F.Cu",
+      "start_mm": [
+        54.95,
+        15.95
+      ],
+      "end_mm": [
+        55.5,
+        16.5
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "207bbe66-a8ae-4bee-816c-9f9a8c9616e8",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "F.Cu",
+      "start_mm": [
+        45.575,
+        30.275
+      ],
+      "end_mm": [
+        45.575,
+        27.51
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "2abaf1d8-66a0-44d5-b66c-badbd574e36f",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "F.Cu",
+      "start_mm": [
+        45.575,
+        29.2
+      ],
+      "end_mm": [
+        45.575,
+        30.275
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "a91ae4e2-5b09-4c0f-b17e-b80c524bc98e",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "F.Cu",
+      "start_mm": [
+        53.75,
+        14.17
+      ],
+      "end_mm": [
+        54.95,
+        14.17
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "cf828182-cdde-4f06-bcb3-a7c232921166",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "F.Cu",
+      "start_mm": [
+        54.95,
+        14.17
+      ],
+      "end_mm": [
+        54.95,
+        15.95
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "11c9f6d8-93e5-44fb-a341-4dd9dcd764d4",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        53.873654,
+        17.875299
+      ],
+      "end_mm": [
+        53.025126,
+        18.723827
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "1cfacde0-eaba-4962-b105-8c2bc847f5d1",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        51.469491,
+        20.279462
+      ],
+      "end_mm": [
+        52.035177,
+        20.845147
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "23067459-600a-43c5-9e6d-7d94a98217a4",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        49.913856,
+        21.835097
+      ],
+      "end_mm": [
+        50.479542,
+        22.400782
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "46501161-bafd-4aac-9ac5-189dd1c0557f",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        55.5,
+        16.5
+      ],
+      "end_mm": [
+        55.5,
+        17.380324
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "5d715c02-1441-48a0-9a3e-9ad31c2e6936",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        50.479542,
+        22.400782
+      ],
+      "end_mm": [
+        49.772435,
+        23.107889
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "6cf92304-7ed7-4a5e-b6fc-591689a876c4",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        50.762385,
+        20.986569
+      ],
+      "end_mm": [
+        49.913856,
+        21.835097
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "75af186a-a248-4f0a-bd87-15ebefef32c9",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        55.5,
+        17.380324
+      ],
+      "end_mm": [
+        54.43934,
+        18.440984
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "78b14c28-1c78-4a5c-b99f-9652f5d15d43",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        53.590812,
+        19.289512
+      ],
+      "end_mm": [
+        52.883705,
+        19.996619
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "86436a5f-c098-46e6-9a83-bb41b00a05fe",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        45.575,
+        27.305324
+      ],
+      "end_mm": [
+        45.575,
+        29.2
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "91dc6c63-180b-4f2e-8794-dcdc71bf5644",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        52.883705,
+        19.996619
+      ],
+      "end_mm": [
+        52.318019,
+        19.430934
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "92402ea4-da0c-47a5-9965-4271a2e96ca3",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        52.318019,
+        19.430934
+      ],
+      "end_mm": [
+        51.469491,
+        20.279462
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "99b204f9-6b09-4ea9-be78-31c6fe52f50b",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        49.399083,
+        22.734537
+      ],
+      "end_mm": [
+        48.550555,
+        23.583065
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "9fe3a0c5-f672-4bb9-801b-00668caeba07",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        54.43934,
+        18.440984
+      ],
+      "end_mm": [
+        53.873654,
+        17.875299
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "a663c596-724c-4817-bf99-ac912a1ea8cc",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        52.035177,
+        20.845147
+      ],
+      "end_mm": [
+        51.32807,
+        21.552254
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "cce2dc61-315d-43f3-83b8-e1aa17adaee5",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        48.550555,
+        23.583065
+      ],
+      "end_mm": [
+        48.923907,
+        23.956417
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "ceae77d3-d849-4967-b9d6-0003d4d57b8a",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        49.772435,
+        23.107889
+      ],
+      "end_mm": [
+        49.399083,
+        22.734537
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "dfe83b0b-edbe-40b4-95a3-4bef43769fa7",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        51.32807,
+        21.552254
+      ],
+      "end_mm": [
+        50.762385,
+        20.986569
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "f0b38cd0-2cc9-4c3b-b61c-213f285e30e9",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        53.025126,
+        18.723827
+      ],
+      "end_mm": [
+        53.590812,
+        19.289512
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "fac3fc39-dc75-402f-bf0c-2c5ce295073d",
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "layer": "B.Cu",
+      "start_mm": [
+        48.923907,
+        23.956417
+      ],
+      "end_mm": [
+        45.575,
+        27.305324
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "55ad8a21-ea9e-4fd8-8213-51359269b08d",
+      "net": "/ESP32-S3 MCU/SD_CLK",
+      "layer": "F.Cu",
+      "start_mm": [
+        55.49,
+        12.9
+      ],
+      "end_mm": [
+        53.75,
+        12.9
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "77356a78-2809-41a6-904e-21c55d741bbb",
+      "net": "/ESP32-S3 MCU/SD_D0",
+      "layer": "F.Cu",
+      "start_mm": [
+        41.175,
+        30.275
+      ],
+      "end_mm": [
+        41.175,
+        27.51
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "78aae566-8692-4c91-bad6-6d7f9a44a717",
+      "net": "/ESP32-S3 MCU/SD_D0",
+      "layer": "F.Cu",
+      "start_mm": [
+        53.75,
+        11.63
+      ],
+      "end_mm": [
+        55.0,
+        11.63
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "f23272fa-5852-435d-91a6-4b2a42795f31",
+      "net": "/ESP32-S3 MCU/SD_D0",
+      "layer": "F.Cu",
+      "start_mm": [
+        41.175,
+        29.2
+      ],
+      "end_mm": [
+        41.175,
+        30.275
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "06f0ef03-6a7f-4974-9caa-5b3955100a46",
+      "net": "/ESP32-S3 MCU/SD_D0",
+      "layer": "B.Cu",
+      "start_mm": [
+        48.282486,
+        22.092514
+      ],
+      "end_mm": [
+        41.175,
+        29.2
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "3c61122f-57ad-49ba-aae6-a7f11f031119",
+      "net": "/ESP32-S3 MCU/SD_D0",
+      "layer": "B.Cu",
+      "start_mm": [
+        55.0,
+        11.63
+      ],
+      "end_mm": [
+        55.0,
+        15.375
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "5cb7849b-6d36-4f24-aa92-f01c760861f9",
+      "net": "/ESP32-S3 MCU/SD_D0",
+      "layer": "B.Cu",
+      "start_mm": [
+        55.0,
+        15.375
+      ],
+      "end_mm": [
+        49.343146,
+        21.031854
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "895f8666-8807-4daf-80b0-c8dd603b05da",
+      "net": "/ESP32-S3 MCU/SD_D0",
+      "layer": "B.Cu",
+      "start_mm": [
+        48.918882,
+        20.60759
+      ],
+      "end_mm": [
+        47.858222,
+        21.66825
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "ac0f852d-d421-4439-aaca-43cfa4c4197a",
+      "net": "/ESP32-S3 MCU/SD_D0",
+      "layer": "B.Cu",
+      "start_mm": [
+        47.858222,
+        21.66825
+      ],
+      "end_mm": [
+        48.282486,
+        22.092514
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "ba3b6979-f50d-46c9-92df-10564de0d4bf",
+      "net": "/ESP32-S3 MCU/SD_D0",
+      "layer": "B.Cu",
+      "start_mm": [
+        49.343146,
+        21.031854
+      ],
+      "end_mm": [
+        48.918882,
+        20.60759
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "26a3681a-10a2-41cd-85cc-e28dc806f2b3",
+      "net": "/ESP32-S3 MCU/SD_D1",
+      "layer": "F.Cu",
+      "start_mm": [
+        40.075,
+        30.275
+      ],
+      "end_mm": [
+        40.075,
+        27.51
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "953ff6a6-30e9-4f68-94d9-6fa50bdde5ca",
+      "net": "/ESP32-S3 MCU/SD_D1",
+      "layer": "F.Cu",
+      "start_mm": [
+        53.75,
+        10.36
+      ],
+      "end_mm": [
+        55.0,
+        10.36
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "d9ae2712-e858-4be5-9619-69ad0cd1bb0a",
+      "net": "/ESP32-S3 MCU/SD_D1",
+      "layer": "F.Cu",
+      "start_mm": [
+        40.075,
+        29.2
+      ],
+      "end_mm": [
+        40.075,
+        30.275
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "339510b0-fc22-4880-85ac-a900135732f5",
+      "net": "/ESP32-S3 MCU/SD_D1",
+      "layer": "B.Cu",
+      "start_mm": [
+        40.075,
+        25.285
+      ],
+      "end_mm": [
+        40.075,
+        29.2
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "dfa937f4-a78f-4dc9-ad9c-3aa18eb2be63",
+      "net": "/ESP32-S3 MCU/SD_D1",
+      "layer": "B.Cu",
+      "start_mm": [
+        55.0,
+        10.36
+      ],
+      "end_mm": [
+        40.075,
+        25.285
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "7c119b20-954c-455e-b83f-680d9690f8e5",
+      "net": "/ESP32-S3 MCU/SD_D2",
+      "layer": "F.Cu",
+      "start_mm": [
+        47.775,
+        29.2
+      ],
+      "end_mm": [
+        47.775,
+        30.275
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "aaaa0900-9560-431f-ac79-3f178a0d3710",
+      "net": "/ESP32-S3 MCU/SD_D2",
+      "layer": "F.Cu",
+      "start_mm": [
+        53.75,
+        9.09
+      ],
+      "end_mm": [
+        55.0,
+        9.09
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "bf025282-f5b5-4839-891f-59bbeecc7931",
+      "net": "/ESP32-S3 MCU/SD_D2",
+      "layer": "F.Cu",
+      "start_mm": [
+        47.775,
+        30.275
+      ],
+      "end_mm": [
+        47.775,
+        27.51
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "0d0a0436-84a7-43c9-9618-5dfa6f359fc2",
+      "net": "/ESP32-S3 MCU/SD_D2",
+      "layer": "B.Cu",
+      "start_mm": [
+        55.0,
+        9.09
+      ],
+      "end_mm": [
+        57.64,
+        11.73
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "32d0334e-68b4-4d8f-ab72-055fa250efef",
+      "net": "/ESP32-S3 MCU/SD_D2",
+      "layer": "B.Cu",
+      "start_mm": [
+        47.775,
+        26.965
+      ],
+      "end_mm": [
+        47.775,
+        29.2
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "3526f740-c691-4757-b922-4edcf4d5d764",
+      "net": "/ESP32-S3 MCU/SD_D2",
+      "layer": "B.Cu",
+      "start_mm": [
+        57.64,
+        11.73
+      ],
+      "end_mm": [
+        57.64,
+        17.1
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "f849b28b-5bd3-482f-83f3-45fd5c0c81f2",
+      "net": "/ESP32-S3 MCU/SD_D2",
+      "layer": "B.Cu",
+      "start_mm": [
+        57.64,
+        17.1
+      ],
+      "end_mm": [
+        47.775,
+        26.965
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "70005028-7e7f-4723-892f-4ee64fa6bb6a",
+      "net": "Net-(J12-CLK)",
+      "layer": "F.Cu",
+      "start_mm": [
+        43.375,
+        30.275
+      ],
+      "end_mm": [
+        43.375,
+        29.2
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "87472f55-8f79-421e-abda-88785dd94fb4",
+      "net": "Net-(J12-CLK)",
+      "layer": "F.Cu",
+      "start_mm": [
+        56.51,
+        12.9
+      ],
+      "end_mm": [
+        56.935,
+        12.475
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "a8f11621-c3aa-49ef-8951-e4a95cd6894f",
+      "net": "Net-(J12-CLK)",
+      "layer": "F.Cu",
+      "start_mm": [
+        56.935,
+        12.475
+      ],
+      "end_mm": [
+        57.075,
+        12.475
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "20530446-57c1-4036-bc7f-2ffa879c17ca",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        43.25,
+        28.9
+      ],
+      "end_mm": [
+        43.05,
+        28.9
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "352ae922-5639-45d8-9449-bb534e63999e",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        43.375,
+        29.025
+      ],
+      "end_mm": [
+        43.25,
+        28.9
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "3aa26dcf-0579-4c79-9c66-517e68bf22d7",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        43.375,
+        29.2
+      ],
+      "end_mm": [
+        43.375,
+        29.025
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "467f202d-4c20-4980-8ee3-b3ac0348e117",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        43.375,
+        27.46669
+      ],
+      "end_mm": [
+        55.33,
+        15.51169
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "60bed34e-6441-41c7-98c2-1c8deb8296f9",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        43.375,
+        27.975
+      ],
+      "end_mm": [
+        43.375,
+        27.46669
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "674104f2-9d9d-472d-b99c-e252f2457919",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        57.075,
+        12.925
+      ],
+      "end_mm": [
+        57.075,
+        12.475
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "923938ba-1133-4bd0-a06b-53c004373210",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        43.05,
+        28.1
+      ],
+      "end_mm": [
+        43.25,
+        28.1
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "9dbadaec-4c0e-4510-8183-901103502176",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        42.925,
+        28.775
+      ],
+      "end_mm": [
+        42.925,
+        28.225
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "a6822a6e-87fe-4913-ac8f-654ad227a8c1",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        55.33,
+        14.67
+      ],
+      "end_mm": [
+        57.075,
+        12.925
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "b3f76610-b549-4bf5-8931-a9a097a839ef",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        42.925,
+        28.225
+      ],
+      "end_mm": [
+        43.05,
+        28.1
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "bd08f84d-bda0-47af-a26a-308b7bd96d2b",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        43.05,
+        28.9
+      ],
+      "end_mm": [
+        42.925,
+        28.775
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "da923b72-a8b7-4981-93d6-568c9e5e2c55",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        43.25,
+        28.1
+      ],
+      "end_mm": [
+        43.375,
+        27.975
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    },
+    {
+      "uuid": "f43f9114-d391-4883-a2b2-bd503e33e9b2",
+      "net": "Net-(J12-CLK)",
+      "layer": "B.Cu",
+      "start_mm": [
+        55.33,
+        15.51169
+      ],
+      "end_mm": [
+        55.33,
+        14.67
+      ],
+      "old_width_mm": 0.18,
+      "new_width_mm": 0.1524
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Freeze the corrected controller for user and fresh supplier engineering review."""
+from pathlib import Path
+import csv
+import hashlib
+import json
+import shutil
+import subprocess
+import zipfile
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT/'jlcpcb/E5-D1'
+FILES = OUT/'controller'
+REVIEW = ROOT/'review/controller-E5'
+BOARD = ROOT/'cad/kicad9-pcb/controller-E5/mic-controller.kicad_pcb'
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def archive(folder,dest):
+    with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+        for path in sorted(folder.rglob('*')):
+            if path.is_file():
+                z.write(path,str(path.relative_to(folder)))
+    with zipfile.ZipFile(dest) as z:
+        assert z.testzip() is None
+
+checks = json.loads((REVIEW/'independent-checks.json').read_text())
+assert checks['board_sha256'] == digest(BOARD)
+assert all(c['passed'] for c in checks['checks'])
+for name,sha in checks['project_sha256'].items():
+    assert digest(BOARD.parent/name) == sha
+assert checks['verification_script_sha256'] == digest(ROOT/'tools/verify_controller_e5.py')
+assert json.loads((REVIEW/'export-comparison.json').read_text())['all_files_match']
+gap = json.loads((REVIEW/'gerber-gap-check.json').read_text())
+assert gap['passed'] and gap['sha256'] == digest(ROOT/gap['file'])
+documents = json.loads((REVIEW/'impedance-document-check.json').read_text())
+assert documents['all_csv_xlsx_cells_equal']
+for name,sha in documents['file_sha256'].items():
+    assert digest(FILES/'impedance'/name) == sha
+previous = json.loads((ROOT/'review/jlc-placement/live-preview/review.json').read_text())['inputs']['controller']
+for src,key in [('jlcpcb/E4-D1/controller/jlc-smt-bom.csv','source_bom'),
+                ('review/jlc-placement/candidate/controller/jlc-smt-cpl.csv','candidate_cpl')]:
+    source = ROOT/src
+    assert digest(source) == previous[key]['sha256']
+    shutil.copyfile(source,FILES/source.name)
+assert len(list(csv.DictReader((FILES/'jlc-smt-cpl.csv').open()))) == 111
+shutil.copyfile(ROOT/'jlcpcb/E4-D1/controller/PANELIZATION.md',FILES/'PANELIZATION.md')
+shutil.copyfile(REVIEW/'drc.json',FILES/'official-drc.json')
+text = (ROOT/'jlcpcb/E4-D1/controller/FABRICATION-AND-ASSEMBLY.md').read_text()
+old = 'USB uses 0.20 mm traces with a weakly coupled main run at 1.27 mm normal center pitch.'
+start = text.index(old)
+end = text.index('\n\n',start)
+text = text[:start]+'''USB uses 0.18288 mm (7.2 mil) top traces and 0.17526 mm (6.9 mil) bottom traces. The main top run has 1.27 mm normal center pitch and 1.08712 mm edge gap (42.8 mil); the representative bottom diagonals have 0.565685 mm normal pitch and 0.390425 mm edge gap (15.37108 mil). SD traces are 0.1524 mm (6 mil). These widths apply the prior engineering recommendation, with unchanged centerlines; the tiny spacing differences from 42.77 / 15.37 mil are reported for fresh calculation. A persistent F.Cu pour-only keepout removes ground between the main post-resistor USB traces and at least 0.50 mm outside their copper edges. Keep pads, explicit traces, ground vias and both internal reference planes. Short connector/protection, pad and via launches have variable spacing and are not uniform impedance-coupon geometry. Recalculate the actual E5 Gerbers with the selected stackup, finished copper and mask. The four-row CSV/XLSX and map in `impedance/` request 90 ohm +/-10% USB and 50 ohm +/-10% SD with non-coplanar models (L1/L2 and L4/L3). Do not apply representative pair spacing globally to launches. Do not substitute stackup or edit geometry without explicit review.''' + text[end:]
+text = text.replace('No parts have been ordered.', 'No replacement controller order has been submitted.')
+text = text.replace('E4', 'E5')
+text = text.replace('../review/E5-CAPACITOR-DERATING.md', '../review/E4-CAPACITOR-DERATING.md')
+text = text.replace('The carrier is 90.00', 'Outside the main USB keepout, existing outer ground clearance remains at least 0.30 mm and is not a uniform coplanar reference. The carrier is 90.00',1)
+text = text.replace('See `impedance-screen.json`, the calculation script and final path report for the actual assumptions.', 'See `impedance/` and the E5 review reports.')
+text = text.replace('The final routed E5 copper is exported from the KiCad 9 board in the source project;', 'The final routed E5 copper is exported from `cad/kicad9-pcb/controller-E5/mic-controller.kicad_pcb`;')
+(FILES/'FABRICATION-AND-ASSEMBLY.md').write_text(text)
+(OUT/'review').mkdir(exist_ok=True)
+for name in ['E4-CAPACITOR-DERATING.md','E4-DCK-FOOTPRINT.md']:
+    shutil.copyfile(ROOT/'jlcpcb/E4-D1/review'/name,OUT/'review'/name)
+shutil.copyfile(ROOT/'jlcpcb/E4-D1/PARTS-SOURCING.md',OUT/'PARTS-SOURCING.md')
+for path in REVIEW.iterdir():
+    if path.suffix in ['.json','.png','.md','.txt']:
+        shutil.copyfile(path,OUT/'review'/path.name)
+contacts = json.loads((REVIEW/'probe-audit.json').read_text())['contacts']
+lines = ['# Controller E5 probe contacts','',
+         'Top-view coordinates in mm, X right and Y down. Test features have no fitted components or paste. Fine/solder-in probes and short local ground loops remain necessary; this table does not qualify probe-body clearance or loading.','',
+         '| Contact | Net | X | Y | Diameter | Nearby GND | Distance mm |',
+         '|---|---|---:|---:|---:|---|---:|']
+for c in sorted(contacts,key=lambda c:int(c['ref'][2:])):
+    x,y=c['at_mm'];near=c.get('nearest_ground_contact','—');dist=c.get('ground_distance_mm')
+    lines.append(f"| {c['ref']} | {c['net']} | {x:.3f} | {y:.3f} | {min(c['size_mm']):.2f} | {near} | {dist:.3f} |" if dist is not None else
+                 f"| {c['ref']} | {c['net']} | {x:.3f} | {y:.3f} | {min(c['size_mm']):.2f} | — | — |")
+(FILES/'PROBE-CONTACTS.md').write_text('\n'.join(lines)+'\n')
+(FILES/'PROBE-ACCESS.md').write_text('''# Probe access
+
+Use low-capacitance high-resistance probes with the shortest available local ground return for fast PDM clock/data timing checks. Use the exact contacts in PROBE-CONTACTS.md. TP7, TP10-TP12 and TP14 have fine/solder-in access near package edges; a normal probe barrel is not qualified to fit there. TP20 is a 0.35 mm ground solder-in contact and must not be enlarged or drilled. Keep conductive probe bodies outside the ESP antenna exclusion during RF testing. The geometric contact/body audit is in the repository review; actual assembled tool access and electrical loading require bench qualification. Follow BENCH-ACCEPTANCE.md in the project release for measurement conditions.
+''')
+with (ROOT/'jlcpcb/E4-D1/HAND-SOLDER-AFTER-SMT.csv').open() as src, (OUT/'HAND-SOLDER-AFTER-SMT.csv').open('w',newline='') as dest:
+    rows=csv.DictReader(src);writer=csv.DictWriter(dest,fieldnames=rows.fieldnames);writer.writeheader()
+    writer.writerows(r for r in rows if r['Board']=='controller')
+for layers,name in [('F.Fab,F.Silkscreen,Edge.Cuts','reference-assembly-reference.pdf'),
+                    ('Edge.Cuts,Dwgs.User','mechanical.pdf')]:
+    subprocess.run(['kicad-cli','pcb','export','pdf',str(BOARD),'--output',str(FILES/name),
+                    '--layers',layers,'--mode-single','--black-and-white'],check=True,capture_output=True,text=True)
+archive(FILES/'fabrication',FILES/'jlc-gerbers.zip')
+release = {
+    'revision':'Controller E5 / unchanged microphone D1',
+    'status':'Corrected design for fresh impedance/DFM review; not approved for production',
+    'previous_controller_order':'Cancelled by user; microphone order remains separate and unchanged',
+    'new_controller_order_submitted':False,
+    'source_board':str(BOARD.relative_to(ROOT)), 'source_board_sha256':digest(BOARD),
+    'component_positions_and_pad_geometry':'Unchanged from reviewed E4',
+    'SMT_placements':111,
+    'CPL':'Reuses supplier-mapped, previously visually reviewed CPL; no new rotations/origin offsets',
+    'remaining_gate':'Fresh JLCPCB calculation/coupon and final production/placement review',
+    'geometry_checks':{'strict_DRC_violations':0,'unconnected_items':0,'main_top_USB_interpair_Gerber_copper_mm2':0},
+    'file_sha256':{str(p.relative_to(OUT)):digest(p) for p in sorted(FILES.rglob('*')) if p.is_file()},
+    'review_report_sha256':{str(p.relative_to(ROOT)):digest(p) for p in sorted(REVIEW.glob('*.json'))},
+}
+(OUT/'release.json').write_text(json.dumps(release,indent=2)+'\n')
+(OUT/'README.md').write_text('''# Controller E5 replacement-order review package
+
+The controller E4 order was cancelled. This package is **controller only**; the existing D1 microphone order is unchanged. E4 source and uploaded artifacts remain preserved. No replacement order has been submitted. E5 geometry passes strict KiCad DRC and independent source/export/copper checks; fresh JLCPCB impedance calculations and final DFM/placement approval are still required.
+
+Extract `E5-controller-review.zip`. For a replacement controller order use:
+
+- `controller/jlc-gerbers.zip`: revised four-layer fabrication data, with separate plated and NPTH drills. Select JLC04161H-3313, 1.6 mm, documented copper weights, finish and assembly process.
+- `controller/jlc-smt-bom.csv`: unchanged exact part selection.
+- `controller/jlc-smt-cpl.csv`: **supplier-mapped** placements, matching the previously reviewed E4 origins/rotations. Do not substitute the historical raw CAD CPL.
+- `controller/impedance/Required_impedance_control_E5.xlsx` (or matching CSV) and `impedance-map-E5.pdf`: fresh four-row impedance request. Attach to the fabrication impedance review, not just assembly notes.
+- `controller/FABRICATION-AND-ASSEMBLY.md`, `PANELIZATION.md` and assembly drawing: process requirements. `HAND-SOLDER-AFTER-SMT.csv` covers local through-hole work; USB shield tabs also require the documented soldering/inspection operation.
+
+USB widths: top 7.2 mil, bottom 6.9 mil. SD widths: 6 mil. Representative USB edge gaps are 42.8 / 15.37108 mil; centerlines and vias are unchanged. Top ground pour is excluded across the main post-resistor USB corridor and 0.50 mm beyond its outside edges. Internal reference planes remain unchanged. The attached geometry is for fresh 90 ohm USB / 50 ohm SD calculation, not a claimed final impedance result. Short launches and normal signal-via antipads remain local discontinuities for review.
+
+Manual production-file and placement confirmation must remain enabled. Any further width/spacing/stackup changes must be reconciled into the source and regenerated exports before release. Current part stock, final quantities and price will be checked during the new order workflow.
+
+Editable source: `cad/native/controller-E5/` and `cad/kicad9-pcb/controller-E5/` in the project repository. Review evidence: `review/controller-E5/`. Port 8334 is the public read-only PCB viewer; refresh and check its E5 label. Hole, edge and component geometry is unchanged, so existing fixtures retain mechanical compatibility.
+''')
+archive(OUT,ROOT/'jlcpcb/E5-controller-review.zip')
+print('Created',ROOT/'jlcpcb/E5-controller-review.zip')
+print('SHA256',digest(ROOT/'jlcpcb/E5-controller-review.zip'))

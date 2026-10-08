@@ -1,0 +1,7 @@
+JLCPCB response supplied by the user, 2026-10-08:
+
+1. It is true that a via connecting to GND can be seen, but the copper pour between the differential traces breaks the coupling of the differential pair. It is recommended to remove the copper pour between the differential traces here.
+
+2. For the SD 6 mil trace width and the bottom-layer USB 6.9 mil trace width / 15.37 mil spacing, there is no continuous GND copper around them. Or in some places there is essentially no copper, so coplanar single-ended and coplanar differential configurations cannot be implemented, and the trace-to-GND distance does not need to be considered.
+
+User subsequently confirmed cancellation of the controller order only; microphone order remains separate.

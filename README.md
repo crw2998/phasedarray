@@ -1,5 +1,7 @@
 # Phased array microphone hardware
 
+**Current controller revision: [E5](review/controller-E5/README.md), for fresh impedance review after cancellation of the E4 controller order.** The D1 microphone boards and their separate order are unchanged. The corrected PCB viewer is on port 8334. E4 source and supplier files remain preserved; use the [E5 controller review package](jlcpcb/E5-D1/README.md) for the replacement controller review.
+
 The `cad/` directory holds editable controller and microphone-module projects. Revision tags `E1-D`, `E2-D1`, and `E3-D1` preserve the evolution; `main` is the reviewed E3/D1 prototype source. The source is native to [kicad-rs](https://github.com/cole-winstanley/kicad-rs). `cad/kicad9-pcb/` also contains converted KiCad 9 PCB projects. Keep `cad/footprints/` and `cad/symbols/` beside `cad/native/` so the project library tables resolve.
 
 One eight-channel array uses one four-layer 90 × 94 mm controller and eight two-layer 30 × 34 mm microphone boards. The D1 microphone module has fixed precision mounting and acoustic datums. See `release/README.md`, the fabrication notes, and the review gates before ordering. Supplier CAM and assembly review plus bench qualification remain necessary.

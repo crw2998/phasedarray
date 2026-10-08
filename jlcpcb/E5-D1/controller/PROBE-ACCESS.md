@@ -1,0 +1,3 @@
+# Probe access
+
+Use low-capacitance high-resistance probes with the shortest available local ground return for fast PDM clock/data timing checks. Use the exact contacts in PROBE-CONTACTS.md. TP7, TP10-TP12 and TP14 have fine/solder-in access near package edges; a normal probe barrel is not qualified to fit there. TP20 is a 0.35 mm ground solder-in contact and must not be enlarged or drilled. Keep conductive probe bodies outside the ESP antenna exclusion during RF testing. The geometric contact/body audit is in the repository review; actual assembled tool access and electrical loading require bench qualification. Follow BENCH-ACCEPTANCE.md in the project release for measurement conditions.
