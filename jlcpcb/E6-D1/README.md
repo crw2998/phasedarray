@@ -1,5 +1,7 @@
 # Controller E6 replacement-order review package
 
+**Follow-up finding: correction required before replacement-order submission.** The U5-EN via at (32.170, 14.550) mm and SPARE_IO18 via at (34.350, 16.800) mm have In1.Cu clearance voids overlapping the main USB_DN trace edge by approximately 0.04 mm. The previous centerline-only reference screen missed this; the actual exported In1.Cu Gerber confirms two uncovered edge regions totaling 0.0250913 mm². Zero DRC violations and unchanged planes do not clear this issue. Move these unrelated vias away from the pair and verify the full trace width plus surrounding return-path clearance before submitting. CAD and the archived E6 ZIP have not been changed by this follow-up. See `review/controller-E6/usb-reference-edge-followup.json` and its PNG overlay.
+
 The controller E4 order was cancelled. This package is **controller only**; the existing D1 microphone order is unchanged. E4 source and uploaded artifacts remain preserved. No replacement order has been submitted. E6 geometry passes strict KiCad DRC and independent source/export/copper checks; fresh JLCPCB impedance calculations and final DFM/placement approval are still required.
 
 Extract `E6-controller-review.zip`. For a replacement controller order use:
