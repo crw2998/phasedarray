@@ -81,6 +81,13 @@ response comparisons check the training cache at the final poses. The
 model assumes one far-field source and independent microphone noise. It
 does not include fixture scattering, reflections, wind or calibration errors.
 
+The fine-grid audit streams the same cubic interpolation and pair-sum response
+through `dense_kernel.c` to reduce memory traffic. `test_native.py` compares
+shared-grid and per-call directions against the frozen NumPy evaluator on
+several geometries. A C compiler is required; its flags disable floating-point
+contraction and do not enable fast-math. The optimization itself uses the
+unchanged NumPy implementation.
+
 `results/optimization.json` preserves all starts, stage statuses and histories.
 `optimizer-summary.csv` distinguishes physical and acoustic admission from
 solver convergence. `screen.json.gz`, `selection.json`, `final.json.gz` and

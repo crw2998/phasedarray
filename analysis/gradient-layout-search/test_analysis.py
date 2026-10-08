@@ -1,10 +1,20 @@
 """Check the matched bootstrap used to accept or reject a fresh-call result."""
 import unittest
+import tempfile
+from pathlib import Path
 import numpy as np
 from analyze import draws, metrics
+from artifacts import read,write
 
 
 class PairedAnalysisTests(unittest.TestCase):
+    def test_checkpoint_bytes_are_reproducible(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'population.json.gz';value={'calls':[1,2],'metric':.25}
+            write(path,value);first=path.read_bytes()
+            write(path,value)
+            self.assertEqual(first,path.read_bytes());self.assertEqual(value,read(path))
+
     def test_every_draw_preserves_the_requested_call_mixture(self):
         labels=np.repeat(np.arange(5),20)
         index=draws(labels,200)

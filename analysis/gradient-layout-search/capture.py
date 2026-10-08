@@ -102,8 +102,8 @@ def run(stage,part=None,parts=1):
                 done+=1
                 if done%50==0:
                     checkpoint();print(stage,'calls',len(calls),'rows',len(rows),'elapsed',round(prior_elapsed+time.perf_counter()-began,1),flush=True)
-        checkpoint()
-    report=checkpoint()
+        if done:checkpoint()
+    report=checkpoint() if done or not output.exists() else old
     print(stage,'complete calls',len(calls),'estimates',len(rows),flush=True)
     return report
 
@@ -130,7 +130,8 @@ def merge(stage,parts):
             'source_sha256':reports[0]['source_sha256'],'calls':list(calls.values()),'scenarios':rows,
             'summaries':summarize(rows,mapping),'elapsed_seconds':max(r['elapsed_seconds'] for r in reports),
             'cpu_worker_seconds':sum(r['elapsed_seconds'] for r in reports)}
-    write(OUT/(stage+'.json.gz'),merged)
+    output=OUT/(stage+'.json.gz')
+    if not output.exists() or read(output)!=merged:write(output,merged)
     print('merged',stage,len(calls),'calls',len(rows),'estimates',flush=True)
 
 

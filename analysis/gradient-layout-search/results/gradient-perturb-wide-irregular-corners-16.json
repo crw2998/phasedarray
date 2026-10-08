@@ -1,0 +1,2762 @@
+{
+  "id": "gradient-perturb-wide-irregular-corners-16",
+  "start_id": "perturb-wide-irregular-corners-16",
+  "positions_mm": [
+    [
+      94.64566321783497,
+      -63.31999999999999,
+      32.0
+    ],
+    [
+      51.357332727309114,
+      -31.768037227135405,
+      0.0
+    ],
+    [
+      78.63652876775701,
+      54.963966454386224,
+      32.0
+    ],
+    [
+      101.00000000000007,
+      62.67999999999999,
+      4.02023716792168e-16
+    ],
+    [
+      -43.621580637221726,
+      -63.32000000000001,
+      32.0
+    ],
+    [
+      -100.99999999999994,
+      -32.18741739468434,
+      0.0
+    ],
+    [
+      -64.91335647035243,
+      40.29698661981037,
+      32.0
+    ],
+    [
+      -97.98951764361901,
+      63.320000000000014,
+      0.0
+    ]
+  ],
+  "module_yaw_deg": [
+    90,
+    -90,
+    90,
+    90,
+    90,
+    -90,
+    90,
+    -90
+  ],
+  "controller_bottom_face_xyz_mm": [
+    -0.9685,
+    2.1056,
+    -41.3155
+  ],
+  "initial_local_rad2": 0.000838692522316303,
+  "final_local_rad2": 0.0002555301020530891,
+  "local_fraction_improvement": 0.6953232617987752,
+  "initial_global_ambiguity": [
+    0.6884682856964514,
+    0.9157510819891881
+  ],
+  "final_global_ambiguity": [
+    0.7284879177415577,
+    0.8664348933092156
+  ],
+  "reference_global_ambiguity": [
+    0.6750087620828946,
+    0.9186378361217796
+  ],
+  "global_ambiguity_feasible": false,
+  "physical": {
+    "feasible": true,
+    "reasons": [],
+    "body_and_acoustic_clear": true,
+    "target_max_route_mm": 145.0,
+    "route_max_mm": 144.99999999999983,
+    "route_total_mm": 1049.833942251257,
+    "cables": [
+      {
+        "controller_port": "4B",
+        "route_screen_mm": 141.60772528897067,
+        "nominal_length_margin_mm": 8.39227471102933,
+        "controller_mouth_xyz_mm": [
+          43.5315,
+          -31.454400000000003,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          63.5315,
+          -31.454400000000003,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          72.14566321783497,
+          -65.44,
+          25.0
+        ],
+        "module_departure_end_xyz_mm": [
+          52.145663217834965,
+          -65.44,
+          25.0
+        ],
+        "polyline_xyz_mm": [
+          [
+            43.5315,
+            -31.454400000000003,
+            -48.3155
+          ],
+          [
+            63.5315,
+            -31.454400000000003,
+            -48.3155
+          ],
+          [
+            52.145663217834965,
+            -65.44,
+            25.0
+          ],
+          [
+            72.14566321783497,
+            -65.44,
+            25.0
+          ]
+        ]
+      },
+      {
+        "controller_port": "4A",
+        "route_screen_mm": 114.38414388778534,
+        "nominal_length_margin_mm": 35.61585611221466,
+        "controller_mouth_xyz_mm": [
+          43.5315,
+          -11.4544,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          63.5315,
+          -11.4544,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          73.85733272730911,
+          -29.648037227135404,
+          -7.0
+        ],
+        "module_departure_end_xyz_mm": [
+          93.85733272730911,
+          -29.648037227135404,
+          -7.0
+        ],
+        "polyline_xyz_mm": [
+          [
+            43.5315,
+            -11.4544,
+            -48.3155
+          ],
+          [
+            63.5315,
+            -11.4544,
+            -48.3155
+          ],
+          [
+            93.85733272730911,
+            -29.648037227135404,
+            -7.0
+          ],
+          [
+            73.85733272730911,
+            -29.648037227135404,
+            -7.0
+          ]
+        ]
+      },
+      {
+        "controller_port": "3A",
+        "route_screen_mm": 141.95155643071743,
+        "nominal_length_margin_mm": 8.048443569282568,
+        "controller_mouth_xyz_mm": [
+          43.5315,
+          28.5456,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          63.5315,
+          28.5456,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          56.136528767757014,
+          52.843966454386226,
+          25.0
+        ],
+        "module_departure_end_xyz_mm": [
+          36.136528767757014,
+          52.843966454386226,
+          25.0
+        ],
+        "polyline_xyz_mm": [
+          [
+            43.5315,
+            28.5456,
+            -48.3155
+          ],
+          [
+            63.5315,
+            28.5456,
+            -48.3155
+          ],
+          [
+            36.136528767757014,
+            52.843966454386226,
+            25.0
+          ],
+          [
+            56.136528767757014,
+            52.843966454386226,
+            25.0
+          ]
+        ]
+      },
+      {
+        "controller_port": "3B",
+        "route_screen_mm": 126.61669715514272,
+        "nominal_length_margin_mm": 23.383302844857283,
+        "controller_mouth_xyz_mm": [
+          43.5315,
+          8.5456,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          63.5315,
+          8.5456,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          78.50000000000007,
+          60.559999999999995,
+          -7.0
+        ],
+        "module_departure_end_xyz_mm": [
+          58.50000000000007,
+          60.559999999999995,
+          -7.0
+        ],
+        "polyline_xyz_mm": [
+          [
+            43.5315,
+            8.5456,
+            -48.3155
+          ],
+          [
+            63.5315,
+            8.5456,
+            -48.3155
+          ],
+          [
+            58.50000000000007,
+            60.559999999999995,
+            -7.0
+          ],
+          [
+            78.50000000000007,
+            60.559999999999995,
+            -7.0
+          ]
+        ]
+      },
+      {
+        "controller_port": "2B",
+        "route_screen_mm": 143.45600176990018,
+        "nominal_length_margin_mm": 6.543998230099817,
+        "controller_mouth_xyz_mm": [
+          -45.4685,
+          -31.3344,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          -65.4685,
+          -31.3344,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          -66.12158063722173,
+          -65.44000000000001,
+          25.0
+        ],
+        "module_departure_end_xyz_mm": [
+          -86.12158063722173,
+          -65.44000000000001,
+          25.0
+        ],
+        "polyline_xyz_mm": [
+          [
+            -45.4685,
+            -31.3344,
+            -48.3155
+          ],
+          [
+            -65.4685,
+            -31.3344,
+            -48.3155
+          ],
+          [
+            -86.12158063722173,
+            -65.44000000000001,
+            25.0
+          ],
+          [
+            -66.12158063722173,
+            -65.44000000000001,
+            25.0
+          ]
+        ]
+      },
+      {
+        "controller_port": "2A",
+        "route_screen_mm": 105.89614878407062,
+        "nominal_length_margin_mm": 44.10385121592938,
+        "controller_mouth_xyz_mm": [
+          -45.4685,
+          -11.334399999999999,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          -65.4685,
+          -11.334399999999999,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          -78.49999999999994,
+          -30.067417394684337,
+          -7.0
+        ],
+        "module_departure_end_xyz_mm": [
+          -58.49999999999994,
+          -30.067417394684337,
+          -7.0
+        ],
+        "polyline_xyz_mm": [
+          [
+            -45.4685,
+            -11.334399999999999,
+            -48.3155
+          ],
+          [
+            -65.4685,
+            -11.334399999999999,
+            -48.3155
+          ],
+          [
+            -58.49999999999994,
+            -30.067417394684337,
+            -7.0
+          ],
+          [
+            -78.49999999999994,
+            -30.067417394684337,
+            -7.0
+          ]
+        ]
+      },
+      {
+        "controller_port": "1A",
+        "route_screen_mm": 144.99999999999983,
+        "nominal_length_margin_mm": 5.0000000000001705,
+        "controller_mouth_xyz_mm": [
+          -45.4685,
+          28.665599999999998,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          -65.4685,
+          28.665599999999998,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          -87.41335647035243,
+          38.17698661981037,
+          25.0
+        ],
+        "module_departure_end_xyz_mm": [
+          -107.41335647035243,
+          38.17698661981037,
+          25.0
+        ],
+        "polyline_xyz_mm": [
+          [
+            -45.4685,
+            28.665599999999998,
+            -48.3155
+          ],
+          [
+            -65.4685,
+            28.665599999999998,
+            -48.3155
+          ],
+          [
+            -107.41335647035243,
+            38.17698661981037,
+            25.0
+          ],
+          [
+            -87.41335647035243,
+            38.17698661981037,
+            25.0
+          ]
+        ]
+      },
+      {
+        "controller_port": "1B",
+        "route_screen_mm": 130.9216689346702,
+        "nominal_length_margin_mm": 19.07833106532979,
+        "controller_mouth_xyz_mm": [
+          -45.4685,
+          8.6656,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          -65.4685,
+          8.6656,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          -75.48951764361901,
+          65.44000000000001,
+          -7.0
+        ],
+        "module_departure_end_xyz_mm": [
+          -55.48951764361901,
+          65.44000000000001,
+          -7.0
+        ],
+        "polyline_xyz_mm": [
+          [
+            -45.4685,
+            8.6656,
+            -48.3155
+          ],
+          [
+            -65.4685,
+            8.6656,
+            -48.3155
+          ],
+          [
+            -55.48951764361901,
+            65.44000000000001,
+            -7.0
+          ],
+          [
+            -75.48951764361901,
+            65.44000000000001,
+            -7.0
+          ]
+        ]
+      }
+    ],
+    "cable_model": "3.0mm cable radius, 6.0mm connector-departure radius, expanded-prism obstacles; 20mm connector departures at both ends; 20mm slack/bend allowance plus straight joining segment; mounts and actual bend arcs not modeled",
+    "minimum_nominal_margin_mm": 5.0000000000001705
+  },
+  "stages": [
+    {
+      "stage": 0,
+      "solver_success": false,
+      "solver_message": "Iteration limit reached",
+      "solver_iterations": 60,
+      "loss_evaluations": 61,
+      "linear_planes": 203,
+      "active_directions_per_call": 32,
+      "active_caps": [
+        0.6800087620828946,
+        0.9236378361217796
+      ],
+      "global_hard_ambiguity": [
+        0.7537401427183342,
+        0.8722849562505693
+      ],
+      "global_ambiguity_feasible": false,
+      "found_active_feasible_point": true
+    },
+    {
+      "stage": 1,
+      "solver_success": false,
+      "solver_message": "Iteration limit reached",
+      "solver_iterations": 60,
+      "loss_evaluations": 61,
+      "linear_planes": 211,
+      "active_directions_per_call": 36,
+      "active_caps": [
+        0.6800087620828946,
+        0.9236378361217796
+      ],
+      "global_hard_ambiguity": [
+        0.7378878753502508,
+        0.886176234841325
+      ],
+      "global_ambiguity_feasible": false,
+      "found_active_feasible_point": true
+    },
+    {
+      "stage": 2,
+      "solver_success": false,
+      "solver_message": "Iteration limit reached",
+      "solver_iterations": 60,
+      "loss_evaluations": 61,
+      "linear_planes": 226,
+      "active_directions_per_call": 40,
+      "active_caps": [
+        0.6800087620828946,
+        0.9236378361217796
+      ],
+      "global_hard_ambiguity": [
+        0.7284879177415577,
+        0.8664348933092156
+      ],
+      "global_ambiguity_feasible": false,
+      "found_active_feasible_point": true
+    }
+  ],
+  "history": [
+    {
+      "stage": 0,
+      "iteration": 0,
+      "normalized_local_loss": 1.3247472107074778,
+      "ambiguity": [
+        0.6888744377512315,
+        0.9164256056850707
+      ],
+      "linear_margin_mm": 0.008712122323925684,
+      "cable_margin_mm": 3.6817918168238606,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 0,
+      "iteration": 1,
+      "normalized_local_loss": 1.326902101588691,
+      "ambiguity": [
+        0.6806859365226524,
+        0.9163427216751203
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 3.778167332442848,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 0,
+      "iteration": 2,
+      "normalized_local_loss": 1.3210822427030078,
+      "ambiguity": [
+        0.6800149431371885,
+        0.9161857094929344
+      ],
+      "linear_margin_mm": 0.0006692460958486208,
+      "cable_margin_mm": 3.7724434877408584,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 0,
+      "iteration": 3,
+      "normalized_local_loss": 1.2985765614707405,
+      "ambiguity": [
+        0.6783127359518178,
+        0.9155803093721219
+      ],
+      "linear_margin_mm": 0.008783417056612933,
+      "cable_margin_mm": 3.737763358823557,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 4,
+      "normalized_local_loss": 1.2022445123464827,
+      "ambiguity": [
+        0.671335335398807,
+        0.9126505260486578
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 3.5753396035341467,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 5,
+      "normalized_local_loss": 1.18210585736058,
+      "ambiguity": [
+        0.6712841244992406,
+        0.9120218632588363
+      ],
+      "linear_margin_mm": -1.1102230246251565e-15,
+      "cable_margin_mm": 3.5111124761921104,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 6,
+      "normalized_local_loss": 1.0934102104657673,
+      "ambiguity": [
+        0.6709945734188644,
+        0.9088723764356297
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 3.1998191053390883,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 7,
+      "normalized_local_loss": 1.0013237215828672,
+      "ambiguity": [
+        0.6767220576462465,
+        0.904987945192553
+      ],
+      "linear_margin_mm": 1.5543122344752192e-15,
+      "cable_margin_mm": 2.7029671214911417,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 8,
+      "normalized_local_loss": 0.9127237306433824,
+      "ambiguity": [
+        0.6797785079192472,
+        0.9000869961727669
+      ],
+      "linear_margin_mm": -5.551115123125783e-17,
+      "cable_margin_mm": 2.226239408483522,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 9,
+      "normalized_local_loss": 0.9068098236860158,
+      "ambiguity": [
+        0.6762811042728173,
+        0.8996090147031243
+      ],
+      "linear_margin_mm": 6.661338147750939e-16,
+      "cable_margin_mm": 2.254871446243456,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 10,
+      "normalized_local_loss": 0.8949126344126678,
+      "ambiguity": [
+        0.6705503741552303,
+        0.8986590968385096
+      ],
+      "linear_margin_mm": 6.661338147750939e-16,
+      "cable_margin_mm": 2.295727505178675,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 11,
+      "normalized_local_loss": 0.8928789547760826,
+      "ambiguity": [
+        0.6704710195270909,
+        0.8985398538684205
+      ],
+      "linear_margin_mm": -2.220446049250313e-15,
+      "cable_margin_mm": 2.274436883210427,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 12,
+      "normalized_local_loss": 0.8828523849439972,
+      "ambiguity": [
+        0.6700702873389263,
+        0.8979385425991168
+      ],
+      "linear_margin_mm": 1.3322676295501878e-15,
+      "cable_margin_mm": 2.1683513000150185,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 13,
+      "normalized_local_loss": 0.8360805664758725,
+      "ambiguity": [
+        0.6678629017573452,
+        0.8948598777944591
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.6466712965454917,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 14,
+      "normalized_local_loss": 0.7876937046692237,
+      "ambiguity": [
+        0.6648833357410014,
+        0.8912042624930848
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.0470691905520084,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 15,
+      "normalized_local_loss": 0.7867309405041829,
+      "ambiguity": [
+        0.6649094635152631,
+        0.8911083187135357
+      ],
+      "linear_margin_mm": 1.3322676295501878e-15,
+      "cable_margin_mm": 1.026311545798606,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 16,
+      "normalized_local_loss": 0.7819286178001462,
+      "ambiguity": [
+        0.6650345283814694,
+        0.890624584725828
+      ],
+      "linear_margin_mm": 2.6645352591003757e-15,
+      "cable_margin_mm": 0.9225588881178624,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 17,
+      "normalized_local_loss": 0.7681477140568571,
+      "ambiguity": [
+        0.6653630527684338,
+        0.8891919574961821
+      ],
+      "linear_margin_mm": -1.1102230246251565e-15,
+      "cable_margin_mm": 0.6193844462557365,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 18,
+      "normalized_local_loss": 0.767741805562039,
+      "ambiguity": [
+        0.6654099969102226,
+        0.8891444495327218
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 0.6027353460470977,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 19,
+      "normalized_local_loss": 0.7657146806746269,
+      "ambiguity": [
+        0.6656445726174588,
+        0.888906230429917
+      ],
+      "linear_margin_mm": 1.3322676295501878e-15,
+      "cable_margin_mm": 0.5195010819856662,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 20,
+      "normalized_local_loss": 0.7556420500451203,
+      "ambiguity": [
+        0.6668057107392135,
+        0.8876979782204498
+      ],
+      "linear_margin_mm": 1.3322676295501878e-15,
+      "cable_margin_mm": 0.1035081253071155,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 21,
+      "normalized_local_loss": 0.7527337246234043,
+      "ambiguity": [
+        0.6671417535826741,
+        0.8873368548766123
+      ],
+      "linear_margin_mm": -1.1102230246251565e-15,
+      "cable_margin_mm": -3.525232526158106e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 22,
+      "normalized_local_loss": 0.751518346533402,
+      "ambiguity": [
+        0.6672898364256955,
+        0.8871737716109845
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -8.81861164714337e-06,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 23,
+      "normalized_local_loss": 0.7454401435718502,
+      "ambiguity": [
+        0.6680192632058056,
+        0.8863488423344453
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -0.00022017990950473632,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 24,
+      "normalized_local_loss": 0.7362976046125497,
+      "ambiguity": [
+        0.6690532011013016,
+        0.8850816244250477
+      ],
+      "linear_margin_mm": -2.6645352591003757e-15,
+      "cable_margin_mm": -0.0005055062698460233,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 25,
+      "normalized_local_loss": 0.7336217053720019,
+      "ambiguity": [
+        0.6693083070999989,
+        0.8847111606832323
+      ],
+      "linear_margin_mm": -9.992007221626409e-15,
+      "cable_margin_mm": -4.7277541440848836e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 26,
+      "normalized_local_loss": 0.7202331635676824,
+      "ambiguity": [
+        0.6705324076169035,
+        0.8828418770664346
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -0.0011809843079930715,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 27,
+      "normalized_local_loss": 0.7009020412520929,
+      "ambiguity": [
+        0.6720611761934069,
+        0.8800313175649899
+      ],
+      "linear_margin_mm": -2.6645352591003757e-15,
+      "cable_margin_mm": -0.0025949745050581896,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 28,
+      "normalized_local_loss": 0.7002404299878183,
+      "ambiguity": [
+        0.6720650922993929,
+        0.8799348416232378
+      ],
+      "linear_margin_mm": -8.659739592076221e-15,
+      "cable_margin_mm": -1.2174966585121183e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 29,
+      "normalized_local_loss": 0.6971050089110798,
+      "ambiguity": [
+        0.6721035150852228,
+        0.879472440709745
+      ],
+      "linear_margin_mm": -2.220446049250313e-15,
+      "cable_margin_mm": -0.0002760366894563049,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 30,
+      "normalized_local_loss": 0.6884654234911766,
+      "ambiguity": [
+        0.6721900555023396,
+        0.8781827267625837
+      ],
+      "linear_margin_mm": -2.4424906541753444e-15,
+      "cable_margin_mm": -0.002163142013401398,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 31,
+      "normalized_local_loss": 0.6867750728082219,
+      "ambiguity": [
+        0.6753645615045786,
+        0.8782195140877816
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -0.0007458552295531717,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 32,
+      "normalized_local_loss": 0.6830040658453007,
+      "ambiguity": [
+        0.6800473866224221,
+        0.8785690185563125
+      ],
+      "linear_margin_mm": -2.6645352591003757e-15,
+      "cable_margin_mm": -0.0020648174947694997,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 0,
+      "iteration": 33,
+      "normalized_local_loss": 0.6799960780190609,
+      "ambiguity": [
+        0.6800070717233233,
+        0.8781374073992987
+      ],
+      "linear_margin_mm": -7.993605777301127e-15,
+      "cable_margin_mm": -0.0002906134982083586,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 34,
+      "normalized_local_loss": 0.6650716612677812,
+      "ambiguity": [
+        0.6799150456438888,
+        0.8759653009327418
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -0.007398048526908951,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 35,
+      "normalized_local_loss": 0.6496197282305893,
+      "ambiguity": [
+        0.6798817913539584,
+        0.8736125260070272
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -0.008977781521693373,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 36,
+      "normalized_local_loss": 0.6465353142357371,
+      "ambiguity": [
+        0.6800029008620219,
+        0.8731049901784835
+      ],
+      "linear_margin_mm": -1.709743457922741e-14,
+      "cable_margin_mm": -0.0004646588394336959,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 37,
+      "normalized_local_loss": 0.6441291739562547,
+      "ambiguity": [
+        0.6800074022815413,
+        0.8726780773791658
+      ],
+      "linear_margin_mm": -6.439293542825908e-15,
+      "cable_margin_mm": -0.000251250696749139,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 38,
+      "normalized_local_loss": 0.6430089484925416,
+      "ambiguity": [
+        0.6761399299749243,
+        0.8715186026772553
+      ],
+      "linear_margin_mm": -9.769962616701378e-15,
+      "cable_margin_mm": -0.00018091318725055316,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 39,
+      "normalized_local_loss": 0.6417428217803537,
+      "ambiguity": [
+        0.6768585524322909,
+        0.8713596713952626
+      ],
+      "linear_margin_mm": -4.884981308350689e-15,
+      "cable_margin_mm": -0.00018282226176324912,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 40,
+      "normalized_local_loss": 0.6361301419895775,
+      "ambiguity": [
+        0.6800313852734795,
+        0.8706317164215371
+      ],
+      "linear_margin_mm": -1.9984014443252818e-14,
+      "cable_margin_mm": -0.0035918608719782696,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 0,
+      "iteration": 41,
+      "normalized_local_loss": 0.6352774786553496,
+      "ambiguity": [
+        0.6800075096916844,
+        0.8704926185282352
+      ],
+      "linear_margin_mm": -1.1168843627729075e-13,
+      "cable_margin_mm": -4.602819339538655e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 42,
+      "normalized_local_loss": 0.6306284185721619,
+      "ambiguity": [
+        0.680001588424247,
+        0.8697322313093238
+      ],
+      "linear_margin_mm": -2.886579864025407e-14,
+      "cable_margin_mm": -0.0012644724429549115,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 43,
+      "normalized_local_loss": 0.6197388762988743,
+      "ambiguity": [
+        0.6798934435765234,
+        0.8678103966180238
+      ],
+      "linear_margin_mm": -1.6209256159527285e-14,
+      "cable_margin_mm": -0.010375324693654875,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 44,
+      "normalized_local_loss": 0.6139668220680713,
+      "ambiguity": [
+        0.6798726890731411,
+        0.8666415923967667
+      ],
+      "linear_margin_mm": -7.105427357601002e-15,
+      "cable_margin_mm": -0.007515430319145366,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 45,
+      "normalized_local_loss": 0.6043001198414892,
+      "ambiguity": [
+        0.6795425640340605,
+        0.8646794021177501
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -0.023612036314034412,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 46,
+      "normalized_local_loss": 0.6011648200124853,
+      "ambiguity": [
+        0.6798364048358453,
+        0.864203507690115
+      ],
+      "linear_margin_mm": -1.438849039914203e-13,
+      "cable_margin_mm": -0.010062322964813575,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 47,
+      "normalized_local_loss": 0.5970413353079402,
+      "ambiguity": [
+        0.6793886284313946,
+        0.8635656728010663
+      ],
+      "linear_margin_mm": -1.6564527527407336e-13,
+      "cable_margin_mm": -0.015868179802367877,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 48,
+      "normalized_local_loss": 0.5968901060110544,
+      "ambiguity": [
+        0.6792076023972673,
+        0.8635408680354398
+      ],
+      "linear_margin_mm": -1.021405182655144e-14,
+      "cable_margin_mm": -7.721190090137497e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 49,
+      "normalized_local_loss": 0.59682247366827,
+      "ambiguity": [
+        0.6791789020190777,
+        0.8635358054663349
+      ],
+      "linear_margin_mm": -9.658940314238862e-14,
+      "cable_margin_mm": -7.019895660675957e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 50,
+      "normalized_local_loss": 0.5968043162539601,
+      "ambiguity": [
+        0.6791805791970347,
+        0.8635325181690703
+      ],
+      "linear_margin_mm": -4.1300296516055823e-14,
+      "cable_margin_mm": -2.1020696294726804e-10,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 51,
+      "normalized_local_loss": 0.5967127469584842,
+      "ambiguity": [
+        0.6791893931950876,
+        0.8635160528455283
+      ],
+      "linear_margin_mm": -3.26405569239796e-14,
+      "cable_margin_mm": 0.0,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 52,
+      "normalized_local_loss": 0.5962545088995336,
+      "ambiguity": [
+        0.6792318959985355,
+        0.8634334866665644
+      ],
+      "linear_margin_mm": -5.773159728050814e-14,
+      "cable_margin_mm": 5.684341886080802e-14,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 53,
+      "normalized_local_loss": 0.5941801889209444,
+      "ambiguity": [
+        0.6793909883861858,
+        0.8630570908877011
+      ],
+      "linear_margin_mm": -5.928590951498336e-14,
+      "cable_margin_mm": 1.4210854715202004e-14,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 54,
+      "normalized_local_loss": 0.5863947770893638,
+      "ambiguity": [
+        0.679768425680776,
+        0.8616901422861993
+      ],
+      "linear_margin_mm": -1.1213252548714081e-13,
+      "cable_margin_mm": -0.002737063892126912,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 55,
+      "normalized_local_loss": 0.5534890099276213,
+      "ambiguity": [
+        0.6756069591048585,
+        0.8560652642212941
+      ],
+      "linear_margin_mm": -3.597122599785507e-13,
+      "cable_margin_mm": -0.044514832711954,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 56,
+      "normalized_local_loss": 0.5440486185659068,
+      "ambiguity": [
+        0.6756131954426745,
+        0.8553830085179838
+      ],
+      "linear_margin_mm": 1.2789769243681803e-13,
+      "cable_margin_mm": -0.009071086120556515,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 57,
+      "normalized_local_loss": 0.5435532795637514,
+      "ambiguity": [
+        0.677116729628897,
+        0.8559889602014956
+      ],
+      "linear_margin_mm": 1.1084466677857563e-12,
+      "cable_margin_mm": -0.00039668293081263073,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 58,
+      "normalized_local_loss": 0.5435123223301528,
+      "ambiguity": [
+        0.6771046544354943,
+        0.8559896470436305
+      ],
+      "linear_margin_mm": 3.247180302423658e-12,
+      "cable_margin_mm": -3.757207878152258e-10,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 59,
+      "normalized_local_loss": 0.5432901584494256,
+      "ambiguity": [
+        0.6770368804983884,
+        0.8559878446097614
+      ],
+      "linear_margin_mm": -2.0562325175887963e-09,
+      "cable_margin_mm": -1.3245937680039788e-10,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 60,
+      "normalized_local_loss": 0.5421766220421149,
+      "ambiguity": [
+        0.6766959934328709,
+        0.855985935124933
+      ],
+      "linear_margin_mm": 3.097966327914037e-12,
+      "cable_margin_mm": 1.2519763004092965e-11,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 0,
+      "iteration": 61,
+      "normalized_local_loss": 0.5421766220421149,
+      "ambiguity": [
+        0.6766959934328709,
+        0.855985935124933
+      ],
+      "linear_margin_mm": 3.097966327914037e-12,
+      "cable_margin_mm": 1.2519763004092965e-11,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 0,
+      "normalized_local_loss": 0.5421766220421149,
+      "ambiguity": [
+        0.7145906542618613,
+        0.8575384346742916
+      ],
+      "linear_margin_mm": 3.097966327914037e-12,
+      "cable_margin_mm": 1.2519763004092965e-11,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 1,
+      "iteration": 1,
+      "normalized_local_loss": 0.5464602866406304,
+      "ambiguity": [
+        0.6827057887145582,
+        0.8563244415322679
+      ],
+      "linear_margin_mm": -4.18085249669097e-18,
+      "cable_margin_mm": 0.392119858785577,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 1,
+      "iteration": 2,
+      "normalized_local_loss": 0.5474036235018096,
+      "ambiguity": [
+        0.6799964611218197,
+        0.8562830066219027
+      ],
+      "linear_margin_mm": -4.440892098500626e-16,
+      "cable_margin_mm": 0.4251839430607589,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 3,
+      "normalized_local_loss": 0.5472135661636753,
+      "ambiguity": [
+        0.6800087802806126,
+        0.8562374863694129
+      ],
+      "linear_margin_mm": -1.887379141862766e-15,
+      "cable_margin_mm": 0.4202791621715818,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 4,
+      "normalized_local_loss": 0.5466881255940956,
+      "ambiguity": [
+        0.6800089030968878,
+        0.8561095604488613
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 0.40489962179013617,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 1,
+      "iteration": 5,
+      "normalized_local_loss": 0.5464186305511952,
+      "ambiguity": [
+        0.680008831343794,
+        0.8560474338078272
+      ],
+      "linear_margin_mm": -4.18085249669097e-18,
+      "cable_margin_mm": 0.39217155526068836,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 6,
+      "normalized_local_loss": 0.545074740968681,
+      "ambiguity": [
+        0.6800104692086246,
+        0.8557366355655028
+      ],
+      "linear_margin_mm": -7.114055447373561e-19,
+      "cable_margin_mm": 0.3285770112707951,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 1,
+      "iteration": 7,
+      "normalized_local_loss": 0.5384473002585947,
+      "ambiguity": [
+        0.6800354628308243,
+        0.8541791510214307
+      ],
+      "linear_margin_mm": -1.8058640304505427e-17,
+      "cable_margin_mm": 0.011842584094708286,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 1,
+      "iteration": 8,
+      "normalized_local_loss": 0.5380168962026096,
+      "ambiguity": [
+        0.6800089671686496,
+        0.8540750936720038
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -5.157523901289096e-07,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 1,
+      "iteration": 9,
+      "normalized_local_loss": 0.5372344136589098,
+      "ambiguity": [
+        0.6799803538438967,
+        0.8538929233726176
+      ],
+      "linear_margin_mm": -1.2212453270876722e-15,
+      "cable_margin_mm": -4.475742031218033e-06,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 10,
+      "normalized_local_loss": 0.5333358446047235,
+      "ambiguity": [
+        0.6798545046004368,
+        0.8529725652351839
+      ],
+      "linear_margin_mm": -1.8058640304505427e-17,
+      "cable_margin_mm": -0.00011154732844431692,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 11,
+      "normalized_local_loss": 0.5217903340686766,
+      "ambiguity": [
+        0.6795340725250298,
+        0.8501652051232708
+      ],
+      "linear_margin_mm": -1.8058640304505427e-17,
+      "cable_margin_mm": -0.0010089092992160431,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 12,
+      "normalized_local_loss": 0.521713392451946,
+      "ambiguity": [
+        0.679560142889138,
+        0.8501550614221605
+      ],
+      "linear_margin_mm": -2.4424906541753444e-15,
+      "cable_margin_mm": -5.290425946213873e-07,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 13,
+      "normalized_local_loss": 0.5212545105885837,
+      "ambiguity": [
+        0.6796928140391308,
+        0.8500872834709788
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -1.3347939386676444e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 14,
+      "normalized_local_loss": 0.5195024554090469,
+      "ambiguity": [
+        0.680010544999212,
+        0.8498226634501158
+      ],
+      "linear_margin_mm": -1.1102230246251565e-16,
+      "cable_margin_mm": -0.0001945127094415966,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 1,
+      "iteration": 15,
+      "normalized_local_loss": 0.5136296359346608,
+      "ambiguity": [
+        0.680013018103586,
+        0.8488143167749582
+      ],
+      "linear_margin_mm": -1.4432899320127035e-15,
+      "cable_margin_mm": -0.0021610500660926846,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 1,
+      "iteration": 16,
+      "normalized_local_loss": 0.49221010963113737,
+      "ambiguity": [
+        0.6790414834989636,
+        0.8452006854167894
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -0.03097634438567809,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 17,
+      "normalized_local_loss": 0.49132856814387493,
+      "ambiguity": [
+        0.6786341804075928,
+        0.845484457347644
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 0.18341590805881935,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 18,
+      "normalized_local_loss": 0.48779848183658553,
+      "ambiguity": [
+        0.6758335300520921,
+        0.84675436463528
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.0976324228942644,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 19,
+      "normalized_local_loss": 0.4800934236052813,
+      "ambiguity": [
+        0.6637821615971032,
+        0.8475885909672161
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.847173418860578,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 20,
+      "normalized_local_loss": 0.4800293825374822,
+      "ambiguity": [
+        0.6638102156802395,
+        0.8475893114400319
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.8468482917564444,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 21,
+      "normalized_local_loss": 0.4800115577846179,
+      "ambiguity": [
+        0.6638470636556972,
+        0.8476164312772829
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.849151220870297,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 22,
+      "normalized_local_loss": 0.4799889206713,
+      "ambiguity": [
+        0.6639041734223528,
+        0.8476441643650208
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.849379806457236,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 23,
+      "normalized_local_loss": 0.4798963500260819,
+      "ambiguity": [
+        0.6641477718792436,
+        0.8477506433954096
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.8476457915461992,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 24,
+      "normalized_local_loss": 0.4794339887268888,
+      "ambiguity": [
+        0.665356794744484,
+        0.8482885638311837
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.8389428362679183,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 25,
+      "normalized_local_loss": 0.47713447192265046,
+      "ambiguity": [
+        0.6711952766978865,
+        0.8511109432992472
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.79461610439823,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 26,
+      "normalized_local_loss": 0.4734778074579034,
+      "ambiguity": [
+        0.6796030709033934,
+        0.8555328893349678
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.72057831672349,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 27,
+      "normalized_local_loss": 0.4730815549330801,
+      "ambiguity": [
+        0.6800047590109122,
+        0.8557684813237401
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.7130892212380076,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 28,
+      "normalized_local_loss": 0.4724992866246478,
+      "ambiguity": [
+        0.6800028466981975,
+        0.8557966313517648
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.70323591592458,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 29,
+      "normalized_local_loss": 0.4724691410203912,
+      "ambiguity": [
+        0.6800087429947351,
+        0.8557971599306726
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.703008003008449,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 30,
+      "normalized_local_loss": 0.4723301552016015,
+      "ambiguity": [
+        0.6800083795070391,
+        0.855783869048884
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.7021378016304425,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 31,
+      "normalized_local_loss": 0.47163351418227006,
+      "ambiguity": [
+        0.6800007090792448,
+        0.8557076802653849
+      ],
+      "linear_margin_mm": -7.993605777301127e-15,
+      "cable_margin_mm": 2.697746202361486,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 32,
+      "normalized_local_loss": 0.4681160638219511,
+      "ambiguity": [
+        0.6797395838312573,
+        0.8552072305369642
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.6732984526816495,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 33,
+      "normalized_local_loss": 0.4586238705414972,
+      "ambiguity": [
+        0.6780290453163701,
+        0.851716611710105
+      ],
+      "linear_margin_mm": -1.2212453270876722e-15,
+      "cable_margin_mm": 2.571141599953876,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 34,
+      "normalized_local_loss": 0.4521368757459641,
+      "ambiguity": [
+        0.6793902914144198,
+        0.8486623166638496
+      ],
+      "linear_margin_mm": -4.121147867408581e-13,
+      "cable_margin_mm": 2.1059472965392274,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 35,
+      "normalized_local_loss": 0.45192901783169986,
+      "ambiguity": [
+        0.6800052202678712,
+        0.8490087154311249
+      ],
+      "linear_margin_mm": -1.120437076451708e-11,
+      "cable_margin_mm": 2.084061425873969,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 36,
+      "normalized_local_loss": 0.4518694179907216,
+      "ambiguity": [
+        0.6800087446566512,
+        0.8490084780584893
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.0827612361752728,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 37,
+      "normalized_local_loss": 0.451792549555529,
+      "ambiguity": [
+        0.6800087050530497,
+        0.8490054359994392
+      ],
+      "linear_margin_mm": -1.5729639812889218e-12,
+      "cable_margin_mm": 2.080604280361584,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 38,
+      "normalized_local_loss": 0.4514080331996802,
+      "ambiguity": [
+        0.6800073113987621,
+        0.8489887464663705
+      ],
+      "linear_margin_mm": -1.84385839929746e-12,
+      "cable_margin_mm": 2.0698052462612253,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 39,
+      "normalized_local_loss": 0.4494806218595728,
+      "ambiguity": [
+        0.6799727997421241,
+        0.8489201233989552
+      ],
+      "linear_margin_mm": -3.567812711935403e-12,
+      "cable_margin_mm": 2.0153670815605267,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 40,
+      "normalized_local_loss": 0.44903491371173293,
+      "ambiguity": [
+        0.6799841437383857,
+        0.8485043960848545
+      ],
+      "linear_margin_mm": -4.5927706082693476e-12,
+      "cable_margin_mm": 1.8842065915103632,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 41,
+      "normalized_local_loss": 0.448655437297156,
+      "ambiguity": [
+        0.6799874875054098,
+        0.8480956867201709
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.7604279165133647,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 42,
+      "normalized_local_loss": 0.44863289519319666,
+      "ambiguity": [
+        0.6800087352530844,
+        0.8481174000137223
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.7602964890261035,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 43,
+      "normalized_local_loss": 0.4485306332220276,
+      "ambiguity": [
+        0.6800083526843894,
+        0.8481503755922976
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.757599256332952,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 44,
+      "normalized_local_loss": 0.44849426296620565,
+      "ambiguity": [
+        0.6800086823780457,
+        0.8481664755159537
+      ],
+      "linear_margin_mm": -1.1759482276829658e-12,
+      "cable_margin_mm": 1.7584213918207183,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 45,
+      "normalized_local_loss": 0.4484043772396936,
+      "ambiguity": [
+        0.6800078136013324,
+        0.8482168583676808
+      ],
+      "linear_margin_mm": -2.602362769721367e-12,
+      "cable_margin_mm": 1.7643241975702608,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 46,
+      "normalized_local_loss": 0.4479523785862881,
+      "ambiguity": [
+        0.679983511033625,
+        0.8484683327596166
+      ],
+      "linear_margin_mm": -6.328271240363392e-15,
+      "cable_margin_mm": 1.7940276885896935,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 47,
+      "normalized_local_loss": 0.4465025096850799,
+      "ambiguity": [
+        0.679731789792314,
+        0.8492766312592496
+      ],
+      "linear_margin_mm": -1.7763568394002505e-14,
+      "cable_margin_mm": 1.7493850387242844,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 48,
+      "normalized_local_loss": 0.4452392488755255,
+      "ambiguity": [
+        0.679464883664046,
+        0.8513978961434436
+      ],
+      "linear_margin_mm": -2.1316282072803006e-13,
+      "cable_margin_mm": 1.381359335754098,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 49,
+      "normalized_local_loss": 0.4404915725556732,
+      "ambiguity": [
+        0.6737683281576698,
+        0.8595643114483855
+      ],
+      "linear_margin_mm": -3.979039320256561e-13,
+      "cable_margin_mm": -0.05701383698119855,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 50,
+      "normalized_local_loss": 0.4404568040305676,
+      "ambiguity": [
+        0.6716524417697789,
+        0.8582706395352862
+      ],
+      "linear_margin_mm": -2.8421709430404007e-13,
+      "cable_margin_mm": -0.0004641201224728775,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 51,
+      "normalized_local_loss": 0.4404477172464645,
+      "ambiguity": [
+        0.6716144353358496,
+        0.8582366120611364
+      ],
+      "linear_margin_mm": -6.679101716144942e-13,
+      "cable_margin_mm": -4.669877284868562e-08,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 52,
+      "normalized_local_loss": 0.44041305923438545,
+      "ambiguity": [
+        0.6715148264344954,
+        0.8581256765945318
+      ],
+      "linear_margin_mm": -5.218048215738236e-15,
+      "cable_margin_mm": -1.0839077901891869e-07,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 53,
+      "normalized_local_loss": 0.44023966320412944,
+      "ambiguity": [
+        0.6710134548493297,
+        0.8575662658022172
+      ],
+      "linear_margin_mm": -1.8474111129762605e-13,
+      "cable_margin_mm": -2.7150742312187504e-06,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 54,
+      "normalized_local_loss": 0.43937005038694843,
+      "ambiguity": [
+        0.6684320204998208,
+        0.8546694555847394
+      ],
+      "linear_margin_mm": -6.106226635438361e-15,
+      "cable_margin_mm": -6.820627228876219e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 55,
+      "normalized_local_loss": 0.4371609681938398,
+      "ambiguity": [
+        0.661553703085708,
+        0.8470655318733943
+      ],
+      "linear_margin_mm": -4.5208281562736374e-13,
+      "cable_margin_mm": -0.000435759954385162,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 56,
+      "normalized_local_loss": 0.43678009557650727,
+      "ambiguity": [
+        0.661125072559659,
+        0.8460155549348528
+      ],
+      "linear_margin_mm": -2.7755575615628914e-15,
+      "cable_margin_mm": -0.0009412495788865272,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 57,
+      "normalized_local_loss": 0.43493274780773844,
+      "ambiguity": [
+        0.6499673879778557,
+        0.8403252402631686
+      ],
+      "linear_margin_mm": -5.933031843596837e-13,
+      "cable_margin_mm": -0.07828693974259693,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 58,
+      "normalized_local_loss": 0.43508612771758987,
+      "ambiguity": [
+        0.6500293317129654,
+        0.840350470417467
+      ],
+      "linear_margin_mm": -2.311040248059726e-12,
+      "cable_margin_mm": -0.0003367625843964106,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 59,
+      "normalized_local_loss": 0.43508165109216107,
+      "ambiguity": [
+        0.6500760323102638,
+        0.8403653138255245
+      ],
+      "linear_margin_mm": -1.432187701766452e-14,
+      "cable_margin_mm": -2.585484821793216e-07,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 60,
+      "normalized_local_loss": 0.4350576019088527,
+      "ambiguity": [
+        0.6502939273268219,
+        0.8404341588905443
+      ],
+      "linear_margin_mm": -1.758593271006248e-13,
+      "cable_margin_mm": -5.768673446482353e-06,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 1,
+      "iteration": 61,
+      "normalized_local_loss": 0.4350576019088527,
+      "ambiguity": [
+        0.6502939273268219,
+        0.8404341588905443
+      ],
+      "linear_margin_mm": -1.758593271006248e-13,
+      "cable_margin_mm": -5.768673446482353e-06,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 0,
+      "normalized_local_loss": 0.4404477172464645,
+      "ambiguity": [
+        0.6947327603159015,
+        0.8601517640169317
+      ],
+      "linear_margin_mm": -6.536993168992922e-13,
+      "cable_margin_mm": 1.7861517345437505,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 2,
+      "iteration": 1,
+      "normalized_local_loss": 0.44048659093417425,
+      "ambiguity": [
+        0.6806706913004792,
+        0.855297792008771
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.4717823485038082,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 2,
+      "iteration": 2,
+      "normalized_local_loss": 0.4405274476958364,
+      "ambiguity": [
+        0.6800092604611285,
+        0.8550710756619325
+      ],
+      "linear_margin_mm": -1.1102230246251565e-15,
+      "cable_margin_mm": 1.4518312348422455,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 2,
+      "iteration": 3,
+      "normalized_local_loss": 0.4404664356263911,
+      "ambiguity": [
+        0.6800087796822706,
+        0.8550771993081892
+      ],
+      "linear_margin_mm": -1.4432899320127035e-15,
+      "cable_margin_mm": 1.4470186557770575,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 4,
+      "normalized_local_loss": 0.44040170264212286,
+      "ambiguity": [
+        0.6800087808069837,
+        0.8550843130210566
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.4418772141494998,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 5,
+      "normalized_local_loss": 0.4403913627058898,
+      "ambiguity": [
+        0.6800087666222198,
+        0.8550841835989879
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.4414999243685997,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 6,
+      "normalized_local_loss": 0.4403600371640364,
+      "ambiguity": [
+        0.6800088085048391,
+        0.8550837791714802
+      ],
+      "linear_margin_mm": -1.6653345369377348e-15,
+      "cable_margin_mm": 1.4402802828299173,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 7,
+      "normalized_local_loss": 0.4403282522214555,
+      "ambiguity": [
+        0.6800088289630709,
+        0.855083136668124
+      ],
+      "linear_margin_mm": -1.6653345369377348e-15,
+      "cable_margin_mm": 1.4388110239782606,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 8,
+      "normalized_local_loss": 0.44016948455497285,
+      "ambiguity": [
+        0.6800104557924717,
+        0.8550789903694859
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.431446071858204,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 2,
+      "iteration": 9,
+      "normalized_local_loss": 0.4393803724083571,
+      "ambiguity": [
+        0.6800491713115411,
+        0.8550436127565623
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.3940104299579446,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 2,
+      "iteration": 10,
+      "normalized_local_loss": 0.4387390075180368,
+      "ambiguity": [
+        0.6800383137515701,
+        0.8549624521623067
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.3597760761695241,
+      "active_ambiguity_feasible": false
+    },
+    {
+      "stage": 2,
+      "iteration": 11,
+      "normalized_local_loss": 0.4386773879820547,
+      "ambiguity": [
+        0.679971572285542,
+        0.8549324535134059
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.3540721275934402,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 12,
+      "normalized_local_loss": 0.4383696348661899,
+      "ambiguity": [
+        0.6796450639705766,
+        0.8547812343604381
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.3255283660891735,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 13,
+      "normalized_local_loss": 0.436839438581245,
+      "ambiguity": [
+        0.6781608621310918,
+        0.8540385841303734
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.1822546343537539,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 14,
+      "normalized_local_loss": 0.4343666610182215,
+      "ambiguity": [
+        0.6761042138989114,
+        0.8527930402223264
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 0.9424803787552491,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 15,
+      "normalized_local_loss": 0.4340278957589498,
+      "ambiguity": [
+        0.6737660793090312,
+        0.851932294439084
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 0.8355985637917769,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 16,
+      "normalized_local_loss": 0.432311660620708,
+      "ambiguity": [
+        0.661947380579952,
+        0.8471654678173635
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 0.29269840281214954,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 17,
+      "normalized_local_loss": 0.43136456252895977,
+      "ambiguity": [
+        0.6554633681261129,
+        0.8444010112193904
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -0.0015182862058367164,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 18,
+      "normalized_local_loss": 0.43134319633878077,
+      "ambiguity": [
+        0.6555080361288519,
+        0.8444138465772869
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -1.7970265275835118e-07,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 19,
+      "normalized_local_loss": 0.4312121988086484,
+      "ambiguity": [
+        0.6555647493748674,
+        0.8444049355560497
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -3.1579656223357233e-06,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 20,
+      "normalized_local_loss": 0.43055895683356904,
+      "ambiguity": [
+        0.6558537733559697,
+        0.8443431877518814
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -7.882813551418622e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 21,
+      "normalized_local_loss": 0.4277488948419596,
+      "ambiguity": [
+        0.6571313895103716,
+        0.8438635828423184
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -0.0014856405516638915,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 22,
+      "normalized_local_loss": 0.427730867722225,
+      "ambiguity": [
+        0.6571003035590227,
+        0.843835395904825
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -2.316939031743459e-07,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 23,
+      "normalized_local_loss": 0.42760808985250637,
+      "ambiguity": [
+        0.6568700190251937,
+        0.8436667116592325
+      ],
+      "linear_margin_mm": -7.105427357601002e-15,
+      "cable_margin_mm": -6.142206530057592e-06,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 24,
+      "normalized_local_loss": 0.4273700249213798,
+      "ambiguity": [
+        0.65668872846087,
+        0.8434762372479401
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -1.6582773184836697e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 25,
+      "normalized_local_loss": 0.4261872841218226,
+      "ambiguity": [
+        0.6557484042416962,
+        0.842521945335307
+      ],
+      "linear_margin_mm": -7.105427357601002e-15,
+      "cable_margin_mm": -0.00041238208704896806,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 26,
+      "normalized_local_loss": 0.42046109523685526,
+      "ambiguity": [
+        0.650262842811132,
+        0.8372988461136369
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -0.01006414106419129,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 27,
+      "normalized_local_loss": 0.4167470759593352,
+      "ambiguity": [
+        0.6467566072255762,
+        0.8337020715392939
+      ],
+      "linear_margin_mm": -4.440892098500626e-15,
+      "cable_margin_mm": -0.004650650445725546,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 28,
+      "normalized_local_loss": 0.41672665240603446,
+      "ambiguity": [
+        0.6468622661858192,
+        0.8337269476832174
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -1.341793904430233e-06,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 29,
+      "normalized_local_loss": 0.4167058637913971,
+      "ambiguity": [
+        0.6468583997862372,
+        0.8337024329565651
+      ],
+      "linear_margin_mm": -1.4210854715202004e-14,
+      "cable_margin_mm": -2.8009965546971216e-07,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 30,
+      "normalized_local_loss": 0.41664070640304934,
+      "ambiguity": [
+        0.6468443238825862,
+        0.833611338732087
+      ],
+      "linear_margin_mm": -4.440892098500626e-15,
+      "cable_margin_mm": -3.3625607471776675e-06,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 31,
+      "normalized_local_loss": 0.416315299072603,
+      "ambiguity": [
+        0.6467726653669628,
+        0.8331552175300245
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": -8.406688769468929e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 32,
+      "normalized_local_loss": 0.414697727177727,
+      "ambiguity": [
+        0.6463725399934268,
+        0.8308809201809334
+      ],
+      "linear_margin_mm": -7.105427357601002e-15,
+      "cable_margin_mm": -0.002102340988983542,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 33,
+      "normalized_local_loss": 0.41305428616099876,
+      "ambiguity": [
+        0.6543295901272626,
+        0.8310811666083796
+      ],
+      "linear_margin_mm": -7.105427357601002e-15,
+      "cable_margin_mm": 0.47996091109386896,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 34,
+      "normalized_local_loss": 0.41145815463404745,
+      "ambiguity": [
+        0.6784407290239345,
+        0.8373714174934369
+      ],
+      "linear_margin_mm": -2.1316282072803006e-14,
+      "cable_margin_mm": 1.8685088877259943,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 35,
+      "normalized_local_loss": 0.41133962947608266,
+      "ambiguity": [
+        0.6799972526372586,
+        0.8379206168225743
+      ],
+      "linear_margin_mm": -1.4210854715202004e-14,
+      "cable_margin_mm": 1.8682439736468694,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 36,
+      "normalized_local_loss": 0.4113367885678567,
+      "ambiguity": [
+        0.6800087607443499,
+        0.8379273934818358
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.8679388351046384,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 37,
+      "normalized_local_loss": 0.4113269715041556,
+      "ambiguity": [
+        0.6800087567409635,
+        0.8379408647405142
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.8677519757412284,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 38,
+      "normalized_local_loss": 0.4112778863336886,
+      "ambiguity": [
+        0.6800086229765864,
+        0.8380080721824097
+      ],
+      "linear_margin_mm": -2.7533531010703882e-14,
+      "cable_margin_mm": 1.8668163783770524,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 39,
+      "normalized_local_loss": 0.41103244055720506,
+      "ambiguity": [
+        0.6800048969241026,
+        0.8383436314289047
+      ],
+      "linear_margin_mm": -7.105427357601002e-15,
+      "cable_margin_mm": 1.8620993019679588,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 40,
+      "normalized_local_loss": 0.4098038639576026,
+      "ambiguity": [
+        0.6799115879258204,
+        0.8401722574273337
+      ],
+      "linear_margin_mm": -7.105427357601002e-15,
+      "cable_margin_mm": 1.6570512465893472,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 41,
+      "normalized_local_loss": 0.4077463890748087,
+      "ambiguity": [
+        0.6796621145881255,
+        0.8432862303134754
+      ],
+      "linear_margin_mm": -7.105427357601002e-15,
+      "cable_margin_mm": 1.2602101787722404,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 42,
+      "normalized_local_loss": 0.40770406131999704,
+      "ambiguity": [
+        0.6800078165926962,
+        0.8434241199919498
+      ],
+      "linear_margin_mm": -7.993605777301127e-15,
+      "cable_margin_mm": 1.2794027314302667,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 43,
+      "normalized_local_loss": 0.4076871461228452,
+      "ambiguity": [
+        0.68000873596872,
+        0.8434528433958893
+      ],
+      "linear_margin_mm": -1.4210854715202004e-14,
+      "cable_margin_mm": 1.2744148955185608,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 44,
+      "normalized_local_loss": 0.4076030610446711,
+      "ambiguity": [
+        0.680008132548957,
+        0.84359502678418
+      ],
+      "linear_margin_mm": -8.881784197001252e-16,
+      "cable_margin_mm": 1.2491723597272397,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 45,
+      "normalized_local_loss": 0.4071817393103584,
+      "ambiguity": [
+        0.6799940077376111,
+        0.8442973088647454
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 1.1223072392395892,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 46,
+      "normalized_local_loss": 0.4050527476015501,
+      "ambiguity": [
+        0.6796435639240609,
+        0.8475946067172064
+      ],
+      "linear_margin_mm": -5.684341886080802e-14,
+      "cable_margin_mm": 0.4704796088344665,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 47,
+      "normalized_local_loss": 0.40465480367165313,
+      "ambiguity": [
+        0.6760139229164954,
+        0.8476280789721264
+      ],
+      "linear_margin_mm": -2.842170943040401e-14,
+      "cable_margin_mm": -0.004080322875310571,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 48,
+      "normalized_local_loss": 0.4046571622629881,
+      "ambiguity": [
+        0.6760481226610249,
+        0.8476288275345882
+      ],
+      "linear_margin_mm": -1.4210854715202004e-14,
+      "cable_margin_mm": -3.0412469698148925e-07,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 49,
+      "normalized_local_loss": 0.40465507451119187,
+      "ambiguity": [
+        0.6760550406841566,
+        0.847628414250538
+      ],
+      "linear_margin_mm": -2.842170943040401e-14,
+      "cable_margin_mm": 5.684341886080802e-14,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 50,
+      "normalized_local_loss": 0.4046446355400891,
+      "ambiguity": [
+        0.6760895815164939,
+        0.8476263474059723
+      ],
+      "linear_margin_mm": -4.440892098500626e-15,
+      "cable_margin_mm": -2.842170943040401e-14,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 51,
+      "normalized_local_loss": 0.40459246122647335,
+      "ambiguity": [
+        0.6762613487814707,
+        0.8476160102885734
+      ],
+      "linear_margin_mm": -4.263256414560601e-14,
+      "cable_margin_mm": 9.947598300641403e-14,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 52,
+      "normalized_local_loss": 0.40433210289961546,
+      "ambiguity": [
+        0.6770973218152909,
+        0.8475642528727643
+      ],
+      "linear_margin_mm": -1.4210854715202004e-14,
+      "cable_margin_mm": -8.526512829121202e-14,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 53,
+      "normalized_local_loss": 0.40392893943703617,
+      "ambiguity": [
+        0.6798771737521806,
+        0.8474957484823556
+      ],
+      "linear_margin_mm": -8.526512829121202e-14,
+      "cable_margin_mm": 0.1629483339610971,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 54,
+      "normalized_local_loss": 0.4039158092961294,
+      "ambiguity": [
+        0.6800085202704887,
+        0.8474939539275281
+      ],
+      "linear_margin_mm": -2.842170943040401e-14,
+      "cable_margin_mm": 0.1724755172384107,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 55,
+      "normalized_local_loss": 0.403908724741134,
+      "ambiguity": [
+        0.6800087522462279,
+        0.8474925633916421
+      ],
+      "linear_margin_mm": -5.684341886080802e-14,
+      "cable_margin_mm": 0.1683208122964004,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 56,
+      "normalized_local_loss": 0.40387340641690234,
+      "ambiguity": [
+        0.6800085216928884,
+        0.8474856216754083
+      ],
+      "linear_margin_mm": -2.842170943040401e-14,
+      "cable_margin_mm": 0.14744716741037678,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 57,
+      "normalized_local_loss": 0.403696760325602,
+      "ambiguity": [
+        0.680002692489452,
+        0.8474508435533612
+      ],
+      "linear_margin_mm": -5.684341886080802e-14,
+      "cable_margin_mm": 0.04297384544784677,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 58,
+      "normalized_local_loss": 0.4036216360361365,
+      "ambiguity": [
+        0.6800077057166424,
+        0.8474360803106119
+      ],
+      "linear_margin_mm": -2.842170943040401e-14,
+      "cable_margin_mm": -3.38882232853166e-05,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 59,
+      "normalized_local_loss": 0.4036211535142112,
+      "ambiguity": [
+        0.6800087619555073,
+        0.8474359889586429
+      ],
+      "linear_margin_mm": -7.105427357601002e-14,
+      "cable_margin_mm": -2.107469754264457e-11,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 60,
+      "normalized_local_loss": 0.40361965909952496,
+      "ambiguity": [
+        0.6800087607629741,
+        0.8474356811933467
+      ],
+      "linear_margin_mm": -7.105427357601002e-14,
+      "cable_margin_mm": 1.5631940186722204e-13,
+      "active_ambiguity_feasible": true
+    },
+    {
+      "stage": 2,
+      "iteration": 61,
+      "normalized_local_loss": 0.40361965909952496,
+      "ambiguity": [
+        0.6800087607629741,
+        0.8474356811933467
+      ],
+      "linear_margin_mm": -7.105427357601002e-14,
+      "cable_margin_mm": 1.5631940186722204e-13,
+      "active_ambiguity_feasible": true
+    }
+  ],
+  "elapsed_seconds": 148.2116649330128,
+  "status": "Numerical acoustic proposal; new CAD, mounts and actual cable bends not qualified.",
+  "start_family": "randomized-reference-perturbation",
+  "protocol_version": 2
+}

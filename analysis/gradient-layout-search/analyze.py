@@ -101,7 +101,7 @@ def main():
         starts={r['id']:r for r in json.loads((OUT/'starts-60.json').read_text())['candidates']}
         for r in json.loads((OUT/'optimization.json').read_text())['completed_starts']:
             maximum=r['physical']['route_max_mm']
-            writer.writerow([r['id'],starts[r['start_id']].get('family','reference'),r['initial_local_rad2'],r['final_local_rad2'],r['local_fraction_improvement'],r['physical']['feasible'],r['global_ambiguity_feasible'],dense[r['id']]['admissible'],sum(s['solver_success'] for s in r['stages']),maximum])
+            writer.writerow([r['id'],starts[r['start_id']].get('family','reference'),r['initial_local_rad2'],r['final_local_rad2'],r['local_fraction_improvement'],r['physical']['feasible'],r['global_ambiguity_feasible'],dense[r['id']]['dense_ambiguity_feasible'],sum(s['solver_success'] for s in r['stages']),maximum])
     print('Primary',primary,'gates',gates,flush=True)
 
 

@@ -34,6 +34,7 @@ def main():
         assert len(record['stages'])==3
         archives+=1
     dense=json.loads((OUT/'dense-ambiguity.json').read_text());assert dense['complete'] and len(dense['geometries'])==62
+    assert all(r['admissible']==(r['physical_feasible'] and r['coarse_ambiguity_feasible'] and r['dense_ambiguity_feasible']) for r in dense['geometries'])
     selection=json.loads((OUT/'selection.json').read_text())
     screen=read(OUT/'screen.json.gz');final=read(OUT/'final.json.gz')
     assert selection['screen_sha256']==digest(OUT/'screen.json.gz') and not selection['selection_uses_holdout']

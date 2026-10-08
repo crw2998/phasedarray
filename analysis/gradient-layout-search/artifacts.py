@@ -1,5 +1,6 @@
 """Atomic compressed JSON checkpoints for the large matched capture populations."""
 import gzip
+import io
 import json
 from pathlib import Path
 
@@ -14,7 +15,9 @@ def read(path):
 def write(path, value):
     path = Path(path)
     temporary = path.with_name(path.name+'.pending')
-    with gzip.open(temporary, 'wt', compresslevel=1) as handle:
-        json.dump(value, handle, separators=(',', ':'), allow_nan=False)
-        handle.write('\n')
+    with temporary.open('wb') as raw:
+        with gzip.GzipFile(fileobj=raw,mode='wb',filename='',mtime=0,compresslevel=1) as compressed:
+            with io.TextIOWrapper(compressed,encoding='utf-8') as handle:
+                json.dump(value, handle, separators=(',', ':'), allow_nan=False)
+                handle.write('\n')
     temporary.replace(path)
