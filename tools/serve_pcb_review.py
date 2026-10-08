@@ -12,11 +12,11 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--board', type=Path, default=ROOT/'cad/kicad9-pcb/controller-E6/mic-controller.kicad_pcb')
+parser.add_argument('--board', type=Path, default=ROOT/'cad/kicad9-pcb/controller-E7/mic-controller.kicad_pcb')
 parser.add_argument('--assets', type=Path, default=Path('/root/workspace/kicad-rs/web/dist'))
 parser.add_argument('--host', default='127.0.0.1')
 parser.add_argument('--port', type=int, default=8334)
-parser.add_argument('--label', default='Controller E6 review')
+parser.add_argument('--label', default='Controller E7 review')
 parser.add_argument('--preview', action='append', default=[], metavar='NAME=FILE')
 args = parser.parse_args()
 DIST = args.assets.resolve()

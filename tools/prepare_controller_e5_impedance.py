@@ -5,12 +5,13 @@ import zipfile,xml.etree.ElementTree as ET,csv,hashlib,html,math,json
 import pcbnew,cairosvg
 import os
 REVISION = os.environ.get('CONTROLLER_REVISION', 'E5')
-assert REVISION in ('E5','E6')
+assert REVISION in ('E5','E6','E7')
 ROOT=Path(__file__).resolve().parent.parent
 out=ROOT/(f'jlcpcb/{REVISION}-D1/controller/impedance')
 out.mkdir(parents=True,exist_ok=True)
 boardfile=ROOT/(f'cad/kicad9-pcb/controller-{REVISION}/mic-controller.kicad_pcb')
 EXPECTED = {'E5':'374acf1254b576f6f9d265ec79d8045c388db4554f9bb5506a8d851df27e7aad', 'E6':'5e109b439c1f0b7bce010c81432ef6c5937dec33e8c6750b4a6024ae7dece547'}
+if REVISION=='E7':EXPECTED['E7']=json.loads((ROOT/'review/controller-E7/design-changes.json').read_text())['board_sha256']
 assert hashlib.sha256(boardfile.read_bytes()).hexdigest()==EXPECTED[REVISION]
 b=pcbnew.LoadBoard(str(boardfile))
 usb={'/ESP32-S3 MCU/USB_DP','/ESP32-S3 MCU/USB_DN','/USB power/USB_CONN_DP','/USB power/USB_CONN_DN'}
@@ -80,8 +81,8 @@ for layer,xoff,title in [(pcbnew.F_Cu,30,'L1 / F.Cu (top): reference L2 GND'),(p
     svg.append(f'<circle cx="{pos[0]}" cy="{pos[1]}" r="0.22" fill="#ddd"/>')
  if layer==pcbnew.F_Cu:
   pts=json.loads((ROOT/(f'review/controller-{REVISION}/design-changes.json')).read_text())['top_copper_pour_keepout_polygon_mm']
-  if REVISION == 'E6':
-   launch=json.loads((ROOT/'review/controller-E6/design-changes.json').read_text())['launch_pour_keepout_polygon_mm']
+  if REVISION in ('E6','E7'):
+   launch=json.loads((ROOT/f'review/controller-{REVISION}/design-changes.json').read_text())['launch_pour_keepout_polygon_mm']
    launch_coords=' '.join(f'{x},{y}' for x,y in launch)
    svg.append(f'<polygon points="{launch_coords}" fill="#e5eefd" stroke="#7897c0" stroke-width="0.06"/>')
   coords=' '.join(f'{x},{y}' for x,y in pts)
@@ -122,7 +123,7 @@ notes=[
  'C/D: SD width 0.1524 mm (6 mil). SD card-detect SD_CD is excluded from controlled-impedance scope.',
  'Table rows A-D describe uniform sections for calculation/coupons. All spacing values are edge-to-edge.',
  'Short J1/U1/pad/via launches vary in spacing. Do not apply A/B spacing globally; flag any CAM concerns.',
- ('A pale blue area: main USB pour keepout; E6 also trims U1-to-resistor pour, retaining a short explicit GND bond.' if REVISION=='E6' else 'A pale blue area: top pour keepout spans pair + 0.50 mm outside; other outer pour clearance >=0.30 mm.'),
+ ('A pale blue area: main USB pour keepout; E6 also trims U1-to-resistor pour, retaining a short explicit GND bond.' if REVISION in ('E6','E7') else 'A pale blue area: top pour keepout spans pair + 0.50 mm outside; other outer pour clearance >=0.30 mm.'),
  'Please provide proposed coupon geometry / calculation and report any nonconformance before fabrication.',
  'Do not substitute stackup or alter routing, spacing, or trace widths without customer approval.',
  'Uploaded Gerbers govern exact geometry; table dimensions rounded to 0.001 mil. No blanket CAM changes authorized.',
@@ -140,7 +141,9 @@ We applied the previous recommendation: top USB 7.2 mil, bottom USB 6.9 mil and 
 
 Please confirm the finished {REVISION} geometry meets the targets and provide proposed coupon dimensions/results. Flag any launch, reference-plane or nearby-copper concerns separately. Any further trace/spacing/stackup/CAM edits require our review before production; retain manual production-file and placement confirmation. This package is a request for engineering review, not production approval.
 """))
-if REVISION=='E6':
+if REVISION=='E7':
+ with (out/'review-request.txt').open('a') as request:request.write('\nE7 moves nearby EN and IO18 signal vias away from the USB diagonal. Full trace-width coverage on both internal GND planes has been checked in source and Gerbers; the moved antipads are more than 3h (0.2982 mm) outside the USB copper edges. F1/D1 moved left 1 mm and down 1.5 mm; other pad-approach cleanup is included. USB/SD signal centerlines and widths are preserved.\n')
+if REVISION in ('E6','E7'):
  with (out/'review-request.txt').open('a') as request:
   request.write('\nE6 additionally removes excess F.Cu pour between U1 and R64/R65. A 0.50 mm wide, 1.104 mm long explicit GND bond connects U1.2 to the existing GND via at (23.237,10.400) mm. Keep this ESD return, its via, component pads and inner GND planes; these are short launch discontinuities.\n')
 with zipfile.ZipFile(out/(f'impedance-review-{REVISION}.zip'),'w',zipfile.ZIP_DEFLATED) as z:

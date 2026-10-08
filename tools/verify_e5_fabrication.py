@@ -14,12 +14,12 @@ from shapely.affinity import scale
 
 import os
 REVISION = os.environ.get('CONTROLLER_REVISION', 'E5')
-assert REVISION in ('E5','E6')
+assert REVISION in ('E5','E6','E7')
 ROOT = Path(__file__).resolve().parent.parent
 REVIEW = ROOT/(f'review/controller-{REVISION}')
 FILES = ROOT/(f'jlcpcb/{REVISION}-D1/controller')
 path = FILES/'fabrication/mic-controller-F_Cu.gtl'
-window = box(21, -20, 36, -8) if REVISION=='E6' else box(25,-20,36,-9)
+window = box(21, -20, 36, -8) if REVISION in ('E6','E7') else box(25,-20,36,-9)
 ordered = []
 clear = 0
 for obj in GerberFile.open(path).objects:
@@ -48,7 +48,7 @@ report = {'file':str(path.relative_to(ROOT)), 'sha256':hashlib.sha256(path.read_
           'screened_gap_area_mm2':interior.area, 'copper_area_in_gap_mm2':residual,
           'local_clear_primitives':clear, 'passed':True,
           'scope':'Main uniform top USB diagonal only; excludes pad, protection and via launches.'}
-if REVISION=='E6':
+if REVISION in ('E6','E7'):
     from shapely.geometry import LineString
     launch=box(23.62,9.55+.18288/2+.025,24.19,11.45-.18288/2-.025)
     launch_residual=copper.intersection(launch).area
