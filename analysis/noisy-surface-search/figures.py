@@ -8,6 +8,15 @@ import matplotlib.pyplot as plt
 from model import OUT,read,starting_layouts
 from pilot import variants
 
+def save_figure(fig,name):
+    for suffix in ['png','svg']:
+        path=OUT/(name+'.'+suffix)
+        fig.savefig(path,dpi=170)
+        if suffix=='svg':
+            # Matplotlib emits trailing spaces in multiline SVG path attributes.
+            # Retain the separating newlines while making tracked exports tidy.
+            path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines())+'\n')
+
 def main():
     screen=read(OUT/'screen.json.gz');confirm=read(OUT/'combined-confirm.json.gz')
     selection=json.loads((OUT/'selection.json').read_text())
@@ -37,7 +46,7 @@ def main():
             ax.set_title('Current-split start' if si==0 else 'Previous random-07 start')
             if si==0 and col==0:ax.legend(fontsize=8)
     fig.suptitle('Independent hard-peak simulation: 600 matched calls per point\nRate bars: individual Wilson 95%; short optimizer budget\nRandom-start T=0.10, tail=1 retained its seed after feasibility rejection',fontsize=10)
-    for suffix in ['png','svg']:fig.savefig(OUT/('temperature-sweep.'+suffix),dpi=170)
+    save_figure(fig,'temperature-sweep')
     plt.close(fig)
 
     finalists=selection['finalists']+[confirm['supplement_geometry']]
@@ -60,7 +69,7 @@ def main():
         ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
     axes[2].set_ylim(0,max(lookup[name,-15]['large_error']['20']['wilson_95_interval'][1]*100 for name in names)*1.15)
     fig.suptitle('Fresh confirmation: 3,000 matched calls per layout and SNR\nTwo finalists plus a predeclared middle-temperature check; individual Wilson 95% rate intervals',fontsize=11)
-    for suffix in ['png','svg']:fig.savefig(OUT/('fresh-confirmation.'+suffix),dpi=170)
+    save_figure(fig,'fresh-confirmation')
     plt.close(fig)
 
     fig,axes=plt.subplots(3,2,figsize=(9,10.5),layout='constrained')
@@ -81,7 +90,7 @@ def main():
             w=csv.writer(f,lineterminator='\n');w.writerow(['mic','x_mm','y_mm','z_mm','board_yaw_deg','controller_port'])
             for i,xyz in enumerate(p):w.writerow([i+1,*xyz,c['module_yaw_deg'][i],c['physical']['cables'][i]['controller_port']])
     fig.suptitle('Experimental finalists: microphone acoustic positions; fixture CAD unchanged',fontsize=11)
-    for suffix in ['png','svg']:fig.savefig(OUT/('finalist-layouts.'+suffix),dpi=170)
+    save_figure(fig,'finalist-layouts')
     plt.close(fig)
     print('saved figures and full-precision finalist coordinates',flush=True)
 
