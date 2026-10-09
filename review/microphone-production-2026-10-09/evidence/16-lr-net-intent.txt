@@ -1,0 +1,26 @@
+== module schematic netlist (cad/native/module/mic-module.kicad_sch)
+   +1V8_MIC         C1.1, C2.1, J1.4[+1V8], MK1.2[VDD], TP3.1[1]
+   /MIC_CLK         J1.1[CLK], MK1.3[CLK], R1.1, TP1.1[1]
+   /MIC_DATA        MK1.1[DATA], R2.1, TP2.1[1]
+   GND              C1.2, C2.2, C3.2, J1.2[GND], J1.5[GND], J1.6[GND], J1.8[GND], MK1.5[GND], R1.2, R3.2, TP4.1[1], TP5.1[1], TP6.1[1]
+   Net-(J1-DATA)    J1.3[DATA], R2.2
+   Net-(J1-LR)      J1.7[LR], MK1.4[LR]
+   Net-(J1-SHELL)   C3.1, J1.SH[SHELL], R3.1
+
+== controller schematic netlist: nets on microphone-port pins 3 (DATA) and 7 (LR)
+   +1V8_MIC       J15.7[LR], J17.7[LR], J19.7[LR], J21.7[LR]
+   PAIR1_DATA     J14.3[DATA], J15.3[DATA]
+   PAIR2_DATA     J16.3[DATA], J17.3[DATA]
+   PAIR3_DATA     J18.3[DATA], J19.3[DATA]
+   PAIR4_DATA     J20.3[DATA], J21.3[DATA]
+   GND            J14.7[LR], J16.7[LR], J18.7[LR], J20.7[LR]
+
+== controller E7 board file: net on pin 7 [LR] of each microphone port
+   J14 (MIC 1A): pin 7 -> GND
+   J15 (MIC 1B): pin 7 -> +1V8_MIC
+   J16 (MIC 2A): pin 7 -> GND
+   J17 (MIC 2B): pin 7 -> +1V8_MIC
+   J18 (MIC 3A): pin 7 -> GND
+   J19 (MIC 3B): pin 7 -> +1V8_MIC
+   J20 (MIC 4A): pin 7 -> GND
+   J21 (MIC 4B): pin 7 -> +1V8_MIC

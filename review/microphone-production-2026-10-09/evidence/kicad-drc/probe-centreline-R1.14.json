@@ -1,0 +1,73 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-09T02:21:45+0000",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "mic-module.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [Net-(J1-LR)] on F.Cu, length 0.0600 mm",
+                    "pos": {
+                        "x": 13.852685,
+                        "y": 22.215111
+                    },
+                    "uuid": "af261558-f820-41fc-a9c0-784e8ecc5f2b"
+                },
+                {
+                    "description": "Pad 4 [Net-(J1-LR)] of MK1 on F.Cu",
+                    "pos": {
+                        "x": 13.2,
+                        "y": 23.85
+                    },
+                    "uuid": "6f976995-08d9-4844-bfa2-7c2748040050"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J1-LR)] on F.Cu, length 0.0600 mm",
+                    "pos": {
+                        "x": 13.852685,
+                        "y": 22.215111
+                    },
+                    "uuid": "af261558-f820-41fc-a9c0-784e8ecc5f2b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Clearance violation (zone clearance 0.2000 mm; actual 0.0091 mm)",
+            "items": [
+                {
+                    "description": "Track [Net-(J1-LR)] on F.Cu, length 0.0600 mm",
+                    "pos": {
+                        "x": 13.852685,
+                        "y": 22.215111
+                    },
+                    "uuid": "af261558-f820-41fc-a9c0-784e8ecc5f2b"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "uuid": "fcd92c4f-9367-4198-a46c-dc9c6dfbe260"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        }
+    ]
+}

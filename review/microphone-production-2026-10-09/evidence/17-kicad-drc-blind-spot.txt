@@ -1,0 +1,27 @@
+KiCad 9.0.2 DRC, released cad/kicad9-pcb/module/mic-module.kicad_pcb (scratch copy, strict flags): 0 violations, 0 unconnected
+
+variant A: released board + one Net-(J1-LR) stub drawn radially into the ring copper: 2 violations
+   error shorting_items: Items shorting two nets (nets Net-(J1-LR) and GND)  [Track [Net-(J1-LR)] on F.Cu, length 0.3400 mm @ (15.790, 23.000) | Pad 5 [GND] of MK1 on F.Cu @ (14.680, 22.190)]
+   error solder_mask_bridge: Front solder mask aperture bridges items with different nets  [Track [Net-(J1-LR)] on F.Cu, length 0.3400 mm @ (15.790, 23.000) | Pad 5 [GND] of MK1 on F.Cu @ (14.680, 22.190)]
+
+variant C: released board, MK1 pad 5 ring re-expressed as a filled polygon R0.60-1.04 (no copper moved): 7 violations
+   error shorting_items: Items shorting two nets (nets Net-(J1-LR) and GND)  [Track [Net-(J1-LR)] on F.Cu, length 0.9196 mm @ (15.790, 23.460) | Pad 5 [GND] of MK1 on F.Cu @ (14.680, 22.190)]
+   error shorting_items: Items shorting two nets (nets Net-(J1-LR) and GND)  [Track [Net-(J1-LR)] on F.Cu, length 11.3729 mm @ (15.790, 12.087) | Pad 5 [GND] of MK1 on F.Cu @ (14.680, 22.190)]
+   error shorting_items: Items shorting two nets (nets Net-(J1-LR) and GND)  [Track [Net-(J1-LR)] on F.Cu, length 1.6798 mm @ (15.140, 24.110) | Pad 5 [GND] of MK1 on F.Cu @ (14.680, 22.190)]
+   warning lib_footprint_mismatch: Footprint 'Infineon_IM73D122_PG-LLGA-5-3' does not match copy in library 'nfc-mic'.  [Footprint MK1 @ (14.000, 23.000)]
+   error solder_mask_bridge: Front solder mask aperture bridges items with different nets  [Track [Net-(J1-LR)] on F.Cu, length 0.9196 mm @ (15.790, 23.460) | Pad 5 [GND] of MK1 on F.Cu @ (14.680, 22.190)]
+   error solder_mask_bridge: Front solder mask aperture bridges items with different nets  [Track [Net-(J1-LR)] on F.Cu, length 11.3729 mm @ (15.790, 12.087) | Pad 5 [GND] of MK1 on F.Cu @ (14.680, 22.190)]
+   error solder_mask_bridge: Front solder mask aperture bridges items with different nets  [Track [Net-(J1-LR)] on F.Cu, length 1.6798 mm @ (15.140, 24.110) | Pad 5 [GND] of MK1 on F.Cu @ (14.680, 22.190)]
+
+probe series: one 0.2 mm wide, 0.06 mm long Net-(J1-LR) stub tangent to the ring at a chosen centre-line radius
+true ring copper spans R 0.60..1.04; netclass clearance 0.15 mm
+centre-line R stub edge R  true gap | DRC result against MK1 pad 5
+         1.00        0.90     -0.14 | clearance: Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0800 mm); solder_mask_bridge: Front solder mask aperture bridges items with different nets
+         1.04        0.94     -0.10 | clearance: Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1200 mm)
+         1.06        0.96     -0.08 | clearance: Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1400 mm)
+         1.08        0.98     -0.06 | no violation reported
+         1.10        1.00     -0.04 | no violation reported
+         1.14        1.04     -0.00 | no violation reported
+         1.20        1.10     +0.06 | no violation reported
+         1.28        1.18     +0.14 | no violation reported
+         1.30        1.20     +0.16 | no violation reported

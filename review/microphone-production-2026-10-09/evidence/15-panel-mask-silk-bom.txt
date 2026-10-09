@@ -1,0 +1,48 @@
+== panel (ODB++ set step, panel frame mm, origin lower-left, Y up)
+   size 70.000 x 70.000; full-height '.vcut' lines at X = [0.0, 20.0, 50.0, 70.0]
+   V-cut drawing texts: ['0.00 mm', 'V-CUT 20.00 mm', 'V-CUT 50.00 mm', '70.00 mm', '0.00 mm', '70.00 mm', '$${job} V-CUT-drawing']
+   unit outline segments (unit frame, Y up) and their .vcut attribute:
+      [0.0, 34.0] -> [30.0, 34.0]   routed
+      [0.0, -0.0] -> [0.0, 34.0]   V-CUT
+      [30.0, 34.0] -> [30.0, -0.0]   V-CUT
+      [30.0, -0.0] -> [0.0, -0.0]   routed
+   fiducials (Ø1.05 Cu both sides, same positions bottom: True ): [(3.85, 12.0), (3.85, 53.0), (66.15, 12.0), (66.15, 58.0)]
+      min distance fiducial centre to panel edge: 3.85 mm; asymmetric: True
+   tooling holes Ø2.05 NPTH: [(10.0, 7.0), (10.0, 58.0), (60.0, 7.0), (60.0, 63.0)]
+
+== unit features within 5 mm of a V-cut edge (x = 0 or x = 30)
+    1.500 mm  bearing region S1 (R2.5)     at (4, 30)
+    1.500 mm  bearing region S2 (R2.5)     at (26, 30)
+    2.500 mm  H2 datum slot                at (26, 25)
+    2.775 mm  C3.1 land                    at (3.225, 19.5)
+    2.775 mm  H3 clamp hole                at (4, 30)
+    2.775 mm  H4 clamp hole                at (26, 30)
+    2.975 mm  H1 datum hole                at (4, 25)
+    3.220 mm  R3.1 land                    at (3.49, 21.0)
+    3.280 mm  J1.SH land                   at (4.43, 9.39)
+    4.000 mm  FID1. land                   at (25.5, 3.0)
+    4.000 mm  FID2. land                   at (25.5, 17.0)
+    4.240 mm  R3.2 land                    at (4.51, 21.0)
+    4.325 mm  C3.2 land                    at (4.775, 19.5)
+   12.000 mm  MK1 body edge                at (14, 23)
+   14.255 mm  acoustic port                at (14.68, 23)
+
+== narrowest solder-mask webs between separate openings (top side)
+   release: 0.193 @ (15.0657, 23.3118), 0.250 @ (12.85, 21.775), 0.250 @ (12.85, 23.475), 0.255 @ (10.9108, 22.575), 0.255 @ (10.9108, 23.425)
+   final: 0.063 @ (15.0748, 22.6052), 0.135 @ (12.85, 22.5826), 0.135 @ (12.85, 24.2826), 0.226 @ (13.5869, 22.6259), 0.226 @ (13.5869, 23.3743), 0.235 @ (10.95, 22.575), 0.235 @ (10.95, 23.425), 0.297 @ (9.7947, 9.4014)
+
+== top silkscreen edits
+   release 30.225 mm2, final 29.785 mm2, removed 0.446 mm2 in 199 pieces, added 0.0058 mm2
+   removed silk lying within 0.16 mm of a final mask opening: 99.2 %  (i.e. clipping around openings)
+   MK1 pin-1 triangle (silk): release 0.1165 mm2 -> final 0.1165 mm2
+   bottom silkscreen final area: 0.0000 mm2 (release has none)
+
+== BOM and supplier-corrected CPL vs copper lands (baseline files; the order's own assembly files are not in this package)
+   C1   100nF     C1525     CL05B104KO5NNNC      CPL (12.9, 20.2, 90 deg)  land midpoint (12.900, 20.200), land axis vertical; CPL axis vertical  -> OK
+   C2   1uF       C52923    CL05A105KA5NQNC      CPL (14.4, 20.2, 90 deg)  land midpoint (14.400, 20.200), land axis vertical; CPL axis vertical  -> OK
+   C3   4.7nF     C115052   CC0603KRX7R0BB472    CPL (4.0, 19.5, 0 deg)  land midpoint (4.000, 19.500), land axis horizontal; CPL axis horizontal  -> OK
+   MK1  IM73D122  C5563886  IM73D122V01XTMA1     CPL (13.870064, 23.0, 90 deg)  signal-land centroid (12.850, 23.000); CAD body centre (14.000, 23.000); CPL datum offset from body centre (-0.129936, +0.000000)  -> see MK1 note
+   R1   100k      C25741    0402WGF1003TCE       CPL (9.7, 24.36, 270 deg)  land midpoint (9.700, 24.360), land axis vertical; CPL axis vertical  -> OK
+   R2   33R       C25105    0402WGF330JTCE       CPL (9.5, 22.15, 180 deg)  land midpoint (9.500, 22.150), land axis horizontal; CPL axis horizontal  -> OK
+   R3   1M        C26083    0402WGF1004TCE       CPL (4.0, 21.0, 0 deg)  land midpoint (4.000, 21.000), land axis horizontal; CPL axis horizontal  -> OK
+   SMT placements in BOM: 7; in CPL: 7; J1 in either: False; all Top: True

@@ -1,0 +1,28 @@
+== .ddw orig/src copies vs released ZIP entries
+   mic-module-D1-B_Cu.gbl             IDENTICAL
+   mic-module-D1-B_Mask.gbs           IDENTICAL
+   mic-module-D1-B_Paste.gbp          IDENTICAL
+   mic-module-D1-B_Silkscreen.gbo     IDENTICAL
+   mic-module-D1-Edge_Cuts.gm1        IDENTICAL
+   mic-module-D1-F_Cu.gtl             IDENTICAL
+   mic-module-D1-F_Mask.gts           IDENTICAL
+   mic-module-D1-F_Paste.gtp          IDENTICAL
+   mic-module-D1-F_Silkscreen.gto     IDENTICAL
+   mic-module-D1-NPTH.drl             IDENTICAL
+   mic-module-D1-PTH.drl              IDENTICAL
+   release entries not present in .ddw orig/src: ['mic-module-D1-job.gbrjob']
+
+== set step-repeat: {'NAME': 'EDIT', 'X': '0.7874016', 'Y': '0.7086614', 'DX': '1.1811020', 'DY': '1.3385810', 'NX': '1', 'NY': '1', 'ANGLE': '0', 'MIRROR': 'NO'} -> offset 20.0000, 18.0000 mm
+
+== ok/ Gerbers (full panel) vs ODB++ edit step placed at the step-repeat offset + set-level features
+   tl   Gerber area   871.5284  ODB area   871.5041  agree within 0.005 mm
+   bl   Gerber area   917.9854  ODB area   917.9590  agree within 0.002 mm
+   ts   Gerber area   199.5101  ODB area   199.5047  agree within 0.0005 mm
+   bs   Gerber area   177.9068  ODB area   177.9013  agree within 0.0005 mm
+   to   Gerber area    29.7851  ODB area    29.7828  agree within 0.0005 mm
+   bo   Gerber area     0.0000  ODB area     0.0000  agree within 0.0005 mm
+   drl  Gerber area    55.4909  ODB area    55.4907  agree within 0.0005 mm
+   ko   Gerber area    85.1891  ODB area    85.1766  agree within 0.0005 mm
+   sk   Gerber area     0.9542  ODB area     0.9542  agree within 0.0005 mm
+   qrt  Gerber area     6.9231  ODB area     6.9227  agree within 0.0005 mm
+   qrb  Gerber area     6.9231  ODB area     6.9227  agree within 0.0005 mm
