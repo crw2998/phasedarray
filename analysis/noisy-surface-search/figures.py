@@ -9,7 +9,7 @@ from model import OUT,read,starting_layouts
 from pilot import variants
 
 def main():
-    screen=read(OUT/'screen.json.gz');confirm=read(OUT/'confirm.json.gz')
+    screen=read(OUT/'screen.json.gz');confirm=read(OUT/'combined-confirm.json.gz')
     selection=json.loads((OUT/'selection.json').read_text())
     rows={(s['geometry'],s['snr_db']):s for s in screen['summaries'] if s['type']=='mixture'}
     refs=[s['id'] for s in starting_layouts()];temps=[.01,.03,.10]
@@ -36,30 +36,35 @@ def main():
             ax.set_ylabel(label);ax.grid(alpha=.2)
             ax.set_title('Current-split start' if si==0 else 'Previous random-07 start')
             if si==0 and col==0:ax.legend(fontsize=8)
-    fig.suptitle('Independent hard-peak simulation of every optimized layout: 600 matched calls per point\nRate bars: individual Wilson 95% intervals; short optimizer budget, no convergence claim',fontsize=11)
+    fig.suptitle('Independent hard-peak simulation: 600 matched calls per point\nRate bars: individual Wilson 95%; short optimizer budget\nRandom-start T=0.10, tail=1 retained its seed after feasibility rejection',fontsize=10)
     for suffix in ['png','svg']:fig.savefig(OUT/('temperature-sweep.'+suffix),dpi=170)
     plt.close(fig)
 
-    names=refs+selection['finalists'];lookup={(s['geometry'],s['snr_db']):s for s in confirm['summaries'] if s['type']=='mixture'}
-    colors=['#454545','#9b9b9b','#2668a8','#c25f27']
+    finalists=selection['finalists']+[confirm['supplement_geometry']]
+    names=refs+finalists;lookup={(s['geometry'],s['snr_db']):s for s in confirm['summaries'] if s['type']=='mixture'}
+    colors=['#454545','#9b9b9b','#2668a8','#c25f27','#35865b']
     fig,axes=plt.subplots(1,3,figsize=(12.3,4.4),layout='constrained')
-    labels=['Current split','Previous random-07']+[name.replace('surface-','') for name in selection['finalists']]
+    labels=['Current split','Previous random-07']
+    for name in finalists:
+        c=json.loads((OUT/(name+'.json')).read_text())
+        labels.append(f"{'Split' if c['start_index']==0 else 'Random'} start\nT={c['temperature']:g}, tail={c['tail_penalty_rad2']:g}")
     for i,name in enumerate(names):
         a=lookup[name,-10];b=lookup[name,-15]
         axes[0].bar(i,a['error_deg']['p95'],color=colors[i])
         axes[1].bar(i,b['rms_deg'],color=colors[i])
         rate=b['large_error']['20'];bounds=np.array(rate['wilson_95_interval'])*100;point=rate['fraction']*100
         axes[2].bar(i,point,color=colors[i]);axes[2].errorbar(i,point,yerr=[[point-bounds[0]],[bounds[1]-point]],color='black',capsize=4,fmt='none')
-        axes[2].annotate(f"{rate['count']}/3000",(i,point),xytext=(0,7),textcoords='offset points',ha='center',fontsize=8)
+        axes[2].annotate(f"{rate['count']}/3000",(i,bounds[1]),xytext=(0,6),textcoords='offset points',ha='center',fontsize=8)
     for ax,title in zip(axes,['-10 dB: 95th percentile error (deg)','-15 dB: RMS error (deg)','-15 dB: errors >=20 deg (%)']):
         ax.set_title(title,fontsize=10);ax.set_xticks(range(len(names)),labels,rotation=22,ha='right',fontsize=8)
         ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
-    fig.suptitle('Fresh confirmation: 3,000 matched calls per layout and SNR\nTwo finalists frozen before these calls; rate bars: individual Wilson 95% intervals',fontsize=11)
+    axes[2].set_ylim(0,max(lookup[name,-15]['large_error']['20']['wilson_95_interval'][1]*100 for name in names)*1.15)
+    fig.suptitle('Fresh confirmation: 3,000 matched calls per layout and SNR\nTwo finalists plus a predeclared middle-temperature check; individual Wilson 95% rate intervals',fontsize=11)
     for suffix in ['png','svg']:fig.savefig(OUT/('fresh-confirmation.'+suffix),dpi=170)
     plt.close(fig)
 
-    fig,axes=plt.subplots(2,2,figsize=(9,7.5),layout='constrained')
-    for row,name in enumerate(selection['finalists']):
+    fig,axes=plt.subplots(3,2,figsize=(9,10.5),layout='constrained')
+    for row,name in enumerate(finalists):
         c=json.loads((OUT/(name+'.json')).read_text());base=starting_layouts()[c['start_index']]
         p=np.array(c['positions_mm']);old=np.array(base['positions_mm'])
         for col,dimensions in enumerate([(0,1),(0,2)]):

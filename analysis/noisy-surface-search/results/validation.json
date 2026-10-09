@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "interpretation": "Checks provenance, populations and mechanical constraints; does not certify acoustic superiority, optimizer convergence or printable fixture readiness.",
+  "unique_training_calls": 100,
+  "training_noisy_conditions": 600,
+  "screen_calls_per_layout_per_snr": 600,
+  "screen_estimates": 25200,
+  "confirmation_calls_per_layout_per_snr": 3000,
+  "confirmation_estimates": 24000,
+  "physical": [
+    {
+      "geometry": "surface-0-t0.01-tail0",
+      "feasible": true,
+      "max_cable_allowance_mm": 135.54700209029346
+    },
+    {
+      "geometry": "surface-0-t0.01-tail1",
+      "feasible": true,
+      "max_cable_allowance_mm": 138.06067062929378
+    },
+    {
+      "geometry": "surface-0-t0.03-tail0",
+      "feasible": true,
+      "max_cable_allowance_mm": 137.9658025306527
+    },
+    {
+      "geometry": "surface-0-t0.03-tail1",
+      "feasible": true,
+      "max_cable_allowance_mm": 140.92480807931292
+    },
+    {
+      "geometry": "surface-0-t0.1-tail0",
+      "feasible": true,
+      "max_cable_allowance_mm": 131.76841840625676
+    },
+    {
+      "geometry": "surface-0-t0.1-tail1",
+      "feasible": true,
+      "max_cable_allowance_mm": 133.8109754279978
+    },
+    {
+      "geometry": "surface-1-t0.01-tail0",
+      "feasible": true,
+      "max_cable_allowance_mm": 143.50543575158292
+    },
+    {
+      "geometry": "surface-1-t0.01-tail1",
+      "feasible": true,
+      "max_cable_allowance_mm": 144.79567844414362
+    },
+    {
+      "geometry": "surface-1-t0.03-tail0",
+      "feasible": true,
+      "max_cable_allowance_mm": 143.2504721256991
+    },
+    {
+      "geometry": "surface-1-t0.03-tail1",
+      "feasible": true,
+      "max_cable_allowance_mm": 143.19464715941965
+    },
+    {
+      "geometry": "surface-1-t0.1-tail0",
+      "feasible": true,
+      "max_cable_allowance_mm": 144.9295886092246
+    },
+    {
+      "geometry": "surface-1-t0.1-tail1",
+      "feasible": true,
+      "max_cable_allowance_mm": 144.98804846452754
+    }
+  ],
+  "supplement_confirmation_estimates": 6000,
+  "total_confirmation_estimates": 30000,
+  "numerical_audits_passed": {
+    "screen": true,
+    "confirm": true
+  },
+  "file_sha256": {
+    "analysis/noisy-surface-search/.gitattributes": "956fc0bf0503b72d42c3c48c1429959301ae9a18c528833b838d9baf19c6b414",
+    "analysis/noisy-surface-search/.gitignore": "2ab3a3cc09f723d8887c4ae8634c950829b2735b08996a3287522a7ea96ea2c9",
+    "analysis/noisy-surface-search/README.md": "eb876f5dfa3d07521f284ee19aaa45383140c238ac5e485f025940a801538f74",
+    "analysis/noisy-surface-search/assess.py": "1d2f739b38181b1770d892b1eccc36f9b0175b9c71a500c3d146897c623567a1",
+    "analysis/noisy-surface-search/combine.py": "46d8c9cbcb3d0235cc7b9746dcd75cd6206c8fecd869cb706bce8b48b5ffef1f",
+    "analysis/noisy-surface-search/evaluate.py": "1b0f4800282e441134e2afb8c055928de7e48bf6b340806803f5d50a1bdf599f",
+    "analysis/noisy-surface-search/figures.py": "130d6835d84cdbeec8b790b269b115924e6699ba76fd39a49620f5c24f5e6d72",
+    "analysis/noisy-surface-search/finish.py": "237191819af07c76007ecdfeb6e62d3acf6cacf239ac8ca5a735c14b5f4c4e46",
+    "analysis/noisy-surface-search/model.py": "ba7148f60654518e06a4986ddabeaf1c487ec3f26876d3b4a85c180c6dcc98b3",
+    "analysis/noisy-surface-search/normalize_records.py": "e95886cffd18fa470ac395cefe12c35176e16225dedc3c68cb1e308965c25cf7",
+    "analysis/noisy-surface-search/numerics.py": "102b175c1e460f45a1549aebb2448d911db3e8593e9aac99acaf964e1a862442",
+    "analysis/noisy-surface-search/pilot.py": "6c339e6b1331cfef6213db648abed7ff345bcf82ec593a4c29618fbe6d87916d",
+    "analysis/noisy-surface-search/requirements.txt": "15b25d5b3ceb0f6b55737fdb300fad742e1932874b5e1dde5edf707dd24dbd9a",
+    "analysis/noisy-surface-search/results/assessment.json": "3ea40cc8bcebbd5bdb7ea2f3fb0f74ad106bfee6b04692a369b4c41916f5876a",
+    "analysis/noisy-surface-search/results/combined-confirm.json.gz": "d44cc17b1abb85d7459c4183e76c0c3df11eab5c213397f0a20f921b3230aaa2",
+    "analysis/noisy-surface-search/results/confirm-numerical-audit.json": "ab3c5cbc74c621ee161d07143b82dfdd8f06b5d10193a74e9ad8cc3eca114e80",
+    "analysis/noisy-surface-search/results/confirm-part0.json.gz": "610639e1f2e12f2d122b15a75059917b33abeee6b6f2ebd5d7dce61a797296e6",
+    "analysis/noisy-surface-search/results/confirm-part1.json.gz": "8c2aaabea7e04ef9ec7591e016a1fd850a948616687f8692df25a90179afda50",
+    "analysis/noisy-surface-search/results/confirm-summary.csv": "11091202618099fd6c843cf9a623a45f89d7c287e19295f97ba8c66e56f8e193",
+    "analysis/noisy-surface-search/results/confirm.json.gz": "22f8dde3069395e65e720e09b740f4dcf5839a17f9652fef601f8be284171178",
+    "analysis/noisy-surface-search/results/finalist-layouts.png": "41f99f3ed6af546b16de56623c5f8cf6356ed2e151b4d3a87e9013f3fed5430f",
+    "analysis/noisy-surface-search/results/finalist-layouts.svg": "60b95fe81f406fdef47fdb2b59e835a48d75f5c5ba52bb3a971b7de7d90a4112",
+    "analysis/noisy-surface-search/results/fresh-confirmation.png": "146fa535c12d1fdb66e6d67c5cfeaf94b4b7fcf5a7983d25bebcc006153e9610",
+    "analysis/noisy-surface-search/results/fresh-confirmation.svg": "d14aa2933e39230b8a8712c115c3cfba8c4b210f9c8c334b442370a90d8dfbd7",
+    "analysis/noisy-surface-search/results/initial-quadrature.json": "c99e87b65c2409ebd896ea20d44633a2f999370775063f14493bbc05a989b587",
+    "analysis/noisy-surface-search/results/optimizer-summary.csv": "566832070699a32f95eed647e8b583217db76801c8cce4d1a56a3b48e77ad608",
+    "analysis/noisy-surface-search/results/plan.json": "05cd7d3ece788c5d02215784cd5b16f4581ffddcfbdccadda4d6b0b430fcc4b3",
+    "analysis/noisy-surface-search/results/quadrature-audit.json": "5735f824c8925ad30d882c7f2410bd8607fb408b20c3a96c347b0ef22a3db387",
+    "analysis/noisy-surface-search/results/screen-numerical-audit.json": "230f01973baee14bd9df61ed3932b741e5c06808f462d4a2eea873c94f1cf0f2",
+    "analysis/noisy-surface-search/results/screen-part0.json.gz": "f6017912c2203580b2e7d7e3e38d4cb98caee50242eb7d1238c1d66c15e627fa",
+    "analysis/noisy-surface-search/results/screen-part1.json.gz": "827728ef1e5ae24ad7ffac01f4af62425010963e82a3100630b4f84c9300c1b2",
+    "analysis/noisy-surface-search/results/screen-summary.csv": "315849e5b9c146020379a7297ccc638ca3dd0a5ff86564150022b786b6e230bd",
+    "analysis/noisy-surface-search/results/screen.json.gz": "cb9d02ad5012fc8bc2176a217fa08895c96cb15a1c8d17188560ca1de36af835",
+    "analysis/noisy-surface-search/results/selection.json": "23295ff0d56a978c97c271314dfdfef8044827fe58099aa3c4cf270ed5708926",
+    "analysis/noisy-surface-search/results/software.json": "3344ca748645e0c65fdc6f5489ddb9e2b2c202e42903c5b9242c2faaabd6cc4e",
+    "analysis/noisy-surface-search/results/supplement-confirm.json.gz": "c5c8daac5ad240a61aa1cb046e18b6ffbe55fccd3d60d325c0aa7bdd57bc3c2b",
+    "analysis/noisy-surface-search/results/supplement-numerical-audit.json": "625880f2d57d4f85ee6b91e937faa0f43b049bb8ddb2298b2577dfc4abcdf247",
+    "analysis/noisy-surface-search/results/supplement-plan.json": "6fc372c961c0d8905f086c4dbcb53b737335eec75b9f65a60a8055b85d641e15",
+    "analysis/noisy-surface-search/results/surface-0-t0.01-tail0.json": "d4b3da09857f005d2c635c5e2fd779fe797b3175256a6a43a37e2be4224fa777",
+    "analysis/noisy-surface-search/results/surface-0-t0.01-tail1.json": "6cd20da5ec7c6b8a4adffcc0fe27f50a09b06f0134078a3991e285f7db543c59",
+    "analysis/noisy-surface-search/results/surface-0-t0.03-tail0.json": "fe803328b01b1ad3b8020a0b94e4802b37021ceeb8d4e0f3580170fefef5b0b2",
+    "analysis/noisy-surface-search/results/surface-0-t0.03-tail1-coordinates.csv": "0b3c8a40340761d9ac689aec89a914dd2047c1ab51c68e51070835d6f72bca23",
+    "analysis/noisy-surface-search/results/surface-0-t0.03-tail1.json": "1ef396783d0926df791735fa31f83b2fbfb4bc92716a13a6df8f9ac396a78ae6",
+    "analysis/noisy-surface-search/results/surface-0-t0.1-tail0-coordinates.csv": "666b76dc212fb0ab77f587b9e93ef22862136cf75cf350c7168f302a1c0f9083",
+    "analysis/noisy-surface-search/results/surface-0-t0.1-tail0.json": "a216fd5336ce32d601230ee87271accc9bf6aa9eb789b6c1e02f60f6c03e3eea",
+    "analysis/noisy-surface-search/results/surface-0-t0.1-tail1.json": "5e8c5f75ce20c6464c7d14f73c2074e1446450726e3e699f7bd27ba0172ac8c2",
+    "analysis/noisy-surface-search/results/surface-1-t0.01-tail0.json": "ab4c645e97a06343cfc7abdd51a6450b3de891089186e637799fda709a3e310f",
+    "analysis/noisy-surface-search/results/surface-1-t0.01-tail1.json": "6c707f03f7856dc454baa0733ac9dc6c74bafa22cbc14324f773b731ccf22a0b",
+    "analysis/noisy-surface-search/results/surface-1-t0.03-tail0.json": "e4253aa8aa3e8adda6b7b95791874df78d8b228b6cc61a9d930cdfee33cbb8af",
+    "analysis/noisy-surface-search/results/surface-1-t0.03-tail1.json": "a3da508e89c3e9ef690a8d49e874c70736190a6c7ad676d955f416bbb660def3",
+    "analysis/noisy-surface-search/results/surface-1-t0.1-tail0-coordinates.csv": "6fc7d8683b23a3a9fc91bf7acc260276a238e62d0c91c1b54697b0ac498ba404",
+    "analysis/noisy-surface-search/results/surface-1-t0.1-tail0.json": "916bbf00467fc889875dde115493be3e8b8ace8fe6ed7b9bf2d8dbafa2e41faf",
+    "analysis/noisy-surface-search/results/surface-1-t0.1-tail1.json": "7109f235d124fb95f2a5901582bd5305ec918ca00ef85ffb7bccc4f572bd9e1b",
+    "analysis/noisy-surface-search/results/temperature-sweep.png": "4c632481e7abf90f07fe3f58f2f9e2116100bb928535cb0743ce1ba7456223b5",
+    "analysis/noisy-surface-search/results/temperature-sweep.svg": "2c76ba4266dc75bbbc2be6f80e631c60618bdf265e00eedd8c11e1efe9f908ea",
+    "analysis/noisy-surface-search/results/training-calls.json": "c1a08eea8a3b9b5b6fdcd7ebbde171e97c4a8c9265c916a9f2411003a8b34a6a",
+    "analysis/noisy-surface-search/supplement.py": "eca04e8c4f48073bfcaa5dbf74c0edecc85f032b8858affbcbb02ec06a4ba7c3",
+    "analysis/noisy-surface-search/surface_kernel.c": "d54edaddf67109f308ec91b20655d32ad862fc278d1256a7a3610e6b26f88b57",
+    "analysis/noisy-surface-search/test_model.py": "1db0cdf1a0797d0df201a9b889e38a2ab8b33abf65a68eee08fb18884cc2d421",
+    "analysis/noisy-surface-search/validate.py": "527a00aadc6e7efd43a2db96ee6f6a0e7c6fa7c08019bf75c6bf365b24f92ffb",
+    "analysis/gradient-layout-search/analyze.py": "9dd0a0a8d450781839ed62ae4f7229efbb310ffd5bb8dde5b5427fffb5a1da4a",
+    "analysis/geometry-search/physical.py": "a518a5ff67359742d84f6bd0b17688380085187f385e5bd29a6766ecadd72397",
+    "analysis/geometry-search/hardware_constraints.json": "8edeff07a67db29bf378ab4db6826250a1bf5e072aaa429f3ae1125825d7fefd",
+    "analysis/narrowband-array/narrowband.py": "1ede50898ed6ae348f5d45aa38079a14953524528a6e8480d7828b758ca9635f"
+  }
+}

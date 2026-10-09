@@ -7,6 +7,8 @@ from model import OUT,HERE,ROOT,read,save,digest,sim,starting_layouts
 from pilot import variants
 sys.path.insert(0,str(HERE.parent/'gradient-layout-search'))
 from analyze import draws,metrics,values,paired_rate_interval
+sys.path.insert(0,str(HERE))
+from combine import build,audit
 
 def comparisons(data,configurations):
     result=[]
@@ -41,7 +43,7 @@ def write_table(stage,data):
                         *r['wilson_95_interval']])
 
 def main():
-    screen=read(OUT/'screen.json.gz');confirm=read(OUT/'confirm.json.gz')
+    screen=read(OUT/'screen.json.gz');confirm=build();audit(confirm)
     selection=json.loads((OUT/'selection.json').read_text());plan=json.loads((OUT/'plan.json').read_text())
     assert selection['screen_sha256']==digest(OUT/'screen.json.gz')
     for path,sha in plan['source_sha256'].items():assert digest(ROOT/path)==sha
@@ -58,18 +60,25 @@ def main():
             for t in [.03,.10]:
                 screen_configs.append((f'surface-{si}-t0.01-tail{tail:g}',f'surface-{si}-t{t:g}-tail{tail:g}',
                                        'higher temperature versus 0.01'))
-    final_configs=[(ref,name,'fresh finalist versus reference') for ref in refs for name in selection['finalists']]
+    assessed=selection['finalists']+[confirm['supplement_geometry']]
+    final_configs=[(ref,name,'fresh finalist or predeclared supplement versus reference') for ref in refs for name in assessed]
     checked=json.loads((OUT/'confirm-numerical-audit.json').read_text())
     assert checked['capture_sha256']==digest(OUT/'confirm.json.gz')
+    supplementary=json.loads((OUT/'supplement-numerical-audit.json').read_text())
     optimizers=[json.loads((OUT/(c['id']+'.json')).read_text()) for c in variants()]
     report={'plan_sha256':digest(OUT/'plan.json'),'screen_sha256':digest(OUT/'screen.json.gz'),
-            'confirmation_sha256':digest(OUT/'confirm.json.gz'),'selection':selection,
+            'confirmation_sha256':digest(OUT/'combined-confirm.json.gz'),
+            'original_confirmation_sha256':digest(OUT/'confirm.json.gz'),
+            'supplement_plan_sha256':digest(OUT/'supplement-plan.json'),
+            'selection':selection,'supplement_geometry':confirm['supplement_geometry'],
             'screen_comparisons':comparisons(screen,screen_configs),
             'confirmation_comparisons':comparisons(confirm,final_configs),
             'all_physical_feasible':all(c['physical']['feasible'] for c in optimizers),
             'successful_optimizer_stages':sum(s['solver_success'] for c in optimizers for s in c['stages']),
             'total_optimizer_stages':sum(len(c['stages']) for c in optimizers),
-            'fresh_numerical_audit_passed':checked['passed'],
+            'unchanged_start_trials':[c['id'] for c in optimizers if c['maximum_microphone_displacement_mm']<1e-8],
+            'unchanged_start_interpretation':'These trials found no improving exactly feasible iterate within the finite budget; their capture results describe the retained seed and do not isolate a hyperparameter effect.',
+            'fresh_numerical_audit_passed':checked['passed'] and supplementary['passed'],
             'intervals':'1,000 type-stratified paired bootstrap replicates; Wilson absolute rates; individual nominal95%, no simultaneous or post-selection coverage claim',
             'interpretation':'Pilot hyperparameter effects from two local starting basins; uncertainty includes sampling noise, not optimization initialization variability.',
             'limitations':['100 unique training calls and 600 screening calls; rare-error screening ranks are uncertain.',

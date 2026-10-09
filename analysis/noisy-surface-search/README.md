@@ -1,5 +1,64 @@
 # Noisy surface-mass loss pilot
 
+The middle-temperature current-start layout (T=0.03, tail charge=1) is the
+most balanced candidate in this short pilot, but its weak-signal improvement
+is not established. Keep the existing fixture pending a larger experiment.
+
+Fresh confirmation used 3,000 independent matched calls per layout and SNR:
+
+| Layout | -10 dB p95 error | -15 dB RMS error | -15 dB errors >=20 degrees |
+| --- | ---: | ---: | ---: |
+| Current split | 2.85 degrees | 10.83 degrees | 34/3000 = 1.13% |
+| Current start, T=0.10, tail=0 | 4.55 degrees | 8.16 degrees | 40/3000 = 1.33% |
+| Previous random start, T=0.10, tail=0 | 2.37 degrees | 10.48 degrees | 44/3000 = 1.47% |
+| Current start, T=0.03, tail=1 | 2.71 degrees | 8.63 degrees | 30/3000 = 1.00% |
+
+For the middle-temperature layout versus the current split, the paired
+weak-signal rate difference is -0.13 percentage points, with an individual
+95% interval of [-0.57, +0.33] percentage points. Its weak RMS difference is
+-2.19 degrees, with interval [-4.56, +0.28]; its -10 dB p95 difference is
+-0.145 degrees, with interval [-0.315, +0.003]. Those intervals include no
+improvement. The -10 dB RMS difference is -0.061 degrees with interval
+[-0.114, -0.005], an individual nominal interval among multiple comparisons.
+
+The warmest current-start layout substantially worsens ordinary precision
+(-10 dB p95 difference +1.70 degrees, interval [+1.42, +2.02]). Its weak RMS
+falls, while the count beyond 20 degrees rises. Squared angular loss can
+reward reducing the severity of occasional distant errors while tolerating
+more moderately large errors. A surface-mass tail charge has not removed
+that tradeoff uniformly across initial geometries.
+For example, the warm current-start layout has 40 errors beyond 20 degrees
+versus 34 in the current split, but only 12 beyond 45 degrees versus 27.
+
+The screen of all 12 trials supports these pilot-specific findings:
+
+- T=0.01 often gives better ordinary precision than T=0.10, but does not
+  consistently improve weak-signal reliability. Its quadrature is also less
+  resolved, so these runs do not isolate temperature from numerical effects.
+- T=0.10 reduces -18 dB RMS from 30.71 to 27.16 degrees in the current-start
+  zero-tail run, and from 31.28 to 27.01 degrees in the random-start zero-tail
+  run. Both were selected by the predeclared weak-MSE rule. This favors the
+  most difficult -18 dB condition, whose squared errors dominate the average.
+- The tail charge helps the current-start T=0.03 screen but is inconsistent
+  across starting layouts. Only that middle-temperature/tail combination was
+  additionally confirmed; the zero-tail middle-temperature counterpart has
+  only the 600-call screen, so a fresh isolated tail-effect claim is unavailable.
+
+Five numerical tests passed, including all 24 coordinate gradients, all five
+call types, independently regenerated noise, and exact full-frequency scores.
+All 95 difficult hard-peak checks passed: 70 screening checks, 20 primary
+confirmation checks and 5 supplemental checks. The largest finer-search
+direction change was 0.056 degrees; the largest source-cache score discrepancy
+against direct spectral steering was 0.000052 normalized-score units. All
+retained poses pass the existing mechanical/cable model.
+
+See [temperature sweep](results/temperature-sweep.png),
+[fresh comparison](results/fresh-confirmation.png),
+[all screen metrics](results/screen-summary.csv),
+[fresh metrics](results/confirm-summary.csv), and
+[paired intervals](results/assessment.json). Finalist coordinates are exported
+at full precision next to these files; no fixture CAD was changed.
+
 This exploratory study varies temperature and an angular-tail penalty while
 optimizing the full noisy SRP surface. It compares the resulting layouts using
 the existing hard-peak localization simulator on independently generated calls.
@@ -39,6 +98,25 @@ lowest weak-signal mean-squared error in each starting family is then frozen
 for confirmation on 3,000 additional fresh matched calls at -15 and -10 dB.
 Confidence intervals and a finer numerical search audit qualify the results.
 
+Both primary finalists had temperature 0.10 and no tail charge. After that
+screen, a fixed middle-temperature representative (current-start, temperature
+0.03, tail charge 1) was additionally declared **before any confirmation
+results were inspected**. It uses the same 3,000 fresh matched calls. Its
+declaration, capture and combined report are separate artifacts; the original
+selection and original confirmation remain unchanged. This addition checks a
+precision tradeoff not represented by the two warm primary finalists.
+
+Only 2 of 24 optimizer stages reported convergence. One trial (random start,
+temperature 0.10, tail charge 1) retained its unchanged seed because no improved
+iterate passed the exact mechanical checks within the short iteration budget.
+That outcome cannot isolate the effect of the tail charge.
+
+The colder surface quadrature also needs qualification: on a balanced 60-case
+subset, the maximum loss change between 4,096 and 8,192 directions was 6.24%
+at temperature 0.01, 0.99% at 0.03 and 0.074% at 0.10. The optimizer used fewer
+directions. Cold-setting behavior therefore mixes temperature effects with
+quadrature and finite-budget effects; no full numerical convergence is claimed.
+
 Large reproducible correlation caches are held outside Git in
 `/root/workspace/noisy-surface-cache`; seeds, call metadata, source hashes,
 optimized coordinates and individual simulation errors are saved here.
@@ -54,6 +132,14 @@ python3 evaluate.py screen --merge
 python3 evaluate.py select
 python3 evaluate.py confirm
 python3 evaluate.py confirm --merge
+python3 supplement.py
+python3 combine.py
+python3 numerics.py quadrature
+python3 numerics.py screen
+python3 numerics.py confirm
+python3 assess.py
+python3 figures.py
+python3 validate.py
 ```
 
 Two CPU processes may partition optimization/capture using `--worker 0` or

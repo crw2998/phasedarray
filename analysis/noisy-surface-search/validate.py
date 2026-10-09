@@ -13,7 +13,16 @@ def main():
     assert assessment['plan_sha256']==digest(OUT/'plan.json')
     assert selection['screen_sha256']==digest(OUT/'screen.json.gz')
     assert assessment['screen_sha256']==digest(OUT/'screen.json.gz')
-    assert assessment['confirmation_sha256']==digest(OUT/'confirm.json.gz')
+    assert assessment['original_confirmation_sha256']==digest(OUT/'confirm.json.gz')
+    assert assessment['confirmation_sha256']==digest(OUT/'combined-confirm.json.gz')
+    supplement=json.loads((OUT/'supplement-plan.json').read_text())
+    extra=read(OUT/'supplement-confirm.json.gz');combined=read(OUT/'combined-confirm.json.gz')
+    assert extra['declaration']==supplement and len(extra['rows'])==6000
+    assert supplement['screen_sha256']==digest(OUT/'screen.json.gz')
+    assert supplement['source_sha256']==digest(HERE/'supplement.py')
+    assert combined['source_sha256']['original_confirmation_sha256']==digest(OUT/'confirm.json.gz')
+    assert combined['source_sha256']['supplement_confirmation_sha256']==digest(OUT/'supplement-confirm.json.gz')
+    assert len(combined['rows'])==30000 and len(combined['calls'])==3000
     assert len(training['cases'])==600 and len({c['id'] for c in training['cases']})==100
     assert Counter(c['type'] for c in training['cases'])==dict.fromkeys(sim.TYPES,120)
     assert Counter(c['snr_db'] for c in training['cases'])=={-18.:200,-15.:200,-10.:200}
@@ -47,6 +56,12 @@ def main():
         assert numerical['capture_sha256']==digest(OUT/(stage+'.json.gz'))
     assert not ids['screen']&ids['confirm']
     assert not {c['id'] for c in training['cases']}&(ids['screen']|ids['confirm'])
+    assert {c['id'] for c in extra['calls']}==ids['confirm']
+    assert {r['call_id'] for r in extra['rows'] if r['snr_db']==-15.}==ids['confirm']
+    assert {r['call_id'] for r in extra['rows'] if r['snr_db']==-10.}==ids['confirm']
+    assert len({(r['call_id'],r['geometry'],r['snr_db']) for r in combined['rows']})==30000
+    supplementary=json.loads((OUT/'supplement-numerical-audit.json').read_text())
+    assert supplementary['capture_sha256']==digest(OUT/'combined-confirm.json.gz')
     independent=[ROOT/'analysis/gradient-layout-search/analyze.py',ROOT/'analysis/geometry-search/physical.py',
                  ROOT/'analysis/geometry-search/hardware_constraints.json',ROOT/'analysis/narrowband-array/narrowband.py']
     files=sorted(p for p in HERE.rglob('*') if p.is_file() and p.name!='validation.json' and p.suffix not in ['.log','.pid'] and '__pycache__' not in p.parts)
@@ -55,6 +70,8 @@ def main():
             'unique_training_calls':100,'training_noisy_conditions':600,'screen_calls_per_layout_per_snr':600,
             'screen_estimates':len(screen['rows']),'confirmation_calls_per_layout_per_snr':3000,
             'confirmation_estimates':len(confirm['rows']),'physical':physical,
+            'supplement_confirmation_estimates':len(extra['rows']),
+            'total_confirmation_estimates':len(combined['rows']),
             'numerical_audits_passed':{stage:json.loads((OUT/(stage+'-numerical-audit.json')).read_text())['passed'] for stage in ['screen','confirm']},
             'file_sha256':manifest}
     save(OUT/'validation.json',report)
