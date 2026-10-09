@@ -208,6 +208,11 @@ def validate():
     plan=read(OUT/'plan.json')
     for name,sha in plan['source_sha256'].items():assert digest(ROOT/name)==sha,name
     for seed in plan['starts']:assert digest(ROOT/seed['origin_path'])==seed['origin_sha256']
+    amendment_path=OUT/'scheduling-amendment.json'
+    if amendment_path.exists():
+        amendment=read(amendment_path)
+        assert digest(HERE/'rebalance.py')==amendment['scheduler_sha256']
+        assert digest(OUT/amendment['checkpoint_archive'])==amendment['checkpoint_sha256']
     done=read(OUT/'training-done.json');assert len(done['finalists'])==8
     for c in done['finalists']:
         assert physical_screen(read(OUT/c['path']))['feasible']

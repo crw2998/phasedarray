@@ -33,3 +33,11 @@ OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/gradient-scipy python3 pipeline.py all
 Completed rounds and interrupted-stage checkpoints are resumable. Large
 deterministic training correlations reuse the previous cache outside Git.
 The frozen protocol is in `results/plan.json`.
+
+After one static worker completed its four candidates, the remaining three
+were redistributed across both cores using `rebalance.py`. The scientific
+inputs and stopping criteria are unchanged. The active round resumed from
+its saved best feasible point under the existing interruption rule; its trace
+retains the pre-interruption history. `results/scheduling-amendment.json`
+binds the archived checkpoint and replacement scheduler. This interrupted
+stage can exceed its original iteration budget.
