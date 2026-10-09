@@ -24,10 +24,11 @@ mechanical properties. An acoustic score improvement does not qualify printed
 supports, acoustic scattering or real curved cable paths. Previous studies,
 hardware and fixture CAD are preserved.
 
-Run from this directory with NumPy/SciPy available:
+Run the corrected continuation and evaluation from this directory with
+NumPy/SciPy available (the original eight continuation records are saved):
 
 ```sh
-OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/gradient-scipy python3 pipeline.py all
+OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/gradient-scipy python3 guarded_pipeline.py
 ```
 
 Completed rounds and interrupted-stage checkpoints are resumable. Large
