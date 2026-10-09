@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "completed_at_utc": "2026-10-09T21:34:48.457438+00:00",
+  "tests_passed": 3,
+  "guard_mm": 0.0001,
+  "checks": [
+    "Recorded boundary failures are repaired with submicron movements while passing unchanged strict physical predicates.",
+    "Projection respects XYZ and trust bounds and is idempotent on a guarded point.",
+    "Random boundary moves across all eight starting families pass the unchanged strict geometry after guard projection."
+  ],
+  "source_sha256": {
+    "guarded.py": "f9513df82f287079dda3baec913fa46a853557f8e75fe30b60628151c2afd79b",
+    "guarded_pipeline.py": "6bfa34026037d6f65e18f99ea09c49a416389e5f0607dfca3b118354967133f5",
+    "test_guarded.py": "a2a73b245e89352cd84390d0145068c01dd64ce836d646f7991959c096f17990",
+    "report.py": "b49ab91ef0e4c0d071fcd249188aaf9d4e57657d808c0fd6b214908a2625a612"
+  }
+}

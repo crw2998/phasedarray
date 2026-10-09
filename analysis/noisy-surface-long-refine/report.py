@@ -8,6 +8,11 @@ import numpy as np
 from experiment import HERE,ROOT,PRIOR,OUT,read,save,digest,layouts,physical_screen,sim,pilot_model
 from artifacts import read as read_compressed
 
+TRAIN_RESULTS=OUT
+if (OUT/'guarded/plan.json').exists():
+    from guarded import layouts,GOUT
+    TRAIN_RESULTS=GOUT
+
 METRICS=['p95_deg','rms_deg','rate_ge20','rate_ge45']
 SNRS=[-10.,-15.,-18.]
 WINNER='previous-mass-04'
@@ -217,6 +222,14 @@ def validate():
     for c in done['finalists']:
         assert physical_screen(read(OUT/c['path']))['feasible']
         for r in c['rounds']:assert digest(OUT/r['path'])==r['sha256']
+    if TRAIN_RESULTS!=OUT:
+        guarded_plan=read(TRAIN_RESULTS/'plan.json')
+        for name,sha in guarded_plan['source_sha256'].items():assert digest(ROOT/name)==sha,name
+        guarded_done=read(TRAIN_RESULTS/'training-done.json');assert len(guarded_done['finalists'])==8
+        for c in guarded_done['finalists']:
+            for r in c['rounds']:
+                assert digest(TRAIN_RESULTS/r['path'])==r['sha256']
+                assert physical_screen(read(TRAIN_RESULTS/r['path']))['feasible']
     data=read_compressed(OUT/'confirm.json.gz');assert len(data['rows'])==180000
     assert len({(r['call_id'],r['geometry'],r['snr_db']) for r in data['rows']})==180000
     assert data['settings']['layouts']==layouts()
@@ -225,8 +238,8 @@ def validate():
     assert audit['confirm_sha256']==digest(OUT/'confirm.json.gz')
     for name in layouts():
         for n in [4096,8192]:
-            score=read(OUT/'scores'/f'{name}-{n}.json')
-            assert score['source_plan_sha256']==digest(OUT/'plan.json') and score['noise_realizations']==6000
+            score=read(TRAIN_RESULTS/'scores'/f'{name}-{n}.json')
+            assert score['source_plan_sha256']==digest(TRAIN_RESULTS/'plan.json') and score['noise_realizations']==6000
     paths=sorted(p for p in HERE.rglob('*') if p.is_file() and p.suffix not in ['.log','.pid'] and
                  p.name!='validation.json' and '__pycache__' not in p.parts and not p.name.endswith('.pending'))
     save(OUT/'validation.json',{'passed':True,'source_and_artifact_sha256':{str(p.relative_to(ROOT)):digest(p) for p in paths},

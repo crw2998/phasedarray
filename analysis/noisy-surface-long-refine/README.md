@@ -34,6 +34,21 @@ Completed rounds and interrupted-stage checkpoints are resumable. Large
 deterministic training correlations reuse the previous cache outside Git.
 The frozen protocol is in `results/plan.json`.
 
+A geometry-only diagnostic subsequently found that closed corridor boundaries
+can pass the optimizer while strict collision checks reject contact or floating
+point violations at that boundary. The returned poses remained valid, but
+some improved trial poses were rejected. The correction in `guarded.py`
+requires a positive 0.0001 mm interior clearance and keeps all strict physical
+predicates. Its projection also respects the XYZ and local movement bounds.
+Eight recorded boundary trials all passed the original strict screen after
+submicron corrections. The correction is qualified in `test_guarded.py`.
+
+Final extra refinements use the same 3,000 calls, losses and gradients, with
+up to two further 100-iteration rounds per pose. A guarded protocol is frozen
+in `results/guarded/plan.json` before any fresh test calls are captured.
+The fresh comparison uses the guarded final poses. The old benchmark and
+statistical criteria remain fixed. Original continuation records are retained.
+
 After one static worker completed its four candidates, the remaining three
 were redistributed across both cores using `rebalance.py`. The scientific
 inputs and stopping criteria are unchanged. The active round resumed from
