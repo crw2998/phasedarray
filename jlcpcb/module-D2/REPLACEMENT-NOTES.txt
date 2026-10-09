@@ -1,0 +1,30 @@
+MICROPHONE D2: REPLACEMENT FABRICATION DATA FOR Y3-6756809A
+
+Replace the complete previous microphone Gerber/drill set with this archive.
+Do not combine D1 top copper with D2 data or use the earlier approved CAM.
+Regenerate the production files and return them for customer review.
+
+D2 corrects a source-design LR-to-ground short around MK1. The top LR route
+is now separated from the actual ground annulus. Component positions, pad
+geometry, outline, drills, mask and paste are unchanged. The existing seven-
+part SMT BOM and supplier-corrected placement file remain valid; MK1 stays
+at X=13.870064 mm, Y=-23.000000 mm, rotation=90 degrees, top side.
+
+This is a routing correction, not approval of the previous CAM/process edits.
+The following issues from the D1 production review still need resolution:
+1. No V-cut: use supported routed depaneling and return the panel drawing.
+   Keep tabs/cutting forces clear of MEMS, acoustic port, locator holes,
+   underside support patches and connector. Preserve process rails/fiducials.
+2. Preserve MK1 signal-pad solder-mask-defined openings as uploaded:
+   four openings 0.45 x 0.75 mm over 0.55 x 0.85 mm copper. Do not enlarge
+   them to the copper land dimensions. Preserve the supplied paste apertures.
+3. Do not leave the previous 0.063 mm annular solder-mask sliver beside the
+   acoustic hole. Return an engineered mask opening proposal preserving a
+   web at least 0.10 mm wide and keeping the port unobstructed. A roughly
+   0.95 mm final hole-mask opening was suggested for engineering review;
+   this archive does not silently implement or approve that CAM change.
+4. Confirm the custom MEMS paste/100 um stencil, no wash/coating, no vacuum
+   pickup through the port, and supported depaneling requirements before
+   release. The acoustic hole is finished diameter 0.80 mm, NON-PLATED.
+
+No payment or production release is authorized by this replacement archive.
