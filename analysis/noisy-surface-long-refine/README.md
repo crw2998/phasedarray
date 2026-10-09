@@ -1,0 +1,35 @@
+# Longer full-data geometry refinements
+
+In progress. Eight promising poses receive up to three longer constrained
+refinements on the frozen 3,000 training calls, with two noise realizations
+and explicit −18 dB stress. Each round allows 100 iterations, uses 4,096
+directions, and rebuilds the feasible movement corridor. The tolerance is
+ten times tighter than the previous search.
+
+The old `mass-04` stays fixed as the benchmark. The candidate starts include
+that pose, `mass-06`, `mass-07`, `mass-53`, both refined hyperparameter poses,
+and the promising `mass-56` and `mass-09`. All are refined using the same
+temperature, tail charge and SNR weights. Two come from global random starts;
+their initial acoustic arrangements differ substantially from the bank layouts.
+
+All eight retained poses and two references will receive 6,000 fresh matched
+calls at each of −10, −15 and −18 dB. No test-screen selection precedes that
+comparison. A balanced precision score compares the geometric mean of p95
+error ratios at −10 and −15 dB against old `mass-04`; per-level precision,
+large-error rates and −18 dB severity are also reported. Statistical claims
+about that primary score account for comparison of eight candidates.
+
+The aim is several distinct competitive geometries for later selection on
+mechanical properties. An acoustic score improvement does not qualify printed
+supports, acoustic scattering or real curved cable paths. Previous studies,
+hardware and fixture CAD are preserved.
+
+Run from this directory with NumPy/SciPy available:
+
+```sh
+OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/gradient-scipy python3 pipeline.py all
+```
+
+Completed rounds and interrupted-stage checkpoints are resumable. Large
+deterministic training correlations reuse the previous cache outside Git.
+The frozen protocol is in `results/plan.json`.
