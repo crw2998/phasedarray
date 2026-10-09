@@ -6,6 +6,8 @@ It keeps the same requests as the notes file. Left out because the confirmation 
 
 The English text uses plain ASCII only. The Chinese text says the same thing.
 
+JLC's text box turned out to hold 1000 characters, and the English text below is 1,732. A 956-character version is in `jlcpcb/module-D2-upload/JLC-NOTE-1000.txt`. The full text below, slightly expanded, is the notes file inside `jlcpcb/module-D2-upload/mic-module-D2-upload.zip`.
+
 ## English
 
 ```

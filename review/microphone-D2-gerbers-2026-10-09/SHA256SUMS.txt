@@ -1,6 +1,6 @@
 78927aa8802951d85835ec2c4347994dff62c107a7a92223fb9a0f5f47c75600  ./PCB-REMARK-DRAFT.md
-b5026db52d93b1fa5cc8a8ac10cb7e76fc3e846378f4acf5ff0e79fa94176c17  ./REJECT-MESSAGE-DRAFT.md
-9f33861ebbf037ded17b4ceef0a3d8031bc44e626026745f13edb04c79243ef7  ./REPORT.md
+c4b41f1da3f611c15494c3989b852ee951a61b12a742ae33a66a30f9bf1af391  ./REJECT-MESSAGE-DRAFT.md
+bbfde948b58111dcda3287e21a0c38cf400c187fdba891a1899c6c0226a21c65  ./REPORT.md
 5afb7414ded00b9f34b2900e5f4fa0433fab8229dc8b0fccc602cf787b486908  ./evidence/00-package-and-unchanged-files.txt
 d30e0911b6e768092d16e3f55a2bf44530890e7bfadda809b9eb314f599f563f  ./evidence/01-connectivity-D1-control.txt
 d3cf36b107ec1f82afc6c78c74fd1ede761fd8670d7c872f2b612784ea1bd73d  ./evidence/01-connectivity-D2.json
@@ -20,6 +20,7 @@ f8d5e4fc67046819e91f5d14d0ab7e5cd4a74f1ad409082bda231e5a30ff4f7f  ./evidence/09-
 8e68acaa5f3fb18f535c7177a698cfbfc227e986bdaf0d23ae85d3c115a2aef8  ./evidence/11-notches-and-jlc-compensation.txt
 1000c790ec9164915627a2821c9353af87ccc6f2d4c46b2098d35864647a0129  ./evidence/12-kicad-drc-summary.txt
 57247c521205c622b531dfdd7bd83525a2bddf30bf3b0a470ab3654b7caed49a  ./evidence/13-lr-objects-and-mk1-pads-D2.txt
+7bb1df2168d3a6da502c73cd6026ea8edcbf5c2255a2d8be8b9c04c75175a192  ./evidence/14-upload-archive-check.txt
 8f6404cc3b37854d8c45f52064479f5549cf82ab187dd6996152cc8c4f7aeb47  ./evidence/figures/01-mk1-top-copper-D1-vs-D2.png
 032d689c159dc23c6e72119935bfac85fe3136d10fb464349c09fbf4187a46a5  ./evidence/figures/02-top-copper-difference-map.png
 1560a04f24ced0bbdc6c4484a2509c3b69e06716c44da787ebfe88874feaba5d  ./evidence/figures/03-tp4-ground-fill-D1-vs-D2.png
@@ -28,6 +29,7 @@ f8d5e4fc67046819e91f5d14d0ab7e5cd4a74f1ad409082bda231e5a30ff4f7f  ./evidence/09-
 6bec590aa7f97f9e1565edf0529af301680903467f55186a3f4dc0976600ad28  ./evidence/kicad-drc/d2-board.json
 6240081bc0b22db59fb56e5379c2199defb1149160c473ffad804c66a51cd806  ./evidence/kicad-drc/d2-ring-as-filled-polygon-probe-0.32mm.json
 a67a8bc42eb6811940393e2757ddf8530cfb761de9ae108437e12c45834f0aa8  ./evidence/kicad-drc/d2-ring-as-filled-polygon.json
+f317a8224c16285e8e2b2119c973fbfda555159dbf383170e424d779627eab8a  ./tools/build_upload_zip.py
 ea11790d1558a463cb3afde39dbee6822bd36bddc10d12ce17763c691850a345  ./tools/connectivity_audit.py
 20715dbdd17a18d800b38e7f7fd7582ba34223ca2198d98dad90f2bf1a3ad59c  ./tools/cpl_vs_board.py
 01d1e4e67bb8a6b3615209bfdf5fe7009a52693ce342380dcbe9e8610814f788  ./tools/d2_drc_variants.py
@@ -45,4 +47,5 @@ ddeebeabbc5ce5391eabae3aa437f7f8e61006ea259f7a46cb6734fb152077de  ./tools/packag
 1d269871e85fce823e35465b9621e38b977bf8a52f05839f364975f5f25542de  ./tools/refill_compare.py
 4d83b5e708a397a09007aa5f725914f13cb588888065d9dc24a6b775d72fb0b1  ./tools/refill_scratch.py
 7ce640bce6ad00500342fbe074ffb6f59152f3c13065a120b6acbf7a57af2a4e  ./tools/replot_compare_d2.py
-c343d559756b09159e843bb4a1c6a84fc97a6c1f712d65f1129f3155f20e0a66  ./tools/run_all.sh
+d0180e1bfc52c743db0524ffb8056d41816557be229a71e4163321a5353f8c39  ./tools/run_all.sh
+df3b73b58ceb191143ef170179537bef1176d98e38f06d5d7e94191a17d62f00  ./tools/upload_archive_check.py

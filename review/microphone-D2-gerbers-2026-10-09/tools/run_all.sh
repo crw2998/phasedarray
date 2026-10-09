@@ -37,6 +37,12 @@ run cpl_vs_board.py "$REPO"                                                > "$E
 run notches_and_compensation.py "$D2"                                      > "$EV/11-notches-and-jlc-compensation.txt"
 run dump_lr_and_mk1.py "$D2"                                               > "$EV/13-lr-objects-and-mk1-pads-D2.txt"
 run figures_d2.py "$D1" "$D2" "$EV/figures"                                > /dev/null
+if [ -f "$REPO/jlcpcb/module-D2-upload/mic-module-D2-upload.zip" ]; then
+  UPZ="$WORK/upzip"; rm -rf "$UPZ"
+  "$PY" -I -B "$D1TOOLS/unzip_safe.py" "$REPO/jlcpcb/module-D2-upload/mic-module-D2-upload.zip" "$UPZ" > /dev/null
+  { run upload_archive_check.py "$REPO"; echo; echo "Connectivity audit on the files extracted from the upload archive:"
+    run connectivity_audit.py "$UPZ" "$WORK/conn-upload.json" "upload archive" | sed -n '1,2p;13p;23,24p' | sed 's/^/   /'; } > "$EV/14-upload-archive-check.txt"
+fi
 
 if [ -n "${KICAD_RS:-}" ] && [ -x "$KICAD_RS" ]; then
   "$KICAD_RS" sch export netlist -o "$WORK/mic-module-D2.net" "$REPO/cad/native/module-D2/mic-module.kicad_sch" > /dev/null
