@@ -1,0 +1,437 @@
+{
+  "passed": true,
+  "study_source_sha256": {
+    "analysis/noisy-surface-multistart/protocol.py": "d9c2598a13353378175184c8b7ccce1c9151108c83cfd0aa35129fd8b8cdf068",
+    "analysis/noisy-surface-multistart/population.py": "673b0b4fa1e139359e72f915619a097056e4e24c68d1b9ba62b3d625041296a8",
+    "analysis/noisy-surface-multistart/kernel.c": "699feb111220ef045932ec5b315b6df26cc59f49aff574abe71a88a98eabcaba",
+    "analysis/noisy-surface-multistart/train.py": "889b09cc0367eadd3478b892db07b0ce251fa9f949d49ecdf96a0e04c98d9ef2",
+    "analysis/noisy-surface-multistart/pipeline.py": "27654f9ff08ec7d628f474b4bfed55e1ca1a27f099e66cd14fd54944fdf24015",
+    "analysis/noisy-surface-search/model.py": "ba7148f60654518e06a4986ddabeaf1c487ec3f26876d3b4a85c180c6dcc98b3",
+    "analysis/noisy-surface-search/surface_kernel.c": "d54edaddf67109f308ec91b20655d32ad862fc278d1256a7a3610e6b26f88b57",
+    "analysis/call-localization/simulate.py": "cbf7b71c4ec4750af3e2e7633e60e4e2bc1d6f391b24ac264bc4330312fd8783",
+    "analysis/gradient-layout-search/corridor.py": "64ffe9ac7328d97c3ed8249f346b2cdc3d0d140e5bb03c75c11c11dc08c9809f",
+    "analysis/geometry-search/physical.py": "a518a5ff67359742d84f6bd0b17688380085187f385e5bd29a6766ecadd72397",
+    "analysis/geometry-search/hardware_constraints.json": "8edeff07a67db29bf378ab4db6826250a1bf5e072aaa429f3ae1125825d7fefd",
+    "analysis/gradient-layout-search/results/starts-60.json": "7f23399b93e44a9b045d084d9f405d340d73424546112a5eb0ae03fea8ddb0e5"
+  },
+  "plan_sha256": "d68c3659ba2c9bdd0d45f15b9beec0378733fc8355a9ce44addc4284365dd941",
+  "training_unique_calls": 3000,
+  "noise_realizations": 6000,
+  "starts": 60,
+  "global_random_starts": 30,
+  "physical_checks": [
+    {
+      "phase": "broad",
+      "id": "mass-00",
+      "route_max_mm": 142.31639668488947
+    },
+    {
+      "phase": "broad",
+      "id": "mass-01",
+      "route_max_mm": 144.4402916710564
+    },
+    {
+      "phase": "broad",
+      "id": "mass-02",
+      "route_max_mm": 144.999999990007
+    },
+    {
+      "phase": "broad",
+      "id": "mass-03",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-04",
+      "route_max_mm": 144.99926936770981
+    },
+    {
+      "phase": "broad",
+      "id": "mass-05",
+      "route_max_mm": 144.82615419163858
+    },
+    {
+      "phase": "broad",
+      "id": "mass-06",
+      "route_max_mm": 144.80425672965546
+    },
+    {
+      "phase": "broad",
+      "id": "mass-07",
+      "route_max_mm": 143.4225771024781
+    },
+    {
+      "phase": "broad",
+      "id": "mass-08",
+      "route_max_mm": 138.44078139303662
+    },
+    {
+      "phase": "broad",
+      "id": "mass-09",
+      "route_max_mm": 136.17408119329662
+    },
+    {
+      "phase": "broad",
+      "id": "mass-10",
+      "route_max_mm": 143.3747107185032
+    },
+    {
+      "phase": "broad",
+      "id": "mass-11",
+      "route_max_mm": 142.904991732145
+    },
+    {
+      "phase": "broad",
+      "id": "mass-12",
+      "route_max_mm": 138.3549098287864
+    },
+    {
+      "phase": "broad",
+      "id": "mass-13",
+      "route_max_mm": 140.37952923663067
+    },
+    {
+      "phase": "broad",
+      "id": "mass-14",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-15",
+      "route_max_mm": 144.9999999900134
+    },
+    {
+      "phase": "broad",
+      "id": "mass-16",
+      "route_max_mm": 137.4589051390127
+    },
+    {
+      "phase": "broad",
+      "id": "mass-17",
+      "route_max_mm": 134.7964599555715
+    },
+    {
+      "phase": "broad",
+      "id": "mass-18",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-19",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-20",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-21",
+      "route_max_mm": 144.99999999000002
+    },
+    {
+      "phase": "broad",
+      "id": "mass-22",
+      "route_max_mm": 141.34597171580256
+    },
+    {
+      "phase": "broad",
+      "id": "mass-23",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-24",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-25",
+      "route_max_mm": 144.40693570779237
+    },
+    {
+      "phase": "broad",
+      "id": "mass-26",
+      "route_max_mm": 144.99999999000002
+    },
+    {
+      "phase": "broad",
+      "id": "mass-27",
+      "route_max_mm": 144.22776670934797
+    },
+    {
+      "phase": "broad",
+      "id": "mass-28",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-29",
+      "route_max_mm": 144.70146708769693
+    },
+    {
+      "phase": "broad",
+      "id": "mass-30",
+      "route_max_mm": 144.86644963394411
+    },
+    {
+      "phase": "broad",
+      "id": "mass-31",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-32",
+      "route_max_mm": 137.3008833480311
+    },
+    {
+      "phase": "broad",
+      "id": "mass-33",
+      "route_max_mm": 141.73309544013597
+    },
+    {
+      "phase": "broad",
+      "id": "mass-34",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-35",
+      "route_max_mm": 143.01595296775906
+    },
+    {
+      "phase": "broad",
+      "id": "mass-36",
+      "route_max_mm": 143.60877057491882
+    },
+    {
+      "phase": "broad",
+      "id": "mass-37",
+      "route_max_mm": 144.01797938966172
+    },
+    {
+      "phase": "broad",
+      "id": "mass-38",
+      "route_max_mm": 144.81681368632263
+    },
+    {
+      "phase": "broad",
+      "id": "mass-39",
+      "route_max_mm": 144.9999999900097
+    },
+    {
+      "phase": "broad",
+      "id": "mass-40",
+      "route_max_mm": 139.92102599044574
+    },
+    {
+      "phase": "broad",
+      "id": "mass-41",
+      "route_max_mm": 140.41234375640727
+    },
+    {
+      "phase": "broad",
+      "id": "mass-42",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-43",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-44",
+      "route_max_mm": 140.31227316423218
+    },
+    {
+      "phase": "broad",
+      "id": "mass-45",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-46",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-47",
+      "route_max_mm": 144.9821442332222
+    },
+    {
+      "phase": "broad",
+      "id": "mass-48",
+      "route_max_mm": 143.49004838916704
+    },
+    {
+      "phase": "broad",
+      "id": "mass-49",
+      "route_max_mm": 138.36612735957553
+    },
+    {
+      "phase": "broad",
+      "id": "mass-50",
+      "route_max_mm": 137.8925020616931
+    },
+    {
+      "phase": "broad",
+      "id": "mass-51",
+      "route_max_mm": 144.99999999000005
+    },
+    {
+      "phase": "broad",
+      "id": "mass-52",
+      "route_max_mm": 144.9999999900074
+    },
+    {
+      "phase": "broad",
+      "id": "mass-53",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-54",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-55",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-56",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-57",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "broad",
+      "id": "mass-58",
+      "route_max_mm": 140.58194017468298
+    },
+    {
+      "phase": "broad",
+      "id": "mass-59",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "refine",
+      "id": "mass-04",
+      "route_max_mm": 144.84818359540208
+    },
+    {
+      "phase": "refine",
+      "id": "mass-06",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "refine",
+      "id": "mass-07",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "refine",
+      "id": "mass-09",
+      "route_max_mm": 136.46719088561215
+    },
+    {
+      "phase": "refine",
+      "id": "mass-21",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "refine",
+      "id": "mass-37",
+      "route_max_mm": 142.79825738443813
+    },
+    {
+      "phase": "refine",
+      "id": "mass-53",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "refine",
+      "id": "mass-56",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "fine",
+      "id": "mass-04",
+      "route_max_mm": 144.82684207775242
+    },
+    {
+      "phase": "fine",
+      "id": "mass-06",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "fine",
+      "id": "mass-07",
+      "route_max_mm": 144.19141674299433
+    },
+    {
+      "phase": "fine",
+      "id": "mass-53",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "hyper",
+      "id": "hyper-0-0",
+      "route_max_mm": 144.51294010377956
+    },
+    {
+      "phase": "hyper",
+      "id": "hyper-0-1",
+      "route_max_mm": 144.65201229065613
+    },
+    {
+      "phase": "hyper",
+      "id": "hyper-0-2",
+      "route_max_mm": 144.11856944555947
+    },
+    {
+      "phase": "hyper",
+      "id": "hyper-0-3",
+      "route_max_mm": 144.16871957810338
+    },
+    {
+      "phase": "hyper",
+      "id": "hyper-1-0",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "hyper",
+      "id": "hyper-1-1",
+      "route_max_mm": 144.99999999
+    },
+    {
+      "phase": "hyper",
+      "id": "hyper-1-2",
+      "route_max_mm": 144.914178659033
+    },
+    {
+      "phase": "hyper",
+      "id": "hyper-1-3",
+      "route_max_mm": 144.81979665703494
+    },
+    {
+      "phase": "hyper_fine",
+      "id": "hyper-0-1",
+      "route_max_mm": 144.8498511089543
+    },
+    {
+      "phase": "hyper_fine",
+      "id": "hyper-0-3",
+      "route_max_mm": 143.71378768622725
+    }
+  ],
+  "successful_optimizer_stages": 12,
+  "optimizer_stages": 142,
+  "interpretation": "Training provenance and mechanical checks; not acoustic superiority or convergence."
+}
