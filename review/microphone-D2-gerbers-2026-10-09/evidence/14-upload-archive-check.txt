@@ -1,0 +1,30 @@
+upload archive jlcpcb/module-D2-upload/mic-module-D2-upload.zip: 50905 bytes, SHA-256 342218ecff9ab6ba8a9c1f6c6b84eeb771eaa6db70ca5d52ea0f64ec9acb6483
+   matches its manifest: True
+reviewed archive jlcpcb/module-D2/mic-module-D2-gerbers.zip: SHA-256 bd1d28437f2c6bd379fa25879683e03a2f6ac56304d29cd4c5e02b7d980ac00c; still the released one: True
+
+13 members, CRC test ok, flat: True
+   mic-module-D2-B_Cu.gbl             identical to the reviewed archive
+   mic-module-D2-B_Mask.gbs           identical to the reviewed archive
+   mic-module-D2-B_Paste.gbp          identical to the reviewed archive
+   mic-module-D2-B_Silkscreen.gbo     identical to the reviewed archive
+   mic-module-D2-Edge_Cuts.gm1        identical to the reviewed archive
+   mic-module-D2-F_Cu.gtl             identical to the reviewed archive
+   mic-module-D2-F_Mask.gts           identical to the reviewed archive
+   mic-module-D2-F_Paste.gtp          identical to the reviewed archive
+   mic-module-D2-F_Silkscreen.gto     identical to the reviewed archive
+   mic-module-D2-NPTH.drl             identical to the reviewed archive
+   mic-module-D2-PTH.drl              identical to the reviewed archive
+   mic-module-D2-job.gbrjob           identical to the reviewed archive
+   PRODUCTION-NOTES.txt               new member, 5574 bytes
+   REPLACEMENT-NOTES.txt              left out
+fabrication members identical: 12 of 12
+
+PRODUCTION-NOTES.txt: identical to the copy in the folder: True; valid UTF-8 with byte-order mark: True; CRLF line endings only: True; 132 lines
+JLC-NOTE-1000.txt: 956 characters; 965 if each line break counts as two; ASCII only; trailing line break: False; names the notes file: True
+
+Connectivity audit on the files extracted from the upload archive:
+   upload archive: 46 pad flashes with net attributes, 35 distinct pins, 16 plated holes
+     as drawn                                       islands 15/7  nets 7  shorts: none                               opens: none  lost pads: none
+     copper thinned 25.0 um per edge                islands 15/7  nets 7  shorts: none                               opens: none  lost pads: none
+     islands with no net pad (as drawn): [{'layer': 'F_Cu', 'area_mm2': 0.78532, 'at_top_view': (16.5, 29.4939)}, {'layer': 'F_Cu', 'area_mm2': 0.78532, 'at_top_view': (25.5, 16.9939)}, {'layer': 'F_Cu', 'area_mm2': 0.78532, 'at_top_view': (25.5, 2.9939)}]
+     first growth step that creates a short: 0.076   first thinning step that opens a net: -0.076

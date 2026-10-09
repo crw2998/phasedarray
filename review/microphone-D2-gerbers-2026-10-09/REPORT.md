@@ -71,6 +71,10 @@ The remaining differences are documentation, not data:
 - **Mask ring at the port.** With identical data JLC's default margins will again leave 0.063 mm. Either the remark gets them to reduce the hole's mask opening to about Ø0.95, or the web is designed into the footprint (ring mask opening starting at radius 0.63 mm or more). D2 chose the remark route.
 - **Upload preview.** I could not test how JLC's uploader treats the extra `.txt` member. The layer preview after upload should show two copper layers and both drill files; if it does not, re-upload without the notes file.
 
+## Upload archive with plain-language notes
+
+Added later at the user's request: `jlcpcb/module-D2-upload/mic-module-D2-upload.zip` (SHA-256 `342218ecff9ab6ba8a9c1f6c6b84eeb771eaa6db70ca5d52ea0f64ec9acb6483`). Its twelve fabrication members are byte-identical to the archive reviewed above; only the notes file differs, and the connectivity audit run on its extracted files gives the same result (`14`). `JLC-NOTE-1000.txt` in the same folder is the 956-character text for JLC's rejection box. Nothing was uploaded or sent.
+
 ## Not verified
 
 - How JLC will process D2. That needs the new production files.

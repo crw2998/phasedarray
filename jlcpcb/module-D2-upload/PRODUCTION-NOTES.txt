@@ -1,0 +1,132 @@
+﻿MICROPHONE BOARD (PCB Y3-6756809A): NOTES FOR THE NEW PRODUCTION FILE
+麦克风板（PCB Y3-6756809A）：新生产稿说明
+
+中文在前，English below.
+如中文与英文有出入，请以英文为准。
+If the Chinese and the English differ, please follow the English.
+
+========================================================================
+中文
+========================================================================
+
+感谢贵司为本订单所做的工作。
+
+一、本压缩包的内容
+
+本压缩包是麦克风板修正后的 Gerber 和钻孔文件。
+我们第一次提供的 Gerber 有一处错误：顶层线路中，J1 第 7 脚的走线
+碰到了 MK1 的环形接地焊盘，造成两个网络短路。这是我们的失误，
+给贵司增加了工作，非常抱歉。
+
+只有顶层线路有改动。板子外形、孔、阻焊、锡膏层、丝印和底层线路
+都与之前相同。BOM 和坐标文件也不变，元件位置没有变化。
+
+请用本压缩包中的文件制作新的生产稿。
+
+二、希望在新生产稿中调整的三点
+
+1. 请不要 V 割
+
+第一版生产稿在单板的两条长边（34 mm）上用了 V 割。麦克风是 MEMS
+器件，我们希望避免板子受弯。
+请用铣槽加邮票孔把单板连接到工艺边。连接位请避开 J1 连接器
+（上侧板边）、麦克风 MK1、定位孔和槽孔。请不要手工掰板。
+
+2. MK1 第 1 至 4 脚的阻焊开窗
+
+这四个焊盘是阻焊定义焊盘（Solder Mask Defined，即阻焊开窗小于
+线路焊盘），是麦克风规格书的要求。
+线路焊盘为 0.55 x 0.85 mm，阻焊开窗为 0.45 x 0.75 mm。
+请按我们的 Gerber 保持开窗大小。
+第一版生产稿中开窗变成了 0.565 x 0.865 mm。
+
+焊盘中心坐标（单板，俯视顶面，以左上角为原点，X 向右，Y 向下，
+单位 mm）：
+(12.50, 22.15)  (13.20, 22.15)  (12.50, 23.85)  (13.20, 23.85)
+
+3. 麦克风声孔处的阻焊桥
+
+X14.68 / Y23.00 处的 0.80 mm 非金属化孔是麦克风的声孔。
+请和第一版生产稿一样，保持非金属化、不堵孔、不塞孔，孔内不要有
+阻焊油墨。
+
+这个孔的外面是一个环形接地焊盘。第一版生产稿中，孔与该焊盘之间的
+环形阻焊桥只有 0.063 mm 宽（该孔的阻焊开窗直径为 1.054 mm）。
+我们担心这么细的阻焊桥容易脱落。
+能否把该孔的阻焊开窗做成直径约 0.95 mm，使阻焊桥至少有 0.10 mm 宽？
+如果做不到，请告诉我们贵司的建议。
+
+三、贴片
+
+贴片方面的要求与之前相同：
+- 钢网厚度 0.10 mm，并按我们的锡膏层制作；
+- 焊接后请勿清洗；
+- 不要对麦克风声孔抽真空。
+
+收到新的生产稿后我们会尽快核对。谢谢！
+
+========================================================================
+ENGLISH
+========================================================================
+
+Thank you for your work on this order.
+
+1. WHAT IS IN THIS ZIP
+
+This zip holds corrected Gerber and drill files for the microphone board.
+Our first Gerber had a mistake: on the top copper layer, the track from
+J1 pin 7 touched the ring-shaped ground pad of MK1, so two nets were
+shorted. The mistake was ours, and we are sorry for the extra work.
+
+Only the top copper layer is different. The board outline, holes, solder
+mask, paste layer, silkscreen and bottom copper are the same as before.
+The BOM and the placement file are also the same. No component has moved.
+
+Please make the new production file from the files in this zip.
+
+2. THREE CHANGES WE WOULD BE GRATEFUL FOR IN THE NEW PRODUCTION FILE
+
+2.1 No V-cut, please
+
+The first production file had V-cut on the two long edges of the board
+(34 mm). The microphone is a MEMS part, and we would like to avoid
+bending the board.
+Please join the board to the process rails with routed slots and stamp
+holes. Please keep the tabs away from connector J1 (top edge), microphone
+MK1, the locating holes and the slot. Please do not break the boards off
+by hand.
+
+2.2 Solder mask openings of MK1 pads 1 to 4
+
+These four pads are solder-mask-defined pads, as the microphone datasheet
+asks. The copper pad is 0.55 x 0.85 mm and the solder mask opening is
+0.45 x 0.75 mm. Please keep the openings as in our Gerber.
+In the first production file they became 0.565 x 0.865 mm.
+
+Pad centres (single board, top view, origin at the top-left corner,
+X to the right, Y down, mm):
+(12.50, 22.15)  (13.20, 22.15)  (12.50, 23.85)  (13.20, 23.85)
+
+2.3 Solder mask ring at the microphone sound hole
+
+The 0.80 mm non-plated hole at X14.68 / Y23.00 is the sound hole of the
+microphone. Please keep it non-plated and open, with no plugging and no
+solder mask ink in the hole, as in the first production file.
+
+Around this hole there is a ring-shaped ground pad. In the first
+production file, the solder mask ring between the hole and this pad was
+only 0.063 mm wide (the mask opening at the hole was 1.054 mm in
+diameter). We worry that such a thin ring may come loose.
+Could you make the solder mask opening at this hole about 0.95 mm in
+diameter, so that the ring is at least 0.10 mm wide? If this is not
+possible, please tell us what you suggest.
+
+3. ASSEMBLY
+
+Our assembly requests are the same as before:
+- a 0.10 mm stencil made from our paste layer;
+- no washing after assembly;
+- no vacuum on the microphone sound hole.
+
+We will check the new production file as soon as we receive it.
+Thank you for your help.
