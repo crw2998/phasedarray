@@ -1,0 +1,55 @@
+D1 release Gerbers (control): design rule for net-to-net copper spacing is 0.15 mm
+
+=== F_Cu: 10 net groups, 45 pairs; smallest spacing 0.0000 mm
+   pairs closer than 0.25 mm:
+     0.0000  GND              | Net-(J1-LR)      at (15.69, 22.7724)  OVERLAP 0.024706 mm2
+     0.1500  +1V8_MIC         | /MIC_DATA        at (12.85, 21.725)  
+     0.1500  +1V8_MIC         | GND              at (14.785, 20.54)  
+     0.1500  /MIC_CLK         | Net-(J1-LR)      at (12.85, 23.425)  
+     0.1712  /MIC_CLK         | GND              at (7.6818, 22.9538)  
+     0.2000  /MIC_CLK         | Net-(J1-DATA)    at (8.1793, 7.6793)  
+     0.2000  Net-(J1-DATA)    | Net-(J1-SHELL)   at (7.9843, 7.3086)  
+     0.2000  Net-(J1-LR)      | Net-(J1-SHELL)   at (15.697, 7.899)  
+     0.2005  /MIC_DATA        | GND              at (12.1416, 21.6693)  
+     0.2005  GND              | Net-(J1-DATA)    at (11.1979, 7.6661)  
+     0.2005  GND              | Net-(J1-SHELL)   at (3.5857, 10.5175)  
+   Net-(J1-LR) to each other net:
+     0.0000  to GND                at (15.69, 22.7724)
+     0.1500  to /MIC_CLK           at (12.85, 23.425)
+     0.2000  to Net-(J1-SHELL)     at (15.697, 7.899)
+     0.8500  to +1V8_MIC           at (12.925, 23.0)
+     0.8631  to /MIC_DATA          at (12.85, 23.0)
+     2.5640  to Net-(J1-DATA)      at (13.064, 8.5)
+     4.9590  to (no net) FID3. #1  at (15.7713, 26.611)
+     9.1100  to (no net) FID2. #3  at (20.445, 17.0)
+     10.1878  to (no net) FID1. #2  at (21.1764, 6.5494)
+   copper to board edge: 0.2005 mm
+   NPTH drill T1 d0.8    at (14.68, 23.0): copper 0.2000 mm from the hole wall
+   NPTH drill T2 d2      at (4.0, 25.0): copper 0.2005 mm from the hole wall
+   NPTH drill T3 d2.4    at (4.0, 30.0): copper 0.2005 mm from the hole wall
+   NPTH drill T3 d2.4    at (26.0, 30.0): copper 0.2005 mm from the hole wall
+   NPTH drill T4 d3.25   at (6.21, 5.96): copper 0.2005 mm from the hole wall
+   NPTH drill T4 d3.25   at (18.91, 5.96): copper 0.2005 mm from the hole wall
+   NPTH slot  T2 d2      at (26.0, 25.0): copper 0.2005 mm from the hole wall
+
+=== B_Cu: 6 net groups, 15 pairs; smallest spacing 0.1712 mm
+   pairs closer than 0.25 mm:
+     0.1712  /MIC_CLK         | GND              at (7.6818, 22.9538)  
+     0.2005  +1V8_MIC         | GND              at (12.2139, 11.1139)  
+     0.2005  GND              | Net-(J1-DATA)    at (11.1979, 7.6661)  
+     0.2005  GND              | Net-(J1-LR)      at (15.4214, 9.2855)  
+     0.2005  GND              | Net-(J1-SHELL)   at (5.6803, 9.39)  
+   Net-(J1-LR) to each other net:
+     0.2005  to GND                at (15.4214, 9.2855)
+     2.0298  to +1V8_MIC           at (13.5681, 9.3834)
+     2.5640  to Net-(J1-DATA)      at (13.064, 8.5)
+     3.7645  to Net-(J1-SHELL)     at (17.6962, 8.9091)
+     4.5960  to /MIC_CLK           at (12.048, 8.5)
+   copper to board edge: 0.2005 mm
+   NPTH drill T1 d0.8    at (14.68, 23.0): copper 0.2005 mm from the hole wall
+   NPTH drill T2 d2      at (4.0, 25.0): copper 0.2005 mm from the hole wall
+   NPTH drill T3 d2.4    at (4.0, 30.0): copper 0.2005 mm from the hole wall
+   NPTH drill T3 d2.4    at (26.0, 30.0): copper 0.2005 mm from the hole wall
+   NPTH drill T4 d3.25   at (6.21, 5.96): copper 0.2005 mm from the hole wall
+   NPTH drill T4 d3.25   at (18.91, 5.96): copper 0.2005 mm from the hole wall
+   NPTH slot  T2 d2      at (26.0, 25.0): copper 0.2005 mm from the hole wall

@@ -1,0 +1,22 @@
+
+D2 board as committed (cad/kicad9-pcb/module-D2), strict flags
+   KiCad 9.0.2: 0 violations, 0 unconnected items
+
+scratch variant: MK1 pad 5 ring written as a filled polygon R0.60-1.04, no copper moved
+   KiCad 9.0.2: 1 violations, 0 unconnected items
+   1 x warning lib_footprint_mismatch
+
+same variant plus a probe rule demanding 0.32 mm between Net-(J1-LR) and GND, to read back what KiCad measures
+   KiCad 9.0.2: 20 violations, 0 unconnected items
+   19 x error clearance
+   1 x warning lib_footprint_mismatch
+      against the ground ring: Pad 4 [Net-(J1-LR)] of MK1 on F.Cu: KiCad measures 0.2380 mm
+      against the ground ring: Track [Net-(J1-LR)] on F.Cu, length 1.1929 mm: KiCad measures 0.3000 mm
+      against the ground ring: Track [Net-(J1-LR)] on F.Cu, length 1.4865 mm: KiCad measures 0.3000 mm
+      against the ground ring: Track [Net-(J1-LR)] on F.Cu, length 1.8665 mm: KiCad measures 0.3000 mm
+
+D2 board as committed plus the same probe rule (shows the blind spot that remains in the production footprint)
+   KiCad 9.0.2: 16 violations, 0 unconnected items
+   16 x error clearance
+      against the ground ring: Pad 4 [Net-(J1-LR)] of MK1 on F.Cu: KiCad measures 0.2378 mm
+      no LR track is reported against the ground ring: the stroked-circle ring is still measured as a zero-width circle for tracks
