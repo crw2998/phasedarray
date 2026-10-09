@@ -1,0 +1,13 @@
+schematic netlist: 32 pins on 7 nets
+   +1V8_MIC           C1.1, C2.1, J1.4, MK1.2, TP3.1
+   /MIC_CLK           J1.1, MK1.3, R1.1, TP1.1
+   /MIC_DATA          MK1.1, R2.1, TP2.1
+   GND                C1.2, C2.2, C3.2, J1.2, J1.5, J1.6, J1.8, MK1.5, R1.2, R3.2, TP4.1, TP5.1, TP6.1
+   Net-(J1-DATA)      J1.3, R2.2
+   Net-(J1-LR)        J1.7, MK1.4
+   Net-(J1-SHELL)     C3.1, J1.SH, R3.1
+
+Gerber pad attributes: 35 pins
+
+pins whose copper net differs from the schematic: 0
+Net-(J1-LR) in the schematic: ['J1.7', 'MK1.4']

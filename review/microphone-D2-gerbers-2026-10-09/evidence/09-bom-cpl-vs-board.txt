@@ -1,0 +1,14 @@
+jlcpcb/module-D2/jlc-smt-bom.csv: byte-identical to the released D1 BOM (jlcpcb/E4-D1/module/jlc-smt-bom.csv)
+jlcpcb/module-D2/jlc-smt-cpl.csv: byte-identical to the supplier-corrected CPL from the placement review (review/jlc-placement/candidate/module/jlc-smt-cpl.csv)
+
+BOM lines 7, CPL lines 7, same designators: True
+ref   board x  board y   rot        CPL x   CPL -y   rot   offset (mm)   part
+C1     12.900   20.200    90    12.900000   20.200    90   (+0.000000, +0.000000)   C1525 CL05B104KO5NNNC
+C2     14.400   20.200    90    14.400000   20.200    90   (+0.000000, +0.000000)   C52923 CL05A105KA5NQNC
+C3      4.000   19.500     0     4.000000   19.500     0   (+0.000000, +0.000000)   C115052 CC0603KRX7R0BB472
+MK1    14.000   23.000     0    13.870064   23.000    90   (-0.129936, +0.000000)   C5563886 IM73D122V01XTMA1  <- differs from the footprint origin (supplier library datum, see placement review)
+R1      9.700   24.360   270     9.700000   24.360   270   (+0.000000, +0.000000)   C25741 0402WGF1003TCE
+R2      9.500   22.150   180     9.500000   22.150   180   (+0.000000, +0.000000)   C25105 0402WGF330JTCE
+R3      4.000   21.000     0     4.000000   21.000     0   (+0.000000, +0.000000)   C26083 0402WGF1004TCE
+
+footprints on the board that are not in the CPL: FID1 (Fiducial_1mm), FID2 (Fiducial_1mm), FID3 (Fiducial_1mm), H1 (Datum_H1), H2 (Datum_H2), H3 (Datum_H3), H4 (Datum_H4), J1 (RJ45_Amphenol_RJHSE5380), TP1 (Probe_Pad_0.6), TP2 (Probe_Pad_0.6), TP3 (TestPoint_Pad_D1.0mm), TP4 (TestPoint_Pad_D1.0mm), TP5 (Probe_Pad_0.6), TP6 (Probe_Pad_0.6)

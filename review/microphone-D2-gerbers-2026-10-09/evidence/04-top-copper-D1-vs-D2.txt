@@ -1,0 +1,47 @@
+F.Cu copper area: D1 878.8826 mm2, D2 877.6955 mm2, difference -1.1870 mm2
+LR track segments only in D1: 3, only in D2: 6
+   D1 only: (15.79, 23.4598) -> (15.1398, 24.11)  w 0.200
+   D1 only: (15.79, 12.0869) -> (15.79, 23.4598)  w 0.200
+   D1 only: (15.1398, 24.11) -> (13.46, 24.11)  w 0.200
+   D2 only: (16.12, 23.5965) -> (15.2765, 24.44)  w 0.200
+   D2 only: (15.79, 12.0869) -> (15.79, 21.4)  w 0.200
+   D2 only: (15.2765, 24.44) -> (13.79, 24.44)  w 0.200
+   D2 only: (15.79, 21.4) -> (16.12, 21.73)  w 0.200
+   D2 only: (16.12, 21.73) -> (16.12, 23.5965)  w 0.200
+   D2 only: (13.79, 24.44) -> (13.2, 23.85)  w 0.200
+reroute neighbourhood = within 0.75 mm of a moved LR segment below y=21.2: top-view x 12.35..16.97, y 20.45..25.29
+copper removed (in D1, not in D2): 1.9921 mm2;  copper added (in D2, not in D1): 0.8051 mm2;  symmetric difference 2.7972 mm2
+
+removed: 1.9176 mm2 inside the reroute neighbourhood, 0.0745 mm2 elsewhere in 796 pieces
+   elsewhere: every piece disappears when eroded by more than 15.0 um per side (i.e. no edge moved by more than about 30 um);
+      piece area 0.00455 mm2, top-view x 12.275..12.409 y 7.351..7.489
+      piece area 0.00455 mm2, top-view x 13.719..13.853 y 7.351..7.489
+      piece area 0.00117 mm2, top-view x 8.887..8.937 y 24.572..24.620
+      piece area 0.00117 mm2, top-view x 8.887..8.937 y 25.120..25.168
+      piece area 0.00117 mm2, top-view x 15.155..15.205 y 19.422..19.470
+      piece area 0.00117 mm2, top-view x 10.463..10.513 y 24.572..24.620
+
+added: 0.5258 mm2 inside the reroute neighbourhood, 0.2793 mm2 elsewhere in 692 pieces
+   elsewhere: every piece disappears when eroded by more than 50.0 um per side (i.e. no edge moved by more than about 100 um);
+      piece area 0.27830 mm2, top-view x 5.130..5.871 y 24.129..24.863
+      piece area 0.00004 mm2, top-view x 11.351..11.370 y 23.542..23.557
+      piece area 0.00004 mm2, top-view x 8.565..8.569 y 23.068..23.092
+      piece area 0.00004 mm2, top-view x 5.772..5.796 y 9.636..9.657
+      piece area 0.00003 mm2, top-view x 8.184..8.204 y 23.519..23.531
+      piece area 0.00003 mm2, top-view x 10.478..10.500 y 23.569..23.574
+
+copper edges away from the reroute neighbourhood and the TP4 patch, sampled every 0.02 mm (32155 + 32092 points):
+   largest D2-edge to D1-edge distance 39.6 um at (15.2045, 19.47); largest D1-edge to D2-edge distance 37.9 um at (13.7239, 7.421)
+   points that moved more than 20 um: 93 of 32155; more than 40 um: 0
+TP4 patch: 0.2783 mm2 of ground fill added, top-view x 4.60..6.50, y 23.60..25.40; removed there 0.0015 mm2
+
+pads and tracks (everything except zone regions): D1 74, D2 77; only in D1 3, only in D2 6
+   only D1: ('draw', 'C,0.2', 'Net-(J1-LR)', '') bounds(U) (13.36, 9.79, 15.2398, 9.99)
+   only D1: ('draw', 'C,0.2', 'Net-(J1-LR)', '') bounds(U) (15.0398, 9.79, 15.89, 10.6402)
+   only D1: ('draw', 'C,0.2', 'Net-(J1-LR)', '') bounds(U) (15.69, 10.4402, 15.89, 22.0131)
+   only D2: ('draw', 'C,0.2', 'Net-(J1-LR)', '') bounds(U) (13.1, 9.46, 13.89, 10.25)
+   only D2: ('draw', 'C,0.2', 'Net-(J1-LR)', '') bounds(U) (13.69, 9.46, 15.3765, 9.66)
+   only D2: ('draw', 'C,0.2', 'Net-(J1-LR)', '') bounds(U) (15.1765, 9.46, 16.22, 10.5035)
+   only D2: ('draw', 'C,0.2', 'Net-(J1-LR)', '') bounds(U) (15.69, 12.17, 16.22, 12.7)
+   only D2: ('draw', 'C,0.2', 'Net-(J1-LR)', '') bounds(U) (15.69, 12.5, 15.89, 22.0131)
+   only D2: ('draw', 'C,0.2', 'Net-(J1-LR)', '') bounds(U) (16.02, 10.3035, 16.22, 12.37)
