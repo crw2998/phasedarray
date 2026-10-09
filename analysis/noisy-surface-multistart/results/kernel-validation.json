@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "unique_tests": 5,
+  "qualified": [
+    "Factored three-SNR response vs original double-cache model, all five call types, both noise draws, three temperatures",
+    "All24 finite-difference loss gradients",
+    "Streaming batch and translation invariance",
+    "Invalid-domain rejection",
+    "Original and memoized optimizer bitwise-identical retained coordinates, losses, iterations and traces"
+  ],
+  "commands": [
+    "python3 -m unittest test_population -v",
+    "python3 -m unittest test_training -v"
+  ],
+  "interpretation": "Numerical implementation qualification; no training convergence or acoustic superiority claim."
+}
