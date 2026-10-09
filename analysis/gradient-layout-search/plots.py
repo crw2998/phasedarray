@@ -16,19 +16,22 @@ def main():
     colors=['#59636e','#b9812b','#206bc4','#269566'][:len(names)]
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
     fig,axes=plt.subplots(1,2,figsize=(11,4.6),layout='constrained')
-    for name,label,color in zip(names,labels,colors):
+    for i,(name,label,color) in enumerate(zip(names,labels,colors)):
         rows=sorted((r for r in assessment['summaries'] if r['geometry']==name and r['type']=='mixture'),key=lambda r:r['snr_db'])
-        for ax,key in zip(axes,['p95_deg','rate_ge20']):
-            x=np.array([r['snr_db'] for r in rows]);y=np.array([r['error_deg']['p95'] if key=='p95_deg' else r['large_error']['20']['fraction']*100 for r in rows])
-            ci=np.array([r['bootstrap_95_intervals'][key] for r in rows])*(1 if key=='p95_deg' else 100)
-            ax.plot(x,y,'o-',label=label,color=color)
-            # Bootstrap percentile endpoints need not contain the original empirical quantile.
-            ax.vlines(x,ci[:,0],ci[:,1],color=color,alpha=.65)
+        x=np.array([r['snr_db'] for r in rows]);y=np.array([r['error_deg']['p95'] for r in rows])
+        ci=np.array([r['bootstrap_95_intervals']['p95_deg'] for r in rows])
+        axes[0].plot(x,y,'o-',label=label,color=color);axes[0].vlines(x,ci[:,0],ci[:,1],color=color,alpha=.65)
+        weak=next(r for r in rows if r['snr_db']==-15)
+        rate=weak['large_error']['20']['fraction']*100;lo,hi=np.array(weak['rate_ge20_wilson_95_interval'])*100
+        axes[1].bar(i,rate,color=color,width=.62,alpha=.8)
+        axes[1].errorbar(i,rate,yerr=[[rate-lo],[hi-rate]],fmt='none',color='#243444',capsize=4)
+        axes[1].text(i,hi+.08,str(weak['large_error']['20']['count'])+'/3000',ha='center',fontsize=9)
     axes[0].set_yscale('log');axes[0].set_ylabel('95th percentile angular error (degrees)')
-    axes[1].set_ylabel('Calls with error ≥20° (%)')
-    for ax in axes:ax.set_xlabel('Per-microphone in-band SNR (dB)');ax.set_xticks([-20,-15,-10,0]);ax.grid(alpha=.2)
-    axes[1].legend(fontsize=9)
-    fig.suptitle('Fresh calls: five equally weighted single-bird call types')
+    axes[0].set_xlabel('Per-microphone in-band SNR (dB)');axes[0].set_xticks([-20,-15,-10,0]);axes[0].legend(fontsize=9)
+    axes[1].set_ylabel('Calls with error ≥20° at −15 dB (%)');axes[1].set_xticks(range(len(names)),['Current\nsplit','Earlier\nX stretch','Random 07\n(primary)','Perturb 04\n(secondary)'][:len(names)],fontsize=9)
+    axes[1].set_ylim(0,3.1);axes[1].set_title('Weak-signal large errors',fontsize=11)
+    for ax in axes:ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
+    fig.suptitle('Fresh synthetic calls: five equally weighted single-bird call types\n95% intervals: bootstrap p95, Wilson rates; 3,000 calls/SNR (1,000 at −20 dB)',fontsize=12)
     fig.savefig(OUT/'comparison.svg');fig.savefig(OUT/'comparison.png',dpi=170);plt.close(fig)
     starts={r['id']:r for r in json.loads((OUT/'starts-60.json').read_text())['candidates']}
     family_colors={'Independent random':'#206bc4','Perturbations':'#269566','Original layouts':'#b9812b'}

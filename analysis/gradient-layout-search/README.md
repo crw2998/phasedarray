@@ -1,9 +1,43 @@
-This round refines eight microphone positions against 3,000 fixed synthetic
-calls, using the analytical local angular-error loss and a separate constraint
-on competing responses. It tests 60 starts: six previous layouts, 24 randomized
-perturbations, and 30 independently generated layouts. The optimized positions
-are proposals for a new fixture; they do not change the existing printable
-fixture or establish a global optimum.
+Keep the current split geometry. This round tested 60 starts against 3,000
+fixed synthetic calls: six previous layouts, 24 randomized perturbations and
+30 independently generated layouts. Both finalists improve typical accuracy
+but increase large errors on fresh weak signals. Their coordinate exports
+are experimental proposals, not replacements for the existing printable
+fixture. No global optimum or full solver convergence is established.
+
+The comparison below uses 3,000 fresh calls with exactly 20% of each requested
+type, matched directions and noise, and the unchanged whole-call estimator.
+
+| Layout | −10 dB p95 | −15 dB p95 | −15 dB errors ≥20° | −15 dB RMS |
+| --- | ---: | ---: | ---: | ---: |
+| Current split | 2.80° | 8.64° | 36/3000 = 1.20% | 9.69° |
+| Primary, random start 07 | 2.27° | 7.16° | 61/3000 = 2.03% | 12.20° |
+| Secondary, current split perturbation 04 | 2.25° | 7.28° | 59/3000 = 1.97% | 11.56° |
+
+The primary's −10 dB p95 improvement is 0.54°, with a paired 95% interval of
+0.39–0.78°. Its −15 dB large-error increase is 0.83 percentage points, with
+a paired interval of +0.30 to +1.43 points. That fails the prespecified
+requirement to keep the interval's upper endpoint within +0.5 points.
+The secondary also has more weak-signal large errors; its comparisons remain
+descriptive because it was not the primary hypothesis. The extra failures
+concentrate in the three shorter high-frequency call types. Thrush steady
+calls improve, but they do not offset the harm across the equal-weight mixture.
+
+All 60 final poses passed the physical checker; 42 passed both competing-
+response audits. Those 42 and two references received 52,800 noisy training
+estimates. The frozen finalists and references received 40,000 fresh estimates,
+including the 1,000-call −20 dB stress subset. All 60 difficult-capture checks,
+180 noiseless boundary checks and 60 exact spectral-response checks passed.
+These validate the computation, not the field model or the proposed hardware
+arrangement. The noiseless ambiguity constraint did not prevent weak-signal
+failures, so it should not substitute for the noisy validation.
+
+Sampling stability passed 63 of 96 mixture/per-type/SNR groups. The primary's
+−15 dB p95 varies more across seeds than the stated tolerance; weak-signal
+failure rates are more stable. Do not claim convergence across every regime.
+Only 29 of 180 SLSQP stages reported success; most stopped at their iteration
+budget. The primary's last stage and all secondary stages reached that limit.
+These are finite-budget refinements of feasible layouts, not proven optima.
 
 The 30 independent layouts draw every microphone's XYZ position and board yaw
 afresh across the permitted envelope. They use no reference coordinates,
@@ -72,6 +106,10 @@ keep the upper −15 dB rate-difference interval within +0.5 percentage points.
 Independent-seed and half-population comparisons assess sampling stability.
 Intervals for secondary and per-type comparisons are descriptive and do not
 provide simultaneous coverage across all comparisons.
+Absolute error-rate bounds use Wilson intervals. The stored bootstrap rate
+interval can collapse to zero when no errors are observed; this does not
+establish zero risk. Paired comparisons with no observed discordances use
+an exact upper bound on unseen discordances rather than a zero-width interval.
 
 Independent numerical checks reconstruct 15 difficult captures per final
 layout with a 1° grid, 32 refined maxima, 8192 frequency bins and sixteenfold
@@ -122,3 +160,10 @@ numerical review, analysis, figures, exports and validation. Checkpoints
 refuse changed source or input bindings. Large capture files are compressed
 JSON; partition checkpoints are temporary and the merged populations are
 the committed artifacts.
+
+The original frozen selection marks two layouts with exactly 8 errors in
+600 calls as failing a boundary of 5 + 3 errors, due to floating-point
+rounding. `selection-gate-audit.json` corrects those two eligibility flags
+using exact integer counts. Neither layout displaces the chosen primary
+or secondary. The original selection file remains intact so the fresh
+capture source bindings and the timing of selection remain auditable.

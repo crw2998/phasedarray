@@ -38,6 +38,17 @@ def main():
     selection=json.loads((OUT/'selection.json').read_text())
     screen=read(OUT/'screen.json.gz');final=read(OUT/'final.json.gz')
     assert selection['screen_sha256']==digest(OUT/'screen.json.gz') and not selection['selection_uses_holdout']
+    if (OUT/'selection-gate-audit.json').exists():
+        gate=json.loads((OUT/'selection-gate-audit.json').read_text())
+        assert gate['frozen_selection_sha256']==digest(OUT/'selection.json') and gate['screen_sha256']==digest(OUT/'screen.json.gz')
+        assert gate['finalists_unchanged'] and not gate['uses_holdout_results']
+        base=screen['summaries']['current-split']['-15.0']['mixture']
+        for row in gate['corrected_candidate_screen']:
+            group=screen['summaries'][row['id']]['-15.0']['mixture']
+            expected=200*(group['large_error']['20']['count']-base['large_error']['20']['count'])<=group['samples']
+            assert expected==row['passes_training_weak_gate']
+        ranked=sorted((r for r in gate['corrected_candidate_screen'] if r['passes_training_weak_gate']),key=lambda r:(r['moderate_p95_deg'],r['weak_rate'],r['id']))
+        assert [r['id'] for r in ranked[:2]]==selection['finalists']
     assert set(selection['finalists'])<=set(screen['settings']['geometries'])
     assert set(final['settings']['geometries'])==set(selection['finalists'])|{'current-split','x-stretch-140-mixed-jacks'}
     populations={}

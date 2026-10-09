@@ -3,11 +3,23 @@ import unittest
 import tempfile
 from pathlib import Path
 import numpy as np
-from analyze import draws, metrics
+from analyze import draws, metrics, paired_rate_interval
 from artifacts import read,write
+from gates import within_weak_margin
 
 
 class PairedAnalysisTests(unittest.TestCase):
+    def test_zero_observed_discordances_do_not_imply_zero_risk(self):
+        interval,method,count=paired_rate_interval(np.zeros(100),np.zeros(100),np.zeros(200))
+        self.assertEqual(count,0);self.assertIn('unseen',method)
+        self.assertAlmostEqual(interval[1],1-.05**.01,places=14)
+        self.assertGreater(interval[1],0);self.assertEqual(interval[0],-interval[1])
+
+    def test_training_gate_includes_the_exact_half_percentage_boundary(self):
+        self.assertTrue(within_weak_margin(8,5,600))
+        self.assertTrue(within_weak_margin(5,8,600))
+        self.assertFalse(within_weak_margin(9,5,600))
+
     def test_checkpoint_bytes_are_reproducible(self):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'population.json.gz';value={'calls':[1,2],'metric':.25}
