@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import time
 import numpy as np
-from population import HERE,ROOT,OUT,save,digest,sim,realization,prepare,grid,pilot_model,physical_screen
+from population import HERE,ROOT,OUT,save,digest,sim,realization,prepare,grid,pilot_model,physical_screen,cache_curves
 from capture import layouts,references
 from artifacts import read
 
@@ -117,21 +117,31 @@ def numerical_audits():
                 fine=sim.CorrelationSearch(mapping[name]['positions_mm'],1.,32,target=8192,upsample=16)
                 fine.set_channels(channels);estimate,_,_=fine.estimate();old=np.array(row['estimated_direction'])
                 scores=sim.direct_scores(fine,channels,[old,estimate]);norm=max(float(np.max(np.abs(scores))),1.)
+                directions=np.r_[grid(24),u[None],old[None],estimate[None]]
+                surface=pilot_model.Surface(cache_curves(s,noise)[None],[u],[rms*10**(-snr/20)])
+                cached=surface.scores(mapping[name]['positions_mm'],directions)[0]
+                exact=sim.direct_scores(fine,channels,directions)/(32*np.sum(np.abs(s)**2))
                 checks.append({'geometry':name,'type':kind,'snr_db':snr,'call_id':row['call_id'],
                   'original_error_deg':row['error_deg'],'fine_error_deg':float(sim.angle_deg(estimate,u)),
                   'fine_direction_change_deg':float(sim.angle_deg(estimate,old)),
-                  'relative_direct_objective_deficit':max(0.,float(scores[1]-scores[0]))/norm})
+                  'relative_direct_objective_deficit':max(0.,float(scores[1]-scores[0]))/norm,
+                  'maximum_cached_surface_vs_full_frequency_score_error':float(np.max(np.abs(cached-exact)))})
                 if len(checks)%15==0:print('fresh hard-peak numerical checks',len(checks),'/75',flush=True)
-    passed=all(c['fine_direction_change_deg']<.5 and c['relative_direct_objective_deficit']<.001 for c in checks)
+    passed=all(c['fine_direction_change_deg']<.5 and c['relative_direct_objective_deficit']<.001 and
+               c['maximum_cached_surface_vs_full_frequency_score_error']<.001 for c in checks)
     save(OUT/'numerical-audit.json',{'passed':passed,'confirm_sha256':digest(OUT/'confirm.json.gz'),'checks':checks})
     full=prepare();sample=full.subset([i for i,c in enumerate(full.cases) if c['sample']<2]);quad=[]
     for name,c in mapping.items():
-        values=[]
-        for n in [2048,4096,8192]:
-            l,g,cases=sample.evaluate(c['positions_mm'],grid(n))
-            values.append({'directions':n,'losses_rad2':l.tolist(),'tail_mass_per_snr':cases[:,:,1].mean(axis=0).tolist()})
-        quad.append({'geometry':name,'cases':len(sample.indices),'records':values,
-          '4096_to8192_relative_change':(np.abs(np.array(values[-1]['losses_rad2'])-values[-2]['losses_rad2'])/np.maximum(values[-1]['losses_rad2'],1e-8)).tolist()})
+        settings=[(.03,1.)];actual=(c.get('temperature',.03),c.get('tail_penalty_rad2',1.))
+        if actual not in settings:settings.append(actual)
+        for t,tail in settings:
+            values=[]
+            for n in [2048,4096,8192]:
+                l,g,cases=sample.evaluate(c['positions_mm'],grid(n),t,tail)
+                values.append({'directions':n,'losses_rad2':l.tolist(),'tail_mass_per_snr':cases[:,:,1].mean(axis=0).tolist()})
+            quad.append({'geometry':name,'temperature':t,'tail_penalty_rad2':tail,
+              'cases':len(sample.indices),'records':values,
+              '4096_to8192_relative_change':(np.abs(np.array(values[-1]['losses_rad2'])-values[-2]['losses_rad2'])/np.maximum(values[-1]['losses_rad2'],1e-8)).tolist()})
     save(OUT/'quadrature-audit.json',{'checks':quad,'note':'Balanced120-noise-realization subset; not full-dataset quadrature convergence.'})
     if not passed:raise AssertionError('Finer hard-peak numerical search disagrees; review before accepting rankings')
 
