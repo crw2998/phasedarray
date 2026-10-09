@@ -166,14 +166,14 @@ def figures():
                 ax.errorbar(range(len(names)),y,yerr=[np.array(y)-bounds[:,0],bounds[:,1]-y],fmt='none',color='black',capsize=3)
                 ax.set_ylim(0,max(bounds[:,1])*1.2+.08)
                 for i,r in enumerate(records):ax.text(i,bounds[i,1]+ax.get_ylim()[1]*.02,str(r['large_error']['20']['count']),ha='center',fontsize=8)
-    fig.suptitle('Fresh6000 matched calls per geometry and signal level\nFailure frequency and severity reported separately',fontsize=14)
+    fig.suptitle('Fresh 6,000 matched calls per geometry and signal level\nFailure frequency and severity reported separately',fontsize=14)
     fig.savefig(OUT/'fresh-comparison.png',dpi=180);fig.savefig(OUT/'fresh-comparison.svg');plt.close(fig)
     fig,axes=plt.subplots(2,len(names),figsize=(15,6),layout='constrained')
     for j,(name,c) in enumerate(layouts('confirm').items()):
         p=np.array(c['positions_mm'])
         for ax,dim,title in [(axes[0,j],1,'Plan: X / Y'),(axes[1,j],2,'Side: X / Z')]:
             ax.scatter(p[:,0],p[:,dim],color=colors[j]);ax.set_xlim(-112,112);ax.set_ylim((-78,78) if dim==1 else (-2,34))
-            ax.set_xlabel('X(mm)');ax.set_ylabel(('Y' if dim==1 else 'Z')+'(mm)');ax.grid(alpha=.2)
+            ax.set_xlabel('X (mm)');ax.set_ylabel(('Y' if dim==1 else 'Z')+' (mm)');ax.grid(alpha=.2)
             ax.set_title(short.get(name,name)+'\n'+title)
             for i in range(8):ax.annotate(str(i),p[i,[0,dim]],xytext=(3,3),textcoords='offset points',fontsize=8)
     fig.suptitle('Acoustic centers; boards, supports and real cable bends are not shown')

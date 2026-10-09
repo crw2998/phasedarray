@@ -1,6 +1,9 @@
 # Staged noisy-surface geometry search
 
-This study is running. Its frozen protocol is in `results/plan.json`.
+Training is complete. Fresh-call evaluation is running. The frozen protocol
+is in `results/plan.json`; `results/training-validation.json` verifies all
+82 completed phase jobs, 142 optimizer stages, and their physical checks.
+Only 12 stages reported solver success; most reached their finite budgets.
 Training outcomes are not yet fresh-call evidence or a fixture recommendation.
 
 Sixty starts include thirty independent global XYZ/yaw random draws, selected
