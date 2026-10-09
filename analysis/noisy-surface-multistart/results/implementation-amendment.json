@@ -4,10 +4,23 @@
   "original_frozen_sources_preserved": true,
   "objective_gradients_constraints_weights_and_populations_unchanged": true,
   "qualified": "Original and cached optimizer matched coordinates, retained losses, iterations and full traces exactly in numerical equivalence test.",
-  "resume_note": "Ten broad jobs completed under original trainer. Interrupted broad stages restart from their best feasible checkpoints; original traces retained and iteration budget may be exceeded on those jobs.",
+  "resume_note": "11 broad jobs completed under the original trainer. Interrupted broad stages restart from their best feasible checkpoints; original traces retained and those jobs can exceed the nominal iteration budget.",
   "source_sha256": {
     "train_fast.py": "641a33030b2d9f6bf366d64df6402287e425c4f25603327f214e5ecc2e952b00",
     "supervisor.py": "48dd201a877f62319720e42be1af21666ed6fa965833cba99ba683831f69101a",
     "test_training.py": "2572f50290cafb155d896034af0e1cf3d0c90b4efa236b3430b0c86c919c9e6e"
-  }
+  },
+  "original_completed_broad_jobs": [
+    "mass-00",
+    "mass-01",
+    "mass-02",
+    "mass-03",
+    "mass-04",
+    "mass-05",
+    "mass-06",
+    "mass-07",
+    "mass-08",
+    "mass-09",
+    "mass-11"
+  ]
 }
