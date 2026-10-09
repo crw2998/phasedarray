@@ -73,7 +73,7 @@ The remaining differences are documentation, not data:
 
 ## Upload archive with plain-language notes
 
-Added later at the user's request: `jlcpcb/module-D2-upload/mic-module-D2-upload.zip` (SHA-256 `261609a41dfdbe757e97eae709298d7917a750a3e0f1dde97f304a1d0195c85d`). Its twelve fabrication members are byte-identical to the archive reviewed above; only the notes file differs, and the connectivity audit run on its extracted files gives the same result (`14`). `JLC-NOTE-1000.txt` in the same folder is the 956-character text for JLC's rejection box. Nothing was uploaded or sent.
+Added later at the user's request: `jlcpcb/module-D2-upload/mic-module-D2-upload.zip` (SHA-256 `342218ecff9ab6ba8a9c1f6c6b84eeb771eaa6db70ca5d52ea0f64ec9acb6483`). Its twelve fabrication members are byte-identical to the archive reviewed above; only the notes file differs, and the connectivity audit run on its extracted files gives the same result (`14`). `JLC-NOTE-1000.txt` in the same folder is the 956-character text for JLC's rejection box. Nothing was uploaded or sent.
 
 ## Not verified
 
