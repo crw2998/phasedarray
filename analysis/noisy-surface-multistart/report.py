@@ -41,20 +41,33 @@ def assess():
         errors={n:np.array([r['error_deg'] for r in g]) for n,g in grouped.items()}
         boots={n:replicated(e,index) for n,e in errors.items()}
         for n,e in errors.items():
+            intervals={k:np.quantile(v,[.025,.975]).tolist() for k,v in boots[n].items()}
+            methods={k:'Type-stratified bootstrap, nominal95' for k in intervals}
+            for threshold in [20,45]:
+                key=f'rate_ge{threshold}'
+                if not np.any(e>=threshold):
+                    intervals[key]=[0.,float(-np.expm1(np.log(.05)/len(e)))]
+                    methods[key]='Exact one-sided95 upper bound on unseen events'
             absolute.append({'geometry':n,'snr_db':snr,'samples':6000,'metrics':metrics(e),
-               'individual_bootstrap_95':{k:np.quantile(v,[.025,.975]).tolist() for k,v in boots[n].items()}})
+               'individual_95_intervals':intervals,'interval_methods':methods})
         for reference in references():
             for n in selection['finalists']:
                 a=metrics(errors[reference]);b=metrics(errors[n]);delta={k:b[k]-a[k] for k in a}
                 ci={k:np.quantile(boots[n][k]-boots[reference][k],[.025,.975]).tolist() for k in a}
                 discordant=int(np.sum((errors[n]>=20)!=(errors[reference]>=20)))
                 method='Type-stratified paired bootstrap,1000 draws'
-                if not discordant:
-                    bound=float(-np.expm1(np.log(.05)/6000));ci['rate_ge20']=[-bound,bound]
-                    method='Exact upper bound on unseen discordance probability'
+                rate_methods={};discordances={}
+                for threshold in [20,45]:
+                    key=f'rate_ge{threshold}';count=int(np.sum((errors[n]>=threshold)!=(errors[reference]>=threshold)))
+                    rate_methods[key]=method;discordances[key]=count
+                    if not count:
+                        bound=float(-np.expm1(np.log(.05)/6000));ci[key]=[-bound,bound]
+                        rate_methods[key]='Exact upper bound on unseen discordance probability'
+                method=rate_methods['rate_ge20']
                 comparisons.append({'reference':reference,'alternative':n,'snr_db':snr,'samples':6000,
                   'difference_alternative_minus_reference':delta,'individual_paired95':ci,
-                  'rate_interval_method':method,'discordant_calls':discordant})
+                  'rate_interval_method':method,'discordant_calls':discordant,
+                  'rate_interval_methods':rate_methods,'discordances_by_threshold':discordances})
         print('assessed fresh SNR',snr,flush=True)
     for n in selection['finalists']:
         related=[c for c in comparisons if c['reference']=='current-split' and c['alternative']==n]
@@ -151,7 +164,8 @@ def figures():
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     data=read(OUT/'confirm.json.gz');names=list(layouts('confirm'));colors=['#444444','#999999','#2573aa','#cf7e1e','#268c55']
-    short={'current-split':'Current','pilot-middle-tail':'Pilot'}
+    short={'current-split':'Current','pilot-middle-tail':'Pilot','mass-53':'Random start',
+           'mass-04':'Pilot refined','mass-06':'Current refined'}
     label=[short.get(n,n) for n in names];fig,axes=plt.subplots(3,3,figsize=(13,10),layout='constrained')
     for row,snr in enumerate([-10.,-15.,-18.]):
         records=[next(r for r in data['summaries'] if r['geometry']==n and r['snr_db']==snr and r['type']=='mixture') for n in names]
@@ -163,7 +177,11 @@ def figures():
             ax.set_ylabel('degrees' if col<2 else '% of calls');ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
             if col==2:
                 bounds=np.array([r['large_error']['20']['wilson_95_interval'] for r in records])*100
-                ax.errorbar(range(len(names)),y,yerr=[np.array(y)-bounds[:,0],bounds[:,1]-y],fmt='none',color='black',capsize=3)
+                distances=np.array([np.array(y)-bounds[:,0],bounds[:,1]-y])
+                # The mathematically zero Wilson lower bound can round to a
+                # positive sub-ulp value when no errors were observed.
+                if distances.min()<-1e-12:raise ValueError('Confidence bounds exclude their rate estimate')
+                ax.errorbar(range(len(names)),y,yerr=np.maximum(distances,0),fmt='none',color='black',capsize=3)
                 ax.set_ylim(0,max(bounds[:,1])*1.2+.08)
                 for i,r in enumerate(records):ax.text(i,bounds[i,1]+ax.get_ylim()[1]*.02,str(r['large_error']['20']['count']),ha='center',fontsize=8)
     fig.suptitle('Fresh 6,000 matched calls per geometry and signal level\nFailure frequency and severity reported separately',fontsize=14)
@@ -174,6 +192,7 @@ def figures():
         for ax,dim,title in [(axes[0,j],1,'Plan: X / Y'),(axes[1,j],2,'Side: X / Z')]:
             ax.scatter(p[:,0],p[:,dim],color=colors[j]);ax.set_xlim(-112,112);ax.set_ylim((-78,78) if dim==1 else (-2,34))
             ax.set_xlabel('X (mm)');ax.set_ylabel(('Y' if dim==1 else 'Z')+' (mm)');ax.grid(alpha=.2)
+            if dim==1:ax.set_aspect('equal',adjustable='box')
             ax.set_title(short.get(name,name)+'\n'+title)
             for i in range(8):ax.annotate(str(i),p[i,[0,dim]],xytext=(3,3),textcoords='offset points',fontsize=8)
     fig.suptitle('Acoustic centers; boards, supports and real cable bends are not shown')

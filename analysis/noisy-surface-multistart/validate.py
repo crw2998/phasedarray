@@ -50,6 +50,11 @@ def final():
     assert not any(a&b for i,a in enumerate(populations) for b in populations[i+1:])
     for report,expected in [(screen,1500),(confirm,6000)]:
         names=set(report['settings']['layouts'])
+        assert report['settings']['plan_sha256']==digest(OUT/'plan.json')
+        for name,sha in report['source_sha256'].items():assert digest(ROOT/name)==sha,name
+        seeds=report['settings']['seeds'];count=report['settings']['samples_per_type_seed']
+        expected_ids={f'{seed}-{sample}-{ti}' for seed in seeds for sample in range(count) for ti in range(5)}
+        assert {c['id'] for c in report['calls']}==expected_ids and len(report['calls'])==expected
         assert len(report['rows'])==expected*len(names)*3
         assert len(report['rows'])==len({(r['call_id'],r['geometry'],r['snr_db']) for r in report['rows']})
         for name in names:
@@ -57,11 +62,17 @@ def final():
             for snr in [-15.,-18.,-10.]:
                 rows=[r for r in report['rows'] if r['geometry']==name and r['snr_db']==snr]
                 assert len(rows)==expected and all(np.isfinite(r['error_deg']) and 0<=r['error_deg']<=180 for r in rows)
+                assert {r['call_id'] for r in rows}==expected_ids
                 assert all(sum(r['type']==kind for r in rows)==expected//5 for kind in pilot_model.sim.TYPES)
     audit=json.loads((OUT/'numerical-audit.json').read_text());assert audit['passed'] and len(audit['checks'])==75
     assert audit['confirm_sha256']==digest(OUT/'confirm.json.gz')
     selection=json.loads((OUT/'selection.json').read_text());assert selection['screen_sha256']==digest(OUT/'screen.json.gz')
     assessment=json.loads((OUT/'assessment.json').read_text());assert assessment['confirm_sha256']==digest(OUT/'confirm.json.gz')
+    quadrature=json.loads((OUT/'quadrature-audit.json').read_text());assert len(quadrature['checks'])==5
+    assert all([r['directions'] for r in c['records']]==[2048,4096,8192] and c['cases']==120 for c in quadrature['checks'])
+    completion=json.loads((OUT/'evaluation-done.json').read_text());assert completion['completed']
+    assert completion['hard_peak_estimates']==len(screen['rows'])+len(confirm['rows'])==126000
+    for name,sha in completion['source_and_result_sha256'].items():assert digest(ROOT/name)==sha,name
     import scipy
     save(OUT/'software.json',{'python':sys.version,'platform':platform.platform(),'numpy':np.__version__,'scipy':scipy.__version__})
     paths=sorted(p for p in HERE.rglob('*') if p.is_file() and p.suffix not in ['.log','.pid'] and

@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "completed_at_utc": "2026-10-09T18:21:46.708328+00:00",
+  "training_unique_calls": 3000,
+  "screen_unique_calls": 1500,
+  "confirmation_unique_calls": 6000,
+  "hard_peak_estimates": 126000,
+  "numerical_audit_passed": true,
+  "all_finalists_pass_stress_rate_guard": false,
+  "fixture_changed": false,
+  "source_and_result_sha256": {
+    "analysis/noisy-surface-multistart/README.md": "73716c024d1740b50839bacac2a3ef8f0eded2a024a5fde349132794d4a79a0f",
+    "analysis/noisy-surface-multistart/report.py": "c3ff76115fa93691ebc1207d56bcac3af09268c0856416a0b28b2c3dd5572692",
+    "analysis/noisy-surface-multistart/validate.py": "66ccdbbdb8c68bcc8cc43f2daaff5bc9eb9e7c41a41deb982a7b5fecb0292fc8",
+    "analysis/noisy-surface-multistart/results/assessment.json": "1bf2bc92b45d7541550f3df98f5fbcaf78b3ae521599f4c27c6f19d5c33a36f3",
+    "analysis/noisy-surface-multistart/results/confirm.json.gz": "c8f6ff6de525a575193f99fe5d074e295889fbf3d5cb83c81aba0ff05cb5d47c",
+    "analysis/noisy-surface-multistart/results/screen.json.gz": "14a6c169d2c9eb28b1bf6d73dcd72f7c29ee8c1cf1363cd1a7b7163580e8da4e",
+    "analysis/noisy-surface-multistart/results/selection.json": "63fb991de1999cbe5e08a8733dd7c6b23fa846c556fa06a0d765055dba4ac5fc",
+    "analysis/noisy-surface-multistart/results/numerical-audit.json": "fb35eb66a8a8e8ee075c6ecf20e9e5573f934c07f5866b27f83fcf9082c05121",
+    "analysis/noisy-surface-multistart/results/quadrature-audit.json": "9e1a4b448222cda6a3d69ff5a469699efd79f75313b3d5d0a9f9ba737da7149d",
+    "analysis/noisy-surface-multistart/results/fresh-comparison.png": "3064007379ba8da5d112ac118ea2da0eb53cf28d3e5e5883cac131aac461e0f0",
+    "analysis/noisy-surface-multistart/results/finalist-layouts.png": "c743773b4dea9471c43cf5ad668ad8d840d58e3d49c66f0157d92819bcfe9d04"
+  },
+  "reporting_note": "The original supervisor completed capture and numerical checks, then failed in plotting because of a sub-ulp Wilson-bound rounding error. Plotting was corrected, figures regenerated and visually checked, and statistical exports retained nonzero uncertainty for zero observed events."
+}
