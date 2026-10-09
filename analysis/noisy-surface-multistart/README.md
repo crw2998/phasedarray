@@ -47,7 +47,7 @@ Run with Python3, NumPy and SciPy (the current configured SciPy location is
 ```sh
 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/gradient-scipy python3 -m unittest test_population -v
 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/gradient-scipy python3 -c 'from protocol import freeze; freeze()'
-OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/gradient-scipy python3 pipeline.py train
+OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/gradient-scipy python3 supervisor.py train
 OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/gradient-scipy python3 pipeline.py capture
 ```
 
@@ -56,3 +56,10 @@ interrupted, its completed stages are retained and the incomplete stage
 restarts from its best feasible checkpoint, so an interrupted job can exceed
 its nominal iteration budget; traces disclose this. Large deterministic caches
 stay outside Git under `/root/workspace/noisy-multistart-cache`.
+
+`train_fast.py` adds a four-entry exact objective memo cache to the preserved
+frozen `train.py`. An equivalence test produced identical coordinates, retained
+losses, solver iterations and traces. The original protocol, objectives,
+gradients and schedule are unchanged. `implementation-amendment.json` records
+the qualified implementation and the early restart at saved checkpoints.
+Each subsequent optimizer stage also records the actual trainer source hash.
