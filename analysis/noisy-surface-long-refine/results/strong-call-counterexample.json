@@ -1,0 +1,89 @@
+{
+  "post_hoc": true,
+  "purpose": "Explain the rare strong-call error; no new optimization or selection rule.",
+  "call": {
+    "type": "sibilant",
+    "duration_s": 0.0575,
+    "center_hz": 9046.067863283175,
+    "separation_hz": 697.9788004357274,
+    "quiver_hz": 80.85838010470525,
+    "analysis_band_hz": [
+      2000,
+      10500
+    ],
+    "active_samples": 2760,
+    "spectral_energy_q05_q95_hz": [
+      8705.767429731406,
+      9374.19700423595
+    ],
+    "id": "1291103-34-2",
+    "seed": 1291103,
+    "sample": 34,
+    "source": [
+      -0.622230811599455,
+      -0.7533959469839742,
+      0.21265785704836815
+    ],
+    "noise_rep": 0
+  },
+  "snr_db": -10,
+  "records": [
+    {
+      "geometry": "previous-mass-04",
+      "recorded_error_deg": 2.3474003945306685,
+      "local_maxima": {
+        "true_basin": {
+          "direction": [
+            -0.6118879444501212,
+            -0.7708753524424089,
+            0.17704331230915574
+          ],
+          "error_deg": 2.3492218580762265,
+          "normalized_exact_score": 0.7815414812877541,
+          "solver_success": true
+        },
+        "rival_basin": {
+          "direction": [
+            0.46515053472662327,
+            0.668428515247719,
+            0.5803777218736659
+          ],
+          "error_deg": 132.03623454912372,
+          "normalized_exact_score": 0.2995792233393999,
+          "solver_success": true
+        }
+      },
+      "rival_minus_true_exact_score": -0.48196225794835423
+    },
+    {
+      "geometry": "long-05",
+      "recorded_error_deg": 132.61575723090968,
+      "local_maxima": {
+        "true_basin": {
+          "direction": [
+            -0.6212317353214485,
+            -0.7604195371819354,
+            0.18929674720267306
+          ],
+          "error_deg": 1.3988856226794188,
+          "normalized_exact_score": 0.646865113445038,
+          "solver_success": true
+        },
+        "rival_basin": {
+          "direction": [
+            0.47118575476260394,
+            0.6711379525571393,
+            0.5723266839368985
+          ],
+          "error_deg": 132.61815212176566,
+          "normalized_exact_score": 0.6733286694034305,
+          "solver_success": true
+        }
+      },
+      "rival_minus_true_exact_score": 0.02646355595839245
+    }
+  ],
+  "confirm_sha256": "0695469dc8157129e542ee907df3e16072742a871fccd20321cd345cdf020256",
+  "diagnostic_source_sha256": "091a085c9bd8cca20d82a567fa278d215a25b62ec362f28a35c6aba94e1ec02d",
+  "method": "Independent full-frequency cross power; locally maximize within +-6 degrees of true and rival angle seeds. This is not a proof of global optimality."
+}
