@@ -1,0 +1,11 @@
+# Select the layout explicitly here before running in FreeCAD 1.0+.
+from pathlib import Path
+import os,runpy,sys
+os.environ['ARRAY_LAYOUT']='long-05' # or mass-04
+root=Path(__file__).resolve().parent
+if str(root) not in sys.path:sys.path.insert(0,str(root))
+for name in ('fixture_config','build_fixture'):
+ sys.modules.pop(name,None)
+for name in ('build_fixture.py','make_guides.py','verify_fixture.py'):
+ runpy.run_path(str(root/name),run_name='__main__')
+print('Run make_previews.py then package_fixture.py with the same ARRAY_LAYOUT.')
