@@ -5,33 +5,40 @@ questions, rather than reporting a controller circuit error: ESP stencil
 apertures, requested assembly work, and a DFM Confirmation Service order.
 
 Recommended reply: `reply-draft.txt`, with
-`E7-manufacturing-clarification.zip` attached. Nothing has been sent,
+`E7-manufacturing-clarification-v2.zip` attached. The previous generic ZIP
+download path is also updated to the identical V2 contents. V1 is archived
+under `superseded-v1/` and must not be sent. Nothing has been sent,
 purchased, paid, or approved for production by this task.
 
 ## ESP stencil
 
-Provide the actual E7 pattern rather than accepting unspecified standard
-apertures. The central land is continuous 3.90 mm square copper but its paste
-has nine 0.90 mm square windows, 1.40 mm pitch and 0.50 mm webs. This differs
-from the separated copper lands in the manufacturer's recommended drawing.
-The requested paste covers 47.93% of the continuous land. Engineering should
-confirm the printing/reflow process, or propose a dimensioned alternative.
-The drawing is a record of submitted geometry, not proof of solder transfer,
-module standoff, voiding or thermal performance.
+Accept JLC's datasheet-based ESP stencil approach. No custom U5 aperture
+pattern is required. JLC may choose the ESP apertures, reductions, stencil
+thickness and paste volume for its process and the actual board geometry.
+There is no evidence that preserving the submitted dimensions gives a
+better result than that process. V2 expressly supersedes both the V1 request
+and the earlier order remark asking for exact ESP paste-window preservation.
 
-The order's Special Stencil option is No. A nonstandard aperture pattern may
-require changing that option or adding a fee; ask JLC rather than assuming
-the existing selection purchases every requested service. No controller
-stencil thickness was frozen. The microphone's 100 um stencil request does
-not automatically apply to this board.
+The central land is continuous 3.90 mm square copper, which differs from
+the separated copper lands in the manufacturer's recommended drawing.
+Account for that geometry and the thermal holes when selecting paste
+volume. The V2 drawing shows only the PCB land/holes/masking; it does not
+prescribe stencil apertures. The old window-coordinate CSV and F.Paste
+reference Gerber are excluded from the current bundle to avoid conflicting
+instructions. The original fabrication upload remains unchanged.
+
+The order's Special Stencil option is No, and no custom U5 stencil is now
+requested. No controller stencil thickness was frozen. The microphone's
+100 um stencil request does not automatically apply to this board.
 
 The twelve 0.20 mm ESP thermal holes appear as pad-41 plated holes in the
 PTH drill file. The PCB order requests epoxy-filled/capped vias; explicitly
 confirm that treatment includes these holes. The existing top mask opening
 is continuous over the EP, and the bottom mask has no opening there.
 
-The PDF and CSV were generated from the frozen E7 PCB and checked against
-the actual F.Paste/F.Mask/B.Mask Gerbers. The board SHA-256 remains
+The V2 PDF and PCB-geometry CSV were generated from the frozen E7 PCB;
+central mask openings were checked against the F.Mask/B.Mask Gerbers.
+The board SHA-256 remains
 `364307e33fc007aa36418acc8b6bf958a1db51c36a82d9edc0e1bad65df0c681`.
 No PCB, BOM, CPL, Gerber or order setting was changed.
 
@@ -81,5 +88,5 @@ a separate DFM service was established.
   preparation are distinct stages. Public documentation consulted here did
   not establish a separate DFM Confirmation purchasing link or price.
 
-The supplier clarification ZIP contains three existing Gerber layers for
-reference only. It is not a complete or replacement PCB fabrication set.
+The V2 clarification ZIP contains two existing solder-mask Gerber layers
+for PCB reference only. It is not a complete or replacement PCB fabrication set.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make a supplier clarification drawing from the frozen E7 PCB and paste plot.
+"""Make a supplier clarification accepting JLC's datasheet-based ESP stencil.
 
 Read-only CAD operation. Requires pcbnew, pymupdf and shapely.
 """
@@ -13,7 +13,6 @@ import zipfile
 import pcbnew
 import pymupdf
 from shapely.geometry import box
-from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT/'review/order-E7-2026-10-12-manufacturing'
@@ -31,48 +30,37 @@ def main():
     board = pcbnew.LoadBoard(str(BOARD))
     fps = {f.GetReference(): f for f in board.GetFootprints()}
     u5 = fps['U5']
-    windows = sorted((mm(p.GetPosition()), mm(p.GetSize())) for p in u5.Pads()
-                     if not p.GetNumber() and p.IsOnLayer(pcbnew.F_Paste))
     holes = sorted(mm(p.GetPosition()) for p in u5.Pads()
                    if p.GetNumber() == '41' and p.GetDrillSize().x)
-    assert len(windows) == 9 and len(holes) == 12
-    assert all(size == (.9,.9) for xy,size in windows)
+    assert len(holes) == 12
     central = next(p for p in u5.Pads() if p.GetNumber() == '41' and mm(p.GetSize()) == (3.9,3.9))
     assert mm(central.GetPosition()) == (43.5,10.46)
     gerbers = ROOT/'jlcpcb/E7-D1/controller/fabrication'
-    paste = cg.paint(cg.read_gerber(gerbers/'mic-controller-F_Paste.gtp')[0])
-    window_geom = unary_union([box(x-.45,-y-.45,x+.45,-y+.45) for (x,y),size in windows])
     region = box(41.55,-12.41,45.45,-8.51)
-    assert paste.intersection(region).symmetric_difference(window_geom).area < 1e-9
     bottom_mask = cg.paint(cg.read_gerber(gerbers/'mic-controller-B_Mask.gbs')[0])
     assert bottom_mask.intersection(region).area < 1e-9
     top_mask = cg.paint(cg.read_gerber(gerbers/'mic-controller-F_Mask.gts')[0])
     assert top_mask.intersection(region).symmetric_difference(region).area < 1e-9
-    with (OUT/'U5-central-paste-coordinates.csv').open('w',newline='') as stream:
-        writer=csv.writer(stream)
+    with (OUT/'U5-PCB-geometry.csv').open('w',newline='') as stream:
+        writer=csv.writer(stream,lineterminator='\n')
         writer.writerow(['Feature','X_mm_CAD_top_view','Y_mm_CAD_top_view','width_mm','height_mm','note'])
-        writer.writerow(['EP copper/mask center',43.5,10.46,3.9,3.9,'continuous copper and top-mask opening; not a full paste aperture'])
-        for i,((x,y),(w,h)) in enumerate(windows,1): writer.writerow([f'paste window {i}',x,y,w,h,'square stencil aperture'])
-        for i,(x,y) in enumerate(holes,1): writer.writerow([f'thermal hole {i}',x,y,.2,.2,'plated; no paste; bottom masked'])
+        writer.writerow(['EP copper/mask center',43.5,10.46,3.9,3.9,'PCB geometry only; JLC selects stencil apertures'])
+        for i,(x,y) in enumerate(holes,1): writer.writerow([f'thermal hole {i}',x,y,.2,.2,'plated PCB hole; bottom masked; confirm filled/capped treatment'])
     doc=pymupdf.open()
     blue=(.05,.36,.68); grey=(.87,.91,.94); red=(.75,.15,.12); ink=(.1,.14,.18)
     def page(title, subtitle):
         p=doc.new_page(width=595,height=842)
         p.insert_text((40,42),title,fontsize=17,color=ink)
         p.insert_text((40,62),subtitle,fontsize=10,color=ink)
-        p.insert_text((40,816),'E7 / SMT026100864536 / Y4-6756809A | 12 October 2026 | engineering clarification',fontsize=8)
+        p.insert_text((40,816),'Clarification V2 | E7 / SMT026100864536 / Y4-6756809A | 12 October 2026',fontsize=8)
         return p
     def text(p,x,y,t,size=10): p.insert_text((x,y),t,fontsize=size,color=ink)
     def lines(p,x,y,items,size=10,step=16):
         for item in items: text(p,x,y,item,size); y+=step
-    p=page('U5 ESP32-S3: requested stencil pattern','Dimensions in mm. Top view, X right / Y down. Enlarged drawing; do not scale the PDF.')
+    p=page('U5 PCB geometry and stencil acceptance','PCB dimensions in mm. Top view, X right / Y down. JLC selects stencil apertures.')
     x0,y0,s=92,130,75
     xy=lambda x,y:pymupdf.Point(x0+(x-41.55)*s,y0+(y-8.51)*s)
     p.draw_rect(pymupdf.Rect(xy(41.55,8.51),xy(45.45,12.41)),color=ink,fill=grey,width=.7)
-    for i,((x,y),(w,h)) in enumerate(windows,1):
-        rect=pymupdf.Rect(xy(x-w/2,y-h/2),xy(x+w/2,y+h/2))
-        p.draw_rect(rect,color=blue,fill=blue)
-        p.insert_text(xy(x-.06,y+.07),str(i),fontsize=12,color=(1,1,1))
     for x,y in holes:
         p.draw_circle(xy(x,y),.1*s,color=red,fill=(1,1,1),width=1)
     def dim(a,b,label):
@@ -80,23 +68,22 @@ def main():
         for v in [a,b]: p.draw_line(v+pymupdf.Point(0,-4),v+pymupdf.Point(0,4),color=ink,width=.6)
         text(p,(a.x+b.x)/2-20,a.y-6,label,10)
     dim(pymupdf.Point(x0,110),pymupdf.Point(x0+3.9*s,110),'3.90 copper')
-    dim(pymupdf.Point(x0+.1*s,444),pymupdf.Point(x0+1*s,444),'0.90')
-    dim(pymupdf.Point(x0+1*s,470),pymupdf.Point(x0+1.5*s,470),'0.50 gap')
-    dim(pymupdf.Point(x0+.55*s,498),pymupdf.Point(x0+1.95*s,498),'1.40 pitch')
-    lines(p,410,145,['Blue: F.Paste','9 square windows','0.90 x 0.90 each','','Grey: continuous','3.90 x 3.90 copper','and F.Mask opening','','Red: 12 plated holes','finished dia. 0.20','no paste on holes','B.Mask closed'],9,16)
-    lines(p,40,550,[
-        'EP center: board X=43.500, Y=10.460. Window axes are aligned to board X/Y.',
-        'Window centers: X=42.100 / 43.500 / 44.900; Y=9.060 / 10.460 / 11.860.',
-        'Paste area 7.29 mm2; copper area 15.21 mm2; nominal area coverage 47.93%.',
-        'The stencil has nine openings, NOT one large opening over the EP copper land.',
-        'Preserve these central windows and the 0.50 mm webs. No automatic global shrink.',
-        'Forty perimeter apertures are defined in the attached F.Paste Gerber.',
-        'Select stencil thickness/paste with JLC engineering for this mixed-component board.',
-        'If another aperture pattern is required, return a dimensioned proposal for approval.',
+    lines(p,410,145,['Grey: PCB copper','3.90 x 3.90 land','and F.Mask opening','','Red: 12 plated holes','finished dia. 0.20','B.Mask closed','','PCB geometry only.','No stencil dimensions','are prescribed here.'],9,16)
+    lines(p,40,460,[
+        'We accept JLCPCB\'s datasheet-based ESP32-S3-WROOM-1 stencil approach.',
+        'No custom stencil aperture pattern is required from us for U5.',
+        'JLC may choose U5 apertures, reductions, stencil thickness and paste volume',
+        'using the module datasheet, actual E7 land geometry and its assembly process.',
+        'The submitted U5 F.Paste windows are reference geometry, not a requirement',
+        'to reproduce those exact dimensions. This supersedes the V1 stencil request',
+        'and the earlier instruction to preserve ESP paste windows without changes.',
+        'Account for the continuous central copper land and thermal holes shown above.',
+        'Use appropriate EP paste volume to avoid lifting the module/perimeter joints.',
+        'EP center: board X=43.500, Y=10.460. Copper and hole positions stay unchanged.',
         'PCB order uses epoxy-filled/capped vias. Please confirm the 12 EP thermal holes',
         'are included in that fabrication treatment; they are listed in the PTH drill file.',
         'Keep bottom-side solder mask closed over these holes. Top EP mask is open.',
-        'These are the submitted E7 dimensions, not a change to the PCB or placement.'
+        'Stencil acceptance does not authorize PCB copper, drill or mask changes.'
     ],10,18)
     p=page('Assembly scope and placement checks','Five controller PCBs fabricated; two populated on top; three remaining bare.')
     lines(p,40,100,[
@@ -139,7 +126,7 @@ def main():
     ],10,19)
     text(p,40,685,'Production hold and service confirmation',12)
     lines(p,40,710,[
-        'Return stencil/process proposals and final DFM placement/polarity files for review.',
+        'Return final DFM placement/polarity files for review before production.',
         'Confirm Parts Placement was already selected in the submitted order.',
         'If a separate DFM service/add-on is needed, identify it and quote the fee first.',
         'Manual approval remains required. This drawing does not authorize production.',
@@ -147,21 +134,28 @@ def main():
     ],10,17)
     doc.save(OUT/'E7-assembly-clarification.pdf')
     for i,p in enumerate(doc): p.get_pixmap(matrix=pymupdf.Matrix(1.5,1.5)).save(OUT/f'drawing-page-{i+1}.png')
-    for name in ['mic-controller-F_Paste.gtp','mic-controller-F_Mask.gts','mic-controller-B_Mask.gbs']:
+    for name in ['mic-controller-F_Mask.gts','mic-controller-B_Mask.gbs']:
         shutil.copyfile(gerbers/name,OUT/name)
-    (OUT/'ATTACHMENT-README.txt').write_text('Engineering clarification for SMT026100864536 / controller E7.\n'
-        'The three Gerbers are exact copies of submitted E7 layers, not revised fabrication data.\n'
+    (OUT/'ATTACHMENT-README.txt').write_text('V2 engineering clarification for SMT026100864536 / controller E7.\n'
+        'Supersedes V1 and the earlier instruction to preserve the exact ESP paste windows.\n'
+        'We accept JLCPCB\'s datasheet-based U5 ESP stencil approach; no custom U5 pattern is required.\n'
+        'JLC may adapt U5 apertures/reductions and paste volume to the actual PCB geometry.\n'
+        'The two mask Gerbers are exact submitted E7 layers, for PCB reference only.\n'
         'Do not upload this partial set as a replacement PCB fabrication archive.\n'
-        'The PDF and CSV specify the requested ESP stencil geometry and assembly scope.\n'
+        'The PDF and CSV identify existing PCB copper/holes/masking, not mandatory paste apertures.\n'
+        'Via treatment, assembly scope, sensor precautions and manual DFM approval remain required.\n'
         'No PCB design, BOM or CPL change; no final DFM or production approval.\n')
-    bundle=OUT/'E7-manufacturing-clarification.zip'
-    names=['E7-assembly-clarification.pdf','U5-central-paste-coordinates.csv','ATTACHMENT-README.txt',
-           'mic-controller-F_Paste.gtp','mic-controller-F_Mask.gts','mic-controller-B_Mask.gbs']
+    bundle=OUT/'E7-manufacturing-clarification-v2.zip'
+    names=['E7-assembly-clarification.pdf','U5-PCB-geometry.csv','ATTACHMENT-README.txt',
+           'mic-controller-F_Mask.gts','mic-controller-B_Mask.gbs']
     with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED) as archive:
         for name in names: archive.write(OUT/name,name)
     with zipfile.ZipFile(bundle) as archive: assert archive.testzip() is None
+    # Keep the previously shared download path current too.
+    shutil.copyfile(bundle,OUT/'E7-manufacturing-clarification.zip')
     manifest={'board_sha256':EXPECTED,'source_board_unchanged':sha(BOARD)==EXPECTED,
-              'central_windows_match_actual_paste_Gerber':True,'thermal_holes':len(holes),
+              'clarification_revision':'V2','ESP_stencil_policy':'Accept JLC datasheet-based approach',
+              'exact_submitted_U5_paste_windows_required':False,'thermal_holes':len(holes),
               'bottom_mask_has_no_EP_opening':True,'source_files':{name:sha(OUT/name) for name in names},
               'bundle_sha256':sha(bundle),'sent':False,'production_approved':False}
     (OUT/'attachment-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

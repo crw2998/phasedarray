@@ -3,21 +3,24 @@ Subject: Re: Confirmation Required for Manufacturing Requirements - SMT026100864
 Hello Jasper,
 
 Thank you for reviewing the controller E7 order. Please use the attached
-E7-manufacturing-clarification.zip, which contains a dimensioned drawing,
-ESP stencil coordinates, and exact copies of the relevant submitted layers.
+E7-manufacturing-clarification-v2.zip, which supersedes our earlier ESP
+stencil instructions. It contains a PCB geometry drawing, hole coordinates,
+and exact copies of the relevant submitted solder-mask layers.
 This is an engineering clarification, not replacement PCB fabrication data.
 
 1. ESP stencil
 
-Please retain the submitted U5 central-pad paste pattern: nine separate
-0.90 x 0.90 mm square windows, on 1.40 mm center pitch, with 0.50 mm webs.
-The continuous 3.90 x 3.90 mm copper land must not become one large paste
-opening. The PDF and F.Paste Gerber specify the pattern and positions.
-Please select suitable stencil thickness and paste for this assembly.
-If your engineering team recommends different apertures, please send the
-proposed pattern and reason for review before changing them. Please also
-confirm whether our requested pattern requires the Special Stencil option
-and any additional charge.
+We accept your datasheet-based ESP32-S3-WROOM-1 stencil approach. No custom
+U5 stencil pattern is required from us. Please select suitable apertures,
+reductions, stencil thickness and paste volume based on the module datasheet,
+your assembly process and the actual E7 central land/thermal-hole geometry.
+The existing central land is continuous 3.90 x 3.90 mm copper; the attached
+drawing describes the PCB geometry, not required paste-aperture dimensions.
+
+This supersedes our earlier instruction to preserve the exact ESP paste
+windows and any associated restriction on aperture reduction for U5.
+The U5 F.Paste data in the original upload is reference geometry; it need
+not be reproduced exactly for the ESP stencil.
 
 Please have PCB engineering preserve the bottom mask coverage over the
 ESP thermal holes and confirm that the twelve 0.20 mm thermal holes are
