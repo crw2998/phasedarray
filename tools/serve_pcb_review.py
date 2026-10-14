@@ -1,4 +1,4 @@
-"""Read-only kicad-rs viewer for the corrected controller review snapshot."""
+"""Read-only kicad-rs viewer for a frozen PCB review snapshot."""
 import argparse
 import base64
 import hashlib
@@ -17,6 +17,8 @@ parser.add_argument('--assets', type=Path, default=Path('/root/workspace/kicad-r
 parser.add_argument('--host', default='127.0.0.1')
 parser.add_argument('--port', type=int, default=8334)
 parser.add_argument('--label', default='Controller E7 review')
+parser.add_argument('--note', default='Fresh manufacturer impedance review pending')
+parser.add_argument('--clean-view', action='store_true', help='Initially hide paste, fabrication, courtyard and user annotation layers')
 parser.add_argument('--preview', action='append', default=[], metavar='NAME=FILE')
 args = parser.parse_args()
 DIST = args.assets.resolve()
@@ -63,7 +65,7 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             return
         if path == '/api/state':
-            self.respond(json.dumps({'board': str(BOARD), 'sha256': SHA, 'mode': args.label+' snapshot; JLCPCB impedance recalculation pending'}).encode())
+            self.respond(json.dumps({'board': str(BOARD), 'sha256': SHA, 'mode': args.label+' snapshot; '+args.note}).encode())
             return
         if path in ('/'+BOARD.parent.name+'.kicad_pcb', '/board.kicad_pcb'):
             self.respond(DATA, 'application/octet-stream')
@@ -85,8 +87,10 @@ class Handler(BaseHTTPRequestHandler):
             # not visually fill the removed top copper. Layers stay selectable.
             original = b'    await applyRenderer(viewerHandle);'
             injected = b"    if (qs.get('top') === '1') { for (const l of await client.call('viewerLayers', [viewerHandle])) { if (['In1.Cu', 'In2.Cu', 'B.Cu'].includes(l.name)) await client.call('viewerSetLayerVisible', [viewerHandle, l.id, false]); } }\n"
+            if args.clean_view:
+                injected += b"    if (qs.get('top') === '1') { for (const l of await client.call('viewerLayers', [viewerHandle])) { if (/Paste|Fab|CrtYd|Adhes|Dwgs|Cmts|Eco|User|Margin/.test(l.name)) await client.call('viewerSetLayerVisible', [viewerHandle, l.id, false]); } }\n"
             assert data.count(original) >= 1
-            data = data.replace(original, injected + original, 1)
+            data = data.replace(original, injected + original)
         self.respond(data, kind)
 
     def websocket(self):
@@ -121,7 +125,7 @@ class Handler(BaseHTTPRequestHandler):
 
         try:
             send(2, DATA)
-            message({'type':'board', 'name':args.label+' '+SHA[:12], 'sha':SHA, 'tag':args.label+' — fresh impedance review pending', 'ts':int(time.time()*1000), 'seq':1, 'bytes':len(DATA), 'tags':[]})
+            message({'type':'board', 'name':args.label+' '+SHA[:12], 'sha':SHA, 'tag':args.label+' — '+args.note, 'ts':int(time.time()*1000), 'seq':1, 'bytes':len(DATA), 'tags':[]})
             while True:
                 a, n = read(2)
                 op = a & 15
@@ -143,7 +147,7 @@ class Handler(BaseHTTPRequestHandler):
                         message({'type':'drc','error':'This lightweight release viewer does not run DRC; use the release audit reports.', 'count':0,'errors':0,'warnings':0,'markers':[]})
                     elif msg.get('type') == 'cmd':
                         if msg.get('cmd') in ('board','fit'):
-                            message({'type':'present','seq':1,'view':{'kind':'board'},'title':args.label,'target':{'kind':'fit'},'focus':None,'note':'Corrected USB pour; ESD ground bond retained. USB/SD widths revised. Final manufacturer impedance review pending.'})
+                            message({'type':'present','seq':1,'view':{'kind':'board'},'title':args.label,'target':{'kind':'fit'},'focus':None,'note':args.note})
                         else:
                             message({'type':'cmdResult','ok':False,'error':'Only board/fit commands are provided here. Pan, zoom and layers remain available.'})
         except (EOFError, BrokenPipeError, ConnectionResetError, ValueError, socket.timeout):
