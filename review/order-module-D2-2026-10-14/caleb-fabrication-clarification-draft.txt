@@ -1,0 +1,15 @@
+Hi Caleb,
+
+The unit-board dimensions, copper, solder-mask artwork, paste artwork, acoustic NPTH and mounting holes are already incorporated into the submitted D2 fabrication files. Please use these current files.
+
+Not every item in FABRICATION-REQUIREMENTS.txt is CAD geometry:
+
+1. Panel rails, global panel fiducials and routed depaneling are manufacturing requirements. The submitted files describe one unit board, not a finished production panel. Please confirm that you can panelize and separate these boards by supported routing without V-cut or hand snapping, and provide the panel drawing for our manual review.
+
+2. The four microphone signal-pad mask openings are already 0.45 x 0.75 mm. Please preserve these mask-defined openings rather than enlarging them to the copper-pad size.
+
+3. The acoustic NPTH is nominal diameter 0.80 mm. The supplied top mask has a nominal diameter 0.80 mm opening and approximately 0.19 mm of mask between that opening and the microphone ground-ring opening, exceeding our 0.10 mm requirement. The approximately 0.95 mm mask opening mentioned in the note was a possible alternative for engineering review if hole-mask enlargement is necessary; it is not the opening currently drawn and is not an instruction to make an unreviewed change. Please confirm that your final CAM can retain at least 0.10 mm of mask here. If not, please provide your proposed dimensions before proceeding so we can resolve this and supply revised files if required.
+
+The assembly handling and stencil instructions require separate PCBA process acceptance. Please retain manual PCB production-file and assembly-placement confirmation; this reply does not approve final CAM or release production.
+
+Thank you.
