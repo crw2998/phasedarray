@@ -1,15 +1,14 @@
 Hi Caleb,
 
-Regarding new order W2026101503097481 (microphone module D2): the submitted Gerbers and drill files already contain the intended individual-board outline, copper, solder-mask artwork and hole geometry. However, FABRICATION-REQUIREMENTS.txt also contains manufacturing requests that are not encoded in those files, so we cannot confirm that every item is incorporated into the design data.
+Yes, the intended individual-board geometry is incorporated into the submitted Gerbers and drill files for order W2026101503097481. Please use these files as the fabrication basis.
 
-Please clarify the following before manufacturing:
+To simplify the attached instructions:
+- Your standard panelization is acceptable, including V-cut, provided the assembled boards are separated using suitable supported machinery rather than hand snapping.
+- Please preserve the supplied microphone pad and solder-mask geometry and keep the acoustic non-plated hole open and unobstructed. No change to the acoustic-hole mask opening is requested.
+- The PCBA team may select suitable stencil and reflow settings following the IM73D122V01 datasheet. Please protect the acoustic port from contamination, cleaning liquids, ultrasonic cleaning, air blasts and vacuum.
 
-1. Panelization and separation: the files describe one 30 x 34 mm board, not a production panel. Please confirm whether you can add suitable assembly rails/fiducials and separate the assembled boards by supported routing, without V-cut or hand snapping. Please provide the panel drawing for our review.
+These clarifications supersede the stricter panelization and exact stencil/single-reflow requests in the attached notes. Please flag any necessary changes to the supplied microphone pad/mask geometry for review.
 
-2. Microphone signal pads: the four top solder-mask openings are already 0.45 x 0.75 mm over 0.55 x 0.85 mm copper lands. These are intentionally solder-mask-defined. Please preserve the supplied mask openings rather than enlarging them to the copper-land size.
-
-3. Acoustic opening: the finished non-plated hole is nominal diameter 0.80 mm. The submitted top mask also has a nominal diameter 0.80 mm opening, leaving approximately 0.19 mm of mask to the microphone ground-ring opening. Our requirement is at least 0.10 mm in the final CAM. The reference to approximately 0.95 mm in the instructions describes a possible alternative mask opening if your process needs enlargement; that alternative is not currently drawn or approved. Please confirm whether your process can meet the 0.10 mm web requirement. If a design change is needed, please specify it so we can supply revised files before manufacturing.
-
-The submitted assembly/stencil instructions require separate confirmation by the PCBA team. Please keep PCB production-file and component-placement confirmation manual. This reply is a clarification, not approval of final production files.
+Please keep manual production-file and component-placement confirmation enabled so we can review the final files before production.
 
 Thank you.
