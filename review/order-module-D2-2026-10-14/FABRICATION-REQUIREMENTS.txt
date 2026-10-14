@@ -1,0 +1,34 @@
+NEW ORDER: MICROPHONE MODULE D2
+Unit board 30.00 x 34.00 mm, two layers, 1.60 mm FR4, 1 oz copper each side,
+green solder mask, white top silkscreen, ENIG. No controlled impedance.
+This is a fresh order. Do not reuse the cancelled D1 CAM or D1 copper.
+Fabricate 10 individual boards; assemble 8 on the TOP only; deliver 2 bare.
+
+FABRICATION / PANELIZATION REQUIREMENTS
+1. No V-cut. Use supported routed depaneling. Add suitable process rails and
+   asymmetric global fiducials outside the unit outline. Return the panel
+   drawing for manual review. Preserve the 30 x 34 mm finished unit geometry.
+   Keep tabs/cutting loads clear of the microphone, acoustic opening, locators,
+   bearing/support regions and connector edge. Do not hand-snap near the MEMS.
+2. Keep the acoustic hole at CAD top-view (14.68,23.00) mm finished diameter
+   0.80 mm, NON-PLATED, open and unobstructed. Never fill, plug or tent it.
+   Ordinary vias are tented; the acoustic hole and mechanical NPTHs are not vias.
+3. Make the four MK1 signal-pad solder-mask openings as drawn: 0.45 x 0.75 mm
+   over 0.55 x 0.85 mm copper lands. Do not enlarge openings to match copper.
+4. Preserve a solder-mask web at least 0.10 mm wide between the acoustic-hole
+   opening and the hollow ground-annulus opening. Previous automatic hole-mask
+   compensation left a 0.063 mm sliver; that result is not acceptable.
+   An approximately 0.95 mm final hole-mask opening is proposed for engineering
+   review. Return your proposed dimensions/CAM and any conflict before making.
+5. Retain the hollow ground ring and supplied paste geometry. No unreviewed
+   copper/mask/drill edits. Preserve datum H1 at (4,25), diameter 2.00 NPTH;
+   H2 at (26,25), horizontal 3.00 x 2.00 NPTH slot; H3/H4 at (4,30)/(26,30),
+   diameter 2.40 NPTH. Preserve the underside support patches shown in the PDF.
+6. Remove supplier order marking from unit boards. No bottom silkscreen or
+   components. Temporary process-rail identification/fiducials are permitted.
+7. Supplier-added unit-to-panel transforms must preserve scale, handedness,
+   hole coordinates and the acoustic-axis location. Return final production
+   files for manual customer confirmation; no automatic production approval.
+
+ASSEMBLY SCOPE is detailed in ASSEMBLY-REQUIREMENTS.txt. All data in this ZIP
+uses the corrected D2 top LR routing. Original D1 manufacturing data is retired.
