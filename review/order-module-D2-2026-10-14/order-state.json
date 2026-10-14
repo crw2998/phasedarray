@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-10-14T18:59:25.760528+00:00",
-  "status": "checkout_prepared_awaiting_user_submission_confirmation",
-  "order_submitted": false,
-  "paid": false,
+  "updated_utc": "2026-10-14T19:15:58.194476+00:00",
+  "status": "paid_supplier_review_pending",
+  "order_submitted": true,
+  "paid": true,
   "production_approved": false,
   "revision": "Microphone D2",
   "fabricated_qty": 10,
@@ -29,7 +29,7 @@
   },
   "discount_in_checkout": null,
   "additional_MEMS_process_charges_possible_after_review": true,
-  "review_before_payment": true,
+  "review_before_payment": false,
   "automatic_pay_once_approved": false,
   "manual_PCB_production_confirmation": true,
   "manual_PCBA_placement_confirmation": true,
@@ -44,5 +44,24 @@
     "mic-module-D2-new-order-gerbers.zip": "5a214d11cff67527a6e1d3710f9c83f190ca2969e547fe99f08f4b71a84ed60b",
     "jlc-smt-cpl.csv": "57319ed42f1b0829f81cefaaa5848d158d4e1e86941d25e791cc367f9bad5131",
     "jlc-smt-bom.csv": "ac52423cbd30ac50589a7a7a6be060954d835002bc141540d662dd86f8e2cf49"
-  }
+  },
+  "payment_authorization": "User explicitly instructed: ok yep proceed to payment",
+  "payment_success_evidence": "screenshots/payment-success.png",
+  "payment_usd": {
+    "merchandise": 105.22,
+    "DHL_DDP_shipping": 36.63,
+    "customs_duties_and_disbursement": 43.18,
+    "automatic_JLCONE_discount": 3.37,
+    "sales_tax": 12.29,
+    "card_fee": 0,
+    "charged": 193.95,
+    "advanced_stencil_and_depanel_fees_pending_review": 5.95
+  },
+  "coupon_note": "Coupons shown unavailable. JLCONE $20 PCB coupon requires order over $500; $3.37 desktop discount applied automatically.",
+  "supplier_order_id": "W2026101503097481",
+  "supplier_status_observed": "Paid",
+  "supplier_status_evidence": "screenshots/paid-order-summary.png",
+  "jlcone_closed": true,
+  "supplier_uploaded_archive_verified_after_submission": false,
+  "supplier_uploaded_archive_verification_pending_reason": "Order-detail page did not finish rendering after successful payment. Original verified manufacturing inputs and upload evidence retained. Retrieve and compare supplier-held uncompressed fabrication entries during production-file review."
 }
