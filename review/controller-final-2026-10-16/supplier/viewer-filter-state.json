@@ -1,0 +1,32 @@
+{
+  "options": [
+    {
+      "label": "All",
+      "value": "all"
+    },
+    {
+      "label": "Correct",
+      "value": "correct"
+    },
+    {
+      "label": "Warning",
+      "value": "warning"
+    },
+    {
+      "label": "Polarized part",
+      "value": "polarizedpart"
+    }
+  ],
+  "selected": "all",
+  "filterFunction": "function Ut(e,t){var n=t.filter((function(t){return t.value===e}));return n.length&&\"\"!==n[0].value&&null!==n[0].value&&void 0!==n[0].value?n[0].label||n[0].text:e}",
+  "tableComputed": 3,
+  "optionBounds": [
+    {
+      "rect": "{\"x\":1757,\"y\":695,\"width\":140,\"height\":34,\"top\":695,\"right\":1897,\"bottom\":729,\"left\":1757}",
+      "text": ""
+    }
+  ],
+  "polarityCounts": {
+    "RP": 3
+  }
+}

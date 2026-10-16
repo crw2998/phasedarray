@@ -1,0 +1,1268 @@
+{
+  "scope": "Expected E7 baseline only; does not approve supplier outputs",
+  "source_board_sha256": "364307e33fc007aa36418acc8b6bf958a1db51c36a82d9edc0e1bad65df0c681",
+  "SMT_reference_count": 111,
+  "top_only": true,
+  "orientation_sensitive": [
+    {
+      "ref": "D1",
+      "MPN": "SMF5.0A",
+      "LCSC": "C151296",
+      "footprint": "nfc-review:SMF_Littelfuse_SOD-123FL",
+      "CAD_origin_mm": [
+        25.05,
+        22.5
+      ],
+      "CAD_angle_deg": 180.0,
+      "CPL": {
+        "Designator": "D1",
+        "Mid X": "25.05mm",
+        "Mid Y": "-22.5mm",
+        "Rotation": "180",
+        "Layer": "Top"
+      },
+      "top_view_expected": "cathode/pad 1 right; VBUS_FUSED",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            26.5,
+            22.5
+          ],
+          "net": "/USB power/VBUS_FUSED"
+        }
+      ]
+    },
+    {
+      "ref": "D2",
+      "MPN": "CTL0603FGR3T",
+      "LCSC": "C5579781",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "CAD_origin_mm": [
+        44.5,
+        22.8
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "D2",
+        "Mid X": "44.5mm",
+        "Mid Y": "-22.8mm",
+        "Rotation": "0",
+        "Layer": "Top"
+      },
+      "top_view_expected": "cathode/pad 1 left; GND",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            43.7125,
+            22.8
+          ],
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "U1",
+      "MPN": "USBLC6-2SC6",
+      "LCSC": "C7519",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "CAD_origin_mm": [
+        21.0,
+        10.5
+      ],
+      "CAD_angle_deg": 180.0,
+      "CPL": {
+        "Designator": "U1",
+        "Mid X": "21mm",
+        "Mid Y": "-10.5mm",
+        "Rotation": "90",
+        "Layer": "Top"
+      },
+      "top_view_expected": "lower-right",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            22.1375,
+            11.45
+          ],
+          "net": "/USB power/USB_CONN_DP"
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "MPN": "AP63203WU-7",
+      "LCSC": "C780769",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+      "CAD_origin_mm": [
+        44.0,
+        68.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U2",
+        "Mid X": "44mm",
+        "Mid Y": "-68mm",
+        "Rotation": "270",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            42.8625,
+            67.05
+          ],
+          "net": "Net-(U2-FB)"
+        }
+      ]
+    },
+    {
+      "ref": "U4",
+      "MPN": "TPS2553DBVR",
+      "LCSC": "C55266",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "CAD_origin_mm": [
+        43.0,
+        83.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U4",
+        "Mid X": "43mm",
+        "Mid Y": "-83mm",
+        "Rotation": "180",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            41.8625,
+            82.05
+          ],
+          "net": "+5V"
+        }
+      ]
+    },
+    {
+      "ref": "U5",
+      "MPN": "ESP32-S3-WROOM-1-N16R8",
+      "LCSC": "C2913202",
+      "footprint": "RF_Module:ESP32-S3-WROOM-1",
+      "CAD_origin_mm": [
+        45.0,
+        8.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U5",
+        "Mid X": "45mm",
+        "Mid Y": "-11.626731mm",
+        "Rotation": "0",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left perimeter; antenna north",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            36.25,
+            2.74
+          ],
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "U24",
+      "MPN": "BMP388",
+      "LCSC": "C779278",
+      "footprint": "nfc-mic:Bosch_BMP3xx_LGA-10_2x2mm",
+      "CAD_origin_mm": [
+        56.0,
+        59.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U24",
+        "Mid X": "56mm",
+        "Mid Y": "-58.999949mm",
+        "Rotation": "0",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-right",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            56.25,
+            58.2375
+          ],
+          "net": "+3V3"
+        }
+      ]
+    },
+    {
+      "ref": "U25",
+      "MPN": "SRV05-4.TCT",
+      "LCSC": "C13612",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "CAD_origin_mm": [
+        64.2,
+        63.4
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U25",
+        "Mid X": "64.2mm",
+        "Mid Y": "-63.4mm",
+        "Rotation": "180",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            63.0625,
+            62.45
+          ],
+          "net": "/ESP32-S3 MCU/I2C_SDA"
+        }
+      ]
+    },
+    {
+      "ref": "U26",
+      "MPN": "TPS22918DBVR",
+      "LCSC": "C131941",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "CAD_origin_mm": [
+        28.0,
+        27.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U26",
+        "Mid X": "28mm",
+        "Mid Y": "-27mm",
+        "Rotation": "180",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            26.8625,
+            26.05
+          ],
+          "net": "/USB power/VBUS_FUSED"
+        }
+      ]
+    },
+    {
+      "ref": "U31",
+      "MPN": "TPS7A2018PDBVR",
+      "LCSC": "C963430",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "CAD_origin_mm": [
+        43.0,
+        90.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U31",
+        "Mid X": "43.002014mm",
+        "Mid Y": "-90mm",
+        "Rotation": "270",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            41.8625,
+            89.05
+          ],
+          "net": "+5V_MIC"
+        }
+      ]
+    },
+    {
+      "ref": "U32",
+      "MPN": "SN74AUC1G125DCKR",
+      "LCSC": "C2675511",
+      "footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+      "CAD_origin_mm": [
+        31.0,
+        44.0
+      ],
+      "CAD_angle_deg": 180.0,
+      "CPL": {
+        "Designator": "U32",
+        "Mid X": "31mm",
+        "Mid Y": "-44mm",
+        "Rotation": "90",
+        "Layer": "Top"
+      },
+      "top_view_expected": "lower-right; three leads on right",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            32.1,
+            44.65
+          ],
+          "net": "/ESP32-S3 MCU/MIC_CLK_OE_N"
+        }
+      ]
+    },
+    {
+      "ref": "U33",
+      "MPN": "SN74AUC1G125DCKR",
+      "LCSC": "C2675511",
+      "footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+      "CAD_origin_mm": [
+        31.0,
+        48.0
+      ],
+      "CAD_angle_deg": 180.0,
+      "CPL": {
+        "Designator": "U33",
+        "Mid X": "31mm",
+        "Mid Y": "-48mm",
+        "Rotation": "90",
+        "Layer": "Top"
+      },
+      "top_view_expected": "lower-right; three leads on right",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            32.1,
+            48.65
+          ],
+          "net": "/ESP32-S3 MCU/MIC_CLK_OE_N"
+        }
+      ]
+    },
+    {
+      "ref": "U34",
+      "MPN": "SN74AUC1G125DCKR",
+      "LCSC": "C2675511",
+      "footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+      "CAD_origin_mm": [
+        31.0,
+        52.0
+      ],
+      "CAD_angle_deg": 180.0,
+      "CPL": {
+        "Designator": "U34",
+        "Mid X": "31mm",
+        "Mid Y": "-52mm",
+        "Rotation": "90",
+        "Layer": "Top"
+      },
+      "top_view_expected": "lower-right; three leads on right",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            32.1,
+            52.65
+          ],
+          "net": "/ESP32-S3 MCU/MIC_CLK_OE_N"
+        }
+      ]
+    },
+    {
+      "ref": "U35",
+      "MPN": "SN74AUC1G125DCKR",
+      "LCSC": "C2675511",
+      "footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+      "CAD_origin_mm": [
+        31.0,
+        56.0
+      ],
+      "CAD_angle_deg": 180.0,
+      "CPL": {
+        "Designator": "U35",
+        "Mid X": "31mm",
+        "Mid Y": "-56mm",
+        "Rotation": "90",
+        "Layer": "Top"
+      },
+      "top_view_expected": "lower-right; three leads on right",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            32.1,
+            56.65
+          ],
+          "net": "/ESP32-S3 MCU/MIC_CLK_OE_N"
+        }
+      ]
+    },
+    {
+      "ref": "U36",
+      "MPN": "SN74AUC1G125DCKR",
+      "LCSC": "C2675511",
+      "footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+      "CAD_origin_mm": [
+        60.0,
+        48.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U36",
+        "Mid X": "60mm",
+        "Mid Y": "-48mm",
+        "Rotation": "270",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left; three leads on left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            58.9,
+            47.35
+          ],
+          "net": "/ESP32-S3 MCU/MIC_CLK_OE_N"
+        }
+      ]
+    },
+    {
+      "ref": "U37",
+      "MPN": "SN74AUC1G125DCKR",
+      "LCSC": "C2675511",
+      "footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+      "CAD_origin_mm": [
+        60.0,
+        52.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U37",
+        "Mid X": "60mm",
+        "Mid Y": "-52mm",
+        "Rotation": "270",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left; three leads on left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            58.9,
+            51.35
+          ],
+          "net": "/ESP32-S3 MCU/MIC_CLK_OE_N"
+        }
+      ]
+    },
+    {
+      "ref": "U38",
+      "MPN": "SN74AUC1G125DCKR",
+      "LCSC": "C2675511",
+      "footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+      "CAD_origin_mm": [
+        60.0,
+        56.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U38",
+        "Mid X": "60mm",
+        "Mid Y": "-56mm",
+        "Rotation": "270",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left; three leads on left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            58.9,
+            55.35
+          ],
+          "net": "/ESP32-S3 MCU/MIC_CLK_OE_N"
+        }
+      ]
+    },
+    {
+      "ref": "U39",
+      "MPN": "SN74AUC1G125DCKR",
+      "LCSC": "C2675511",
+      "footprint": "Package_TO_SOT_SMD:TI_SN74AUC1G125_DCK",
+      "CAD_origin_mm": [
+        60.0,
+        60.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U39",
+        "Mid X": "60mm",
+        "Mid Y": "-60mm",
+        "Rotation": "270",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left; three leads on left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            58.9,
+            59.35
+          ],
+          "net": "/ESP32-S3 MCU/MIC_CLK_OE_N"
+        }
+      ]
+    },
+    {
+      "ref": "U40",
+      "MPN": "SN74AXC1T45DBVR",
+      "LCSC": "C2677376",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "CAD_origin_mm": [
+        29.0,
+        31.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U40",
+        "Mid X": "29mm",
+        "Mid Y": "-31mm",
+        "Rotation": "270",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            27.8625,
+            30.05
+          ],
+          "net": "+1V8_MIC"
+        }
+      ]
+    },
+    {
+      "ref": "U41",
+      "MPN": "SN74AXC1T45DBVR",
+      "LCSC": "C2677376",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "CAD_origin_mm": [
+        23.0,
+        57.5
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "U41",
+        "Mid X": "23mm",
+        "Mid Y": "-57.5mm",
+        "Rotation": "270",
+        "Layer": "Top"
+      },
+      "top_view_expected": "upper-left",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            21.8625,
+            56.55
+          ],
+          "net": "+1V8_MIC"
+        }
+      ]
+    },
+    {
+      "ref": "U42",
+      "MPN": "SN74AXC1T45DBVR",
+      "LCSC": "C2677376",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "CAD_origin_mm": [
+        61.0,
+        30.0
+      ],
+      "CAD_angle_deg": 180.0,
+      "CPL": {
+        "Designator": "U42",
+        "Mid X": "61mm",
+        "Mid Y": "-30mm",
+        "Rotation": "90",
+        "Layer": "Top"
+      },
+      "top_view_expected": "lower-right",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            62.1375,
+            30.95
+          ],
+          "net": "+1V8_MIC"
+        }
+      ]
+    },
+    {
+      "ref": "U43",
+      "MPN": "SN74AXC1T45DBVR",
+      "LCSC": "C2677376",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "CAD_origin_mm": [
+        67.1,
+        54.5
+      ],
+      "CAD_angle_deg": 180.0,
+      "CPL": {
+        "Designator": "U43",
+        "Mid X": "67.1mm",
+        "Mid Y": "-54.5mm",
+        "Rotation": "90",
+        "Layer": "Top"
+      },
+      "top_view_expected": "lower-right",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            68.2375,
+            55.45
+          ],
+          "net": "+1V8_MIC"
+        }
+      ]
+    },
+    {
+      "ref": "J1",
+      "MPN": "TYPE-C-31-M-12",
+      "LCSC": "C165948",
+      "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+      "CAD_origin_mm": [
+        13.0,
+        3.19
+      ],
+      "CAD_angle_deg": 180.0,
+      "CPL": {
+        "Designator": "J1",
+        "Mid X": "12.999968mm",
+        "Mid Y": "-4.385913mm",
+        "Rotation": "180",
+        "Layer": "Top"
+      },
+      "top_view_expected": "opening north; signal row south/rear",
+      "pin1": [
+        {
+          "pin": "A1",
+          "xy_board_mm": [
+            16.2,
+            6.86
+          ],
+          "net": "GND"
+        },
+        {
+          "pin": "B1",
+          "xy_board_mm": [
+            9.8,
+            6.86
+          ],
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "J12",
+      "MPN": "DM3AT-SF-PEJM5",
+      "LCSC": "C114218",
+      "footprint": "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5",
+      "CAD_origin_mm": [
+        45.0,
+        38.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "J12",
+        "Mid X": "44.924998mm",
+        "Mid Y": "-37.825023mm",
+        "Rotation": "0",
+        "Layer": "Top"
+      },
+      "top_view_expected": "card opening south; pin 1 at right end of north signal row",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            47.775,
+            30.275
+          ],
+          "net": "/ESP32-S3 MCU/SD_D2"
+        }
+      ]
+    },
+    {
+      "ref": "J13",
+      "MPN": "SM04B-SRSS-TB(LF)(SN)",
+      "LCSC": "C160404",
+      "footprint": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+      "CAD_origin_mm": [
+        69.0,
+        87.0
+      ],
+      "CAD_angle_deg": 0,
+      "CPL": {
+        "Designator": "J13",
+        "Mid X": "68.999746mm",
+        "Mid Y": "-86.937766mm",
+        "Rotation": "0",
+        "Layer": "Top"
+      },
+      "top_view_expected": "cable opening south; pin 1 left end of north signal row",
+      "pin1": [
+        {
+          "pin": "1",
+          "xy_board_mm": [
+            67.5,
+            85.0
+          ],
+          "net": "GND"
+        }
+      ]
+    }
+  ],
+  "excluded_footprints": [
+    {
+      "ref": "H4",
+      "at_mm": [
+        60.5,
+        89.0
+      ],
+      "attrs": [
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "H3",
+      "at_mm": [
+        25.0,
+        89.0
+      ],
+      "attrs": [
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "H2",
+      "at_mm": [
+        85.5,
+        5.0
+      ],
+      "attrs": [
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "R70",
+      "at_mm": [
+        70.0,
+        50.6
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "dnp"
+      ]
+    },
+    {
+      "ref": "J20",
+      "at_mm": [
+        81.5,
+        57.0
+      ],
+      "attrs": [
+        "through_hole"
+      ]
+    },
+    {
+      "ref": "TP24",
+      "at_mm": [
+        47.5,
+        90.8
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "J3",
+      "at_mm": [
+        68.5,
+        38.0
+      ],
+      "attrs": [
+        "through_hole"
+      ]
+    },
+    {
+      "ref": "TP9",
+      "at_mm": [
+        58.025,
+        60.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP4",
+      "at_mm": [
+        51.0,
+        86.0
+      ],
+      "attrs": [
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "J16",
+      "at_mm": [
+        8.5,
+        64.0
+      ],
+      "attrs": [
+        "through_hole"
+      ]
+    },
+    {
+      "ref": "TP23",
+      "at_mm": [
+        45.8,
+        24.5
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP18",
+      "at_mm": [
+        34.4,
+        56.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "FID1",
+      "at_mm": [
+        22.0,
+        3.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "R68",
+      "at_mm": [
+        23.0,
+        61.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "dnp"
+      ]
+    },
+    {
+      "ref": "J21",
+      "at_mm": [
+        81.5,
+        77.0
+      ],
+      "attrs": [
+        "through_hole"
+      ]
+    },
+    {
+      "ref": "TP14",
+      "at_mm": [
+        32.95,
+        7.03
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP5",
+      "at_mm": [
+        54.0,
+        91.0
+      ],
+      "attrs": [
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP2",
+      "at_mm": [
+        59.0,
+        76.0
+      ],
+      "attrs": [
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP1",
+      "at_mm": [
+        37.0,
+        66.0
+      ],
+      "attrs": [
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP15",
+      "at_mm": [
+        44.6,
+        26.4
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "H1",
+      "at_mm": [
+        4.0,
+        5.0
+      ],
+      "attrs": [
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "J14",
+      "at_mm": [
+        8.5,
+        24.0
+      ],
+      "attrs": [
+        "through_hole"
+      ]
+    },
+    {
+      "ref": "FID2",
+      "at_mm": [
+        85.0,
+        92.5
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP20",
+      "at_mm": [
+        35.2,
+        5.915
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP8",
+      "at_mm": [
+        33.05,
+        56.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "J17",
+      "at_mm": [
+        8.5,
+        84.0
+      ],
+      "attrs": [
+        "through_hole"
+      ]
+    },
+    {
+      "ref": "R69",
+      "at_mm": [
+        61.0,
+        33.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "dnp"
+      ]
+    },
+    {
+      "ref": "TP21",
+      "at_mm": [
+        32.3,
+        10.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP3",
+      "at_mm": [
+        51.0,
+        91.0
+      ],
+      "attrs": [
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP10",
+      "at_mm": [
+        35.1,
+        7.875
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP7",
+      "at_mm": [
+        41.6,
+        21.69
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "FID3",
+      "at_mm": [
+        4.0,
+        92.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP17",
+      "at_mm": [
+        41.6,
+        24.3
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP13",
+      "at_mm": [
+        34.8,
+        11.63
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP12",
+      "at_mm": [
+        35.1,
+        10.36
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "J19",
+      "at_mm": [
+        81.5,
+        37.0
+      ],
+      "attrs": [
+        "through_hole"
+      ]
+    },
+    {
+      "ref": "TP25",
+      "at_mm": [
+        60.75,
+        76.8
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "J15",
+      "at_mm": [
+        8.5,
+        44.0
+      ],
+      "attrs": [
+        "through_hole"
+      ]
+    },
+    {
+      "ref": "R67",
+      "at_mm": [
+        29.0,
+        34.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "dnp"
+      ]
+    },
+    {
+      "ref": "TP11",
+      "at_mm": [
+        35.1,
+        9.09
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP22",
+      "at_mm": [
+        31.6,
+        8.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "J18",
+      "at_mm": [
+        81.5,
+        17.0
+      ],
+      "attrs": [
+        "through_hole"
+      ]
+    },
+    {
+      "ref": "TP19",
+      "at_mm": [
+        57.6,
+        61.4
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP16",
+      "at_mm": [
+        47.5,
+        89.52
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP6",
+      "at_mm": [
+        54.0,
+        86.0
+      ],
+      "attrs": [
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    },
+    {
+      "ref": "TP26",
+      "at_mm": [
+        35.8,
+        66.0
+      ],
+      "attrs": [
+        "smd",
+        "exclude_from_pos_files",
+        "exclude_from_bom"
+      ]
+    }
+  ],
+  "supplier_approval": false
+}

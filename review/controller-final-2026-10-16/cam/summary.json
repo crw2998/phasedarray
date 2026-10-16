@@ -1,0 +1,78 @@
+{
+  "recommendation": "No fabrication geometry blocker identified. U5 thermal-hole plug selection verified; defer UI confirmation to parent separate placement/DFM review and J1 scope clarification.",
+  "confirmed": false,
+  "source_modified": false,
+  "source_inputs_matching": 16,
+  "supplier_input_archives_identical": true,
+  "connectivity": {
+    "release": {
+      "islands": {
+        "F_Cu": 241,
+        "In1_Cu": 194,
+        "In2_Cu": 194,
+        "B_Cu": 134
+      },
+      "pads": 683,
+      "nets": 87,
+      "lost_pads": [],
+      "pads_crossing_islands": [],
+      "open_nets": {},
+      "shorts": []
+    },
+    "CAM": {
+      "islands": {
+        "F_Cu": 241,
+        "In1_Cu": 1,
+        "In2_Cu": 1,
+        "B_Cu": 134
+      },
+      "pads": 683,
+      "nets": 87,
+      "lost_pads": [],
+      "pads_crossing_islands": [],
+      "open_nets": {},
+      "shorts": []
+    },
+    "ODB": {
+      "islands": {
+        "F_Cu": 241,
+        "In1_Cu": 1,
+        "In2_Cu": 1,
+        "B_Cu": 134
+      },
+      "pads": 683,
+      "nets": 87,
+      "lost_pads": [],
+      "pads_crossing_islands": [],
+      "open_nets": {},
+      "shorts": []
+    }
+  },
+  "drill_matching_count": 502,
+  "drill_finish_unproven_count": 32,
+  "required_process_checks": [
+    "J1 four shield-tab joints completed",
+    "BMP388 vent protection/no-wash/reflow process"
+  ],
+  "evidence_hashes": {
+    "paste-check.json": "51a80d9087a6d498d6ceb60eb53e008b89dc3b665734287defdbad44be9b2c70",
+    "USB-between-pair-probes.json": "bbda94839ee512169aed33dfd42ab4180a8f09c25cdaa35e953feef2ca79bc7f",
+    "supplier-order-parameters.json": "61f1bc9bdbe2d1fcbb4facc6082df8bdc24e6351e1791b28082b2a3e9ae51a4c",
+    "drill-finish-unknown.json": "5241ca14ace7cd7460faa6d3b8aaa0b971d798f4fc40ed26c588e5bbdc0aa4a9",
+    "ddw-4te.json": "89b9d0fe635ec9227ed488d350e2c539d0e96efa8844ca54e2ed8300a2185afb",
+    "special-pads.json": "2dfae8e974654c8d18ce058f7c92599c1fb0c1b8511e00f7fbc27bd5e653b6da",
+    "drill-mismatches.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "profiles.json": "126478c2d9e486d891f43afc01d457776d21d2a7aaa3b52ade09a59a7a865de7",
+    "supplier-input-comparison.json": "c49dc5d995c604579cc259a7b5ce20f2b16fe143d8e5f9ef2ab0bf3d91eda4b6",
+    "impedance-track-measurements.json": "aa1fb4b0c24c14193874b0da354abf8037e03645b1c50bc40649a2c25173da55",
+    "sensitive-tracks.json": "36c7cc93bf36b123c1937e546f88f7d094d0212831ce2d8d39def4f833c02a0e",
+    "pad-coverage.json": "c7a84b7e3aced2e597b190b48cf9d9c2f635ac97a4e829ba42ff3e341d28da7c",
+    "holes.json": "9a54247069f06000452cb38850dc88891d8b00e413025c128657e45d0297a92f",
+    "connectivity.json": "fd686040cc5c03258a788756a3d1bb9ef3459b5cf914e7a942925b1ae3cab603",
+    "drill-tools.json": "880c3dd799ef71978552145ec4fa02f621dee3c4c0ef99cd41ee8347dabe3fcd",
+    "layer-comparison.json": "43ef3b1ec7194f83716c55c381571bd0280266cabef1429c220ba7676d9b07f4",
+    "thermal-via-plug-selection.json": "26b59dcd7391bcc14e4b6e04f3ec6d9136bcac78d4c307874ecdef63bd71612a"
+  },
+  "thermal_via_selection_verified": true,
+  "thermal_via_count": 12
+}
