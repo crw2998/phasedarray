@@ -6,7 +6,7 @@ Five controller PCBs, two assembled. This review made no supplier confirmation, 
 Recommended action:
 
 1. PCB production files: acceptable for approval. No fabrication geometry blocker or design revision was identified.
-2. Component placement: obtain a short J1 mechanical-seating and shield-soldering confirmation before approving. This is a targeted assembly clarification, not grounds to cancel or reroute the controller. Do not instruct JLC to restore the old J1 coordinate blindly.
+2. Component placement: acceptable for approval after reviewing the additional USB placement detail (supplier/usb-placement-detail.png). J1 signal contacts align across the pad row and visibly overlap their corresponding lands. The user accepts soldering the four shield tabs locally if JLC does not complete them. No further J1 position change or supplier clarification is recommended on the available evidence. See USB-PLACEMENT-ADDENDUM.txt.
 
 Verified fabrication:
 
@@ -24,11 +24,11 @@ Verified placement:
 - U4/U25/U26 have different numeric angles because JLC changed the package coordinate convention. Their final pin-1 positions are correct. D1's changed library package also preserves the correct cathode-right orientation. Other revised angles are equivalent -90/270 degree representations.
 - A second reviewer checked all 111 bodies/polarities/axes in the supplied corrected-placement image. Its order identifiers and generation time agree to the same second with the live final engineering record. This is strong provenance, not a cryptographic image/data binding. The current viewer rendered checkerboard component placeholders, so current component data and exact package geometry were also checked independently.
 
-Remaining J1 clarification:
+J1 assessment, updated after additional placement image:
 
 JLC moved J1 inward by 0.254087 mm relative to the uploaded placement file after accounting for the panel translation. The move improves agreement of the supplier model with the connector locating pegs and four shield slots. It does not change the PCB.
 
-The model still predicts about 0.0565 mm radial peg-center mismatch. Source NPTH diameter is 0.60 mm; final CAM uses a 0.65 mm non-plated drill tool, while the datasheet nominal peg is 0.50 mm. This is not proof of a collision, but the model and tolerances are not enough to certify seating. Ask JLC to verify the actual connector pegs, shield tabs and signal leads fit at its final placement datum, adjusting machine coordinates if needed. Also confirm all four shield tabs will be soldered and inspected after reflow, as previously requested; having the connector in an SMT BOM does not establish completion of those through-hole joints.
+The model predicts about 0.0565 mm radial peg-center mismatch. Source NPTH diameter is 0.60 mm; final CAM uses a 0.65 mm non-plated drill tool, while the datasheet nominal peg is 0.50 mm. These model values do not establish a collision. The additional placement image shows the fine-pitch contacts aligned across their pad row with substantial overlap; no visible misplaced or rotated signal lead was identified. Hidden pegs and front shield tabs cannot be inspected from this crop, so physical seating and solder quality still belong to assembly inspection. This ordinary inspection limit does not warrant a further approval hold. The user accepts soldering any unfinished shield joints locally before inserting a USB cable.
 
 Files for review:
 cam/REVIEW.md and summary.json — detailed fabrication methods, changes, limits.
@@ -37,7 +37,8 @@ baseline/PLACEMENT-VISUAL-REVIEW.md — all-component visual review.
 supplier/controller-production-Y4.zip — exact JLCONE production download.
 supplier/final-device-data.json and final-placement-table.json — live final placement records.
 screenshots/approvals-still-pending.png — both confirmation steps remain pending.
-supplier-clarification-draft.txt — unsent, non-approving reply draft.
+USB-PLACEMENT-ADDENDUM.txt — updated recommendation based on the new USB image.
+superseded/supplier-clarification-draft.txt — obsolete, unsent; do not send.
 
 Primary source for the ordered via service:
 https://jlcpcb.com/help/article/pcb-via-covering

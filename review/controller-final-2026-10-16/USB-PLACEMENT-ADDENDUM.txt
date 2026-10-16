@@ -1,0 +1,15 @@
+USB placement addendum — 16 October 2026
+
+Applies to controller E7 / Y4-6756809A / SMT026100864536.
+
+Reviewed the user-provided /tmp/usb-placement.png, archived as supplier/usb-placement-detail.png. It shows the rear signal-contact row and rear shell/slot region, with component bodies rendered clearly.
+
+The signal contacts are individually aligned with their intended lands across the row, without a visible sideways shift or rotation. Their exposed lengths substantially overlap the lands. The small difference between lead tips and land ends is not evidence of an incorrect placement datum: metal terminals and recommended PCB lands do not have to share a center or endpoint. No specific offset change is justified by this image.
+
+This supports accepting the final J1 location rather than reverting the 0.254 mm supplier adjustment. The crop does not expose the hidden locating pegs or all four shield tabs; it is not a physical-fit or solder-quality measurement. The earlier numerical checks did not establish an actual interference. Normal assembly inspection should verify seating and solder joints.
+
+The user explicitly accepts soldering the shield tabs locally if JLC does not do it. This removes supplier completion of those joints as an approval condition. Inspect and finish all four shield-tab joints before inserting a USB cable, so plugging forces are supported by the shell anchors.
+
+Current recommendation: approve the controller PCB production files and component placements. No hardware revision, placement-coordinate edit or further J1 clarification is currently recommended. The earlier clarification draft is superseded and must not be sent.
+
+No supplier confirmation or message was submitted, and no design or order setting was changed.
