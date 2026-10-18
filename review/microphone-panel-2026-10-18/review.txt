@@ -1,0 +1,16 @@
+Microphone D2 panel proposal review — 18 October 2026
+Order W2026101503097481 / PCB Y5-6756809A / PCBA SMT026101464468.
+
+Recommendation: accept the proposed routed panel with four perforated (stamp-hole/mouse-bite) tabs, subject to supported machine depaneling and acoustic-port protection already requested. This is a panel-arrangement review from the supplied image, not final CAM or placement approval.
+
+The image shows one unit supported near the center of each side. None of the tab groups appears to intersect the microphone acoustic hole, the mounting holes, the locating slot, or the visible signal route. The bottom tab is approximately 11 mm from the nominal acoustic hole, based on the 30 x 34 mm source board; this is an image-based estimate, not a measured CAM clearance. Other copper layers and exact perforation sizes require final production-file review.
+
+The latest fixture (mechanical/optimized-fixtures-v6) locates microphone boards with H1/H2 holes and seats at mounting features, not the perforated board edges. Local serrated edges are therefore not the microphone-position datum. Preserve the unit hole/slot/aperture coordinates and nominal board outline. Verify ordinary edge clearance at final assembly.
+
+Infineon recommends protecting the sound port during PCB cutting to prevent debris blockage, and prohibits air-blow/ultrasonic cleaning of the microphone. Use an appropriate port protection and supported cutting process; do not hand snap or bend assembled boards to break the tabs. Deliver the individual depaneled modules as ordered.
+
+Sources:
+https://jlcpcb.com/capabilities/Capabilities — mouse-bite panelization and residual serrated edges.
+https://www.infineon.com/assets/row/public/documents/24/49/infineon-im73d122-datasheet-en.pdf — page 15 acoustic-port handling and cutting precautions.
+
+No supplier message, order confirmation, source edit or final production approval was performed.
