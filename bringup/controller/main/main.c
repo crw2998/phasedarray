@@ -1,5 +1,5 @@
-/* First-stage diagnostics for controller E7 / ESP32-S3-WROOM-1-N16R8.
- * This application never enables microphone power, clocks, Wi-Fi or SD.
+/* Controller E7 / ESP32-S3-WROOM-1-N16R8 bench diagnostics.
+ * BOOT press/release requests a timed rail test. Clocks, Wi-Fi and SD stay off.
  */
 #include <inttypes.h>
 #include <limits.h>
@@ -14,6 +14,7 @@
 #include "esp_err.h"
 #include "esp_heap_caps.h"
 #include "esp_psram.h"
+#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
@@ -22,10 +23,58 @@
 #define POWER_FAULT GPIO_NUM_47
 #define CC_CHANNEL ADC_CHANNEL_8 /* ADC1 channel 8 is GPIO9. */
 #define CC_ATTEN ADC_ATTEN_DB_12
+#define TEST_DURATION_US INT64_C(60000000)
+/* Conservative bench interlock for the source checked during stage 1. These
+ * bounds are not a production USB-C current-advertisement decoder. */
+#define TEST_CC_MIN_MV 380
+#define TEST_CC_MAX_MV 1000
 
 static adc_oneshot_unit_handle_t adc;
 static adc_cali_handle_t calibration;
 static i2c_master_bus_handle_t i2c;
+static portMUX_TYPE power_lock = portMUX_INITIALIZER_UNLOCKED;
+static bool power_active;
+static int64_t power_deadline;
+typedef enum {POWER_BOOT_OFF, POWER_TIMED_OUT, POWER_FAULTED, POWER_BUTTON_OFF,
+              POWER_CC_LOST} power_stop_reason_t;
+static power_stop_reason_t power_stop_reason;
+typedef struct {
+    bool valid;
+    int minimum_mv, maximum_mv;
+} cc_reading_t;
+
+static bool power_is_on(void)
+{
+    portENTER_CRITICAL(&power_lock);
+    bool on = power_active;
+    portEXIT_CRITICAL(&power_lock);
+    return on;
+}
+
+static void stop_power_test(power_stop_reason_t reason)
+{
+    portENTER_CRITICAL(&power_lock);
+    gpio_set_level(MIC_POWER, 0);
+    if (power_active) power_stop_reason = reason;
+    power_active = false;
+    portEXIT_CRITICAL(&power_lock);
+}
+
+static void power_safety_tick(void *unused)
+{
+    (void)unused;
+    const int64_t now = esp_timer_get_time();
+    const bool fault = gpio_get_level(POWER_FAULT) == 0;
+    /* Separate timer task: expiry/fault shutdown does not wait for console,
+     * ADC or sensor operations. No logging or blocking calls in this callback. */
+    portENTER_CRITICAL(&power_lock);
+    if (power_active && (fault || now >= power_deadline)) {
+        gpio_set_level(MIC_POWER, 0);
+        power_active = false;
+        power_stop_reason = fault ? POWER_FAULTED : POWER_TIMED_OUT;
+    }
+    portEXIT_CRITICAL(&power_lock);
+}
 
 static void controls_off(void)
 {
@@ -38,7 +87,7 @@ static void controls_off(void)
     };
     ESP_ERROR_CHECK(gpio_config(&outputs));
     const gpio_config_t fault = {
-        .pin_bit_mask = 1ULL << POWER_FAULT,
+        .pin_bit_mask = (1ULL << POWER_FAULT) | (1ULL << GPIO_NUM_0),
         .mode = GPIO_MODE_INPUT,
     };
     ESP_ERROR_CHECK(gpio_config(&fault));
@@ -106,8 +155,9 @@ static void adc_init(void)
     }
 }
 
-static void cc_report(void)
+static cc_reading_t cc_report(void)
 {
+    cc_reading_t result = {.minimum_mv = INT_MAX, .maximum_mv = 0};
     int raw_sum = 0, mv_sum = 0, minimum = INT_MAX, maximum = 0;
     bool calibrated = calibration != NULL;
     for (unsigned n = 0; n < 64; ++n) {
@@ -115,7 +165,7 @@ static void cc_report(void)
         esp_err_t err = adc_oneshot_read(adc, CC_CHANNEL, &raw);
         if (err != ESP_OK) {
             printf("CC read FAIL: %s.\n", esp_err_to_name(err));
-            return;
+            return result;
         }
         raw_sum += raw;
         if (raw < minimum) minimum = raw;
@@ -123,14 +173,66 @@ static void cc_report(void)
         if (calibrated) {
             int mv;
             err = adc_cali_raw_to_voltage(calibration, raw, &mv);
-            if (err == ESP_OK) mv_sum += mv;
-            else calibrated = false;
+            if (err == ESP_OK) {
+                mv_sum += mv;
+                if (mv < result.minimum_mv) result.minimum_mv = mv;
+                if (mv > result.maximum_mv) result.maximum_mv = mv;
+            } else calibrated = false;
         }
         vTaskDelay(1);
     }
     printf("USB CC sense GPIO9: raw=%d, range=%d..%d", raw_sum / 64, minimum, maximum);
     if (calibrated) printf(", calibrated=%d mV", mv_sum / 64);
-    puts(". Microphone power remains OFF.");
+    printf(". Microphone power %s.\n", power_is_on() ? "ON" : "OFF");
+    result.valid = calibrated;
+    return result;
+}
+
+static bool cc_allows_test(cc_reading_t reading)
+{
+    return reading.valid && reading.minimum_mv >= TEST_CC_MIN_MV &&
+           reading.maximum_mv <= TEST_CC_MAX_MV;
+}
+
+static void start_power_test(void)
+{
+    cc_reading_t reading = cc_report(); /* Fresh measurement for each request. */
+    if (!cc_allows_test(reading)) {
+        puts("POWER TEST REFUSED: need calibrated CC readings within 380..1000 mV.");
+        return;
+    }
+    if (!gpio_get_level(POWER_FAULT)) {
+        puts("POWER TEST REFUSED: /FAULT is low.");
+        return;
+    }
+    portENTER_CRITICAL(&power_lock);
+    power_deadline = esp_timer_get_time() + TEST_DURATION_US;
+    power_active = true;
+    gpio_set_level(MIC_POWER, 1);
+    portEXIT_CRITICAL(&power_lock);
+    puts("POWER TEST: mic supply enabled for 60 seconds; clocks stay DISABLED.");
+    puts("Measure TP3 against TP5: expect about 1.8 V. BOOT again stops the test.");
+}
+
+static void poll_boot_button(void)
+{
+    static bool pressed;
+    static bool stop_requested;
+    static int64_t pressed_at;
+    const int64_t now = esp_timer_get_time();
+    if (!gpio_get_level(GPIO_NUM_0)) {
+        if (!pressed) {
+            pressed = true;
+            pressed_at = now;
+            stop_requested = power_is_on();
+        }
+    } else if (pressed) {
+        pressed = false;
+        if (now - pressed_at >= 150000) {
+            if (stop_requested || power_is_on()) stop_power_test(POWER_BUTTON_OFF);
+            else start_power_test();
+        }
+    }
 }
 
 static void pressure_id(void)
@@ -162,11 +264,20 @@ static void pressure_id(void)
 void app_main(void)
 {
     controls_off();
-    puts("\nPhasedarray controller E7 diagnostics, stage 1");
+    puts("\nPhasedarray controller E7 diagnostics, stage 2: timed power test");
     puts("GPIO21=0: microphone power OFF. GPIO12=1: microphone clocks DISABLED.");
-    puts("No microphone enable, PDM capture, SD writes or Wi-Fi in this image.");
+    puts("No PDM capture, SD writes or Wi-Fi in this image.");
+    puts("Keep microphones disconnected for the first power test.");
     psram_test();
     adc_init();
+    esp_timer_handle_t safety_timer;
+    const esp_timer_create_args_t timer_config = {
+        .callback = power_safety_tick,
+        .name = "mic_power_guard",
+        .skip_unhandled_events = true,
+    };
+    ESP_ERROR_CHECK(esp_timer_create(&timer_config, &safety_timer));
+    ESP_ERROR_CHECK(esp_timer_start_periodic(safety_timer, 50000));
     const i2c_master_bus_config_t bus = {
         .i2c_port = I2C_NUM_0,
         .sda_io_num = GPIO_NUM_1,
@@ -181,13 +292,32 @@ void app_main(void)
         printf("I2C bus setup FAIL: %s.\n", esp_err_to_name(err));
     }
     puts("CC schematic nominal values: default ~210 mV, 1.5 A ~460 mV, 3 A ~840 mV.");
-    puts("These are reference values, not qualified detection thresholds.");
+    puts("Bench test interlock: calibrated CC 380..1000 mV; not a full USB-C policy.");
+    puts("Hold BOOT for one second and release to request a 60-second power test.");
+    int64_t next_report = 0;
+    bool last_power_on = false;
     for (;;) {
-        cc_report();
-        pressure_id();
-        printf("Power-switch /FAULT GPIO47=%d (informational while disabled).\n",
-               gpio_get_level(POWER_FAULT));
-        puts("Measure TP2/TP25 ~3.3 V; TP3/TP5 should remain ~0 V.\n");
-        vTaskDelay(pdMS_TO_TICKS(5000));
+        poll_boot_button();
+        if (esp_timer_get_time() >= next_report) {
+            cc_reading_t reading = cc_report();
+            if (power_is_on() && !cc_allows_test(reading)) stop_power_test(POWER_CC_LOST);
+            pressure_id();
+            printf("Power-switch /FAULT GPIO47=%d.\n", gpio_get_level(POWER_FAULT));
+            printf("TP2/TP25 ~3.3 V; TP3/TP5 should be ~%s V.\n\n",
+                   power_is_on() ? "1.8" : "0");
+            next_report = esp_timer_get_time() + 5000000;
+        }
+        bool on = power_is_on();
+        if (last_power_on && !on) {
+            portENTER_CRITICAL(&power_lock);
+            power_stop_reason_t reason = power_stop_reason;
+            portEXIT_CRITICAL(&power_lock);
+            const char *message = reason == POWER_TIMED_OUT ? "60-second timeout" :
+                                  reason == POWER_FAULTED ? "power-switch fault" :
+                                  reason == POWER_CC_LOST ? "CC reading lost/out of range" : "BOOT button";
+            printf("POWER TEST OFF: %s. Confirm TP3 returns near 0 V.\n", message);
+        }
+        last_power_on = on;
+        vTaskDelay(pdMS_TO_TICKS(50));
     }
 }

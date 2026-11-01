@@ -6,20 +6,32 @@ USB Serial/JTAG. Reported hardware: ESP32-S3 v0.2, 16 MiB flash, 8 MiB PSRAM
 feature reported by esptool (PSRAM was not initialized by hello_world).
 Measured on the first controller: +5V 5.26 V, +3V3 3.31 V, switched mic rail 0 V.
 
-This new diagnostic image has not yet been target-built or run on hardware.
-The ESP toolchain is on the user's Mac, not this VM. Do not treat the tests below
-as proof of the ESP ABI, peripheral behavior or electrical operation.
+Stage 1 (c3d8c98) was subsequently built and flashed on the user's Mac. Reported:
+PSRAM 8388608 bytes, 1 MiB pattern test PASS, BMP388 ID 0x50, /FAULT high while
+disabled. USB CC calibrated 440 mV in both controller-plug orientations. The I2C
+warning is emitted unconditionally by IDF v5.5.1 when internal pull-ups are off;
+the board uses R60/R61 external 2.2 kOhm pull-ups. No change was needed for it.
+
+Stage 2 (the timed power-test extension) has not yet been target-built or run
+on hardware. The ESP toolchain is on the user's Mac, not this VM. Do not treat
+the host tests as proof of the ESP ABI, peripheral behavior or rail operation.
 
 Host check: tests/host_check.py compiles the real main.c with C11,
--Wall -Wextra -Werror against mocked IDF interfaces. Checks nominal diagnostics,
+-Wall -Wextra -Werror against mocked IDF interfaces. Fourteen scenarios pass:
+nominal diagnostics,
 absent PSRAM, unavailable ADC calibration, sensor read failure, ADC read failure,
-failed PSRAM allocation and unexpected sensor identity. All cases assert that
-GPIO21 remains low and GPIO12 high. Only CHIP_ID is accessed on I2C. The ADC
+failed PSRAM allocation and unexpected sensor identity; requests with missing
+calibration, low CC or active fault; power expiry, fault shutdown, BOOT stop,
+loss of CC while active, and holding a stop press across the timeout. Cases assert
+that power remains off until explicitly requested and clocks always remain
+disabled. Only CHIP_ID is accessed on I2C. The ADC
 channel and I2C pins are asserted. Calibration failure must not report mV.
 
 API fields and PSRAM configuration were checked against the official ESP-IDF
 v5.5.1 sources linked in README.txt. The unchanged native PDM host behavior suite
 also passes (255 population masks, frame handling and overflow cases).
 
-Next validation is idf.py build on the Mac, followed by flash and measurement.
-Preserve full boot output, especially PSRAM initialization/test diagnostics.
+Next validation is idf.py build on the Mac, followed by flash, explicit BOOT
+request and unloaded rail measurements. Confirm power defaults off, TP3 rises
+near 1.8 V during the test, and returns near 0 V after stop/timeout. Do not induce
+hardware shorts to test the fault logic. No actual mic power test is claimed yet.

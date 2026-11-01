@@ -1,6 +1,6 @@
 # Native PDM acquisition component
 
-First-stage controller diagnostics are in `../bringup/controller/` (see its `README.txt`). That separate ESP-IDF application checks PSRAM, USB CC sensing and BMP388 identity with microphone power and clocks held off; it does not yet integrate PDM capture.
+Controller diagnostics are in `../bringup/controller/` (see its `README.txt`). That separate ESP-IDF application checks PSRAM, USB CC sensing and BMP388 identity. Microphone power defaults off; stage 2 adds a guarded 60-second rail test requested with BOOT. Clocks remain disabled and PDM capture is not yet integrated.
 
 Target ESP32-S3; API reference is ESP-IDF v5.5.1. Copy this directory as a component in the application. The source has not been built with an ESP toolchain in this workspace and has not run on hardware.
 
