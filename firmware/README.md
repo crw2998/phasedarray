@@ -1,5 +1,7 @@
 # Native PDM acquisition component
 
+First-stage controller diagnostics are in `../bringup/controller/` (see its `README.txt`). That separate ESP-IDF application checks PSRAM, USB CC sensing and BMP388 identity with microphone power and clocks held off; it does not yet integrate PDM capture.
+
 Target ESP32-S3; API reference is ESP-IDF v5.5.1. Copy this directory as a component in the application. The source has not been built with an ESP toolchain in this workspace and has not run on hardware.
 
 `native_pdm_start(port_mask, dma_index_by_port, usb_supply_qualified)` always captures all eight slots at 48 kHz, 16 bits, 64x decimation, with `bclk_div=16`. Firmware discards channels not selected by `port_mask`, so any of the 255 nonempty subsets uses the same electrical clock configuration. The application must call `native_pdm_read` continuously and provision the recorder for 768 kB/s input, regardless of selected channel count. The component registers its own `on_recv_q_ovf` callback before capture begins. A latched receive-queue overflow causes `NATIVE_PDM_ERR_DROPPED_FRAME`, stops capture, and returns no frames from that read. Startup and shutdown also surface this error. Reject the current recording and restart explicitly; downstream recorder/storage overflow remains the application’s responsibility.

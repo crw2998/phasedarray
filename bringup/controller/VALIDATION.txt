@@ -1,0 +1,25 @@
+2026-11-01
+
+The first and second physical controllers booted the stock ESP-IDF v5.5.1
+hello_world application on the user's Mac. Both were flashed through native
+USB Serial/JTAG. Reported hardware: ESP32-S3 v0.2, 16 MiB flash, 8 MiB PSRAM
+feature reported by esptool (PSRAM was not initialized by hello_world).
+Measured on the first controller: +5V 5.26 V, +3V3 3.31 V, switched mic rail 0 V.
+
+This new diagnostic image has not yet been target-built or run on hardware.
+The ESP toolchain is on the user's Mac, not this VM. Do not treat the tests below
+as proof of the ESP ABI, peripheral behavior or electrical operation.
+
+Host check: tests/host_check.py compiles the real main.c with C11,
+-Wall -Wextra -Werror against mocked IDF interfaces. Checks nominal diagnostics,
+absent PSRAM, unavailable ADC calibration, sensor read failure, ADC read failure,
+failed PSRAM allocation and unexpected sensor identity. All cases assert that
+GPIO21 remains low and GPIO12 high. Only CHIP_ID is accessed on I2C. The ADC
+channel and I2C pins are asserted. Calibration failure must not report mV.
+
+API fields and PSRAM configuration were checked against the official ESP-IDF
+v5.5.1 sources linked in README.txt. The unchanged native PDM host behavior suite
+also passes (255 population masks, frame handling and overflow cases).
+
+Next validation is idf.py build on the Mac, followed by flash and measurement.
+Preserve full boot output, especially PSRAM initialization/test diagnostics.
