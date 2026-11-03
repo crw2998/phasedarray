@@ -1,0 +1,44 @@
+Eight-microphone first capture review, 2026-11-03
+
+Input: eight-mics-1, 240000 frames x 8 slots, 16-bit, nominal 48000 Hz.
+5 seconds, 3840000 payload bytes, CRC32 3001603648 independently matches.
+Source all-slots.wav SHA256:
+3f59f30c89f2f5259bdbd82c7e87cfa7dd518be7b9300ca433515920aa23047c
+Raw voice recordings are not copied into git; report and figures are saved.
+
+All eight streams vary. No pair is identical or differs only by a constant
+DC offset. The maximum pair correlation within +/-128 samples is 0.9875.
+All eight mono WAVs match the corresponding interleaved samples.
+No clipping, no repeated complete 128-frame blocks. Adjacent-sample RMS
+steps at 128-frame boundaries resemble steps elsewhere; no obvious block-
+boundary anomaly is established by these checks. Host/device acquisition
+duration is consistent with five seconds (reported 5000486 microseconds).
+
+DC offsets alternate between approximately 0 and 220 counts. Remove DC
+before correlation/beamforming; this observation alone is not evidence
+of a bad microphone or proof of physical connector mapping.
+
+Slot 7 has more high-frequency energy: integrated 10-24 kHz RMS is 5.66
+counts versus 2.66-3.57 for the other slots (about 4-7 dB higher power).
+The largest adjacent-sample step (405 counts) occurs at 0.316 seconds,
+within an acoustic signal; the zoom shows oscillatory high-frequency
+content rather than a simple full-scale dropout. Its cause is not
+identified. It does not justify a hardware-fault diagnosis from this clip.
+
+Most signal energy lies below 3 kHz. A voice recording is insufficient
+to qualify the intended 3-10 kHz bird-call band. Follow up with a quiet
+recording and a steady tone/sweep through the target band. Swap the
+suspected mic/cable with another port if slot 7 remains different, to
+separate module/cable effects from controller input/slot effects.
+
+Still needed: localized stimulus to identify the eight physical ports;
+known microphone geometry; controlled in-band frequency/SNR measurement;
+clock/data scope timing measurements; long capture/dropout qualification.
+This is evidence of working eight-stream capture, not a full timing or
+direction-finding qualification.
+
+Reproduce with:
+uv run --script bringup/capture/tools/analyze.py recordings/eight-mics-1 \
+  --output research/bringup/eight-mics-1
+analysis.json contains numerical results. Figures: waveforms.png,
+spectra.png, transient.png. PCM levels are not normalized.
