@@ -1,0 +1,14 @@
+[package]
+name = "cal-source-gen"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[dependencies]
+trailcam-gen = {path="/root/workspace/kicad-rs/tools/trailcam-gen"}
+kicad-sch = {path="/root/workspace/kicad-rs/crates/kicad-sch"}
+kicad-eda = {path="/root/workspace/kicad-rs/crates/kicad-eda"}
+[patch.crates-io]
+i_overlay = {path="/root/workspace/kicad-rs/third_party/i_overlay"}
+[profile.dev]
+debug=0
+incremental=false

@@ -1,0 +1,8 @@
+"""Rebuild CAD, exported-geometry checks, guides and HTML."""
+import runpy,sys
+from pathlib import Path
+r=Path(__file__).resolve().parent
+if str(r) not in sys.path:sys.path.insert(0,str(r))
+for name in ['build_enclosure.py','verify_enclosure.py','make_guides.py','make_preview.py']:
+ runpy.run_path(str(r/name),run_name='__main__')
+print('CAD and geometry checks complete. PNG browser check and packaging are separate optional steps.')

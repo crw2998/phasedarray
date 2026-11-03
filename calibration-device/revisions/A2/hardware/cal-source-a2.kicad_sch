@@ -1,0 +1,453 @@
+(kicad_sch
+	(version 20260512)
+	(generator "eeschema")
+	(generator_version "10.99")
+	(uuid "75df0ce2-6b55-4f2a-922c-3beca1caa5b9")
+	(paper "A3")
+	(title_block
+		(title "Live BLE acoustic calibration source — A2")
+	)
+	(lib_symbols)
+	(text "Live streamed arbitrary sounds and spoken instructions; cached chirps optional.\nOne specified CR2032R, 3.2 V regulated rail, front-facing dynamic speaker in sealed case.\nCustom BLE host application required. Array capture remains 48 kHz."
+		(exclude_from_sim no)
+		(at 25.4 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6d2b4fa0-4cbf-4e42-98ce-028afb52b888")
+	)
+	(text "A2 — live BLE acoustic calibration source"
+		(exclude_from_sim no)
+		(at 25.4 27.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9f912ede-51a6-4152-9285-f0e503ea9eec")
+	)
+	(junction
+		(at 88.9 111.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4e723a56-965f-41f2-a9a6-b7b9a02ab66b")
+	)
+	(wire
+		(pts
+			(xy 76.2 66.04) (xy 88.9 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21c4f0db-ed70-4cfb-8927-d40635b1059d")
+	)
+	(wire
+		(pts
+			(xy 88.9 149.86) (xy 190.5 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "244d8725-e623-4792-86db-10e1c93bc87a")
+	)
+	(wire
+		(pts
+			(xy 190.5 149.86) (xy 190.5 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4db32147-3ce1-418f-90ea-b3ec46a9b6a8")
+	)
+	(wire
+		(pts
+			(xy 88.9 111.76) (xy 101.6 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62d2ccbf-c1e6-484d-b204-44fa28443445")
+	)
+	(wire
+		(pts
+			(xy 190.5 111.76) (xy 203.2 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f739cdd-bdbe-4a4a-afa5-3c736d736bf6")
+	)
+	(wire
+		(pts
+			(xy 165.1 76.2) (xy 203.2 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71dd4d4f-c93b-4290-a308-b3d710f096f2")
+	)
+	(wire
+		(pts
+			(xy 76.2 76.2) (xy 93.98 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b09f9d9-1c32-475d-9789-8863ee5dcd36")
+	)
+	(wire
+		(pts
+			(xy 165.1 96.52) (xy 203.2 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84719e1b-918f-4ff3-ad3f-16ba9cfd5622")
+	)
+	(wire
+		(pts
+			(xy 165.1 86.36) (xy 203.2 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86797c8d-905a-4151-9a8d-bc108d689871")
+	)
+	(wire
+		(pts
+			(xy 88.9 111.76) (xy 88.9 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a760dee-1f78-4b85-89d4-4f8169f95f4b")
+	)
+	(wire
+		(pts
+			(xy 88.9 66.04) (xy 88.9 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a07c232c-113d-460a-8b78-5e1fad616ba4")
+	)
+	(wire
+		(pts
+			(xy 93.98 76.2) (xy 93.98 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a429530b-0d5f-4263-8011-7d39efea6b17")
+	)
+	(wire
+		(pts
+			(xy 165.1 66.04) (xy 203.2 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbdd2076-e148-40b4-9ec2-07b15c912b0c")
+	)
+	(wire
+		(pts
+			(xy 93.98 121.92) (xy 101.6 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbe100f4-8790-4920-9aa9-4d2db76bf21d")
+	)
+	(sheet
+		(at 25.4 50.8)
+		(size 50.8 50.8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "30fd4f84-1b92-43de-85a7-39674999e53c")
+		(property "Sheetname" "Cell supply"
+			(at 25.4 50.1646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 25.4 102.1084 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "POWER_OK" output
+			(at 76.2 66.04 0)
+			(uuid "1e4f60d6-58ad-4c2a-a722-deb67a8716f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VBAT_ADC" output
+			(at 76.2 76.2 0)
+			(uuid "807f8936-a5e3-48c2-ae24-03f9cad3a0ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "cal-source-a2"
+				(path "/75df0ce2-6b55-4f2a-922c-3beca1caa5b9"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 101.6 50.8)
+		(size 63.5 88.9)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d6de7be4-9775-4220-a949-f0f68caa9c08")
+		(property "Sheetname" "BLE controller"
+			(at 100.9646 139.7 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "radio.kicad_sch"
+			(at 165.6084 139.7 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "LRCK" output
+			(at 165.1 66.04 0)
+			(uuid "d04d6b68-0929-4e90-bb4d-b97b0ada464e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SCK" output
+			(at 165.1 76.2 0)
+			(uuid "754506c4-5c25-461c-977b-1f8f4a6f2bbd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SDOUT" output
+			(at 165.1 86.36 0)
+			(uuid "14a02b02-4f51-48e7-8d94-2fcd238553b4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "AUDIO_EN" output
+			(at 165.1 96.52 0)
+			(uuid "c4bf8a0e-6569-47f6-81ea-a77ffc2e5996")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "POWER_OK" input
+			(at 101.6 111.76 180)
+			(uuid "bad13cb8-0a53-4259-9d17-6503c627c56b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VBAT_ADC" input
+			(at 101.6 121.92 180)
+			(uuid "6079f1e1-09d7-4d0b-9ce1-9264f77f587a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "cal-source-a2"
+				(path "/75df0ce2-6b55-4f2a-922c-3beca1caa5b9"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 203.2 50.8)
+		(size 63.5 76.2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "efe3af0e-725b-4093-8845-a4781a9a3bdc")
+		(property "Sheetname" "Speaker output"
+			(at 202.5646 127 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 267.2084 127 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "LRCK" input
+			(at 203.2 66.04 180)
+			(uuid "6bf6e8e1-b863-4e87-af1b-54468cf74388")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SCK" input
+			(at 203.2 76.2 180)
+			(uuid "79c2ff9f-809e-4ba9-b281-1c991dccb6bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SDOUT" input
+			(at 203.2 86.36 180)
+			(uuid "bc0ff938-21d0-4159-8946-3ac9155f62d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "AUDIO_EN" input
+			(at 203.2 96.52 180)
+			(uuid "9a63a605-5237-4c5c-b238-cc1fed956280")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "POWER_OK" input
+			(at 203.2 111.76 180)
+			(uuid "efe8a38d-bb8f-49af-bdcc-fe5576e8da09")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "cal-source-a2"
+				(path "/75df0ce2-6b55-4f2a-922c-3beca1caa5b9"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

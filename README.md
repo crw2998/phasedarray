@@ -14,7 +14,7 @@ The complete E3/D1 prototype manufacturing archive is stored at `/mnt/agent/rese
 
 `firmware/` is the ESP32-S3 native four-DATA-line capture implementation and its host-side tests. On-target timing and full-array capture still require prototype validation.
 
-[`calibration-device/`](calibration-device/README.md) contains the A1 coin-cell BLE playback-source design: hierarchical schematics, a routed 33 × 40 mm PCB, BOM, review reports and a firmware/host implementation brief. Its software, acoustic output and battery performance still require prototype qualification.
+[`calibration-device/`](calibration-device/README.md) contains the A2 live-BLE calibration-speaker prototype: hierarchical schematics, a 33 × 40 mm PCB, selected parts, review reports and a two-piece printed acoustic enclosure. It uses one high-drain CR2032R and a dynamic speaker. Firmware/host implementation, clear speech at 1 m and battery performance remain to be qualified. The earlier A1 piezo design is preserved separately.
 
 [`mechanical/optimized-fixtures-v7/`](mechanical/optimized-fixtures-v7/README.md) is the current low-cost long-05 prototype fixture for the E7 controller and D2 microphones. It preserves the v6 nominal acoustic geometry while replacing purchased locating pins with printed keys and PCB edge stops. It includes individual printable STLs, FreeCAD/STEP assembly, ordinary fastener shopping lists and uncut 90 mm rods. Print the separate fit coupons and two trial towers first. Acoustic self-calibration is planned separately; precise printed coordinates are not assumed. [`mechanical/optimized-fixtures-v6/`](mechanical/optimized-fixtures-v6/README.md) preserves the previous precision-hardware design and the mass-04 alternative.
 
