@@ -1,0 +1,52 @@
+V7 independent review — 2026-11-03
+
+Disposition: ready to print fit coupons and the two trial towers. A complete
+print should follow those physical fit checks. This is a prototype fixture;
+printer fit, stiffness, cable bends and acoustic behavior are not certified.
+
+Reviewed result
+- The expensive locating dowels and specialty M2 washers are removed.
+- The 5 mm printed registration keys locate joints while flat faces and
+  two screws carry/clamp each joint. PCB retention remains two screws per
+  microphone board with three Z seats and three broad edge stops.
+- All eight nominal aperture coordinates/yaws are byte-for-byte identical
+  to the v6 long-05 coordinate CSV. V6 is preserved.
+- Apertures face upward; the frame, controller and microphone component
+  faces are below them. No support hangs over the acoustic apertures.
+- Three ready-made 90 mm rods need no cutting.
+
+Corrections requested during parent review and incorporated
+- Split the original fit coupon into independently usable male and receiver
+  prints, so testing does not require cutting a shared slab.
+- Removed controller head-side M3 washers: the closest neighboring component
+  left almost no clearance for a standard 7 mm washer.
+- Replaced the corresponding M3 x 16 screws with ordinary M3 x 14 screws.
+  This avoids new clearance pockets and retains ample locknut engagement.
+  The documented conservative stack budget gives 2.22 mm minimum protrusion
+  beyond a maximum-height locknut and 1.11 mm minimum clearance to the frame.
+- Kept normal fasteners, no metal locating pins, and no manual survey
+  requirement. Acoustic calibration software remains separate work.
+
+Independent checks performed by parent
+- Read the final assembly/print instructions and hardware dimensions against
+  the linked Bolt Depot primary product pages.
+- Inspected interactive assembly, tower and separate coupon previews.
+- Recomputed hardware quantity (167 rigid pieces) and catalog subtotal
+  ($18.26 before tax/shipping; optional cable ties add a $2 allowance).
+- Verified all 192 build and 1,211 independent geometry checks pass; checked
+  current artifact, builder, shared-source and verifier hashes.
+- Re-read the ZIP and verified every packaged hash against both the manifest
+  and current on-disk files; ZIP integrity test passed. It contains 16 STLs.
+- Verified the preview responds on port 8343 and unrelated project files
+  are not served. The service is bound to 0.0.0.0 as requested.
+
+Package SHA256
+c4e1c0ad2e9384798da96d80bf198645d4851a658c2c1c244f14fc9504ed48a1
+
+First physical checks
+Use the same PLA and slicer settings for coupons and final parts. Test the
+low station 3 and high station 1 with actual boards and fasteners, then one
+bank joint and an actual 150 mm Ethernet lead. Reject rocking seats, forced
+fit or board bending. Print individual STLs at 100% in mm, not the complete
+assembly. Local support may be needed at the bridge and nut-slot roofs.
+Calibrate after final clamping and recheck after movement or disassembly.
