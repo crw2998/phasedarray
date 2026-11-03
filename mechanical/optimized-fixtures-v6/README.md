@@ -78,6 +78,8 @@ Start with a calibrated 0.4 mm nozzle, 0.20 mm layers, 5–6 walls and 35–50% 
 
 ## Hardware and assembly
 
+The selected supplier parts and pack quantities are in [purchased-hardware/shopping-list.csv](purchased-hardware/shopping-list.csv). This option uses three ready-made 90 mm goBILDA rods, avoiding cuts; retain the original clamp heights and let the extra 5 mm protrude upward. A separate [hardware assembly](purchased-hardware/long-05/optimized-fixture-v6-long-05-purchased-hardware.FCStd) includes the downloaded goBILDA rod CAD and all rigid fasteners. **McMaster CAD downloads are pending account access**; the remaining hardware is explicitly labeled as dimensional proxies. See [the hardware notes](purchased-hardware/README.txt) and its readback report. Original print exports are preserved.
+
 The complete quantities and dimensional limits are in `output/fastener-bom.csv`. Both layouts use the same schedule:
 
 - 16 Ø1.5×6 mm PCB locator pins; 24 Ø3×6 mm structural locating pins. Buy spares.
