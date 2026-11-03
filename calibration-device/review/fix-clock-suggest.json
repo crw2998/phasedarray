@@ -1,0 +1,202 @@
+{
+  "status": "refused_conflict",
+  "completed": false,
+  "connected": false,
+  "copper_added": false,
+  "reason": "the route connects the pads but would add 5 inter-net conflict(s) (2 short(s); tracks_crossing: Track [/BLE controller/LRCK] on F.Cu, length 0.6010 mm @ (23.028, 18.572) / Track [/Waveform output/DAC_SCLK] on F.Cu, length 1.7500 mm @ (23.028, 18.572); clearance: Track [/BLE controller/LRCK] on F.Cu, length 5.1619 mm @ (22.750, 18.850) / Track [/Waveform output/DAC_SCLK] on F.Cu, length 1.7500 mm @ (22.929, 18.903); shorting_items: Track [/BLE controller/LRCK] on F.Cu, length 2.7500 mm @ (23.175, 18.425) / Track [/Waveform output/DAC_SCLK] on F.Cu, length 1.7500 mm @ (23.080, 18.397); … 2 more) — short/clearance against another net's copper (incl. no-net pads); NOT committed. Steer it with --waypoints/--suggest, route on another --layer, move the obstacle, or pass --allow-conflicts to commit it anyway.",
+  "length_mm": 0.0,
+  "segments": 0,
+  "vias": 0,
+  "shoved": 0,
+  "layer": "F.Cu->In2.Cu->F.Cu",
+  "net_length_mm": 1.7,
+  "net_segments": 1,
+  "net_vias": 0,
+  "dry_run": false,
+  "vias_reused": 0,
+  "straight_mm": 6.628159623907679,
+  "detour_ratio": null,
+  "detour_excessive": false,
+  "suggested_waypoints": [],
+  "suggest_status": "no_corridor",
+  "suggest_reason": "NO corridor exists on F.Cu: the grid search found no free path between the pads at all (not 'the direct shot is clear'). Rip one of the nets named in `blockers`, route this pair on another --layer (a via dip), route a different pad pair on the same net, or move a part.",
+  "suggest_layer": "F.Cu",
+  "attempt_length_mm": 7.0026577604342375,
+  "path_length_mm": 7.002657760434237,
+  "escape_attempts": [
+    {
+      "attempt": 1,
+      "kind": "via_dip",
+      "pad": "U3.4",
+      "side": "south",
+      "at": [
+        24.65,
+        14.225
+      ],
+      "layer": "In2.Cu",
+      "status": "refused_conflict",
+      "length_mm": 0.0,
+      "vias": 0
+    },
+    {
+      "attempt": 2,
+      "kind": "via_dip",
+      "pad": "U4.2",
+      "side": "north",
+      "at": [
+        22.75,
+        17.825
+      ],
+      "layer": "In2.Cu",
+      "status": "refused_conflict",
+      "length_mm": 0.0,
+      "vias": 0
+    },
+    {
+      "attempt": 3,
+      "kind": "via_dip",
+      "pad": "U3.4",
+      "side": "southwest",
+      "at": [
+        23.88986021022446,
+        13.910139789775538
+      ],
+      "layer": "In2.Cu",
+      "status": "refused_conflict",
+      "length_mm": 0.0,
+      "vias": 0
+    },
+    {
+      "attempt": 4,
+      "kind": "waypoint",
+      "pad": "U4.2",
+      "side": "north",
+      "at": [
+        22.75,
+        17.825
+      ],
+      "layer": "F.Cu",
+      "status": "laid_not_connected",
+      "length_mm": 0.0,
+      "vias": 0
+    },
+    {
+      "attempt": 5,
+      "kind": "waypoint",
+      "pad": "U3.4",
+      "side": "south",
+      "at": [
+        24.65,
+        14.225
+      ],
+      "layer": "F.Cu",
+      "status": "laid_not_connected",
+      "length_mm": 0.0,
+      "vias": 0
+    },
+    {
+      "attempt": 6,
+      "kind": "via_dip",
+      "pad": "U4.2",
+      "side": "southeast",
+      "at": [
+        24.57079996155536,
+        21.32079996155536
+      ],
+      "layer": "In2.Cu",
+      "status": "refused_conflict",
+      "length_mm": 0.0,
+      "vias": 0
+    }
+  ],
+  "escape_retry": null,
+  "conflicts_added": 5,
+  "shorts_added": 2,
+  "new_conflicts": [
+    {
+      "type": "tracks_crossing",
+      "severity": "Error",
+      "message": "Tracks crossing",
+      "at": [
+        {
+          "what": "Track [/BLE controller/LRCK] on F.Cu, length 0.6010 mm",
+          "x": 23.028,
+          "y": 18.572
+        },
+        {
+          "what": "Track [/Waveform output/DAC_SCLK] on F.Cu, length 1.7500 mm",
+          "x": 23.028,
+          "y": 18.572
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "Error",
+      "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0363 mm)",
+      "at": [
+        {
+          "what": "Track [/BLE controller/LRCK] on F.Cu, length 5.1619 mm",
+          "x": 22.75,
+          "y": 18.85
+        },
+        {
+          "what": "Track [/Waveform output/DAC_SCLK] on F.Cu, length 1.7500 mm",
+          "x": 22.929,
+          "y": 18.903
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "severity": "Error",
+      "message": "Items shorting two nets (nets /BLE controller/LRCK and /Waveform output/DAC_SCLK)",
+      "at": [
+        {
+          "what": "Track [/BLE controller/LRCK] on F.Cu, length 2.7500 mm",
+          "x": 23.175,
+          "y": 18.425
+        },
+        {
+          "what": "Track [/Waveform output/DAC_SCLK] on F.Cu, length 1.7500 mm",
+          "x": 23.08,
+          "y": 18.397
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "severity": "Error",
+      "message": "Items shorting two nets (nets /Waveform output/DAC_SCLK and /BLE controller/LRCK)",
+      "at": [
+        {
+          "what": "Track [/Waveform output/DAC_SCLK] on F.Cu, length 1.7500 mm",
+          "x": 23.003,
+          "y": 18.654
+        },
+        {
+          "what": "Pad 1 of U4 on F.Cu",
+          "x": 22.75,
+          "y": 18.85
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "severity": "Error",
+      "message": "Front solder mask aperture bridges items with different nets",
+      "at": [
+        {
+          "what": "Track [/Waveform output/DAC_SCLK] on F.Cu, length 1.7500 mm",
+          "x": 23.003,
+          "y": 18.654
+        },
+        {
+          "what": "Pad 1 of U4 on F.Cu",
+          "x": 22.75,
+          "y": 18.85
+        }
+      ]
+    }
+  ]
+}

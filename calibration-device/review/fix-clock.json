@@ -1,0 +1,162 @@
+{
+  "status": "refused_conflict",
+  "completed": false,
+  "connected": false,
+  "copper_added": false,
+  "reason": "the route connects the pads but would add 8 inter-net conflict(s) (1 short(s); clearance: Track [/BLE controller/AUDIO_EN] on F.Cu, length 3.3583 mm @ (22.363, 11.363) / Via [/Waveform output/DAC_SCLK] F.Cu - B.Cu @ (22.000, 11.000); clearance: Track [/BLE controller/LRCK] on F.Cu, length 5.1619 mm @ (21.600, 17.700) / Via [/Waveform output/DAC_SCLK] F.Cu - B.Cu @ (21.300, 18.000); hole_clearance: Track [/BLE controller/LRCK] on F.Cu, length 5.1619 mm @ (21.600, 17.700) / Via [/Waveform output/DAC_SCLK] F.Cu - B.Cu @ (21.300, 18.000); … 5 more) — short/clearance against another net's copper (incl. no-net pads); NOT committed. Steer it with --waypoints/--suggest, route on another --layer, move the obstacle, or pass --allow-conflicts to commit it anyway.",
+  "length_mm": 0.0,
+  "segments": 0,
+  "vias": 0,
+  "shoved": 0,
+  "layer": "F.Cu->In2.Cu->F.Cu",
+  "net_length_mm": 1.7,
+  "net_segments": 1,
+  "net_vias": 0,
+  "dry_run": false,
+  "vias_reused": 0,
+  "straight_mm": 6.628159623907679,
+  "detour_ratio": null,
+  "detour_excessive": false,
+  "attempt_length_mm": 28.748501278525417,
+  "path_length_mm": 28.74850127852542,
+  "conflicts_added": 8,
+  "shorts_added": 1,
+  "new_conflicts": [
+    {
+      "type": "clearance",
+      "severity": "Error",
+      "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1379 mm)",
+      "at": [
+        {
+          "what": "Track [/BLE controller/AUDIO_EN] on F.Cu, length 3.3583 mm",
+          "x": 22.363,
+          "y": 11.363
+        },
+        {
+          "what": "Via [/Waveform output/DAC_SCLK] F.Cu - B.Cu",
+          "x": 22.0,
+          "y": 11.0
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "Error",
+      "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0493 mm)",
+      "at": [
+        {
+          "what": "Track [/BLE controller/LRCK] on F.Cu, length 5.1619 mm",
+          "x": 21.6,
+          "y": 17.7
+        },
+        {
+          "what": "Via [/Waveform output/DAC_SCLK] F.Cu - B.Cu",
+          "x": 21.3,
+          "y": 18.0
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "Error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1993 mm)",
+      "at": [
+        {
+          "what": "Track [/BLE controller/LRCK] on F.Cu, length 5.1619 mm",
+          "x": 21.6,
+          "y": 17.7
+        },
+        {
+          "what": "Via [/Waveform output/DAC_SCLK] F.Cu - B.Cu",
+          "x": 21.3,
+          "y": 18.0
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "Error",
+      "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0543 mm)",
+      "at": [
+        {
+          "what": "Track [/BLE controller/SDOUT] on F.Cu, length 0.5096 mm",
+          "x": 22.2,
+          "y": 19.225
+        },
+        {
+          "what": "Track [/Waveform output/DAC_SCLK] on F.Cu, length 2.0863 mm",
+          "x": 22.347,
+          "y": 19.083
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "severity": "Error",
+      "message": "Items shorting two nets (nets /Waveform output/DAC_SCLK and /BLE controller/SDOUT)",
+      "at": [
+        {
+          "what": "Via [/Waveform output/DAC_SCLK] F.Cu - B.Cu",
+          "x": 21.3,
+          "y": 18.0
+        },
+        {
+          "what": "Track [/BLE controller/SDOUT] on F.Cu, length 5.0912 mm",
+          "x": 21.138,
+          "y": 18.162
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "Error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0048 mm)",
+      "at": [
+        {
+          "what": "Track [/BLE controller/SDOUT] on F.Cu, length 5.0912 mm",
+          "x": 21.138,
+          "y": 18.162
+        },
+        {
+          "what": "Via [/Waveform output/DAC_SCLK] F.Cu - B.Cu",
+          "x": 21.3,
+          "y": 18.0
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "Error",
+      "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0543 mm)",
+      "at": [
+        {
+          "what": "Track [/Waveform output/DAC_SCLK] on F.Cu, length 2.0863 mm",
+          "x": 22.347,
+          "y": 19.083
+        },
+        {
+          "what": "Track [/BLE controller/SDOUT] on F.Cu, length 5.0912 mm",
+          "x": 22.2,
+          "y": 19.225
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "Error",
+      "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0455 mm)",
+      "at": [
+        {
+          "what": "Track [/Waveform output/DAC_SCLK] on F.Cu, length 2.0863 mm",
+          "x": 22.368,
+          "y": 19.104
+        },
+        {
+          "what": "Pad 1 of U4 on F.Cu",
+          "x": 22.75,
+          "y": 18.85
+        }
+      ]
+    }
+  ]
+}

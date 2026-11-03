@@ -1,0 +1,214 @@
+{
+  "kept": false,
+  "before": 6,
+  "after": {
+    "count": 11,
+    "rules": "rules: sibling .kicad_pro net classes",
+    "shown": 11,
+    "truncated": false,
+    "limit": 500,
+    "scope": {
+      "counts": "inter_net_copper_collisions",
+      "types": [
+        "clearance",
+        "shorting_items",
+        "solder_mask_bridge",
+        "hole_clearance",
+        "hole_to_hole",
+        "tracks_crossing"
+      ],
+      "includes_unconnected": false,
+      "quick": false,
+      "region": null
+    },
+    "items": [
+      {
+        "type": "tracks_crossing",
+        "severity": "Error",
+        "message": "Tracks crossing",
+        "at": [
+          {
+            "what": "Track [/Waveform output/BUF_B] on F.Cu, length 2.4000 mm",
+            "x": 28.5,
+            "y": 31.4
+          },
+          {
+            "what": "Track [/Waveform output/AMP_RUN] on F.Cu, length 4.4000 mm",
+            "x": 28.5,
+            "y": 31.4
+          }
+        ]
+      },
+      {
+        "type": "tracks_crossing",
+        "severity": "Error",
+        "message": "Tracks crossing",
+        "at": [
+          {
+            "what": "Track [/Waveform output/BUF_A] on F.Cu, length 2.7743 mm",
+            "x": 27.475,
+            "y": 31.4
+          },
+          {
+            "what": "Track [/Waveform output/AMP_RUN] on F.Cu, length 4.4000 mm",
+            "x": 27.475,
+            "y": 31.4
+          }
+        ]
+      },
+      {
+        "type": "tracks_crossing",
+        "severity": "Error",
+        "message": "Tracks crossing",
+        "at": [
+          {
+            "what": "Track [Net-(U5-IN2-)] on F.Cu, length 2.2743 mm",
+            "x": 29.125,
+            "y": 31.4
+          },
+          {
+            "what": "Track [/Waveform output/AMP_RUN] on F.Cu, length 4.4000 mm",
+            "x": 29.125,
+            "y": 31.4
+          }
+        ]
+      },
+      {
+        "type": "shorting_items",
+        "severity": "Error",
+        "message": "Items shorting two nets (nets VDD and Net-(U4-VOUT))",
+        "at": [
+          {
+            "what": "Pad 1 of C14 on F.Cu",
+            "x": 22.72,
+            "y": 21.45
+          },
+          {
+            "what": "Track [Net-(U4-VOUT)] on F.Cu, length 2.2769 mm",
+            "x": 23.0,
+            "y": 21.376
+          }
+        ]
+      },
+      {
+        "type": "clearance",
+        "severity": "Error",
+        "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0991 mm)",
+        "at": [
+          {
+            "what": "Pad 2 of C14 on F.Cu",
+            "x": 23.68,
+            "y": 21.45
+          },
+          {
+            "what": "Track [Net-(U4-VOUT)] on F.Cu, length 2.2769 mm",
+            "x": 23.318,
+            "y": 21.058
+          }
+        ]
+      },
+      {
+        "type": "clearance",
+        "severity": "Error",
+        "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0657 mm)",
+        "at": [
+          {
+            "what": "Pad 1 of C14 on F.Cu",
+            "x": 22.72,
+            "y": 21.45
+          },
+          {
+            "what": "Track [Net-(U4-VOUT)] on F.Cu, length 0.6143 mm",
+            "x": 22.49,
+            "y": 21.886
+          }
+        ]
+      },
+      {
+        "type": "clearance",
+        "severity": "Error",
+        "message": "Clearance violation (zone clearance 0.2000 mm; actual 0.0000 mm)",
+        "at": [
+          {
+            "what": "Track [/Waveform output/AMP_RUN] on F.Cu, length 4.4000 mm",
+            "x": 29.4,
+            "y": 31.4
+          },
+          {
+            "what": "Zone [GND] on F.Cu",
+            "x": 29.4,
+            "y": 31.4
+          }
+        ]
+      },
+      {
+        "type": "clearance",
+        "severity": "Error",
+        "message": "Clearance violation (zone clearance 0.2000 mm; actual 0.0000 mm)",
+        "at": [
+          {
+            "what": "Track [/Waveform output/AMP_RUN] on F.Cu, length 0.9000 mm",
+            "x": 30.5,
+            "y": 30.85
+          },
+          {
+            "what": "Zone [GND] on F.Cu",
+            "x": 30.5,
+            "y": 30.85
+          }
+        ]
+      },
+      {
+        "type": "clearance",
+        "severity": "Error",
+        "message": "Clearance violation (zone clearance 0.2000 mm; actual 0.1971 mm)",
+        "at": [
+          {
+            "what": "Pad 1 of C13 on F.Cu",
+            "x": 26.5,
+            "y": 11.63
+          },
+          {
+            "what": "Zone [GND] on F.Cu",
+            "x": 27.007,
+            "y": 11.574
+          }
+        ]
+      },
+      {
+        "type": "clearance",
+        "severity": "Error",
+        "message": "Clearance violation (zone clearance 0.2000 mm; actual 0.0618 mm)",
+        "at": [
+          {
+            "what": "Pad 1 of C14 on F.Cu",
+            "x": 22.72,
+            "y": 21.45
+          },
+          {
+            "what": "Zone [GND] on F.Cu",
+            "x": 23.003,
+            "y": 21.763
+          }
+        ]
+      },
+      {
+        "type": "solder_mask_bridge",
+        "severity": "Error",
+        "message": "Front solder mask aperture bridges items with different nets",
+        "at": [
+          {
+            "what": "Track [Net-(U4-VOUT)] on F.Cu, length 2.2769 mm",
+            "x": 23.0,
+            "y": 21.376
+          },
+          {
+            "what": "Pad 1 of C14 on F.Cu",
+            "x": 22.72,
+            "y": 21.45
+          }
+        ]
+      }
+    ]
+  }
+}

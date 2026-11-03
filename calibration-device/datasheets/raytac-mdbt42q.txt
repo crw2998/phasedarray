@@ -1,0 +1,1120 @@
+Version: P
+Issued Date: 2025/07/14
+Approval Sheet
+(產品承認書)
+產品名稱 (Product) Bluetooth Low Energy Module 
+解決方案 (Solution) Nordic nRF52832 QFN Package 
+產品型號 (Model No.) MDBT42Q – 512KV2 (Chip Antenna) 
+  MDBT42Q – P512KV2 (PCB Antenna) 
+產品料號 (Part No.) see 4.3 Order code 
+Advantage of MDBT42Q & MDBT42Q-P series:
+1. Long working distance under 1 Mbps: 
+ MDBT42Q: over 80 meters in open space.
+ MDBT42Q-P: up to 60 meters in open space.
+2. Declaration ID includes all Nordic applied profiles.
+3. Granted main regional certification such as FCC (USA), CE(EU)
+ TELEC (Japan), SRRC (China), IC (Canada), NCC (Taiwan), and KC (South Korea)
+
+ 
+ 
+2 
+Index
+1. Overall introduction ...................................................................................................... 4 
+1.1. Application ............................................................................................................ 4 
+1.2. Features ............................................................................................................... 5 
+ 
+2. Product dimension ........................................................................................................ 6 
+2.1. PCB dimensions & pin indication .......................................................................... 6 
+2.2. Recommended layout of solder pad ..................................................................... 8 
+2.3. RF layout suggestion (AKA, antenna keep-out area) ......................................... 10 
+2.4. Footprint & Design guide .................................................................................... 12 
+2.5. Pin assignment ................................................................................................... 13 
+2.6. GPIO located near the radio ............................................................................... 15 
+ 
+3. Main chip solution ....................................................................................................... 15 
+ 
+4. Shipment packaging information ............................................................................... 16 
+4.1. Marking on metal shield ...................................................................................... 17 
+4.2. Packaging info .................................................................................................... 18 
+4.3. Order code .......................................................................................................... 20 
+ 
+5. Specification ................................................................................................................ 21 
+5.1. Absolute maximum ratings ................................................................................. 21 
+5.2. Operation conditions ........................................................................................... 21 
+5.3. Electrical specifications ....................................................................................... 22 
+ 
+6. Block diagram .............................................................................................................. 27 
+ 
+7. Antenna ........................................................................................................................ 28 
+7.1. MDBT42Q series ................................................................................................ 28 
+7.2. MDBT42Q-P series ............................................................................................. 29 
+ 
+8. Reference circuit ......................................................................................................... 30 
+ 
+9. Certification ................................................................................................................. 31 
+9.1. Declaration ID for Bluetooth ................................................................................ 31 
+9.2. FCC certificate (USA) ......................................................................................... 33 
+9.3. TELEC certificate (Japan) ................................................................................... 35 
+9.4. NCC certificate (Taiwan) ..................................................................................... 37 
+9.5. CE test report (EU) ............................................................................................. 39 
+9.6. IC certificate (Canada) ........................................................................................ 41 
+9.7. SRRC certificate (China) .................................................................................... 43 
+9.8. KC certificate (South Korea) ............................................................................... 44 
+
+ 
+ 
+3 
+9.9. RoHS & REACH report ....................................................................................... 45 
+9.10. End-Product label ............................................................................................... 45 
+ 
+10. Notes and cautions ..................................................................................................... 47 
+ 
+11. Basic facts for nRF52 chip ......................................................................................... 48 
+ 
+12. Useful links .................................................................................................................. 49 
+ 
+Full list of Raytac’s Wi-Fi modules .................................................................................... 50 
+ 
+Full list of Raytac’s Bluetooth modules ............................................................................ 51 
+ 
+Release note ....................................................................................................................... 56 
+
+ 
+ 
+4 
+1. Overall introduction
+Raytac’s MDBT42Q & MDBT42Q-P is a BT 5.2 stack (Bluetooth low energy or BLE) module 
+designed based on Nordic nRF52832 SoC solution, which incorporates: GPIO, SPI, UART, 
+I2C, I2S, PWM, ADC and NFC interfaces for connecting peripherals and sensors.
+Features:
+1. Dual Transmission mode of BLE & 2.4GHz RF upon customer’s preference.
+2. Compact size with (L) 16 x (W) 10 x (H) 2.2 mm.
+3. Low power requirements, ultra-low peak, average and idle mode power consumption.
+4. Be compatible with a large installed base of mobile phones, tablets and computers.
+5. Fully coverage of BLE software stack. 
+6. BLE & RF transmission switching helps products fit all operation system and most
+hardware.
+1.1. Application
+‧IoT
+‧Home automation
+‧Sensor networks
+‧Building automation
+‧Personal Area Networks
+‧Health / fitness sensor and monitor device
+‧Medical devices
+‧Key-fobs and wrist watches
+‧Interactive entertainment devices
+‧Remote control
+‧Gaming controller
+‧Beacons
+‧A4WP wireless chargers and devices
+‧Remote control toys
+‧Computer peripherals and I/O devices
+‧Mouse
+‧Keyboard
+‧Multi-touch trackpad
+
+ 
+ 
+5 
+1.2. Features
+‧Multi-protocol 2.4GHz radio
+‧32-bit ARM Cortex – M4F processor
+‧512KB flash programmed memory and 64KB RAM
+‧Software stacks available as downloads
+‧Application development independent from protocol stack
+‧On-air compatible with nRF51, nRF24AP and nRF24L series
+‧Programmable output power from +4dBm to -20dBm
+‧RSSI
+‧RAM mapped FIFOs using EasyDMA
+‧Dynamic on-air payload length up to 256 bytes
+‧Flexible and configurable 32 pin GPIO
+‧Programmable peripheral interface - PPI
+‧Simple ON / OFF global power mode
+‧Full set of digital interface all with Easy DMA including:
+‧3 x Hardware SPI master ; 3 x Hardware SPI slave
+‧2 x two-wire master ; 2 x two-wire slave
+‧1 x UART (CTS / RTS)
+‧PDM for digital microphone
+‧I2S for audio
+‧Quadrature demodulator
+‧12-bit / 200KSPS ADC
+‧128-bit AES ECB / CCM / AAR co-processor
+‧Low cost external crystal 32MHz ± 40ppm for Bluetooth ; ± 50ppm for ANT Plus
+‧Low power 32MHz crystal and RC oscillators
+‧Wide supply voltage range 1.7V to 3.6V
+‧On-chip DC/DC buck converter
+‧Individual power management for all peripherals
+‧Timer counter
+‧5 x 32-bit
+‧3 x 24-bit RTC
+‧Type 2 near field communication (NFC-A) tag with wakeup-on-field and touch-to-pair
+capabilities
+‧3x 4-channel pulse width modulator (PWM) units with EasyDMA
+
+ 
+ 
+6 
+2. Product dimension
+2.1. PCB dimensions & pin indication
+‧MDBT42Q
+
+ 
+ 
+7 
+‧MDBT42Q-P
+
+ 
+ 
+8 
+2.2. Recommended layout of solder pad
+Graphs are all in Top View, Unit in mm.
+
+ 
+ 
+9 
+
+ 
+ 
+10 
+2.3. RF layout suggestion (AKA, antenna keep-out area)
+Make sure to keep the “No Ground Pad” as wider as you can regardless of the size of your 
+PCB.
+No Ground Pad should be included in the corresponding position of the antenna in EACH 
+LAYER.
+Place the module towards the edge of PCB to have better performance than placing it on the 
+center.
+Welcome to send us your layout in PDF for review at sales@raytac.com or your contact at 
+Raytac with title “Layout reviewing – Raytac Model No. – YOUR company’s name”.
+
+ 
+ 
+11 
+
+ 
+ 
+12 
+Examples of “NOT RECOMMENDED” layout
+2.4. Footprint & Design guide
+Please visit “Support” page of our website to download. The package includes footprint, 
+2D/3D drawing, reflow graph and recommended spec for external 32.768KHz.
+
+ 
+ 
+13 
+2.5. Pin assignment
+Pin No. Name Pin function Description 
+(1) GND Ground The pad must be connected to a solid ground plane 
+(2) P0.25 Digital I/O General-purpose digital I/O 
+(3) P0.26 Digital I/O General-purpose digital I/O 
+(4) P0.27 Digital I/O General-purpose digital I/O 
+(5) 
+P0.28 Digital I/O General-purpose digital I/O 
+AIN4 Analog input SAADC/COMP/LPCOMP input 
+(6) 
+P0.29 Digital I/O General-purpose digital I/O  
+AIN5 Analog input SAADC/COMP/LPCOMP input 
+(7) 
+P0.30 Digital I/O General-purpose digital I/O  
+AIN6 Analog input SAADC/COMP/LPCOMP input 
+(8) 
+P0.31 Digital I/O General-purpose digital I/O 
+AIN7 Analog input SAADC/COMP/LPCOMP input 
+(9) DEC4 Power 
+1V3 regulator supply decoupling. Input from DC/DC 
+converter. Output from 1V3 LDO . 
+(10) DCC Power DC/DC converter output pin 
+(11) VDD Power Power-supply pin 
+(12) GND Ground The pad must be connected to a solid ground plane 
+(13) 
+P0.00 Digital I/O General-purpose digital I/O 
+XL1 Analog input Connection to 32.768KHz crystal (LFXO) 
+(14) 
+P0.01 Digital I/O General-purpose digital I/O 
+XL2 Analog input Connection to 32.768KHz crystal (LFXO) 
+(15) 
+P0.02 Digital I/O General-purpose digital I/O 
+AIN0 Analog input SAADC/COMP/LPCOMP input 
+(16) 
+P0.03 Digital I/O General-purpose digital I/O 
+AIN1 Analog input SAADC/COMP/LPCOMP input 
+(17) 
+P0.04 Digital I/O General-purpose digital I/O 
+AIN2 Analog input SAADC/COMP/LPCOMP input 
+(18) 
+P0.05 Digital I/O General-purpose digital I/O  
+AIN3 Analog input SAADC/COMP/LPCOMP input 
+(19) P0.06 Digital I/O General-purpose digital I/O 
+(20) P0.07 Digital I/O General-purpose digital I/O 
+
+ 
+ 
+14 
+Pin No. Name Pin function Description 
+(21) P0.08 Digital I/O General-purpose digital I/O 
+(22) 
+P0.09 Digital I/O General-purpose digital I/O 
+NFC1 NFC input NFC antenna connection 
+(23) 
+P0.10 Digital I/O General-purpose digital I/O 
+NFC2 NFC input NFC antenna connection 
+(24) GND Ground The pad must be connected to a solid ground plane 
+(25) P0.11 Digital I/O General-purpose digital I/O 
+(26) P0.12 Digital I/O General-purpose digital I/O 
+(27) P0.13 Digital I/O General-purpose digital I/O 
+(28) 
+P0.14 Digital I/O General-purpose digital I/O 
+TraceData(3)  Trace port output 
+(29) 
+P0.15 Digital I/O General-purpose digital I/O 
+TraceData(2)  Trace port output 
+(30) 
+P0.16 Digital I/O General-purpose digital I/O 
+TraceData(1)  Trace port output 
+(31) P0.17 Digital I/O General-purpose digital I/O 
+(32) 
+P0.18 Digital I/O General-purpose digital I/O 
+TraceData(0)  Trace port output 
+(33) P0.19 Digital I/O General-purpose digital I/O 
+(34) 
+P0.20 Digital I/O General-purpose digital I/O 
+TraceCLK  Trace port clock output 
+(35) 
+P0.21 Digital I/O General-purpose digital I/O 
+RESET  Configurable as system RESET pin 
+(36) SWDCLK Digital input Serial Wire debug clock input for debug and programming 
+(37) SWDIO Digital I/O Serial Wire debug I/O for debug and programming 
+(38) P0.22 Digital I/O General-purpose digital I/O 
+(39) GND Ground The pad must be connected to a solid ground plane 
+(40) P0.24 Digital I/O General-purpose digital I/O 
+(41) P0.23 Digital I/O General-purpose digital I/O 
+
+ 
+ 
+15 
+2.6. GPIO located near the radio
+Some GPIO have recommended usage. To maximize RF performance, these GPIO are only 
+available to use as low drive, low frequency I/O only. Wrong usage may lead to undesirable 
+performance. Here is the list of these GPIO:
+Low frequency I/O is a signal with a frequency up to 10 KHz. SPI, I2C, UART, PWM are 
+NOT low frequency I/O.
+Module Pin GPIO 
+38 P0.22 
+41 P0.23 
+40 P0.24 
+2 P0.25 
+3 P0.26 
+4 P0.27 
+5 P0.28 
+6 P0.29 
+7 P0.30 
+3. Main chip solution
+RF IC Crystal Frequency 
+Nordic NRF52832 32MHz 
+32MHz crystal is already inside the module.
+
+ 
+ 
+16 
+4. Shipment packaging information
+Model Antenna Photo 
+MDBT42Q-512KV2 Chip/Ceramic 
+ 
+MDBT42Q-P512KV2 PCB/Printed 
+ 
+ - Unit weight of module: 
+ MDBT42Q-512KV2: 0.64g (±0.02g) ; MDBT42Q-P512KV2: 0.62g (±0.02g)
+ - Packaging type: Anti-static Tray or Tape & Reel. 
+ Tray Tape & Reel 
+MPQ 
+(Min. Package Q’ty) 88 pcs per tray 1,500 pcs per reel 
+Carton Contents 
+(per carton) 1,760 pcs 1,500 pcs 
+Carton Dimension 
+(L) x (W) x (H) cm 37 x 21 x 13 37 x 36 x 6 
+Gross Weight about 2.8 kgs about 1.9 kgs 
+
+ 
+ 
+17 
+4.1. Marking on metal shield
+4.1.1. Label
+4.1.2. Dot marking
+Dot Date Code IC Revision Photo 
+Yellow 813 ~ 950 2 
+ 
+None 001 and later (starts from 2020) 2  
+
+ 
+ 
+18 
+4.2. Packaging info
+4.2.1. Tray packaging
+Anti-static tray is specifically designed for mass production. It can be used directly on SMT 
+automatic machine.
+Before July 1st, 2022
+After July 1st, 2022
+
+ 
+ 
+19 
+4.2.2. Reel packaging
+W 32.00 ±0.30 
+P1 16.00 ±0.10 
+E1 1.75 ±0.10 
+F 14.20 ±0.10 
+D0 1.50 +0.1/-0 
+P0 4.00 ±0.10 
+P2 2.00 ±0.10 
+A0 10.40 ±0.10 
+B0 16.40 ±0.10 
+K0 2.60 ±0.10 
+T 0.30 ±0.05 
+
+ 
+ 
+20 
+4.3. Order code
+Each model has two options of packaging. Please use following part no. when placing order 
+to us.
+Model Tray Tape & Reel 
+MDBT42Q-512KV2 MD-240A2-S19 MD-240A2-S19R 
+MDBT42Q-P512KV2 MD-240A2-S20 MD-240A2-S20R 
+MPQ of Reel packaging is 1,500 pcs and Tray packaging is 88 pcs.
+
+ 
+ 
+21 
+5. Specification
+Any technical spec shall refer to Nordic’s official documents as final reference. Contents 
+below are from “nRF52832 Product Specification v1.9”, visit the link to view full spec.
+5.1. Absolute maximum ratings
+5.2. Operation conditions
+
+ 
+ 
+22 
+5.3. Electrical specifications
+5.3.1. General radio characteristics
+5.3.2. Radio current consumption (Transmitter)
+
+ 
+ 
+23 
+5.3.3. Radio current consumption (Receiver)
+5.3.4. Transmitter specification
+5.3.5. Receiver operation
+
+ 
+ 
+24 
+5.3.6. RX selectivity
+
+ 
+ 
+25 
+5.3.7. RX intermodulation
+5.3.8. Radio timing parameters
+5.3.9. RSSI specifications
+
+ 
+ 
+26 
+5.3.10. CPU
+5.3.11. Power management
+
+ 
+ 
+27 
+6. Block diagram
+
+ 
+ 
+28 
+7. Antenna
+7.1. MDBT42Q series
+
+ 
+ 
+29 
+7.2. MDBT42Q-P series
+
+ 
+ 
+30 
+8. Reference circuit
+Module is pre-programmed with Raytac’s testing code. Default is using “LDO 
+mode”. Our firmware is set to use external 32.768KHz so please add it to make 
+module work.
+REMARK:
+** DEC4 decoupling capacitor (1𝛍𝐅) is already inside the module. **
+** When using DC-DC mode, please add L2 / L3 / C14. **
+** When NOT using NFC, please remove NFC1 / C19 / C21. **
+** When using internal 32.768KHz RC oscillator, please remove X2 / C12 / C13. **
+
+ 
+ 
+31 
+9. Certification
+9.1. Declaration ID for Bluetooth
+BT 5.4
+BT 5.1
+BT 5.2
+
+ 
+ 
+32 
+Profile Description Service Description 
+Alert Notification Profile Alert Notification Service 
+Blood Pressure Profile 
+Blood Pressure Service 
+Device Information Service 
+Cycling Speed & Cadence Profile 
+Cycling Speed & Cadence Service 
+Device Information Service 
+Glucose Profile 
+Glucose Service 
+Device Information Service 
+Health Thermometer Profile 
+Health Thermometer Service 
+Device Information Service 
+Heart Rate Profile 
+Heart Rate Service 
+Device Information Service 
+HID over GATT Profile 
+HID Service 
+Battery Service 
+Proximity Profile 
+Link Loss Service 
+Immediate Alert Service 
+TX Power Service 
+Running Speed & Cadence Profile 
+Running Speed & Cadence Service 
+Device Information Service 
+Time Profile Time Profile Service 
+Glucose Profile (Central)  
+Mesh Profile 
+Mesh Provisioning Service 
+Mesh Proxy Service 
+
+ 
+ 
+33 
+9.2. FCC certificate (USA)
+BLE 1 Mbps
+
+ 
+ 
+34 
+BLE 2 Mbps 
+
+ 
+ 
+35 
+9.3. TELEC certificate (Japan)
+BLE 1 Mbps
+
+ 
+ 
+36 
+BLE 2 Mbps 
+
+ 
+ 
+37 
+9.4. NCC certificate (Taiwan)
+MDBT42Q Series
+BLE 1 Mbps & 2 Mbps
+
+ 
+ 
+38 
+MDBT42Q-P Series
+BLE 1 Mbps & 2 Mbps
+
+ 
+ 
+39 
+9.5. CE test report (EU)
+BLE 1 Mbps & 2 Mbps
+
+ 
+ 
+40 
+
+ 
+ 
+41 
+9.6. IC certificate (Canada)
+BLE 1 Mbps
+
+ 
+ 
+42 
+BLE 2 Mbps
+
+ 
+ 
+43 
+9.7. SRRC certificate (China)
+BLE 1 Mbps & 2 Mbps
+
+ 
+ 
+44 
+9.8. KC certificate (South Korea)
+BLE 1 Mbps & 2 Mbps
+
+ 
+ 
+45 
+9.9. RoHS & REACH report
+Please visit “Support” page of our website to download. 
+9.10. End-Product label
+It is suggested using following content adding to package or user manual or label to obey the 
+regulation. Any rules of end-product label shall refer to each certification for final reference.
+9.10.1. FCC (USA)
+The FCC statement should be included in the user manual when there is no enough space on 
+label. Otherwise, it should be included on the label.
+“This device complies with part 15 of the FCC rules. Operation is subject to the following two 
+conditions. (1) This device may not cause harmful interference. (2) This device must accept 
+any interference received, including interference that may cause undesired operation.”
+The final end product must be labeled in a visible area with the following: “Contain FCC ID: 
+SH6MDBT42Q”.
+9.10.2. TELEC (Japan)
+When manufacturer is placing the product on the Japanese market, the product must be 
+affixed with the following Specified Radio Equipment marking:
+
+ 
+ 
+46 
+9.10.3. NCC (Taiwan)
+請依下列標籤式樣自製標籤，標貼或印鑄於器材本體明顯處，始得販賣或公開陳列。
+Series 標籤樣式 
+MDBT42Q Series  
+MDBT42Q-P Series  
+以 MDBT42Q 為例，平台廠商必須於平台上標示字樣「本產品內含射頻模組：ID 編號 
+CCAM16LP1180T2」。
+「平台」定義如下：若器材組裝本案模組，消費者仍能正常使用該器材主要功能，該器材得視
+為平台 。 若器材不組裝本案模組 ， 消費者不能正常使用該器材主要功能 ， 該器材不能視為平台。
+該類不同廠牌型號器材組裝本案審驗模組後，須分別申請型式認證。
+9.10.4. IC (Canada)
+The IC statement should be included in the user manual when there is no enough space on 
+label. Otherwise, it should be included on the label.
+“This device complies with Industry Canada license-exempt RSS Standard(s). Operation is 
+subject to the following two conditions. (1) This device may not cause harmful interference. (2) 
+This device must accept any interference received, including interference that may cause 
+undesired operation.
+Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils 
+radio exempts de licence.L'exploitation est autorisée aux deux conditions suivantes: (1) 
+l'appareil ne doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout 
+brouillage radioélectrique subi, même si le brouillage est susceptible d'en compromettre le 
+fonctionnement.”
+The final end product must be labeled in a visible area with the following: “Contain IC ID: 
+8017A-MDBT42Q”.
+
+ 
+ 
+47 
+10. Notes and cautions
+Module is not designed to last for a lifetime. Like general products, it is expected to be worn 
+out after continuous usage through the years. To assure that product will perform better and 
+last longer, please make sure you:
+⚫ Follow the guidelines of this document while designing circuit/end-product. Any 
+discrepancy of core Bluetooth technology and technical specification of IC should refer to 
+definition of Bluetooth Organization and Nordic Semiconductor as final reference.
+⚫ Do not supply voltage that is not within range of specification.
+⚫ Eliminate static electricity at any cost when working with the module as it may cause 
+damage. It is highly recommended adding anti-ESD components to circuit design to 
+prevent damage from real-life ESD events. Anti-ESD methods can be also applied in 
+mechanical design.
+⚫ Do not expose modules under direct sunlight for long duration. Modules should be kept 
+away from humid and salty air conditions, and any corrosive gasses or substances. Store 
+it within -40℃ to +125℃ before and after installation.
+⚫ Avoid any physical shock, intense stress to the module or its surface.
+⚫ Do not wash the module. No-Clean Paste is used in production. Washing it will oxidize 
+the metal shield and have chemistry reaction with No-Clean Paste. Functions of the 
+module are not guaranteed if it has been washed.
+The module is not suitable for life support device or system and not allowed to be used in 
+destructive device or systems in any direct or indirect ways. The customer agrees to 
+indemnify Raytac for any losses when applying modules in applications such as the ones 
+described above.
+
+ 
+ 
+48 
+11. Basic facts for nRF52 chip
+Below chart shows basic spec for Nordic nRF52 family, which is helpful to understand the 
+differences between each SoC. Any discrepancy shall refer to Nordic’s technical document as 
+final reference.
+
+ 
+See Full list of Raytac’s Bluetooth modules
+⚫ AN54LQ series (QFN package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM NVM 
+AN54LQ 
+nRF54L15 AN54LQ-15 1 
+Chip 
+Antenna 
+256 kB 1.5 MB 
+nRF54L10 AN54LQ-10 1 192 kB 1MB 
+nRF54L05 AN54LQ-05 1 96 kB 0.5MB 
+AN54LQ-P 
+nRF54L15 AN54LQ-P15 1 
+PCB 
+Antenna 
+256 kB 1.5 MB 
+nRF54L10 AN54LQ-P10 1 192 kB 1MB 
+nRF54L05 AN54LQ-P05 1 96 kB 0.5MB 
+AN54LQ-U 
+nRF54L15 AN54LQ-U15 1 
+u.FL 
+Connector 
+256 kB 1.5 MB 
+nRF54L10 AN54LQ-U10 1 192 kB 1MB 
+nRF54L05 AN54LQ-U05 1 96 kB 0.5MB 
+⚫ AN54LV series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM NVM 
+AN54LV 
+nRF54L15 
+AN54LV-15 1 Chip Antenna 
+256 kB 1.5 MB 
+AN54LV-P AN54LV-P15 1 PCB Antenna 
+
+ 
+ 
+50 
+⚫ MDBT53 series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT53 nRF5340 MDBT53-1M 1 Chip Antenna 512 kB 1 MB 
+MDBT53-P nRF5340 MDBT53-P1M 1 PCB Antenna 512 kB 1 MB 
+MDBT53-U nRF5340 MDBT53-U1M 1 u.FL Connector 512 kB 1 MB 
+⚫ MDBT53V series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT53V nRF5340 MDBT53V-1M 1 Chip Antenna 512 kB 1 MB 
+MDBT53V-P nRF5340 MDBT53V-P1M 1 PCB Antenna 512 kB 1 MB 
+
+ 
+⚫ MDBT50 series (QFN package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT50 
+nRF52820 MDBT50-256R 1 Chip 
+Antenna 
+32 kB 256 kB 
+nRF52833 MDBT50-512K 1 128 kB 512 kB 
+MDBT50-P 
+nRF52820 MDBT50-P256R 1 PCB 
+Antenna 
+32 kB 256 kB 
+nRF52833 MDBT50-P512K 1 128 kB 512 kB 
+⚫ MDBT50Q series (aQFN package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT50Q 
+nRF52840 MDBT50Q-1MEN 3 
+Chip 
+Antenna 
+256 kB 1 MB 
+nRF52840 MDBT50Q-1MV2 2 
+nRF52833 MDBT50Q-512K 1 128 kB 512 kB 
+MDBT50Q-P 
+nRF52840 MDBT50Q-P1MEN 3 
+PCB 
+Antenna 
+256 kB 1 MB 
+nRF52840 MDBT50Q-P1MV2 2 
+nRF52833 MDBT50Q-P512K 1 128 kB 512 kB 
+MDBT50Q-U 
+nRF52840 MDBT50Q-U1MEN 3 
+u.FL 
+Connector 
+256 kB 1 MB 
+nRF52840 MDBT50Q-U1MV2 2 
+nRF52833 MDBT50Q-U512K 1 128 kB 512 kB 
+Dongle 
+nRF52840 
+MDBT50Q-RX 1, 2 
+PCB 
+Antenna 
+256 kB 1 MB 
+MDBT50Q-CX-40 1 
+nRF52833 MDBT50Q-CX-33 1 128 kB 512 kB 
+
+ 
+ 
+52 
+⚫ MDBT42T series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT42T 
+nRF52805 
+MDBT42T-192K 
+1 
+Chip 
+Antenna 
+24 kB 192 kB 
+MDBT42T-P MDBT42T-P192K PCB Antenna 
+⚫ MDBT42TV series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT42TV 
+nRF52805 
+MDBT42TV-192K 
+1 
+Chip 
+Antenna 
+24 kB 192 kB 
+MDBT42TV-P MDBT42TV-P192K PCB Antenna 
+⚫ MDBT42 series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT42 
+nRF52832 
+MDBT42-512KV2 
+2 
+Chip 
+Antenna 64 kB 512 kB 
+MDBT42-P MDBT42-P512KV2 PCB Antenna 
+⚫ MDBT42V series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT42V 
+nRF52832 
+MDBT42V-512KV2 
+2 
+Chip 
+Antenna 
+64 kB 512 kB 
+MDBT42V-P MDBT42V-P512KV2 PCB Antenna 
+
+ 
+ 
+53 
+⚫ MDBT42Q series (QFN package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT42Q 
+nRF52832 MDBT42Q-512KEN 3 
+Chip 
+Antenna 
+64 kB 512 kB 
+nRF52832 MDBT42Q-512KV2 2 
+nRF52810 MDBT42Q-192KV2 2 
+24 kB 192 kB 
+nRF52811 MDBT42Q-192KL 1 
+MDBT42Q-P 
+nRF52832 MDBT42Q-P512KEN 3 
+PCB 
+Antenna 
+64 kB 512 kB 
+nRF52832 MDBT42Q-P512KV2 2 
+nRF52810 MDBT42Q-P192KV2 2 
+24 kB 192 kB 
+nRF52811 MDBT42Q-P192KL 1 
+MDBT42Q-U 
+nRF52832 MDBT42Q-U512KEN 3 u.FL 
+Connector 64 kB 512 kB 
+nRF52832 MDBT42Q-U512KV2 2 
+⚫ MDBT40 series
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT40 nRF51822 
+MDBT40-256V3 
+3 Chip Antenna 16 kB 256 kB MDBT40-256RV3 32 kB 256 kB 
+MDBT40-P nRF51822 
+MDBT40-P256V3 
+3 PCB Antenna 16 kB 256 kB MDBT40-P256RV3 32 kB 256 kB 
+
+ 
+ 
+54 
+ for complete model no. of each item.
+
+ 
+ 
+55 
+12. Useful links
+⚫ Nordic Infocenter: https://infocenter.nordicsemi.com/index.jsp 
+All the necessary technical files and software development kits of Nordic’s chip are on 
+this website.
+⚫ Nordic DevZone: https://devzone.nordicsemi.com/questions/ 
+A highly recommended website for firmware developer. Interact with other developers 
+and Nordic’s employees will help with your questions. The site also includes tutorials in 
+detail to help you get started.
+⚫ Official Page of nRF52832: 
+https://www.nordicsemi.com/eng/Products/Bluetooth-low-energy/nRF52832
+A brief introduction to nRF52832 and download links for Nordic’s developing software 
+and SoftDevices.
+
+ 
+ 
+56 
+Full list of Raytac’s Wi-Fi modules
+⚫ AN7002Q series (QFN package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna Size Weight 
+AN7002Q nRF7002 
+AN7002Q 1 Chip Antenna 17.1 x 10.8 x 2.1 mm 0.78 (±0.02g) 
+AN7002Q-P 1 PCB Antenna 17.1 x 10.8 x 2.1 mm 0.79 (±0.02g) 
+AN7002Q-U 1 u.FL Connector 16.4 x 10.8 x 2.1 mm 0.85 (±0.02g) 
+
+ 
+ 
+57 
+Full list of Raytac’s Bluetooth modules
+⚫ AN54LQ series (QFN package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM NVM 
+AN54LQ 
+nRF54L15 AN54LQ-15 1 
+Chip 
+Antenna 
+256 kB 1.5 MB 
+nRF54L10 AN54LQ-10 1 192 kB 1MB 
+nRF54L05 AN54LQ-05 1 96 kB 0.5MB 
+AN54LQ-P 
+nRF54L15 AN54LQ-P15 1 
+PCB 
+Antenna 
+256 kB 1.5 MB 
+nRF54L10 AN54LQ-P10 1 192 kB 1MB 
+nRF54L05 AN54LQ-P05 1 96 kB 0.5MB 
+AN54LQ-U 
+nRF54L15 AN54LQ-U15 1 
+u.FL 
+Connector 
+256 kB 1.5 MB 
+nRF54L10 AN54LQ-U10 1 192 kB 1MB 
+nRF54L05 AN54LQ-U05 1 96 kB 0.5MB 
+⚫ AN54LV series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM NVM 
+AN54LV 
+nRF54L15 
+AN54LV-15 1 Chip Antenna 
+256 kB 1.5 MB 
+AN54LV-P AN54LV-P15 1 PCB Antenna 
+
+ 
+ 
+58 
+⚫ MDBT53 series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT53 nRF5340 MDBT53-1M 1 Chip Antenna 512 kB 1 MB 
+MDBT53-P nRF5340 MDBT53-P1M 1 PCB Antenna 512 kB 1 MB 
+MDBT53-U nRF5340 MDBT53-U1M 1 u.FL Connector 512 kB 1 MB 
+⚫ MDBT53V series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT53V nRF5340 MDBT53V-1M 1 Chip Antenna 512 kB 1 MB 
+MDBT53V-P nRF5340 MDBT53V-P1M 1 PCB Antenna 512 kB 1 MB 
+
+ 
+ 
+59 
+⚫ MDBT50 series (QFN package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT50 
+nRF52820 MDBT50-256R 1 Chip 
+Antenna 
+32 kB 256 kB 
+nRF52833 MDBT50-512K 1 128 kB 512 kB 
+MDBT50-P 
+nRF52820 MDBT50-P256R 1 PCB 
+Antenna 
+32 kB 256 kB 
+nRF52833 MDBT50-P512K 1 128 kB 512 kB 
+⚫ MDBT50Q series (aQFN package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT50Q 
+nRF52840 MDBT50Q-1MEN 3 
+Chip 
+Antenna 
+256 kB 1 MB 
+nRF52840 MDBT50Q-1MV2 2 
+nRF52833 MDBT50Q-512K 1 128 kB 512 kB 
+MDBT50Q-P 
+nRF52840 MDBT50Q-P1MEN 3 
+PCB 
+Antenna 
+256 kB 1 MB 
+nRF52840 MDBT50Q-P1MV2 2 
+nRF52833 MDBT50Q-P512K 1 128 kB 512 kB 
+MDBT50Q-U 
+nRF52840 MDBT50Q-U1MEN 3 
+u.FL 
+Connector 
+256 kB 1 MB 
+nRF52840 MDBT50Q-U1MV2 2 
+nRF52833 MDBT50Q-U512K 1 128 kB 512 kB 
+Dongle 
+nRF52840 
+MDBT50Q-RX 1, 2 
+PCB 
+Antenna 
+256 kB 1 MB 
+MDBT50Q-CX-40 1 
+nRF52833 MDBT50Q-CX-33 1 128 kB 512 kB 
+
+ 
+ 
+60 
+⚫ MDBT42T series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT42T 
+nRF52805 
+MDBT42T-192K 
+1 
+Chip 
+Antenna 
+24 kB 192 kB 
+MDBT42T-P MDBT42T-P192K PCB Antenna 
+⚫ MDBT42TV series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT42TV 
+nRF52805 
+MDBT42TV-192K 
+1 
+Chip 
+Antenna 
+24 kB 192 kB 
+MDBT42TV-P MDBT42TV-P192K PCB Antenna 
+⚫ MDBT42 series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT42 
+nRF52832 
+MDBT42-512KV2 
+2 
+Chip 
+Antenna 64 kB 512 kB 
+MDBT42-P MDBT42-P512KV2 PCB Antenna 
+⚫ MDBT42V series (WLCSP package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT42V 
+nRF52832 
+MDBT42V-512KV2 
+2 
+Chip 
+Antenna 
+64 kB 512 kB 
+MDBT42V-P MDBT42V-P512KV2 PCB Antenna 
+
+ 
+ 
+61 
+⚫ MDBT42Q series (QFN package IC)
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT42Q 
+nRF52832 MDBT42Q-512KEN 3 
+Chip 
+Antenna 
+64 kB 512 kB 
+nRF52832 MDBT42Q-512KV2 2 
+nRF52810 MDBT42Q-192KV2 2 
+24 kB 192 kB 
+nRF52811 MDBT42Q-192KL 1 
+MDBT42Q-P 
+nRF52832 MDBT42Q-P512KEN 3 
+PCB 
+Antenna 
+64 kB 512 kB 
+nRF52832 MDBT42Q-P512KV2 2 
+nRF52810 MDBT42Q-P192KV2 2 
+24 kB 192 kB 
+nRF52811 MDBT42Q-P192KL 1 
+MDBT42Q-U 
+nRF52832 MDBT42Q-U512KEN 3 u.FL 
+Connector 64 kB 512 kB 
+nRF52832 MDBT42Q-U512KV2 2 
+⚫ MDBT40 series
+Series Nordic Solution Raytac No. IC Ver. Antenna RAM Flash Memory 
+MDBT40 nRF51822 
+MDBT40-256V3 
+3 Chip Antenna 16 kB 256 kB MDBT40-256RV3 32 kB 256 kB 
+MDBT40-P nRF51822 
+MDBT40-P256V3 
+3 PCB Antenna 16 kB 256 kB MDBT40-P256RV3 32 kB 256 kB 
+
+ 
+ 
+62 
+Release note
+⚫ 2016/03/24 Version A: 1st release
+⚫ 2016/08/26 Version B:
+(1) Updated list of Raytac’s BLE model no..
+(2) Added schematic of MDBT42Q-P and RF layout reference in Chapter 2.
+(3) Updated packing info in Chapter 4.
+(4) Added antenna info in Chapter 7.
+(5) Updated info of regional certificates in Chapter 9.
+⚫ 2017/05/22 Version C:
+(1) Added CE Test Report (RED directives), Declaration ID certificate, and KC certificate.
+  Updated FCC and IC certificate for portable device.
+(2) Updated layout & footprint guide in Chapter 2.
+⚫ 2017/07/31 Version D:
+(1) Updated RF layout guide in Chapter 2.
+(2) Updated RoHS & REACH reports.
+⚫ 2017/10/31 Version E:
+(1) Updated Chapter 2, Chapter 9 and list of model no.
+(2) Added Chapter 10: Basic Facts for nRF52 Chip.
+⚫ 2018/04/11 Version F:
+(1) Updated model no. to MDBT42Q-512KV2, MDBT42Q-P512KV2 for V2 IC and 
+updated info in Chapter 4 and list of model no.
+(2) Corrected typo in schematic of Chapter 8.
+(3) Added Chapter 10: Notes and Cautions and Chapter 12: Useful Links.
+⚫ 2018/07/30: Version G:
+(1) Added remarks of P0.23/P0.24 and updated link of design guide in Chapter 2.
+(2) Updated technical spec in Chapter 5.
+(3) Added CE EN300 328 (RED) compliant proof and updated link for RoHS & REACH 
+
+ 
+ 
+63 
+report in Chapter 9.
+(4) Added “no washing” note in Chapter 10.
+⚫ 2018/12/06 Version H:
+(1) Added packaging info and order code in Chapter 4.
+(2) Refined description of default setting in Chapter 8.
+(3) Added link of Documentation Library in Chapter 12.
+(4) Added new item “MDBT50Q-RX” in full list of Raytac’s model no.
+⚫ 2019/06/14 Version I:
+(1) Updated description of test code in Chapter 8: Reference Circuit..
+(2) Added BT 5.0 certificates in Chapter 9: Certification.
+(3) Added nRF52811 information in Chapter 11: Basic Facts for nRF52 Chip.
+(4) Removed link of Nordic Documentation Library in Chapter 12: Useful Links.
+(5) Added MDBT42Q-U in Full List of Raytac’s BLE Modules.
+⚫ 2019/12/18 Version J:
+(1) Added tolerance of PCB size and refined descriptions of layout suggestion in Chapter 
+2: Product Dimension.
+(2) Updated GPIO table in section 6 of Chapter 2: Product Dimension.
+(3) Updated marking information on the shield in Chapter 4: Shipment Packaging 
+Information.
+(4) Updated Declaration ID information in section 1 and BT 5.0 NCC certificate in section 
+4 and 10 of Chapter 9: Certification.
+(5) Integrated in section 3 of Chapter 1 into section 1 of Chapter 9.
+(6) Added nRF52833 to the chart in Chapter 11: Basic Facts of nRF52 Family & Full List 
+of Raytac’s BLE Modules.
+⚫ 2020/06/11 Version K:
+(1) Updated CE reports to EN300.328 V2.2.2 & EN62368-1 & NCC information in 
+Chapter 9: Certification
+(2) Added nRF52820 in Chapter 11: Basic Facts of nRF52 Family.
+(3) Updated Full List of Raytac’s BLE modules.
+
+ 
+ 
+64 
+⚫ 2020/12/31 Version L
+(1) Updated information of T&R in Chapter 4: Shipment Packaging Information.
+(2) Added BT 5.2 SIG approval in Chapter 9: Certification.
+(3) Updated table in Chapter 11: Basic Facts for nRF52 Family.
+(4) Update Full List of Raytac’s BLE Modules.
+⚫ 2021/07/07 Version M
+(1) Updated graph in section 2 of Chapter 2: Product Dimension.
+(2) Updated information of T&R in Chapter 4: Shipment Packaging Information.
+(3) Updated SRRC Certificate in Chapter 9: Certification.
+⚫ 2022/07/01 Version N
+(1) Updated Chapter 4: 4.2.1 Tray Packaging with 4.2.2 Tape & Reel Packaging info.
+(2) Updated Chapter 2: 2.3 RF Layout Suggestion (aka Keep-Out Area).
+(3) Updated List of Raytac’s Model no.
+(4) Updated Chapter 5: Specification corresponding to Nordic’s new nRF52832 Product 
+Specification V1.8.
+⚫ 2023/06/20 Version O 
+(1) Updated drawing in Chapter 2 for a better understanding of PCB measurement & RF 
+Layout Suggestion.
+⚫ 2025/07/14 Version P 
+(1) Updated Chapter 5: Specification corresponding to Nordic's new nRF52832 Product 
+Specification V1.9.
+(2) Updated the SRRC (China) certificate in Chapter 9: Certification.
+(3) Added declaration ID for BT5.4 in Chapter 9.1.
+(4) Added the list of Raytac’s Wi-Fi models.
+(5) Updated the list of Raytac’s model numbers.
+(6) Updated the company logo and service email address information.
+ 

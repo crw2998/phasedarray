@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "source_board_sha256": "0bdc8bf6ae546a3c7702c8a4790bc2f4825e802be98ea0248917e17b1a7ba8c7",
+  "native_copy_sha256": "4ce49c762e56126dee1a25ed8cf563d8b1271844d5836b7fcb7138f35b73fd38",
+  "all_physical_records_equal": true,
+  "compared_records_include": [
+    "stackup",
+    "outline",
+    "footprints and all pad primitives",
+    "tracks and vias",
+    "zone boundaries and filled polygons",
+    "board text and graphics"
+  ],
+  "library_pad_geometry_footprints_checked": 50,
+  "rust_drc_total": 0,
+  "unconnected": 0,
+  "native_pcb_errors": 0,
+  "native_pcb_warnings": {
+    "lib_footprint_mismatch": 12
+  },
+  "native_erc_errors": 0,
+  "native_erc_warnings": {
+    "lib_symbol_mismatch": 94
+  },
+  "native_connectivity": {
+    "ok": true,
+    "native_components": 50,
+    "source_components": 50,
+    "native_nodes": 150,
+    "source_nodes": 150,
+    "net_partitions": 55,
+    "partitions_equal": true
+  },
+  "final_cad_hashes": {
+    "hardware/audio.kicad_sch": "923405ec7e95bb19bd526ff766300dd2e3eaf5bc642fbf44d0245230f4335fd8",
+    "hardware/radio.kicad_sch": "0632f2efe4835ed5f31981fafea333c69fa556cf8a70c0b025b77d765c8c7a5b",
+    "hardware/power.kicad_sch": "087b1d530fb195ae3491576785b0654dd8b35c36f07fb5a6e20ba8b8d0cccfbc",
+    "hardware/cal-source-a1.kicad_sch": "67f9b7e155c243bcedd94da5046941ebdfe9e09ef9e126f8371d18e1c3801dfd"
+  },
+  "track_style_cleanup": {
+    "footprints_unchanged": 50,
+    "vias_unchanged": 45,
+    "segments_before": 521,
+    "segments_after": 316,
+    "track_mm_before": 469.2366840071548,
+    "track_mm_after": 465.37819606526705,
+    "clearance_guard": "Every accepted shortcut passed zero-conflict check; stop captured a zero-conflict snapshot",
+    "full_rust_drc": {
+      "count": 0,
+      "errors": 0,
+      "warnings": 0,
+      "unrouted": 0,
+      "unconnected": 0,
+      "complete": true,
+      "shown": 0,
+      "truncated": false,
+      "limit": 50,
+      "by_type": {},
+      "by_rule": {},
+      "rules": {
+        "project": "review/style-accepted.kicad_pro",
+        "rule_file": null
+      },
+      "scope": {
+        "counts": "all_violations",
+        "types": null,
+        "includes_unconnected": true,
+        "quick": false,
+        "region": null
+      },
+      "violations": [],
+      "clearance_overrides": [],
+      "tag": "noble-newt-14"
+    }
+  },
+  "requirement_update": "A1 preserved; clear live-streamed speech at1m is mandatory and remains unqualified. Broadband-speaker revision under assessment."
+}

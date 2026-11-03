@@ -1,0 +1,66 @@
+[
+  {
+    "at": [
+      8.8,
+      14.7
+    ],
+    "status": "refused_conflict",
+    "reason": "a via on net 'VDD' at (8.800, 14.700) would add 3 inter-net conflict(s) (0 short(s); clearance: Via [VDD] F.Cu - B.Cu @ (8.800, 14.700) / Pad 2 of U2 on B.Cu @ (8.063, 14.050); hole_clearance: Pad 2 of U2 on B.Cu @ (8.063, 14.050) / Via [VDD] F.Cu - B.Cu @ (8.800, 14.700); hole_clearance: Pad 2 of U2 on B.Cu @ (8.063, 14.050) / Via [VDD] F.Cu - B.Cu @ (8.800, 14.700)) \u2014 it lands on or too close to another net's copper; NOT placed. Move it clear of other nets' tracks/pads/vias (`pcbr locate --at 8.800,14.700` shows the occupant), or pass --allow-conflicts to place it anyway."
+  },
+  {
+    "at": [
+      27.8,
+      12
+    ],
+    "status": "placed",
+    "reason": null
+  },
+  {
+    "at": [
+      27.5,
+      21.5
+    ],
+    "status": "placed",
+    "reason": null
+  },
+  {
+    "at": [
+      24.4,
+      20.9
+    ],
+    "status": "placed",
+    "reason": null
+  },
+  {
+    "at": [
+      1.4,
+      24.2
+    ],
+    "status": "placed",
+    "reason": null
+  },
+  {
+    "at": [
+      4.2,
+      30.5
+    ],
+    "status": "refused_conflict",
+    "reason": "a via on net 'VDD' at (4.200, 30.500) would add 13 inter-net conflict(s) (6 short(s); shorting_items: Track [/Waveform output/VMID] on F.Cu, length 1.1667 mm @ (4.350, 30.650) / Via [VDD] F.Cu - B.Cu @ (4.200, 30.500); hole_clearance: Track [/Waveform output/VMID] on F.Cu, length 1.1667 mm @ (4.350, 30.650) / Via [VDD] F.Cu - B.Cu @ (4.200, 30.500); shorting_items: Via [/Waveform output/VMID] F.Cu - B.Cu @ (4.300, 30.700) / Via [VDD] F.Cu - B.Cu @ (4.200, 30.500); \u2026 10 more) \u2014 it lands on or too close to another net's copper; NOT placed. Move it clear of other nets' tracks/pads/vias (`pcbr locate --at 4.200,30.500` shows the occupant), or pass --allow-conflicts to place it anyway."
+  },
+  {
+    "at": [
+      15,
+      15
+    ],
+    "status": "refused_conflict",
+    "reason": "a via on net 'VDD' at (15.000, 15.000) would add 2 inter-net conflict(s) (1 short(s); shorting_items: Via [VDD] F.Cu - B.Cu @ (15.000, 15.000) / Track [/BLE controller/AUDIO_EN] on F.Cu, length 6.6757 mm @ (15.000, 14.925); hole_clearance: Track [/BLE controller/AUDIO_EN] on F.Cu, length 6.6757 mm @ (15.000, 14.925) / Via [VDD] F.Cu - B.Cu @ (15.000, 15.000)) \u2014 it lands on or too close to another net's copper; NOT placed. Move it clear of other nets' tracks/pads/vias (`pcbr locate --at 15.000,15.000` shows the occupant), or pass --allow-conflicts to place it anyway."
+  },
+  {
+    "at": [
+      5.7,
+      23.8
+    ],
+    "status": "refused_conflict",
+    "reason": "a via on net 'VDD' at (5.700, 23.800) would add 3 inter-net conflict(s) (0 short(s); clearance: Via [VDD] F.Cu - B.Cu @ (5.700, 23.800) / Pad 2 of C1 on F.Cu @ (4.875, 22.300); hole_clearance: Pad 2 of C1 on F.Cu @ (4.875, 22.300) / Via [VDD] F.Cu - B.Cu @ (5.700, 23.800); hole_clearance: Pad 2 of C1 on F.Cu @ (4.875, 22.300) / Via [VDD] F.Cu - B.Cu @ (5.700, 23.800)) \u2014 it lands on or too close to another net's copper; NOT placed. Move it clear of other nets' tracks/pads/vias (`pcbr locate --at 5.700,23.800` shows the occupant), or pass --allow-conflicts to place it anyway."
+  }
+]

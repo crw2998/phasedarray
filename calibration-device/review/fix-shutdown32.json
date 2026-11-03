@@ -1,0 +1,220 @@
+{
+  "status": "laid_not_connected",
+  "completed": false,
+  "connected": false,
+  "copper_added": false,
+  "reason": "the attempt reached 0.900 mm of copper (attempt_length_mm) but the pads stayed electrically separate, so it was ROLLED BACK — length_mm is 0 because nothing was committed. Likely a missing via (pads on different copper layers) or a shove that broke an existing trace. This attempt ran on F.Cu only (no via). Both pads can be left: a 0.150 mm track gets 2.0 mm clear of U5.5 on F.Cu and of U5.6 on F.Cu, so the obstruction is BETWEEN them, not at a pad. The two halves stop 4.400 mm apart: the FROM half ends at (26.100, 30.500) and the TO half at (30.500, 30.500), which lies east of it (north = smaller y). `pcbr dump --net` lists both halves; `pcbr route --waypoints \"28.300,30.500\"` steers the next attempt through the gap. On the straight line between the pads: BT1.1 [Net-(BT1-+)] at (25.905, 29.000). Blocked by: U5.5 blocked by F.Cu pad U5.4 [GND] on the north side, 0.200 mm away at (26.100, 30.000), netclass 'Default' needs 0.150 mm; U5.6 blocked by F.Cu pad U5.7 [/Waveform output/VMID] on the north side, 0.200 mm away at (30.500, 30.000), netclass 'Default' needs 0.150 mm; U5.6 blocked by F.Cu track [Net-(U5-IN2-)] on the northwest side, 0.504 mm away at (29.675, 29.675), netclass 'Default' needs 0.150 mm; … 5 more in --json `blockers` (north = smaller y, i.e. up in `render`). None of the rippable copper near the pads leaves less room than a 0.150 mm track needs, so ripping a neighbour is unlikely to help — steer with --waypoints, try another --layer, or move a part.",
+  "length_mm": 0.0,
+  "segments": 0,
+  "vias": 0,
+  "shoved": 0,
+  "layer": "F.Cu",
+  "net_length_mm": 25.6430467504457,
+  "net_segments": 5,
+  "net_vias": 2,
+  "dry_run": false,
+  "vias_reused": 0,
+  "straight_mm": 4.399999999999999,
+  "detour_ratio": null,
+  "detour_excessive": false,
+  "attempt_length_mm": 0.9,
+  "blockers": [
+    {
+      "pad": "U5.5",
+      "net": "GND",
+      "layer": "F.Cu",
+      "kind": "pad",
+      "ref": "U5.4",
+      "x": 26.1,
+      "y": 30.0,
+      "gap_mm": 0.2,
+      "side": "north",
+      "via_landing": false,
+      "required_mm": 0.15,
+      "rule": "netclass 'Default'",
+      "binding": true
+    },
+    {
+      "pad": "U5.6",
+      "net": "/Waveform output/VMID",
+      "layer": "F.Cu",
+      "kind": "pad",
+      "ref": "U5.7",
+      "x": 30.5,
+      "y": 30.0,
+      "gap_mm": 0.2,
+      "side": "north",
+      "via_landing": false,
+      "required_mm": 0.15,
+      "rule": "netclass 'Default'",
+      "binding": true
+    },
+    {
+      "pad": "U5.6",
+      "net": "Net-(U5-IN2-)",
+      "layer": "F.Cu",
+      "kind": "track",
+      "ref": "",
+      "x": 29.675368,
+      "y": 29.675368,
+      "gap_mm": 0.503553,
+      "side": "northwest",
+      "via_landing": false,
+      "required_mm": 0.15,
+      "rule": "netclass 'Default'",
+      "binding": false
+    },
+    {
+      "pad": "U5.5",
+      "net": "/Waveform output/BUF_A",
+      "layer": "F.Cu",
+      "kind": "track",
+      "ref": "",
+      "x": 27.475,
+      "y": 30.5,
+      "gap_mm": 0.575,
+      "side": "east",
+      "via_landing": false,
+      "required_mm": 0.15,
+      "rule": "netclass 'Default'",
+      "binding": false
+    },
+    {
+      "pad": "U5.6",
+      "net": "Net-(U5-IN2-)",
+      "layer": "F.Cu",
+      "kind": "track",
+      "ref": "",
+      "x": 29.125,
+      "y": 30.5,
+      "gap_mm": 0.575,
+      "side": "west",
+      "via_landing": false,
+      "required_mm": 0.15,
+      "rule": "netclass 'Default'",
+      "binding": false
+    },
+    {
+      "pad": "U5.5",
+      "net": "/Waveform output/AUDIO_LP",
+      "layer": "F.Cu",
+      "kind": "pad",
+      "ref": "U5.3",
+      "x": 26.1,
+      "y": 29.5,
+      "gap_mm": 0.7,
+      "side": "north",
+      "via_landing": false,
+      "required_mm": 0.15,
+      "rule": "netclass 'Default'",
+      "binding": false
+    },
+    {
+      "pad": "U5.6",
+      "net": "Net-(U5-IN2-)",
+      "layer": "F.Cu",
+      "kind": "pad",
+      "ref": "U5.8",
+      "x": 30.5,
+      "y": 29.5,
+      "gap_mm": 0.7,
+      "side": "north",
+      "via_landing": false,
+      "required_mm": 0.15,
+      "rule": "netclass 'Default'",
+      "binding": false
+    },
+    {
+      "pad": "U5.5",
+      "net": "/Waveform output/AUDIO_LP",
+      "layer": "F.Cu",
+      "kind": "track",
+      "ref": "",
+      "x": 25.450736,
+      "y": 29.5,
+      "gap_mm": 0.775,
+      "side": "northwest",
+      "via_landing": false,
+      "required_mm": 0.15,
+      "rule": "netclass 'Default'",
+      "binding": false
+    }
+  ],
+  "attempted": {
+    "shape": "F.Cu",
+    "from": {
+      "pad": "U5.5",
+      "layer": "F.Cu"
+    },
+    "to": {
+      "pad": "U5.6",
+      "layer": "F.Cu"
+    },
+    "via_layer": null
+  },
+  "escape": [
+    {
+      "pad": "U5.5",
+      "layer": "F.Cu",
+      "samples": 189,
+      "free": 173,
+      "blocked_by": [
+        {
+          "what": "F.Cu pad U5.4",
+          "net": "GND",
+          "rule": "netclass 'Default'",
+          "required_mm": 0.15,
+          "gap_mm": 0.2,
+          "samples_blocked": 16
+        }
+      ],
+      "reach_mm": 2.0,
+      "escapes": true,
+      "walls": []
+    },
+    {
+      "pad": "U5.6",
+      "layer": "F.Cu",
+      "samples": 189,
+      "free": 173,
+      "blocked_by": [
+        {
+          "what": "F.Cu pad U5.7",
+          "net": "/Waveform output/VMID",
+          "rule": "netclass 'Default'",
+          "required_mm": 0.15,
+          "gap_mm": 0.2,
+          "samples_blocked": 16
+        }
+      ],
+      "reach_mm": 2.0,
+      "escapes": true,
+      "walls": []
+    }
+  ],
+  "unjoined": {
+    "gap_mm": 4.399999999999999,
+    "from_at": [
+      26.1,
+      30.5
+    ],
+    "to_at": [
+      30.5,
+      30.5
+    ],
+    "side": "east"
+  },
+  "corridor_pads": [
+    {
+      "pad": "BT1.1",
+      "net": "Net-(BT1-+)",
+      "at": [
+        25.905,
+        29.0
+      ],
+      "distance_mm": 1.512621895914508,
+      "same_part_as": "",
+      "part_pads": 3
+    }
+  ]
+}

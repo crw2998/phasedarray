@@ -1,0 +1,340 @@
+{
+  "status": "refused_conflict",
+  "completed": false,
+  "connected": false,
+  "copper_added": false,
+  "reason": "the route connects the pads but would add 13 inter-net conflict(s) (3 short(s); clearance: Track [/BLE controller/AUDIO_EN] on F.Cu, length 3.3583 mm @ (20.625, 13.100) / Via [/BLE controller/RESET] F.Cu - B.Cu @ (20.384, 13.551); clearance: Via [/BLE controller/RESET] F.Cu - B.Cu @ (20.384, 13.551) / Track [/BLE controller/AUDIO_EN] on F.Cu, length 2.0253 mm @ (20.384, 13.100); hole_clearance: Track [/BLE controller/AUDIO_EN] on F.Cu, length 2.0253 mm @ (20.384, 13.100) / Via [/BLE controller/RESET] F.Cu - B.Cu @ (20.384, 13.551); … 10 more) — short/clearance against another net's copper (incl. no-net pads); NOT committed. Steer it with --waypoints/--suggest, route on another --layer, move the obstacle, or pass --allow-conflicts to commit it anyway.",
+  "length_mm": 0.0,
+  "segments": 0,
+  "vias": 0,
+  "shoved": 3,
+  "layer": "F.Cu->In2.Cu->F.Cu",
+  "net_length_mm": 0.0,
+  "net_segments": 0,
+  "net_vias": 0,
+  "dry_run": false,
+  "vias_reused": 0,
+  "straight_mm": 6.640783086353597,
+  "detour_ratio": null,
+  "detour_excessive": false,
+  "suggested_waypoints": [],
+  "suggest_status": "no_corridor",
+  "suggest_reason": "NO corridor exists on F.Cu: the grid search found no free path between the pads at all (not 'the direct shot is clear'). Rip one of the nets named in `blockers`, route this pair on another --layer (a via dip), route a different pad pair on the same net, or move a part.",
+  "suggest_layer": "F.Cu",
+  "attempt_length_mm": 6.642966931615248,
+  "trimmed_mm": 2.207441576558973,
+  "trimmed_items": 5,
+  "path_length_mm": 6.642966931615251,
+  "escape_attempts": [
+    {
+      "attempt": 1,
+      "kind": "via_dip",
+      "pad": "TP5.1",
+      "side": "northeast",
+      "at": [
+        21.583883476483184,
+        13.616116523516816
+      ],
+      "layer": "In2.Cu",
+      "status": "no_path",
+      "length_mm": 0.0,
+      "vias": 0
+    },
+    {
+      "attempt": 2,
+      "kind": "via_dip",
+      "pad": "U1.35",
+      "side": "southwest",
+      "at": [
+        17.15043109856758,
+        9.649568901432422
+      ],
+      "layer": "In2.Cu",
+      "status": "refused_conflict",
+      "length_mm": 0.0,
+      "vias": 0
+    },
+    {
+      "attempt": 3,
+      "kind": "waypoint",
+      "pad": "TP5.1",
+      "side": "northeast",
+      "at": [
+        21.583883476483184,
+        13.616116523516816
+      ],
+      "layer": "F.Cu",
+      "status": "laid_not_connected",
+      "length_mm": 0.0,
+      "vias": 0
+    },
+    {
+      "attempt": 4,
+      "kind": "waypoint",
+      "pad": "U1.35",
+      "side": "southwest",
+      "at": [
+        17.15043109856758,
+        9.649568901432422
+      ],
+      "layer": "F.Cu",
+      "status": "no_copper",
+      "length_mm": 0.0,
+      "vias": 0
+    },
+    {
+      "attempt": 5,
+      "kind": "via_dip",
+      "pad": "TP5.1",
+      "side": "southeast",
+      "at": [
+        21.583883476483184,
+        15.383883476483184
+      ],
+      "layer": "In2.Cu",
+      "status": "no_path",
+      "length_mm": 0.0,
+      "vias": 0
+    },
+    {
+      "attempt": 6,
+      "kind": "via_dip",
+      "pad": "U1.35",
+      "side": "east",
+      "at": [
+        21.55,
+        8.2
+      ],
+      "layer": "In2.Cu",
+      "status": "refused_conflict",
+      "length_mm": 0.0,
+      "vias": 0
+    }
+  ],
+  "escape_retry": null,
+  "conflicts_added": 13,
+  "shorts_added": 3,
+  "new_conflicts": [
+    {
+      "type": "clearance",
+      "severity": "Error",
+      "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1369 mm)",
+      "at": [
+        {
+          "what": "Track [/BLE controller/AUDIO_EN] on F.Cu, length 3.3583 mm",
+          "x": 20.625,
+          "y": 13.1
+        },
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 20.384,
+          "y": 13.551
+        }
+      ]
+    },
+    {
+      "type": "clearance",
+      "severity": "Error",
+      "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0763 mm)",
+      "at": [
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 20.384,
+          "y": 13.551
+        },
+        {
+          "what": "Track [/BLE controller/AUDIO_EN] on F.Cu, length 2.0253 mm",
+          "x": 20.384,
+          "y": 13.1
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "Error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2263 mm)",
+      "at": [
+        {
+          "what": "Track [/BLE controller/AUDIO_EN] on F.Cu, length 2.0253 mm",
+          "x": 20.384,
+          "y": 13.1
+        },
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 20.384,
+          "y": 13.551
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "severity": "Error",
+      "message": "Items shorting two nets (nets /BLE controller/RESET and unconnected-(U1-P0.19-Pad33))",
+      "at": [
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 18.916,
+          "y": 9.149
+        },
+        {
+          "what": "Pad 33 of U1 on F.Cu",
+          "x": 18.6,
+          "y": 9.6
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "Error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1013 mm)",
+      "at": [
+        {
+          "what": "Pad 33 of U1 on F.Cu",
+          "x": 18.6,
+          "y": 9.6
+        },
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 18.916,
+          "y": 9.149
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "severity": "Error",
+      "message": "Items shorting two nets (nets unconnected-(U1-TRACECLK{slash}P0.20-Pad34) and /BLE controller/RESET)",
+      "at": [
+        {
+          "what": "Pad 34 of U1 on F.Cu",
+          "x": 18.6,
+          "y": 8.9
+        },
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 18.916,
+          "y": 9.149
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "Error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+      "at": [
+        {
+          "what": "Pad 34 of U1 on F.Cu",
+          "x": 18.6,
+          "y": 8.9
+        },
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 18.916,
+          "y": 9.149
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "severity": "Error",
+      "message": "Items shorting two nets (nets unconnected-(U1-TRACECLK{slash}P0.20-Pad34) and /BLE controller/RESET)",
+      "at": [
+        {
+          "what": "Pad 34 of U1 on F.Cu",
+          "x": 18.6,
+          "y": 8.9
+        },
+        {
+          "what": "Track [/BLE controller/RESET] on F.Cu, length 1.0000 mm",
+          "x": 18.767,
+          "y": 8.7
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "Error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1013 mm)",
+      "at": [
+        {
+          "what": "Pad 33 of U1 on F.Cu",
+          "x": 18.6,
+          "y": 9.6
+        },
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 18.916,
+          "y": 9.149
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "Error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+      "at": [
+        {
+          "what": "Pad 34 of U1 on F.Cu",
+          "x": 18.6,
+          "y": 8.9
+        },
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 18.916,
+          "y": 9.149
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "severity": "Error",
+      "message": "Front solder mask aperture bridges items with different nets",
+      "at": [
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 18.916,
+          "y": 9.149
+        },
+        {
+          "what": "Pad 33 of U1 on F.Cu",
+          "x": 18.6,
+          "y": 9.6
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "severity": "Error",
+      "message": "Front solder mask aperture bridges items with different nets",
+      "at": [
+        {
+          "what": "Via [/BLE controller/RESET] F.Cu - B.Cu",
+          "x": 18.916,
+          "y": 9.149
+        },
+        {
+          "what": "Pad 34 of U1 on F.Cu",
+          "x": 18.6,
+          "y": 8.9
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "severity": "Error",
+      "message": "Front solder mask aperture bridges items with different nets",
+      "at": [
+        {
+          "what": "Track [/BLE controller/RESET] on F.Cu, length 1.0000 mm",
+          "x": 18.767,
+          "y": 8.7
+        },
+        {
+          "what": "Pad 34 of U1 on F.Cu",
+          "x": 18.6,
+          "y": 8.9
+        }
+      ]
+    }
+  ]
+}

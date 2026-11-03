@@ -1,0 +1,55 @@
+autoroute: starting pass (progress) — one `progress k/N net NAME pair A-B STATUS` line per connection follows, then the summary
+progress stage signal: 17 connection(s)
+progress 1/35 net /Waveform output/BUF_A pair U5.1-U5.2 connected
+progress 2/35 net /Waveform output/AUDIO_LP pair C10.1-R3.2 connected
+progress 3/35 net Net-(U5-IN2-) pair R4.2-R5.1 connected
+progress 4/35 net Net-(U5-IN2-) pair R4.2-U5.8 connected
+progress 5/35 net /Waveform output/BUF_A pair R4.1-R6.1 connected
+progress 6/35 net /Waveform output/BUF_A pair R4.1-U5.2 connected
+progress 7/35 net /Waveform output/BUF_B pair R5.2-R7.1 connected
+progress 8/35 net /Waveform output/AMP_RUN pair U5.5-U5.6 skipped_detour
+progress 9/35 net /Waveform output/AUDIO_LP pair C10.1-U5.3 connected
+progress 10/35 net /Waveform output/BUF_B pair R5.2-U5.9 connected
+progress 11/35 net Net-(BT1-+) pair BT1.1#1-S1.2 connected
+progress 12/35 net /Waveform output/PIEZO_B pair BZ1.2-R8.2 connected
+progress 13/35 net /Waveform output/PIEZO_B pair BZ1.2-R7.2 connected
+progress 14/35 net Net-(C11-Pad1) pair C11.1-R6.2 refused_conflict
+progress 15/35 net Net-(BT1-+) pair BT1.1#2-S1.2 connected
+progress 16/35 net /Waveform output/AMP_RUN pair U5.5-U6.4 connected
+progress 17/35 net /Waveform output/VMID pair C12.1-U5.7 no_copper
+progress stage power: 18 connection(s)
+progress 18/35 net VDD pair U1.11-U2.3 refused_conflict
+progress 19/35 net VDD pair C15.1-U5.10 connected
+progress 20/35 net VDD pair C5.1-U6.5 connected
+progress 21/35 net VDD pair C3.1-U2.3 connected
+progress 22/35 net VDD pair C6.1-U6.5 connected
+progress 23/35 net VDD pair C16.1-U6.5 connected
+progress 24/35 net VDD pair C16.1-Q1.2 laid_not_connected (+3 alternative pair(s) also failed)
+progress 25/35 net VDD pair C6.1-R9.1 laid_not_connected
+progress 26/35 net VDD pair C5.1-U1.11 refused_conflict (+1 alternative pair(s) also failed)
+progress 27/35 net VDD pair C1.1-R9.1 connected
+progress 28/35 net VDD pair TP1.1-U3.5 connected
+progress 29/35 net VDD pair C2.1-R9.1 connected
+progress 30/35 net VDD pair U3.5-U4.4 connected
+progress 31/35 net VDD pair C15.1-U4.4 connected
+progress 32/35 net VDD pair C13.1-U5.10 connected
+progress 33/35 net VDD pair C3.1-U3.5 laid_not_connected (+1 alternative pair(s) also failed)
+progress 34/35 net VDD pair C13.1-C17.1 laid_not_connected (+1 alternative pair(s) also failed)
+progress 35/35 net VDD pair C14.1-TP1.1 laid_not_connected (+1 alternative pair(s) also failed)
+progress rip-up 1/10 net /Waveform output/AMP_RUN pair U5.5-U5.6: not eligible (skipped_detour)
+progress rip-up 2/10 net Net-(C11-Pad1) pair C11.1-R6.2: no net gain (0); restored
+progress rip-up 2/10 net Net-(C11-Pad1) pair C11.1-R6.2: budget spent before ripping 2; stopped
+progress rip-up 3/10 net /Waveform output/VMID pair C12.1-U5.7: still no_copper with 1 victim(s) ripped; restored
+progress rip-up 3/10 net /Waveform output/VMID pair C12.1-U5.7: budget spent before ripping 2; stopped
+progress rip-up 4/10 net VDD pair U1.11-U2.3: routed with /BLE controller/POWER_OK ripped, but /BLE controller/POWER_OK would not go back; restored
+progress rip-up 4/10 net VDD pair U1.11-U2.3: blocked by copper of other nets that THIS pass did not commit (/BLE controller/DCC, /BLE controller/DEC4, /BLE controller/POWER_OK, /BLE controller/XL1, /BLE controller/XL2) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /BLE controller/DCC,/BLE controller/DEC4,/BLE controller/POWER_OK,/BLE controller/XL1,/BLE controller/XL2) or free them first: pcbr rip --net /BLE controller/DCC ; pcbr rip --net /BLE controller/DEC4 ; pcbr rip --net /BLE controller/POWER_OK ; pcbr rip --net /BLE controller/XL1 ; pcbr rip --net /BLE controller/XL2 — --rip-up-any tried and restored the board (victim_lost)
+progress rip-up 5/10 net VDD pair C16.1-Q1.2: still blocked with Net-(Q1-D) ripped; restored
+progress rip-up 5/10 net VDD pair C16.1-Q1.2: routed with Net-(Q1-D), /BLE controller/POWER_OK ripped, but Net-(Q1-D), /BLE controller/POWER_OK would not go back; restored
+progress rip-up 5/10 net VDD pair C16.1-Q1.2: blocked by copper of other nets that THIS pass did not commit (/BLE controller/POWER_OK, Net-(Q1-D)) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /BLE controller/POWER_OK,Net-(Q1-D)) or free them first: pcbr rip --net /BLE controller/POWER_OK ; pcbr rip --net Net-(Q1-D) — --rip-up-any tried and restored the board (victim_lost)
+progress rip-up 6/10 net VDD pair C6.1-R9.1: still refused_conflict with 1 victim(s) ripped; restored
+progress rip-up 7/10 net VDD pair C5.1-U1.11: routed with /BLE controller/POWER_OK ripped, but /BLE controller/POWER_OK would not go back; restored
+progress rip-up 7/10 net VDD pair C5.1-U1.11: blocked by copper of other nets that THIS pass did not commit (/BLE controller/DCC, /BLE controller/DEC4, /BLE controller/POWER_OK, /BLE controller/XL1, Net-(L1-Pad2), Net-(Q1-D)) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /BLE controller/DCC,/BLE controller/DEC4,/BLE controller/POWER_OK,/BLE controller/XL1,Net-(L1-Pad2),Net-(Q1-D)) or free them first: pcbr rip --net /BLE controller/DCC ; pcbr rip --net /BLE controller/DEC4 ; pcbr rip --net /BLE controller/POWER_OK ; pcbr rip --net /BLE controller/XL1 ; pcbr rip --net Net-(L1-Pad2) ; pcbr rip --net Net-(Q1-D) — --rip-up-any tried and restored the board (victim_lost)
+progress rip-up 8/10 net VDD pair C3.1-U3.5: still laid_not_connected with 1 victim(s) ripped; restored
+progress rip-up 9/10 net VDD pair C13.1-C17.1: still laid_not_connected with 1 victim(s) ripped; restored
+progress rip-up 9/10 net VDD pair C13.1-C17.1: budget spent before ripping 2; stopped
+progress rip-up 10/10 net VDD pair C14.1-TP1.1: no copper of another net is in its way to rip

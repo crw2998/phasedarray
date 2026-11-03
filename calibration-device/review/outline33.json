@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "dry_run": false,
+  "old_mm": [
+    0.0,
+    0.0,
+    32.0,
+    40.0
+  ],
+  "new_mm": [
+    0.0,
+    0.0,
+    33.0,
+    40.0
+  ],
+  "size_mm": [
+    33.0,
+    40.0
+  ],
+  "copper_edge_clearance_mm": 0.5,
+  "zones": [
+    {
+      "zone": "zone #0 net=GND layers=F.Cu",
+      "index": 0,
+      "action": "fitted_to_new_edge",
+      "outline_bbox_mm": [
+        0.0,
+        0.0,
+        33.0,
+        40.0
+      ]
+    },
+    {
+      "zone": "zone #1 (keepout) net=- layers=F.Cu,B.Cu,In1.Cu,In2.Cu",
+      "index": 1,
+      "action": "unchanged",
+      "outline_bbox_mm": [
+        3.0,
+        0.0,
+        25.0,
+        4.8
+      ]
+    },
+    {
+      "zone": "zone #2 net=GND layers=B.Cu",
+      "index": 2,
+      "action": "fitted_to_new_edge",
+      "outline_bbox_mm": [
+        0.0,
+        0.0,
+        33.0,
+        40.0
+      ]
+    },
+    {
+      "zone": "zone #3 net=GND layers=In1.Cu",
+      "index": 3,
+      "action": "fitted_to_new_edge",
+      "outline_bbox_mm": [
+        0.0,
+        0.0,
+        33.0,
+        40.0
+      ]
+    },
+    {
+      "zone": "zone #4 net=VDD layers=In2.Cu",
+      "index": 4,
+      "action": "fitted_to_new_edge",
+      "outline_bbox_mm": [
+        0.0,
+        0.0,
+        33.0,
+        40.0
+      ]
+    }
+  ],
+  "refilled_zones": 0,
+  "pre_existing": [],
+  "declared_offboard": {},
+  "out": "hardware/cal-source-a1.kicad_pcb",
+  "tag": "eager-spruce-75",
+  "parent": "clever-newt-09"
+}
