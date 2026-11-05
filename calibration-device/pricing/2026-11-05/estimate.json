@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-05",
+  "recorded_at_utc": "2026-11-05T21:12:12.790496+00:00",
+  "currency": "USD",
+  "estimate_only": true,
+  "not_a_checkout_quote": true,
+  "source_BOM_sha256": "33aa2c510b671acba258f002928d6002a32d2f78439302184cd664ebe41ef41a",
+  "configuration": "A2 33x40mm,4-layer,1.6mm,ENIG,37SMT placements,both sides,StandardPCBA",
+  "public_fees": {
+    "setup_double_sided": 51.12,
+    "stencil_double_sided": 16.42,
+    "feeders_per_distinct_part": 1.53,
+    "distinct_SMT_MPNs": 25,
+    "fixture_2_to_29_boards": 16.42,
+    "fixture_100_to_199_boards": 41.04,
+    "placement_confirmation": 0.45,
+    "source": "https://jlcpcb.com/help/article/pcb-assembly-price"
+  },
+  "scenarios": [
+    {
+      "assembled_boards": 2,
+      "API_matched_components_batch_usd": 47.21,
+      "unmatched_parts_allowance_per_board_usd": [
+        8,
+        12
+      ],
+      "PCB_fabrication_batch_allowance_usd": [
+        25,
+        60
+      ],
+      "sourcing_handling_batch_allowance_usd": [
+        20,
+        80
+      ],
+      "Xray_batch_allowance_usd": [
+        6.56,
+        13.12
+      ],
+      "published_setup_stencil_feeders_fixtures_confirmation_batch_usd": 122.66,
+      "assembly_batch_allowance_usd": 0.96,
+      "modeled_batch_usd": [
+        238.39,
+        347.95
+      ],
+      "modeled_per_board_usd": [
+        119.19,
+        173.97
+      ],
+      "rounded_budget_per_board_usd": [
+        120,
+        180
+      ]
+    },
+    {
+      "assembled_boards": 10,
+      "API_matched_components_batch_usd": 175.98,
+      "unmatched_parts_allowance_per_board_usd": [
+        8,
+        12
+      ],
+      "PCB_fabrication_batch_allowance_usd": [
+        25,
+        60
+      ],
+      "sourcing_handling_batch_allowance_usd": [
+        20,
+        80
+      ],
+      "Xray_batch_allowance_usd": [
+        16.4,
+        32.8
+      ],
+      "published_setup_stencil_feeders_fixtures_confirmation_batch_usd": 122.66,
+      "assembly_batch_allowance_usd": 4.8,
+      "modeled_batch_usd": [
+        444.84,
+        596.24
+      ],
+      "modeled_per_board_usd": [
+        44.48,
+        59.62
+      ],
+      "rounded_budget_per_board_usd": [
+        45,
+        60
+      ]
+    },
+    {
+      "assembled_boards": 100,
+      "API_matched_components_batch_usd": 1423.93,
+      "unmatched_parts_allowance_per_board_usd": [
+        7,
+        10
+      ],
+      "PCB_fabrication_batch_allowance_usd": [
+        120,
+        250
+      ],
+      "sourcing_handling_batch_allowance_usd": [
+        20,
+        80
+      ],
+      "Xray_batch_allowance_usd": [
+        98,
+        132
+      ],
+      "published_setup_stencil_feeders_fixtures_confirmation_batch_usd": 147.28,
+      "assembly_batch_allowance_usd": 48.0,
+      "modeled_batch_usd": [
+        2557.21,
+        3081.21
+      ],
+      "modeled_per_board_usd": [
+        25.57,
+        30.81
+      ],
+      "rounded_budget_per_board_usd": [
+        25,
+        35
+      ]
+    }
+  ],
+  "excluded": [
+    "shipping",
+    "tax/duties",
+    "speaker and battery",
+    "printed enclosure/gasket/fasteners",
+    "final hand assembly",
+    "firmware/debugger"
+  ],
+  "assumptions": [
+    "Exact missing parts can be sourced in small quantities, without full-reel purchases",
+    "Standard-panel/carrier preparation covered by fabrication/tooling allowances; not yet quoted",
+    "No coupons applied",
+    "Current stock does not support all exact parts;100-board estimate assumes replenishment or alternate sourcing",
+    "No component substitutions or hardware changes have been made"
+  ]
+}
