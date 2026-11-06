@@ -1,0 +1,1557 @@
+[
+  {
+    "boards": 2,
+    "service": "Economic single-side; process compatibility conditional",
+    "is_supplier_quote": false,
+    "quantity_basis": "Public assembly-stock allowance: max(usage + fixed API attrition + modeled extra reel attrition, API assembly minimum); not private-inventory purchase quantities or a guaranteed final-order formula",
+    "bom_source": "../exports/bom.csv",
+    "bom_sha256": "cba3d26b987f858ea593967cbf957fa8670afcd689c86983135a9bf8e70d638d",
+    "matched_unique_types": 30,
+    "extended_fee_types": 11,
+    "placements_per_board": 60,
+    "components_batch": 26.8,
+    "components_each": 13.4,
+    "service_fee_budget": {
+      "setup": 8.18,
+      "stencil": 1.53,
+      "feeder": 33.769999999999996,
+      "xray": 9.84,
+      "smt_joints_budget": 0.8,
+      "fixtures": 0,
+      "placement_confirmation": 0
+    },
+    "component_and_service_subtotal_each": 40.46,
+    "service_assumptions": {
+      "joints_per_board_allowance": 250,
+      "xray_packages_per_board_allowance": 3,
+      "conditional_handling_batch_allowance": [
+        0,
+        0
+      ]
+    },
+    "separately_sourced_material_prices_each": {
+      "battery_Adafruit_4237": 5.95,
+      "thermistor_103JT_025": 0.67,
+      "speaker_AS01508MR_6_R": 3.61
+    },
+    "separately_sourced_material_total_each": 10.23,
+    "subtotal_including_external_materials_each": 50.69,
+    "excluded": "PCB fabrication/panelization, conditional handling, shipping, tax, printed case, wiring/tape and hand assembly; final upload quote may differ",
+    "lines": [
+      {
+        "code": "C15849",
+        "mpn": "CL10A105KB8NNNC",
+        "references": "C1,C13",
+        "needed": 4,
+        "charged_quantity": 20,
+        "unit_price": 0.0108,
+        "total": 0.216
+      },
+      {
+        "code": "C12891",
+        "mpn": "CL31A226KAHNNNE",
+        "references": "C2,C3,C4,C5,C6,C21",
+        "needed": 12,
+        "charged_quantity": 16,
+        "unit_price": 0.1178,
+        "total": 1.8848
+      },
+      {
+        "code": "C14663",
+        "mpn": "CC0603KRX7R9BB104",
+        "references": "C9,C10,C12,C22,C23",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0101,
+        "total": 0.202
+      },
+      {
+        "code": "C15850",
+        "mpn": "CL21A106KAYNNNE",
+        "references": "C11",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0312,
+        "total": 0.624
+      },
+      {
+        "code": "C57112",
+        "mpn": "0603B103K500NT",
+        "references": "C31,C32",
+        "needed": 4,
+        "charged_quantity": 20,
+        "unit_price": 0.0103,
+        "total": 0.206
+      },
+      {
+        "code": "C85364",
+        "mpn": "SRV05-4-P-T7",
+        "references": "D1",
+        "needed": 2,
+        "charged_quantity": 5,
+        "unit_price": 0.2345,
+        "total": 1.1725
+      },
+      {
+        "code": "C2297",
+        "mpn": "KT-0805G",
+        "references": "D2",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0164,
+        "total": 0.328
+      },
+      {
+        "code": "C5143397",
+        "mpn": "USB4110-GF-A",
+        "references": "J1",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 1.3981,
+        "total": 2.7962
+      },
+      {
+        "code": "C295747",
+        "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+        "references": "J2",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 0.2265,
+        "total": 0.453
+      },
+      {
+        "code": "C882955",
+        "mpn": "DFE252012P-1R0M=P2",
+        "references": "L1",
+        "needed": 2,
+        "charged_quantity": 5,
+        "unit_price": 0.1192,
+        "total": 0.596
+      },
+      {
+        "code": "C22909",
+        "mpn": "0603WAF2941T5E",
+        "references": "R1",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0016,
+        "total": 0.032
+      },
+      {
+        "code": "C23162",
+        "mpn": "0603WAF4701T5E",
+        "references": "R2,R7,R8,R24",
+        "needed": 8,
+        "charged_quantity": 20,
+        "unit_price": 0.0028,
+        "total": 0.056
+      },
+      {
+        "code": "C25804",
+        "mpn": "0603WAF1002T5E",
+        "references": "R3,R11,R12,R13,R14",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0024,
+        "total": 0.048
+      },
+      {
+        "code": "C23153",
+        "mpn": "0603WAF3902T5E",
+        "references": "R4",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.002,
+        "total": 0.04
+      },
+      {
+        "code": "C22984",
+        "mpn": "0603WAF3002T5E",
+        "references": "R5",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0024,
+        "total": 0.048
+      },
+      {
+        "code": "C25803",
+        "mpn": "0603WAF1003T5E",
+        "references": "R6,R9,R15,R16,R22,R23",
+        "needed": 12,
+        "charged_quantity": 22,
+        "unit_price": 0.0029,
+        "total": 0.0638
+      },
+      {
+        "code": "C23203",
+        "mpn": "0603WAF5603T5E",
+        "references": "R10",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0015,
+        "total": 0.03
+      },
+      {
+        "code": "C22935",
+        "mpn": "0603WAF1004T5E",
+        "references": "R17,R33,R34",
+        "needed": 6,
+        "charged_quantity": 20,
+        "unit_price": 0.0018,
+        "total": 0.036
+      },
+      {
+        "code": "C23178",
+        "mpn": "0603WAF4703T5E",
+        "references": "R18,R35,R36",
+        "needed": 6,
+        "charged_quantity": 20,
+        "unit_price": 0.003,
+        "total": 0.06
+      },
+      {
+        "code": "C22975",
+        "mpn": "0603WAF2001T5E",
+        "references": "R21",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0024,
+        "total": 0.048
+      },
+      {
+        "code": "C23186",
+        "mpn": "0603WAF5101T5E",
+        "references": "R31,R32",
+        "needed": 4,
+        "charged_quantity": 20,
+        "unit_price": 0.0015,
+        "total": 0.03
+      },
+      {
+        "code": "C22962",
+        "mpn": "0603WAF2200T5E",
+        "references": "R37,R38",
+        "needed": 4,
+        "charged_quantity": 20,
+        "unit_price": 0.0019,
+        "total": 0.038
+      },
+      {
+        "code": "C778186",
+        "mpn": "MK-12C02-G025",
+        "references": "S1",
+        "needed": 2,
+        "charged_quantity": 5,
+        "unit_price": 0.1349,
+        "total": 0.6745
+      },
+      {
+        "code": "C318884",
+        "mpn": "TS-1187A-B-A-B",
+        "references": "S2,S3",
+        "needed": 4,
+        "charged_quantity": 12,
+        "unit_price": 0.0207,
+        "total": 0.2484
+      },
+      {
+        "code": "C2838502",
+        "mpn": "ESP32-C3-MINI-1-N4",
+        "references": "U1",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 3.0515,
+        "total": 6.103
+      },
+      {
+        "code": "C129319",
+        "mpn": "BQ24072TRGTR",
+        "references": "U2",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 2.2641,
+        "total": 4.5282
+      },
+      {
+        "code": "C5219190",
+        "mpn": "TPS631000DRLR",
+        "references": "U3",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 0.4813,
+        "total": 0.9626
+      },
+      {
+        "code": "C910544",
+        "mpn": "MAX98357AETE+T",
+        "references": "U4",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 1.3097,
+        "total": 2.6194
+      },
+      {
+        "code": "C485802",
+        "mpn": "TPS3839G33DBZR",
+        "references": "U6",
+        "needed": 2,
+        "charged_quantity": 5,
+        "unit_price": 0.4044,
+        "total": 2.022
+      },
+      {
+        "code": "C128411",
+        "mpn": "SN74LVC1G97DBVR",
+        "references": "U7",
+        "needed": 2,
+        "charged_quantity": 5,
+        "unit_price": 0.1261,
+        "total": 0.6305
+      }
+    ]
+  },
+  {
+    "boards": 2,
+    "service": "Standard single-side; process compatibility conditional",
+    "is_supplier_quote": false,
+    "quantity_basis": "Public assembly-stock allowance: max(usage + fixed API attrition + modeled extra reel attrition, API assembly minimum); not private-inventory purchase quantities or a guaranteed final-order formula",
+    "bom_source": "../exports/bom.csv",
+    "bom_sha256": "cba3d26b987f858ea593967cbf957fa8670afcd689c86983135a9bf8e70d638d",
+    "matched_unique_types": 30,
+    "extended_fee_types": 11,
+    "placements_per_board": 60,
+    "components_batch": 26.8,
+    "components_each": 13.4,
+    "service_fee_budget": {
+      "setup": 25.56,
+      "stencil": 8.21,
+      "feeder": 45.9,
+      "xray": 9.84,
+      "smt_joints_budget": 0.8,
+      "fixtures": 16.42,
+      "placement_confirmation": 0.45
+    },
+    "component_and_service_subtotal_each": 66.99,
+    "service_assumptions": {
+      "joints_per_board_allowance": 250,
+      "xray_packages_per_board_allowance": 3,
+      "conditional_handling_batch_allowance": [
+        0,
+        14.93
+      ]
+    },
+    "separately_sourced_material_prices_each": {
+      "battery_Adafruit_4237": 5.95,
+      "thermistor_103JT_025": 0.67,
+      "speaker_AS01508MR_6_R": 3.61
+    },
+    "separately_sourced_material_total_each": 10.23,
+    "subtotal_including_external_materials_each": 77.22,
+    "excluded": "PCB fabrication/panelization, conditional handling, shipping, tax, printed case, wiring/tape and hand assembly; final upload quote may differ",
+    "lines": [
+      {
+        "code": "C15849",
+        "mpn": "CL10A105KB8NNNC",
+        "references": "C1,C13",
+        "needed": 4,
+        "charged_quantity": 20,
+        "unit_price": 0.0108,
+        "total": 0.216
+      },
+      {
+        "code": "C12891",
+        "mpn": "CL31A226KAHNNNE",
+        "references": "C2,C3,C4,C5,C6,C21",
+        "needed": 12,
+        "charged_quantity": 16,
+        "unit_price": 0.1178,
+        "total": 1.8848
+      },
+      {
+        "code": "C14663",
+        "mpn": "CC0603KRX7R9BB104",
+        "references": "C9,C10,C12,C22,C23",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0101,
+        "total": 0.202
+      },
+      {
+        "code": "C15850",
+        "mpn": "CL21A106KAYNNNE",
+        "references": "C11",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0312,
+        "total": 0.624
+      },
+      {
+        "code": "C57112",
+        "mpn": "0603B103K500NT",
+        "references": "C31,C32",
+        "needed": 4,
+        "charged_quantity": 20,
+        "unit_price": 0.0103,
+        "total": 0.206
+      },
+      {
+        "code": "C85364",
+        "mpn": "SRV05-4-P-T7",
+        "references": "D1",
+        "needed": 2,
+        "charged_quantity": 5,
+        "unit_price": 0.2345,
+        "total": 1.1725
+      },
+      {
+        "code": "C2297",
+        "mpn": "KT-0805G",
+        "references": "D2",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0164,
+        "total": 0.328
+      },
+      {
+        "code": "C5143397",
+        "mpn": "USB4110-GF-A",
+        "references": "J1",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 1.3981,
+        "total": 2.7962
+      },
+      {
+        "code": "C295747",
+        "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+        "references": "J2",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 0.2265,
+        "total": 0.453
+      },
+      {
+        "code": "C882955",
+        "mpn": "DFE252012P-1R0M=P2",
+        "references": "L1",
+        "needed": 2,
+        "charged_quantity": 5,
+        "unit_price": 0.1192,
+        "total": 0.596
+      },
+      {
+        "code": "C22909",
+        "mpn": "0603WAF2941T5E",
+        "references": "R1",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0016,
+        "total": 0.032
+      },
+      {
+        "code": "C23162",
+        "mpn": "0603WAF4701T5E",
+        "references": "R2,R7,R8,R24",
+        "needed": 8,
+        "charged_quantity": 20,
+        "unit_price": 0.0028,
+        "total": 0.056
+      },
+      {
+        "code": "C25804",
+        "mpn": "0603WAF1002T5E",
+        "references": "R3,R11,R12,R13,R14",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0024,
+        "total": 0.048
+      },
+      {
+        "code": "C23153",
+        "mpn": "0603WAF3902T5E",
+        "references": "R4",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.002,
+        "total": 0.04
+      },
+      {
+        "code": "C22984",
+        "mpn": "0603WAF3002T5E",
+        "references": "R5",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0024,
+        "total": 0.048
+      },
+      {
+        "code": "C25803",
+        "mpn": "0603WAF1003T5E",
+        "references": "R6,R9,R15,R16,R22,R23",
+        "needed": 12,
+        "charged_quantity": 22,
+        "unit_price": 0.0029,
+        "total": 0.0638
+      },
+      {
+        "code": "C23203",
+        "mpn": "0603WAF5603T5E",
+        "references": "R10",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0015,
+        "total": 0.03
+      },
+      {
+        "code": "C22935",
+        "mpn": "0603WAF1004T5E",
+        "references": "R17,R33,R34",
+        "needed": 6,
+        "charged_quantity": 20,
+        "unit_price": 0.0018,
+        "total": 0.036
+      },
+      {
+        "code": "C23178",
+        "mpn": "0603WAF4703T5E",
+        "references": "R18,R35,R36",
+        "needed": 6,
+        "charged_quantity": 20,
+        "unit_price": 0.003,
+        "total": 0.06
+      },
+      {
+        "code": "C22975",
+        "mpn": "0603WAF2001T5E",
+        "references": "R21",
+        "needed": 2,
+        "charged_quantity": 20,
+        "unit_price": 0.0024,
+        "total": 0.048
+      },
+      {
+        "code": "C23186",
+        "mpn": "0603WAF5101T5E",
+        "references": "R31,R32",
+        "needed": 4,
+        "charged_quantity": 20,
+        "unit_price": 0.0015,
+        "total": 0.03
+      },
+      {
+        "code": "C22962",
+        "mpn": "0603WAF2200T5E",
+        "references": "R37,R38",
+        "needed": 4,
+        "charged_quantity": 20,
+        "unit_price": 0.0019,
+        "total": 0.038
+      },
+      {
+        "code": "C778186",
+        "mpn": "MK-12C02-G025",
+        "references": "S1",
+        "needed": 2,
+        "charged_quantity": 5,
+        "unit_price": 0.1349,
+        "total": 0.6745
+      },
+      {
+        "code": "C318884",
+        "mpn": "TS-1187A-B-A-B",
+        "references": "S2,S3",
+        "needed": 4,
+        "charged_quantity": 12,
+        "unit_price": 0.0207,
+        "total": 0.2484
+      },
+      {
+        "code": "C2838502",
+        "mpn": "ESP32-C3-MINI-1-N4",
+        "references": "U1",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 3.0515,
+        "total": 6.103
+      },
+      {
+        "code": "C129319",
+        "mpn": "BQ24072TRGTR",
+        "references": "U2",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 2.2641,
+        "total": 4.5282
+      },
+      {
+        "code": "C5219190",
+        "mpn": "TPS631000DRLR",
+        "references": "U3",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 0.4813,
+        "total": 0.9626
+      },
+      {
+        "code": "C910544",
+        "mpn": "MAX98357AETE+T",
+        "references": "U4",
+        "needed": 2,
+        "charged_quantity": 2,
+        "unit_price": 1.3097,
+        "total": 2.6194
+      },
+      {
+        "code": "C485802",
+        "mpn": "TPS3839G33DBZR",
+        "references": "U6",
+        "needed": 2,
+        "charged_quantity": 5,
+        "unit_price": 0.4044,
+        "total": 2.022
+      },
+      {
+        "code": "C128411",
+        "mpn": "SN74LVC1G97DBVR",
+        "references": "U7",
+        "needed": 2,
+        "charged_quantity": 5,
+        "unit_price": 0.1261,
+        "total": 0.6305
+      }
+    ]
+  },
+  {
+    "boards": 10,
+    "service": "Economic single-side; process compatibility conditional",
+    "is_supplier_quote": false,
+    "quantity_basis": "Public assembly-stock allowance: max(usage + fixed API attrition + modeled extra reel attrition, API assembly minimum); not private-inventory purchase quantities or a guaranteed final-order formula",
+    "bom_source": "../exports/bom.csv",
+    "bom_sha256": "cba3d26b987f858ea593967cbf957fa8670afcd689c86983135a9bf8e70d638d",
+    "matched_unique_types": 30,
+    "extended_fee_types": 11,
+    "placements_per_board": 60,
+    "components_batch": 96.11,
+    "components_each": 9.61,
+    "service_fee_budget": {
+      "setup": 8.18,
+      "stencil": 1.53,
+      "feeder": 33.769999999999996,
+      "xray": 24.6,
+      "smt_joints_budget": 4.0,
+      "fixtures": 0,
+      "placement_confirmation": 0
+    },
+    "component_and_service_subtotal_each": 16.82,
+    "service_assumptions": {
+      "joints_per_board_allowance": 250,
+      "xray_packages_per_board_allowance": 3,
+      "conditional_handling_batch_allowance": [
+        0,
+        0
+      ]
+    },
+    "separately_sourced_material_prices_each": {
+      "battery_Adafruit_4237": 5.36,
+      "thermistor_103JT_025": 0.635,
+      "speaker_AS01508MR_6_R": 2.755
+    },
+    "separately_sourced_material_total_each": 8.75,
+    "subtotal_including_external_materials_each": 25.57,
+    "excluded": "PCB fabrication/panelization, conditional handling, shipping, tax, printed case, wiring/tape and hand assembly; final upload quote may differ",
+    "lines": [
+      {
+        "code": "C15849",
+        "mpn": "CL10A105KB8NNNC",
+        "references": "C1,C13",
+        "needed": 20,
+        "charged_quantity": 30,
+        "unit_price": 0.0108,
+        "total": 0.324
+      },
+      {
+        "code": "C12891",
+        "mpn": "CL31A226KAHNNNE",
+        "references": "C2,C3,C4,C5,C6,C21",
+        "needed": 60,
+        "charged_quantity": 64,
+        "unit_price": 0.1178,
+        "total": 7.5392
+      },
+      {
+        "code": "C14663",
+        "mpn": "CC0603KRX7R9BB104",
+        "references": "C9,C10,C12,C22,C23",
+        "needed": 50,
+        "charged_quantity": 60,
+        "unit_price": 0.0101,
+        "total": 0.606
+      },
+      {
+        "code": "C15850",
+        "mpn": "CL21A106KAYNNNE",
+        "references": "C11",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0312,
+        "total": 0.624
+      },
+      {
+        "code": "C57112",
+        "mpn": "0603B103K500NT",
+        "references": "C31,C32",
+        "needed": 20,
+        "charged_quantity": 30,
+        "unit_price": 0.0103,
+        "total": 0.309
+      },
+      {
+        "code": "C85364",
+        "mpn": "SRV05-4-P-T7",
+        "references": "D1",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 0.2345,
+        "total": 2.345
+      },
+      {
+        "code": "C2297",
+        "mpn": "KT-0805G",
+        "references": "D2",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0164,
+        "total": 0.328
+      },
+      {
+        "code": "C5143397",
+        "mpn": "USB4110-GF-A",
+        "references": "J1",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 1.1345,
+        "total": 11.345
+      },
+      {
+        "code": "C295747",
+        "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+        "references": "J2",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 0.2265,
+        "total": 2.265
+      },
+      {
+        "code": "C882955",
+        "mpn": "DFE252012P-1R0M=P2",
+        "references": "L1",
+        "needed": 10,
+        "charged_quantity": 12,
+        "unit_price": 0.1192,
+        "total": 1.4304
+      },
+      {
+        "code": "C22909",
+        "mpn": "0603WAF2941T5E",
+        "references": "R1",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0016,
+        "total": 0.032
+      },
+      {
+        "code": "C23162",
+        "mpn": "0603WAF4701T5E",
+        "references": "R2,R7,R8,R24",
+        "needed": 40,
+        "charged_quantity": 50,
+        "unit_price": 0.0028,
+        "total": 0.14
+      },
+      {
+        "code": "C25804",
+        "mpn": "0603WAF1002T5E",
+        "references": "R3,R11,R12,R13,R14",
+        "needed": 50,
+        "charged_quantity": 60,
+        "unit_price": 0.0024,
+        "total": 0.144
+      },
+      {
+        "code": "C23153",
+        "mpn": "0603WAF3902T5E",
+        "references": "R4",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.002,
+        "total": 0.04
+      },
+      {
+        "code": "C22984",
+        "mpn": "0603WAF3002T5E",
+        "references": "R5",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0024,
+        "total": 0.048
+      },
+      {
+        "code": "C25803",
+        "mpn": "0603WAF1003T5E",
+        "references": "R6,R9,R15,R16,R22,R23",
+        "needed": 60,
+        "charged_quantity": 70,
+        "unit_price": 0.0029,
+        "total": 0.203
+      },
+      {
+        "code": "C23203",
+        "mpn": "0603WAF5603T5E",
+        "references": "R10",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0015,
+        "total": 0.03
+      },
+      {
+        "code": "C22935",
+        "mpn": "0603WAF1004T5E",
+        "references": "R17,R33,R34",
+        "needed": 30,
+        "charged_quantity": 40,
+        "unit_price": 0.0018,
+        "total": 0.072
+      },
+      {
+        "code": "C23178",
+        "mpn": "0603WAF4703T5E",
+        "references": "R18,R35,R36",
+        "needed": 30,
+        "charged_quantity": 40,
+        "unit_price": 0.003,
+        "total": 0.12
+      },
+      {
+        "code": "C22975",
+        "mpn": "0603WAF2001T5E",
+        "references": "R21",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0024,
+        "total": 0.048
+      },
+      {
+        "code": "C23186",
+        "mpn": "0603WAF5101T5E",
+        "references": "R31,R32",
+        "needed": 20,
+        "charged_quantity": 30,
+        "unit_price": 0.0015,
+        "total": 0.045
+      },
+      {
+        "code": "C22962",
+        "mpn": "0603WAF2200T5E",
+        "references": "R37,R38",
+        "needed": 20,
+        "charged_quantity": 30,
+        "unit_price": 0.0019,
+        "total": 0.057
+      },
+      {
+        "code": "C778186",
+        "mpn": "MK-12C02-G025",
+        "references": "S1",
+        "needed": 10,
+        "charged_quantity": 12,
+        "unit_price": 0.1349,
+        "total": 1.6188
+      },
+      {
+        "code": "C318884",
+        "mpn": "TS-1187A-B-A-B",
+        "references": "S2,S3",
+        "needed": 20,
+        "charged_quantity": 28,
+        "unit_price": 0.0207,
+        "total": 0.5796
+      },
+      {
+        "code": "C2838502",
+        "mpn": "ESP32-C3-MINI-1-N4",
+        "references": "U1",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 2.6865,
+        "total": 26.865
+      },
+      {
+        "code": "C129319",
+        "mpn": "BQ24072TRGTR",
+        "references": "U2",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 1.9138,
+        "total": 19.138
+      },
+      {
+        "code": "C5219190",
+        "mpn": "TPS631000DRLR",
+        "references": "U3",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 0.37,
+        "total": 3.7
+      },
+      {
+        "code": "C910544",
+        "mpn": "MAX98357AETE+T",
+        "references": "U4",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 1.1444,
+        "total": 11.444
+      },
+      {
+        "code": "C485802",
+        "mpn": "TPS3839G33DBZR",
+        "references": "U6",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 0.316,
+        "total": 3.16
+      },
+      {
+        "code": "C128411",
+        "mpn": "SN74LVC1G97DBVR",
+        "references": "U7",
+        "needed": 10,
+        "charged_quantity": 12,
+        "unit_price": 0.1261,
+        "total": 1.5132
+      }
+    ]
+  },
+  {
+    "boards": 10,
+    "service": "Standard single-side; process compatibility conditional",
+    "is_supplier_quote": false,
+    "quantity_basis": "Public assembly-stock allowance: max(usage + fixed API attrition + modeled extra reel attrition, API assembly minimum); not private-inventory purchase quantities or a guaranteed final-order formula",
+    "bom_source": "../exports/bom.csv",
+    "bom_sha256": "cba3d26b987f858ea593967cbf957fa8670afcd689c86983135a9bf8e70d638d",
+    "matched_unique_types": 30,
+    "extended_fee_types": 11,
+    "placements_per_board": 60,
+    "components_batch": 96.11,
+    "components_each": 9.61,
+    "service_fee_budget": {
+      "setup": 25.56,
+      "stencil": 8.21,
+      "feeder": 45.9,
+      "xray": 24.6,
+      "smt_joints_budget": 4.0,
+      "fixtures": 16.42,
+      "placement_confirmation": 0.45
+    },
+    "component_and_service_subtotal_each": 22.13,
+    "service_assumptions": {
+      "joints_per_board_allowance": 250,
+      "xray_packages_per_board_allowance": 3,
+      "conditional_handling_batch_allowance": [
+        0,
+        14.93
+      ]
+    },
+    "separately_sourced_material_prices_each": {
+      "battery_Adafruit_4237": 5.36,
+      "thermistor_103JT_025": 0.635,
+      "speaker_AS01508MR_6_R": 2.755
+    },
+    "separately_sourced_material_total_each": 8.75,
+    "subtotal_including_external_materials_each": 30.88,
+    "excluded": "PCB fabrication/panelization, conditional handling, shipping, tax, printed case, wiring/tape and hand assembly; final upload quote may differ",
+    "lines": [
+      {
+        "code": "C15849",
+        "mpn": "CL10A105KB8NNNC",
+        "references": "C1,C13",
+        "needed": 20,
+        "charged_quantity": 30,
+        "unit_price": 0.0108,
+        "total": 0.324
+      },
+      {
+        "code": "C12891",
+        "mpn": "CL31A226KAHNNNE",
+        "references": "C2,C3,C4,C5,C6,C21",
+        "needed": 60,
+        "charged_quantity": 64,
+        "unit_price": 0.1178,
+        "total": 7.5392
+      },
+      {
+        "code": "C14663",
+        "mpn": "CC0603KRX7R9BB104",
+        "references": "C9,C10,C12,C22,C23",
+        "needed": 50,
+        "charged_quantity": 60,
+        "unit_price": 0.0101,
+        "total": 0.606
+      },
+      {
+        "code": "C15850",
+        "mpn": "CL21A106KAYNNNE",
+        "references": "C11",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0312,
+        "total": 0.624
+      },
+      {
+        "code": "C57112",
+        "mpn": "0603B103K500NT",
+        "references": "C31,C32",
+        "needed": 20,
+        "charged_quantity": 30,
+        "unit_price": 0.0103,
+        "total": 0.309
+      },
+      {
+        "code": "C85364",
+        "mpn": "SRV05-4-P-T7",
+        "references": "D1",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 0.2345,
+        "total": 2.345
+      },
+      {
+        "code": "C2297",
+        "mpn": "KT-0805G",
+        "references": "D2",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0164,
+        "total": 0.328
+      },
+      {
+        "code": "C5143397",
+        "mpn": "USB4110-GF-A",
+        "references": "J1",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 1.1345,
+        "total": 11.345
+      },
+      {
+        "code": "C295747",
+        "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+        "references": "J2",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 0.2265,
+        "total": 2.265
+      },
+      {
+        "code": "C882955",
+        "mpn": "DFE252012P-1R0M=P2",
+        "references": "L1",
+        "needed": 10,
+        "charged_quantity": 12,
+        "unit_price": 0.1192,
+        "total": 1.4304
+      },
+      {
+        "code": "C22909",
+        "mpn": "0603WAF2941T5E",
+        "references": "R1",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0016,
+        "total": 0.032
+      },
+      {
+        "code": "C23162",
+        "mpn": "0603WAF4701T5E",
+        "references": "R2,R7,R8,R24",
+        "needed": 40,
+        "charged_quantity": 50,
+        "unit_price": 0.0028,
+        "total": 0.14
+      },
+      {
+        "code": "C25804",
+        "mpn": "0603WAF1002T5E",
+        "references": "R3,R11,R12,R13,R14",
+        "needed": 50,
+        "charged_quantity": 60,
+        "unit_price": 0.0024,
+        "total": 0.144
+      },
+      {
+        "code": "C23153",
+        "mpn": "0603WAF3902T5E",
+        "references": "R4",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.002,
+        "total": 0.04
+      },
+      {
+        "code": "C22984",
+        "mpn": "0603WAF3002T5E",
+        "references": "R5",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0024,
+        "total": 0.048
+      },
+      {
+        "code": "C25803",
+        "mpn": "0603WAF1003T5E",
+        "references": "R6,R9,R15,R16,R22,R23",
+        "needed": 60,
+        "charged_quantity": 70,
+        "unit_price": 0.0029,
+        "total": 0.203
+      },
+      {
+        "code": "C23203",
+        "mpn": "0603WAF5603T5E",
+        "references": "R10",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0015,
+        "total": 0.03
+      },
+      {
+        "code": "C22935",
+        "mpn": "0603WAF1004T5E",
+        "references": "R17,R33,R34",
+        "needed": 30,
+        "charged_quantity": 40,
+        "unit_price": 0.0018,
+        "total": 0.072
+      },
+      {
+        "code": "C23178",
+        "mpn": "0603WAF4703T5E",
+        "references": "R18,R35,R36",
+        "needed": 30,
+        "charged_quantity": 40,
+        "unit_price": 0.003,
+        "total": 0.12
+      },
+      {
+        "code": "C22975",
+        "mpn": "0603WAF2001T5E",
+        "references": "R21",
+        "needed": 10,
+        "charged_quantity": 20,
+        "unit_price": 0.0024,
+        "total": 0.048
+      },
+      {
+        "code": "C23186",
+        "mpn": "0603WAF5101T5E",
+        "references": "R31,R32",
+        "needed": 20,
+        "charged_quantity": 30,
+        "unit_price": 0.0015,
+        "total": 0.045
+      },
+      {
+        "code": "C22962",
+        "mpn": "0603WAF2200T5E",
+        "references": "R37,R38",
+        "needed": 20,
+        "charged_quantity": 30,
+        "unit_price": 0.0019,
+        "total": 0.057
+      },
+      {
+        "code": "C778186",
+        "mpn": "MK-12C02-G025",
+        "references": "S1",
+        "needed": 10,
+        "charged_quantity": 12,
+        "unit_price": 0.1349,
+        "total": 1.6188
+      },
+      {
+        "code": "C318884",
+        "mpn": "TS-1187A-B-A-B",
+        "references": "S2,S3",
+        "needed": 20,
+        "charged_quantity": 28,
+        "unit_price": 0.0207,
+        "total": 0.5796
+      },
+      {
+        "code": "C2838502",
+        "mpn": "ESP32-C3-MINI-1-N4",
+        "references": "U1",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 2.6865,
+        "total": 26.865
+      },
+      {
+        "code": "C129319",
+        "mpn": "BQ24072TRGTR",
+        "references": "U2",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 1.9138,
+        "total": 19.138
+      },
+      {
+        "code": "C5219190",
+        "mpn": "TPS631000DRLR",
+        "references": "U3",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 0.37,
+        "total": 3.7
+      },
+      {
+        "code": "C910544",
+        "mpn": "MAX98357AETE+T",
+        "references": "U4",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 1.1444,
+        "total": 11.444
+      },
+      {
+        "code": "C485802",
+        "mpn": "TPS3839G33DBZR",
+        "references": "U6",
+        "needed": 10,
+        "charged_quantity": 10,
+        "unit_price": 0.316,
+        "total": 3.16
+      },
+      {
+        "code": "C128411",
+        "mpn": "SN74LVC1G97DBVR",
+        "references": "U7",
+        "needed": 10,
+        "charged_quantity": 12,
+        "unit_price": 0.1261,
+        "total": 1.5132
+      }
+    ]
+  },
+  {
+    "boards": 100,
+    "service": "Standard single-side; process compatibility conditional",
+    "is_supplier_quote": false,
+    "quantity_basis": "Public assembly-stock allowance: max(usage + fixed API attrition + modeled extra reel attrition, API assembly minimum); not private-inventory purchase quantities or a guaranteed final-order formula",
+    "bom_source": "../exports/bom.csv",
+    "bom_sha256": "cba3d26b987f858ea593967cbf957fa8670afcd689c86983135a9bf8e70d638d",
+    "matched_unique_types": 30,
+    "extended_fee_types": 11,
+    "placements_per_board": 60,
+    "components_batch": 723.69,
+    "components_each": 7.24,
+    "service_fee_budget": {
+      "setup": 25.56,
+      "stencil": 8.21,
+      "feeder": 45.9,
+      "xray": 99.0,
+      "smt_joints_budget": 40.0,
+      "fixtures": 41.04,
+      "placement_confirmation": 0.45
+    },
+    "component_and_service_subtotal_each": 9.84,
+    "service_assumptions": {
+      "joints_per_board_allowance": 250,
+      "xray_packages_per_board_allowance": 3,
+      "conditional_handling_batch_allowance": [
+        0,
+        14.93
+      ]
+    },
+    "separately_sourced_material_prices_each": {
+      "battery_Adafruit_4237": 4.76,
+      "thermistor_103JT_025": 0.503,
+      "speaker_AS01508MR_6_R": 2.1356
+    },
+    "separately_sourced_material_total_each": 7.3986,
+    "subtotal_including_external_materials_each": 17.24,
+    "excluded": "PCB fabrication/panelization, conditional handling, shipping, tax, printed case, wiring/tape and hand assembly; final upload quote may differ",
+    "lines": [
+      {
+        "code": "C15849",
+        "mpn": "CL10A105KB8NNNC",
+        "references": "C1,C13",
+        "needed": 200,
+        "charged_quantity": 210,
+        "unit_price": 0.0108,
+        "total": 2.268
+      },
+      {
+        "code": "C12891",
+        "mpn": "CL31A226KAHNNNE",
+        "references": "C2,C3,C4,C5,C6,C21",
+        "needed": 600,
+        "charged_quantity": 604,
+        "unit_price": 0.085,
+        "total": 51.34
+      },
+      {
+        "code": "C14663",
+        "mpn": "CC0603KRX7R9BB104",
+        "references": "C9,C10,C12,C22,C23",
+        "needed": 500,
+        "charged_quantity": 510,
+        "unit_price": 0.0079,
+        "total": 4.029
+      },
+      {
+        "code": "C15850",
+        "mpn": "CL21A106KAYNNNE",
+        "references": "C11",
+        "needed": 100,
+        "charged_quantity": 110,
+        "unit_price": 0.0312,
+        "total": 3.432
+      },
+      {
+        "code": "C57112",
+        "mpn": "0603B103K500NT",
+        "references": "C31,C32",
+        "needed": 200,
+        "charged_quantity": 210,
+        "unit_price": 0.0103,
+        "total": 2.163
+      },
+      {
+        "code": "C85364",
+        "mpn": "SRV05-4-P-T7",
+        "references": "D1",
+        "needed": 100,
+        "charged_quantity": 100,
+        "unit_price": 0.1919,
+        "total": 19.19
+      },
+      {
+        "code": "C2297",
+        "mpn": "KT-0805G",
+        "references": "D2",
+        "needed": 100,
+        "charged_quantity": 110,
+        "unit_price": 0.0164,
+        "total": 1.804
+      },
+      {
+        "code": "C5143397",
+        "mpn": "USB4110-GF-A",
+        "references": "J1",
+        "needed": 100,
+        "charged_quantity": 100,
+        "unit_price": 0.8251,
+        "total": 82.51
+      },
+      {
+        "code": "C295747",
+        "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+        "references": "J2",
+        "needed": 100,
+        "charged_quantity": 100,
+        "unit_price": 0.1805,
+        "total": 18.05
+      },
+      {
+        "code": "C882955",
+        "mpn": "DFE252012P-1R0M=P2",
+        "references": "L1",
+        "needed": 100,
+        "charged_quantity": 102,
+        "unit_price": 0.097,
+        "total": 9.894
+      },
+      {
+        "code": "C22909",
+        "mpn": "0603WAF2941T5E",
+        "references": "R1",
+        "needed": 100,
+        "charged_quantity": 110,
+        "unit_price": 0.0016,
+        "total": 0.176
+      },
+      {
+        "code": "C23162",
+        "mpn": "0603WAF4701T5E",
+        "references": "R2,R7,R8,R24",
+        "needed": 400,
+        "charged_quantity": 410,
+        "unit_price": 0.0028,
+        "total": 1.148
+      },
+      {
+        "code": "C25804",
+        "mpn": "0603WAF1002T5E",
+        "references": "R3,R11,R12,R13,R14",
+        "needed": 500,
+        "charged_quantity": 510,
+        "unit_price": 0.0024,
+        "total": 1.224
+      },
+      {
+        "code": "C23153",
+        "mpn": "0603WAF3902T5E",
+        "references": "R4",
+        "needed": 100,
+        "charged_quantity": 110,
+        "unit_price": 0.002,
+        "total": 0.22
+      },
+      {
+        "code": "C22984",
+        "mpn": "0603WAF3002T5E",
+        "references": "R5",
+        "needed": 100,
+        "charged_quantity": 110,
+        "unit_price": 0.0024,
+        "total": 0.264
+      },
+      {
+        "code": "C25803",
+        "mpn": "0603WAF1003T5E",
+        "references": "R6,R9,R15,R16,R22,R23",
+        "needed": 600,
+        "charged_quantity": 610,
+        "unit_price": 0.0029,
+        "total": 1.769
+      },
+      {
+        "code": "C23203",
+        "mpn": "0603WAF5603T5E",
+        "references": "R10",
+        "needed": 100,
+        "charged_quantity": 110,
+        "unit_price": 0.0015,
+        "total": 0.165
+      },
+      {
+        "code": "C22935",
+        "mpn": "0603WAF1004T5E",
+        "references": "R17,R33,R34",
+        "needed": 300,
+        "charged_quantity": 310,
+        "unit_price": 0.0018,
+        "total": 0.558
+      },
+      {
+        "code": "C23178",
+        "mpn": "0603WAF4703T5E",
+        "references": "R18,R35,R36",
+        "needed": 300,
+        "charged_quantity": 310,
+        "unit_price": 0.003,
+        "total": 0.93
+      },
+      {
+        "code": "C22975",
+        "mpn": "0603WAF2001T5E",
+        "references": "R21",
+        "needed": 100,
+        "charged_quantity": 110,
+        "unit_price": 0.0024,
+        "total": 0.264
+      },
+      {
+        "code": "C23186",
+        "mpn": "0603WAF5101T5E",
+        "references": "R31,R32",
+        "needed": 200,
+        "charged_quantity": 210,
+        "unit_price": 0.0015,
+        "total": 0.315
+      },
+      {
+        "code": "C22962",
+        "mpn": "0603WAF2200T5E",
+        "references": "R37,R38",
+        "needed": 200,
+        "charged_quantity": 210,
+        "unit_price": 0.0019,
+        "total": 0.399
+      },
+      {
+        "code": "C778186",
+        "mpn": "MK-12C02-G025",
+        "references": "S1",
+        "needed": 100,
+        "charged_quantity": 102,
+        "unit_price": 0.1074,
+        "total": 10.9548
+      },
+      {
+        "code": "C318884",
+        "mpn": "TS-1187A-B-A-B",
+        "references": "S2,S3",
+        "needed": 200,
+        "charged_quantity": 208,
+        "unit_price": 0.016,
+        "total": 3.328
+      },
+      {
+        "code": "C2838502",
+        "mpn": "ESP32-C3-MINI-1-N4",
+        "references": "U1",
+        "needed": 100,
+        "charged_quantity": 100,
+        "unit_price": 2.1331,
+        "total": 213.31
+      },
+      {
+        "code": "C129319",
+        "mpn": "BQ24072TRGTR",
+        "references": "U2",
+        "needed": 100,
+        "charged_quantity": 100,
+        "unit_price": 1.4685,
+        "total": 146.85
+      },
+      {
+        "code": "C5219190",
+        "mpn": "TPS631000DRLR",
+        "references": "U3",
+        "needed": 100,
+        "charged_quantity": 100,
+        "unit_price": 0.2669,
+        "total": 26.69
+      },
+      {
+        "code": "C910544",
+        "mpn": "MAX98357AETE+T",
+        "references": "U4",
+        "needed": 100,
+        "charged_quantity": 100,
+        "unit_price": 0.8742,
+        "total": 87.42
+      },
+      {
+        "code": "C485802",
+        "mpn": "TPS3839G33DBZR",
+        "references": "U6",
+        "needed": 100,
+        "charged_quantity": 100,
+        "unit_price": 0.2292,
+        "total": 22.92
+      },
+      {
+        "code": "C128411",
+        "mpn": "SN74LVC1G97DBVR",
+        "references": "U7",
+        "needed": 100,
+        "charged_quantity": 102,
+        "unit_price": 0.0991,
+        "total": 10.1082
+      }
+    ]
+  }
+]
