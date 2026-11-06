@@ -1,5 +1,6 @@
 #include "network.h"
 #include <stdio.h>
+#include <limits.h>
 #include <stdlib.h>
 #include <stdatomic.h>
 #include <string.h>
@@ -13,7 +14,14 @@
 #include "esp_wifi.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
+#include "freertos/task.h"
 #include "nvs_flash.h"
+
+/* Defaults do not replace values in an existing generated sdkconfig. Reject
+ * that stale allocation at compile time, keeping CMake regeneration usable. */
+#if CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE < 8192
+#error "stream_bringup requires event stack >= 8192; run: idf.py set-target esp32s3"
+#endif
 
 #define WIFI_CONNECTED BIT0
 #define WIFI_FAILED BIT1
@@ -21,10 +29,26 @@ static EventGroupHandle_t wifi_events;
 static bool wifi_initialized;
 static _Atomic bool wifi_active;
 static _Atomic unsigned wifi_retries;
+static _Atomic unsigned event_stack_min_free = UINT_MAX;
+
+static void observe_event_stack(void)
+{
+    /* The pinned Xtensa port uses byte-sized StackType_t. Keep all reporting
+     * out of the event callback so the observation itself stays lightweight. */
+    unsigned free_bytes = uxTaskGetStackHighWaterMark(NULL) * sizeof(StackType_t);
+    if (free_bytes < atomic_load(&event_stack_min_free)) atomic_store(&event_stack_min_free, free_bytes);
+}
+
+unsigned stream_wifi_event_stack_free(void)
+{
+    unsigned free_bytes = atomic_load(&event_stack_min_free);
+    return free_bytes == UINT_MAX ? 0 : free_bytes;
+}
 
 static void wifi_event(void *arg, esp_event_base_t base, int32_t id, void *data)
 {
     (void)arg; (void)data;
+    observe_event_stack();
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START && wifi_active) {
         esp_wifi_connect();
     } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
@@ -35,6 +59,7 @@ static void wifi_event(void *arg, esp_event_base_t base, int32_t id, void *data)
         wifi_retries = 0;
         xEventGroupSetBits(wifi_events, WIFI_CONNECTED);
     }
+    observe_event_stack();
 }
 
 esp_err_t stream_wifi_connect(const stream_config_t *config)
@@ -75,7 +100,8 @@ esp_err_t stream_wifi_connect(const stream_config_t *config)
     EventBits_t bits = xEventGroupWaitBits(wifi_events, WIFI_CONNECTED | WIFI_FAILED,
                                           pdFALSE, pdFALSE, pdMS_TO_TICKS(30000));
     if (!(bits & WIFI_CONNECTED)) return ESP_ERR_TIMEOUT;
-    puts("ARRAY NOTE Wi-Fi connected; synchronizing time for certificate verification.");
+    printf("ARRAY NOTE Wi-Fi connected; sys_evt minimum free stack=%u bytes; synchronizing time for certificate verification.\n",
+           stream_wifi_event_stack_free());
     time_t current;
     time(&current);
     if (current < 1735689600) {

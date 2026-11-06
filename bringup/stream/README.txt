@@ -45,12 +45,18 @@ If using the separate test worktree from the previous SD test:
 
 This image has a 3 MiB app partition for Wi-Fi/TLS and CPU frequency 240 MHz.
 It retains the tested octal PSRAM setting of 40 MHz and native PDM clocking.
+Version 0.3.1 reserves an 8 KiB system event-task stack. When updating an existing
+checkout, the set-target step above is required to replace the old generated
+sdkconfig values; editing sdkconfig.defaults alone does not update them. An
+undersized event stack is rejected at compile time. The stack-end watchpoint
+is enabled to provide an earlier backtrace if another overflow occurs.
 Do not use old app-only flash commands with the previous 1 MiB partition table;
 idf.py flash writes this application's bootloader, partition table and app.
 
 Eject the configured SD card on the Mac, unplug the controller's USB power,
 insert the card, and reconnect. Keep the validated microphone wiring in place.
 Expected startup: ARRAY READY stream_bringup PSRAM=8388608.
+Startup must also report: ARRAY NOTE sys_evt configured stack=8192 bytes.
 Nothing records automatically. Keep idf_monitor open and briefly press/release
 BOOT (0.15..1.5 seconds). The device reads settings, connects Wi-Fi, synchronizes
 time, opens the receiver session and upload, and performs a fresh calibrated
@@ -117,6 +123,8 @@ buffer. Long per-slot PSRAM statistics are omitted during acquisition.
 
 Metrics: ring_overruns, maximum queued bytes for each sink, largest 16 KiB write
 duration for each sink, byte counts, capture elapsed time and per-sink errors.
+The Wi-Fi connection log and sys_evt_min_free_bytes metric report the smallest
+observed free event-task stack, in bytes, to check its margin on the board.
 Queue high-water values count allocated whole blocks; they include at most one
 partially filled final block. A 5-second timeout applies to HTTP operations;
 partial writes are completed. There is no upload resume/retry of a partial

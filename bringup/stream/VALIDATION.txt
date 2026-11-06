@@ -1,8 +1,39 @@
 2026-11-06: simultaneous SD and HTTPS streaming bring-up
 ======================================================
 
-Actual ESP32-S3 target build: PASS
---------------------------------
+Follow-up v0.3.1: Wi-Fi event stack overflow
+-------------------------------------------
+The user's first hardware attempt obtained a Wi-Fi IP address, then FreeRTOS
+reported a stack overflow in sys_evt before acquisition began. Version 0.3.0
+left CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE at the SDK default of 2304 bytes;
+the explicit 12 KiB main stack does not change this separate event-loop task.
+
+Version 0.3.1 sets the event stack to 8192 bytes, enables the stack-end debug
+watchpoint, reports the configured allocation at startup, and measures minimum
+remaining event-stack space inside callbacks. Reporting stays in the main task;
+the callbacks only update a small atomic value. Final capture metrics include
+sys_evt_min_free_bytes. Actual Xtensa compilation with -fstack-usage reports
+32-byte frames for wifi_event and observe_event_stack themselves, excluding
+the called SDK functions; this is not a bound on total event-task stack use.
+
+Configuration/update checks: PASS. The actual target compiler rejects the old
+2304-byte generated config with instructions to regenerate it. Running idf.py
+set-target esp32s3 selects 8192 bytes and enables the watchpoint in a fresh
+sdkconfig. A clean ESP32-S3 app/bootloader/partition build then passed without
+application compiler warnings or errors. App version 0.3.1; size 0x10c860 bytes,
+within the 3 MiB partition. SDK GDB-init warning remains as described below.
+
+SHA256 of this VM's v0.3.1 build:
+6b90c39d479ea78eb794d5dee875fa7bf924af7a648437d2cb1fac831a159ed0  array_stream_bringup.bin
+13f354da6b8483d79ba2b14a4afb8afcf551420dcab3a7967ee28314c364a0a5  bootloader.bin
+73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501  partition-table.bin
+
+Hardware retest is pending. Confirm the 8192-byte startup allocation and the
+minimum-free-stack line after connection before assessing the concurrent test.
+The diagnostic watchpoint should retain an earlier trace if overflow recurs.
+
+Original v0.3.0 ESP32-S3 target build: PASS
+-----------------------------------------
 ESP-IDF v5.5.1; Xtensa GCC 14.2.0 (esp-14.2.0_20241119), Python 3.12.14.
 Clean target build of the app, partition table and bootloader, followed by
 incremental builds after the final code changes. Application version 0.3.0.

@@ -318,10 +318,11 @@ static void run_test(void)
     snprintf(metrics, sizeof metrics,
              "{\"elapsed_us\":%" PRId64 ",\"ring_overruns\":%" PRIu32 ",\"sd_high_water_bytes\":%" PRIu32
              ",\"net_high_water_bytes\":%" PRIu32 ",\"max_sd_write_us\":%" PRId64 ",\"max_net_write_us\":%" PRId64
-             ",\"sd_bytes\":%" PRIu32 ",\"net_bytes\":%" PRIu32 ",\"capture_error\":%d,\"sd_error\":%d,\"net_error\":%d}",
+             ",\"sd_bytes\":%" PRIu32 ",\"net_bytes\":%" PRIu32 ",\"capture_error\":%d,\"sd_error\":%d,\"net_error\":%d,\"sys_evt_min_free_bytes\":%u}",
              run->elapsed_us, run->ring_overruns, run->queue.high_water[STREAM_SD] * STREAM_BLOCK_BYTES,
              run->queue.high_water[STREAM_NET] * STREAM_BLOCK_BYTES, run->max_sd_write_us, run->max_net_write_us,
-             run->sd_bytes, run->net_bytes, run->capture_error, run->sd_error, run->net_error);
+             run->sd_bytes, run->net_bytes, run->capture_error, run->sd_error, run->net_error,
+             stream_wifi_event_stack_free());
     if (sd_verified) {
         char metadata[1536];
         snprintf(metadata, sizeof metadata,
@@ -370,6 +371,7 @@ void app_main(void)
     controls_init();
     setvbuf(stdout, NULL, _IONBF, 0);
     printf("\nARRAY READY stream_bringup PSRAM=%zu; power_and_clocks_off\n", esp_psram_get_size());
+    printf("ARRAY NOTE sys_evt configured stack=%u bytes\n", CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE);
     puts("ARRAY NOTE SD root CONFIG.TXT contains Wi-Fi/HTTPS settings and seconds=1..300.");
     puts("ARRAY NOTE short BOOT press/release starts test; BOOT during capture aborts.");
     bool pressed = false, ignore_until_release = false;
