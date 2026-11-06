@@ -4,6 +4,8 @@ ESP32-S3 microphone capture bring-up
 Controller E7, microphone D2, ESP-IDF v5.5.1, 48 kHz / signed 16-bit PCM,
 four DATA lines, eight DMA word positions, nominal 3.072 MHz microphone clock.
 The power-test application remains separately available in ../controller/.
+Five-second capture followed by a verified microSD WAV save is available as
+the separate ../sd_capture/ application; see its README.txt for card preparation.
 
 Before starting
 --------------

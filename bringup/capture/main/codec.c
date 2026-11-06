@@ -2,8 +2,13 @@
 
 uint32_t capture_crc32(const void *data, size_t length)
 {
+    return capture_crc32_update(0, data, length);
+}
+
+uint32_t capture_crc32_update(uint32_t previous, const void *data, size_t length)
+{
     const uint8_t *bytes = data;
-    uint32_t crc = UINT32_MAX;
+    uint32_t crc = ~previous;
     for (size_t n = 0; n < length; ++n) {
         crc ^= bytes[n];
         for (unsigned bit = 0; bit < 8; ++bit)
