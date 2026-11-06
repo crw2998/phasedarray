@@ -39,3 +39,11 @@ for f in root.iterdir():
                 ef=child(props['Value'],'effects'); hi=child(ef,'hide')
                 if hi is None:ef.append([A('hide'),A('yes')])
         f.write_text(dump(doc)+'\n')
+# The resolved presentation belongs in the libraries as well as sheet caches.
+from sync_symbol_libraries import synchronize
+synchronize(root)
+# Native CLI resolves the project's library tables only when a project exists.
+# Never replace an existing project's routing rules or ERC settings.
+project=root/'cal-source-a3.kicad_pro'
+if not project.exists():
+    project.write_text('{\n  "meta": {\n    "version": 3\n  }\n}\n')

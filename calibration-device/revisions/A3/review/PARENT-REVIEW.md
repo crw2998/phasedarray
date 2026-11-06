@@ -21,7 +21,7 @@ The five assigned work areas were schematic, component cost, placement/routing, 
 
 The parent visually reviewed all six sheets and requested horizontal sheet titles, longer power stubs, removal of duplicate test-point text and stacked-pin artwork, and clearer pull-up labels. Date and revision fields were added. All electrical pins were retained.
 
-The schematic agent reported 75 explicit circuit checks, complete Rust/native net-partition agreement and 90 components / 264 nodes / 63 partitions after the hardware-mute addition. There are 60 SMT placements with 30 exact MPN/JLC matches, plus separate speaker and thermistor fitting. Native KiCad reports cached-symbol presentation warnings; these must not be described as warning-free ERC.
+The schematic agent reported 75 explicit circuit checks, complete Rust/native net-partition agreement and 90 components / 264 nodes / 63 partitions after the hardware-mute addition. There are 60 SMT placements with 30 exact MPN/JLC matches, plus separate speaker and thermistor fitting. Both native KiCad and Rust ERC now report zero errors and warnings. All 22 resolved symbol definitions are stored in six project-local libraries, with exact cache/library equality. This corrects the earlier 169 native symbol-library mismatch warnings without changing any schematic sheet, instance, UUID, pin or wire. Fresh generation also writes these libraries.
 
 ## PCB and enclosure integration decisions
 
@@ -37,8 +37,8 @@ The parent requested ADC filters close to the MCU, short regulator loops and a c
 
 The canonical board SHA-256 is `b3fc221e9456d449a818e42696b794627fd458413fd4c3f9182eb1ac268cf4d2`. The compatible native KiCad copy is `51423101bbd634217f85c1eee310a9ca6e33e65c64f5629a58d9350582a5f0b2`. [pcb-validation.json](pcb-validation.json) binds the layout reports and fabrication manifest to these files.
 
-- Rust full DRC: zero errors, warnings and open connections. Native KiCad 9.0.2: zero errors and open connections, with two footprint-library warnings.
-- Those warnings concern intentional instance overrides: solid ground connections on J1/U1, equivalent NPTH layer aliases on J1, and removal of U1’s 12 outline silk lines where its antenna overhangs the board. Board-level U1/pin-1 markings remain. Pad geometry, mask/paste margins and antenna keepouts match the approved libraries. [footprint-overrides.json](footprint-overrides.json) enumerates the differences.
+- Rust full DRC and native KiCad 9.0.2: zero errors, warnings and open connections, with library checks enabled.
+- The earlier J1/U1 mismatch warnings are resolved in the project footprint libraries and generator. Both now include the reviewed solid ground connections, matching USB NPTH layers and module outline-silk removal. U1's library antenna rule area explicitly names the board's four copper layers, matching the placed rule area. Board-level U1/pin-1 markings remain. The reviewed PCB file is byte-identical to the prior checked revision; pad geometry, mask/paste margins, copper and actual antenna exclusion are unchanged. [footprint-overrides.json](footprint-overrides.json) now verifies equality and accepts no mismatch warnings.
 - All 90 footprints pass complete pad/custom-polygon checks. The PCB matches all 264 logical schematic nodes and 63 net partitions. Native in-memory readback independently matches 291 physical pads, 824 copper items and all 180 Reference/Value visibility states. The complete physical AST also matches after explicit compatibility normalization; active process flags are not silently discarded.
 - Every one of the 113 via drills is checked against actual paste apertures, including same-net and paste-only polygons. Minimum drill-to-paste gap is 0.20 mm; minimum annulus is 0.13 mm. All vias are tented on both faces. There are four NPTH locating holes.
 - Filled ground forms one connected region with all 95 ground pads; no stranded pads or copper islands remain. All small ground connections that needed solid pours have explicit settings.
@@ -58,6 +58,12 @@ The three printed parts use two ordinary M2 × 10 screws and nuts. The final ass
 The enclosure print ZIP includes native FreeCAD, STEP, STL, source and assembly/service guidance. The electronics CAD-review ZIP includes the exact BOM, source, proof reports and native-exported bare-PCB fabrication files. All archive payload hashes are verified. No supplier-verified CPL or PCBA order is included. In particular, check any stock USB4110 export rule against the custom footprint name, preserve the intended module overhang/panel clearance and verify the supplier’s assembled preview.
 
 Streaming firmware and a sender still need implementation. Physical tests remain for charger/NTC thresholds, cell current, shutdown sequencing, USB, radio performance, speaker inductance/carrier heating, closed-case sound level and calibration response. The compact antenna housing tradeoff and the supplier reflow-profile question remain explicit; neither is certified by these CAD checks.
+
+## Library warning cleanup
+
+The final native and Rust ERC/DRC reports all contain zero errors and warnings, with no open PCB connections. The six symbol libraries and the J1/U1 footprint definitions are synchronized with the reviewed design. No warning exclusions or rule severities were changed. Native KiCad's footprint comparator independently accepts all 90 footprints. Negative controls detect changed pad geometry on J1/U1 and produce 30 symbol-library warnings after a temporary resistor-library pin change. Fresh schematic generation also passes native and Rust ERC, with all 264 pin nodes and 63 net partitions preserved. All ten custom footprints reproduce byte-for-byte from the updated footprint generator.
+
+The immutable-file check compares against commit `4bc4232`: the six schematic sheets, PCB, project rules, frozen netlist, BOM, fabrication files and case ZIP are byte-identical. Only the project libraries, generation/checking scripts, evidence and documentation change. See [library-consistency.json](library-consistency.json) and its reproducible checker. The review packager now requires zero ERC/DRC warning counts and validates report hashes as well as source hashes.
 
 ## Sources
 

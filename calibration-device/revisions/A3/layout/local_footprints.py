@@ -1,15 +1,37 @@
 #!/usr/bin/env python3
 """A3 footprints. Manufacturer pad dimensions are kept explicit for review."""
 from pathlib import Path
-import sys,shutil
+import sys,shutil,os
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'generator'))
 from sexpr import A,parse,dump,child,children
-root=Path(__file__).resolve().parents[1];out=root/'hardware/CalSource.pretty';out.mkdir(exist_ok=True)
+root=Path(__file__).resolve().parents[1];out=Path(os.environ.get('A3_FOOTPRINT_LIBRARY',str(root/'hardware/CalSource.pretty')));out.mkdir(parents=True,exist_ok=True)
 def base(n,d):return parse(f'(footprint "{n}" (version 20241229)(generator "cal-source-a3")(layer "F.Cu")(descr "{d}")(attr smd)(property "Reference" "REF**"(at 0 -2.2)(layer "F.SilkS")(effects(font(size .8 .8)(thickness .15))))(property "Value" "{n}"(at 0 2.2)(layer "F.Fab")(effects(font(size .8 .8)(thickness .15)))))')
 def rect(b,a,z,l,w=.05):b.append(parse(f'(fp_rect(start {a[0]} {a[1]})(end {z[0]} {z[1]})(stroke(width {w})(type default))(fill none)(layer "{l}"))'))
 def pad(b,n,x,y,w,h,paste=True,rr=.0):b.append(parse(f'(pad "{n}" smd '+('roundrect'if rr else'rect')+f'(at {x} {y})(size {w} {h})(layers "F.Cu" "F.Mask"'+(' "F.Paste"'if paste else'')+')'+(f'(roundrect_rratio {rr})'if rr else'')+')'))
 def npth(b,x,y,d):b.append(parse(f'(pad "" np_thru_hole circle(at {x} {y})(size {d} {d})(drill {d})(layers "*.Cu" "*.Mask"))'))
-def save(b,n):(out/(n+'.kicad_mod')).write_text(dump(b)+'\n')
+def reviewed_overrides(b,n):
+ if n not in ['ESP32-C3-MINI-1','USB_C_GCT_USB4110_rounded_GND']:return
+ ground=({'1','2','11','14',*[str(v)for v in range(36,49)],'50','51','52','53'}
+         if n=='ESP32-C3-MINI-1'else{'A1','A12','B1','B12','S1'})
+ count=0
+ for p in children(b,'pad'):
+  if p[1]in ground:
+   z=child(p,'zone_connect')
+   if z is None:p.append([A('zone_connect'),A('2')])
+   else:z[1]=A('2')
+   count+=1
+  if p[2]=='np_thru_hole'and n=='USB_C_GCT_USB4110_rounded_GND':
+   child(p,'layers')[1:]=['*.Cu','*.Mask']
+ assert count==(21 if n=='ESP32-C3-MINI-1'else 8),(n,count)
+ if n=='ESP32-C3-MINI-1':
+  b[:]=[v for v in b if not(isinstance(v,list)and v and v[0]=='fp_line'and child(v,'layer')and child(v,'layer')[1]=='F.SilkS')]
+  # This A3 library is for the four-layer board, matching its placed rule area.
+  for z in children(b,'zone'):
+   assert child(z,'keepout') is not None
+   child(z,'layers')[1:]=['F.Cu','In1.Cu','In2.Cu','B.Cu']
+def save(b,n):
+ reviewed_overrides(b,n)
+ (out/(n+'.kicad_mod')).write_text(dump(b)+'\n')
 # Espressif's own53-pin footprint; retain all nine pin49 lands and exact chamfer.
 n='ESP32-C3-MINI-1';b=parse((root/'layout/datasheets/espressif-c3.kicad_mod').read_text());child(b,'version')[1]=A('20241229')
 for v in list(b):

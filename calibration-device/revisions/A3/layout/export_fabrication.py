@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess,json,hashlib,shutil
 root=Path(__file__).resolve().parents[1];src=root/'hardware/cal-source-a3.kicad_pcb';native=root/'review/native9/cal-source-a3.kicad_pcb';out=root/'manufacturing';gerber=out/'gerbers';gerber.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-drc=json.loads((root/'review/native9/pcb-drc.json').read_text());assert not drc['unconnected_items']and all(v['severity']=='warning'and v['type']=='lib_footprint_mismatch'for v in drc['violations'])
+drc=json.loads((root/'review/native9/pcb-drc.json').read_text());assert not drc['unconnected_items']and not drc['violations'], 'Zero native DRC violations required'
 assert json.loads((root/'review/native9/board-equivalence.json').read_text())['equal']
 # Always recreate/prove the native copy from the authoritative final board first.
 subprocess.run(['python3',str(root/'layout/convert_board_native9.py')],check=True)

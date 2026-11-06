@@ -9,11 +9,17 @@ ROOT = Path(__file__).resolve().parents[1]
 audit = json.loads((ROOT / 'review/parent-audit.json').read_text())
 assert audit['status'] == 'pass', 'Integration review is incomplete'
 assert audit['rust_drc_errors'] == audit['native_drc_errors'] == 0
+assert audit['rust_drc_warnings'] == audit['native_drc_warnings'] == 0
+assert audit['rust_erc_errors'] == audit['native_erc_errors'] == 0
+assert audit['rust_erc_warnings'] == audit['native_erc_warnings'] == 0
 assert audit['unconnected'] == 0
 assert audit['case_bound'], 'Case must be checked against the finished PCB'
 for name, expected in audit['source_sha256'].items():
     path = ROOT / name
     assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, f'Stale review: {name}'
+for name, expected in audit['report_sha256'].items():
+    path = ROOT / 'review' / name
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, f'Stale report: {name}'
 
 paths = [ROOT / 'README.md', ROOT / '.gitignore']
 for directory in ['hardware', 'generator', 'docs', 'exports', 'review', 'layout', 'battery', 'cost', 'manufacturing']:

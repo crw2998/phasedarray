@@ -2,7 +2,7 @@
 
 A3 uses an ESP32-C3, USB-C charging and a protected, removable 350 mAh pouch pack. It replaces A2's coin cell and nRF52832. A2 and its case are preserved.
 
-The schematic, routed PCB and matching case have completed independent review. Rust and native KiCad report zero PCB errors or open connections; native KiCad retains two documented footprint-library warnings. The case passes 2,994 live geometry checks against the final PCB. This is checked prototype CAD; supplier placement conventions and assembly-process acceptance remain to be reviewed before a PCBA order.
+The schematic, routed PCB and matching case have completed independent review. Rust and native KiCad report zero schematic or PCB errors and warnings, with zero open PCB connections. Project-local symbol and footprint libraries match the reviewed design. The case passes 2,994 live geometry checks against the final PCB. This is checked prototype CAD; supplier placement conventions and assembly-process acceptance remain to be reviewed before a PCBA order.
 
 ## Hardware
 
