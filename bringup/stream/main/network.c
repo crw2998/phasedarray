@@ -8,6 +8,7 @@
 #include "cJSON.h"
 #include "esp_crt_bundle.h"
 #include "esp_event.h"
+#include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_netif.h"
 #include "esp_netif_sntp.h"
@@ -21,6 +22,12 @@
  * that stale allocation at compile time, keeping CMake regeneration usable. */
 #if CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE < 8192
 #error "stream_bringup requires event stack >= 8192; run: idf.py set-target esp32s3"
+#endif
+#if CONFIG_LWIP_TCP_SND_BUF_DEFAULT < 64800 || CONFIG_MBEDTLS_SSL_OUT_CONTENT_LEN < 16384
+#error "stream_bringup requires larger TCP/TLS buffers; run: idf.py set-target esp32s3"
+#endif
+#if !CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP || !CONFIG_ESP_WIFI_STATIC_TX_BUFFER || CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM < 32
+#error "stream_bringup requires PSRAM-backed network allocation and 32 static TX buffers; run: idf.py set-target esp32s3"
 #endif
 
 #define WIFI_CONNECTED BIT0
@@ -100,6 +107,10 @@ esp_err_t stream_wifi_connect(const stream_config_t *config)
     EventBits_t bits = xEventGroupWaitBits(wifi_events, WIFI_CONNECTED | WIFI_FAILED,
                                           pdFALSE, pdFALSE, pdMS_TO_TICKS(30000));
     if (!(bits & WIFI_CONNECTED)) return ESP_ERR_TIMEOUT;
+    wifi_ap_record_t ap;
+    if (esp_wifi_sta_get_ap_info(&ap) == ESP_OK) {
+        printf("ARRAY NOTE Wi-Fi RSSI=%d dBm channel=%u\n", ap.rssi, ap.primary);
+    }
     printf("ARRAY NOTE Wi-Fi connected; sys_evt minimum free stack=%u bytes; synchronizing time for certificate verification.\n",
            stream_wifi_event_stack_free());
     time_t current;
@@ -211,6 +222,11 @@ esp_err_t stream_network_begin(const stream_config_t *config, char id[33], esp_h
     if (err != ESP_OK) {
         esp_http_client_cleanup(*upload);
         *upload = NULL;
+    } else {
+        printf("ARRAY NOTE upload TCP send buffer=%u TLS record=%u bytes; internal free=%zu largest=%zu bytes\n",
+               CONFIG_LWIP_TCP_SND_BUF_DEFAULT, CONFIG_MBEDTLS_SSL_OUT_CONTENT_LEN,
+               heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+               heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
     }
     return err;
 }

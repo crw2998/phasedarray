@@ -1,6 +1,75 @@
 2026-11-06: simultaneous SD and HTTPS streaming bring-up
 ======================================================
 
+Follow-up v0.3.2: upload queue exhaustion
+----------------------------------------
+The user's v0.3.1 hardware run connected successfully and reported 5704 bytes
+minimum free sys_evt stack. No stack overflow recurred. Acquisition stopped at
+313344 frames after 6535799 us when the 4 MiB network backlog filled. SD backlog
+peaked at 16384 bytes, maximum SD block write 12741 us, maximum TLS block write
+233039 us. Both workers eventually wrote all 5013504 captured bytes, but the
+requested 60-second capture was incomplete. Error 257 came from the producer's
+explicit full-queue check; it does not establish a heap allocation failure.
+
+Receiver session cb6f78d410bca66374b42ffe78522547 retained AUDIO.PART. Independent
+readback of that file confirms 5013504 PCM bytes and CRC32 479584690, exactly the
+source CRC. Thus the captured prefix reached the receiver intact. HTTP 422 is
+the expected final rejection of an incomplete capture. This is not a full pass;
+the SD file was not reread/verified because the requested capture was incomplete.
+
+The generated v0.3.1 SDK config used TCP_SND_BUF=5760 and TLS outgoing records
+of 4096 bytes. The observed roughly 0.13 MB/s upload is consistent with a small
+send buffer across an internet round trip; this is an inference, not a measured
+TCP RTT or a proof that it is the only limitation. The receiver/gateway previously
+accepted a host upload at 768000 bytes/s (see below).
+
+Version 0.3.2 uses 64800 TCP send bytes (45 x 1440-byte MSS), 16384-byte outgoing
+TLS records, PSRAM-preferred lwIP/Wi-Fi allocations and 32 static Wi-Fi TX DMA
+buffers. Internal audio scratch buffers and the 4 MiB ring are unchanged. PSRAM
+is required, as the application already requires it for the audio ring. The
+HTTP header buffer remains 2048 bytes: pinned IDF's esp_http_client_write passes
+body data directly to the transport, so the HTTP header buffer does not limit
+body write size. Certificate/hostname verification remains enabled.
+
+Logs now include Wi-Fi RSSI/channel, generated TCP/TLS settings, internal free
+heap/largest block, interval upload rate, required input rate, and an immediate
+message when the audio queue fills. Final metrics add upload body duration and
+average rate, including waits for audio but excluding the final server reply.
+Compile guards reject stale small TCP/TLS and old network-allocation settings.
+
+Host checks also exposed an existing receiver race: the audio handler sent its
+200 response before clearing the active-upload flag. A fast /finish request
+could then receive a spurious 409. Upload ownership and the concurrency slot
+are now released before sending either the success or incomplete-body response.
+A deterministic regression test holds the upload handler after its response
+while another request finalizes; it failed with 409 before this fix.
+
+Target configuration/build checks: PASS. The target compiler rejected the old
+generated TCP/TLS and allocation settings with regeneration instructions. The
+same idf.py set-target esp32s3 command documented for the Mac then selected all
+new values, 16 static RX buffers, and retained the 8192-byte event stack. A clean
+ESP-IDF v5.5.1 ESP32-S3 app/bootloader/partition build passed with no application
+compiler warnings or errors. App version 0.3.2, 1100880 bytes (0x10cc50), within
+the 3 MiB partition. The known optional SDK GDB-init warning remains.
+
+Host checks: PASS, 14 tests, including the deterministic receiver race check.
+The receiver was restarted with this fix and no active uploads were interrupted.
+Public authentication again returned 401 without the password and 200 with it.
+A host-generated 768000-byte upload then passed receipt CRC, immediate finish,
+download and exact payload comparison over the public HTTPS route. Session
+57fee4205da8c2f535a4c1b9b6bf579d is labeled host-v032-receiver-test with a
+synthetic_source metric and sd_ok=false; it is not a board performance test.
+CRC32 3268589460; full WAV SHA256:
+6f14895b02f495ec6a03db84eaf5cc7d03918e036fb48333c5d7f71b9e487dd1
+
+SHA256 of this VM's v0.3.2 target build:
+a713e434f4f5528b4ad151fb785dc8192e892e2b63ed79fd972ec816e199bfd3  array_stream_bringup.bin
+ca18a9466cf6a16c50602f7086aab93d2c9513022f4d9b2f6eeca865c3cb77ff  bootloader.bin
+73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501  partition-table.bin
+
+The v0.3.2 concurrent board retest is pending. Firmware changes and the host
+checks do not establish that the user's Wi-Fi/uplink can sustain 768000 bytes/s.
+
 Follow-up v0.3.1: Wi-Fi event stack overflow
 -------------------------------------------
 The user's first hardware attempt obtained a Wi-Fi IP address, then FreeRTOS
@@ -28,9 +97,8 @@ SHA256 of this VM's v0.3.1 build:
 13f354da6b8483d79ba2b14a4afb8afcf551420dcab3a7967ee28314c364a0a5  bootloader.bin
 73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501  partition-table.bin
 
-Hardware retest is pending. Confirm the 8192-byte startup allocation and the
-minimum-free-stack line after connection before assessing the concurrent test.
-The diagnostic watchpoint should retain an earlier trace if overflow recurs.
+The hardware retest above confirmed 5704 bytes minimum free stack after Wi-Fi
+connected. The diagnostic watchpoint remains enabled if overflow recurs.
 
 Original v0.3.0 ESP32-S3 target build: PASS
 -----------------------------------------
@@ -99,10 +167,11 @@ Hardware boundary
 -----------------
 Previous user-provided files demonstrated the two controllers' short PSRAM
 captures and a CRC-valid five-second save/readback to this card. The current
-concurrent image is compiled and its software components are tested, but no
-ESP32 is attached to this VM: concurrent PDM + SD + Wi-Fi/TLS performance has
-not yet been measured on the user's board. A 60-second run is the next bench
-step, with exact frame count, zero ring overruns, matching source/SD/server
+concurrent image is compiled and its software components are tested. No ESP32
+is attached to this VM. The user's first concurrent run above establishes SD
+progress and an intact but rate-limited uploaded prefix; it stopped early. A
+complete 60-second run is still the bench acceptance step, with exact frame
+count, zero ring overruns, matching source/SD/server
 CRCs, both verification flags and card_unmounted=1 required for a full pass.
 
 The queue is finite (4 MiB, about 5.46 s at the nominal rate). A stalled sink

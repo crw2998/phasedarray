@@ -48,7 +48,7 @@ typedef struct {
     esp_err_t capture_error, sd_error, net_error;
     uint32_t frames, crc, remote_crc, ring_overruns;
     uint32_t sd_bytes, net_bytes;
-    int64_t elapsed_us, max_sd_write_us, max_net_write_us;
+    int64_t elapsed_us, max_sd_write_us, max_net_write_us, net_elapsed_us;
 } run_t;
 
 static adc_oneshot_unit_handle_t adc;
@@ -136,6 +136,9 @@ static void producer(void *argument)
     int64_t elapsed = esp_timer_get_time() - started;
     if (!gpio_get_level(FAULT) && err == ESP_OK) err = ESP_ERR_INVALID_STATE;
     esp_err_t stop = native_pdm_stop();
+    if (run->ring_overruns) {
+        puts("ARRAY ERROR audio queue full; capture stopped while output tasks drain the queued audio.");
+    }
     if (err == ESP_OK) err = stop;
     if (err == ESP_OK && (frames != target ||
         elapsed < (int64_t)run->config.seconds * 900000 ||
@@ -204,6 +207,7 @@ static void net_writer(void *argument)
 {
     run_t *run = argument;
     esp_err_t err = ESP_OK;
+    int64_t began_upload = esp_timer_get_time();
     size_t length;
     while ((length = next_block(run, STREAM_NET, run->net_scratch))) {
         int64_t began = esp_timer_get_time();
@@ -216,6 +220,7 @@ static void net_writer(void *argument)
         portEXIT_CRITICAL(&run->lock);
         if (err != ESP_OK) break;
     }
+    run->net_elapsed_us = esp_timer_get_time() - began_upload;
     uint32_t expected = run->config.seconds * RATE * FRAME_BYTES;
     uint32_t remote_crc = 0;
     if (err == ESP_OK && run->net_bytes == expected) {
@@ -281,6 +286,7 @@ static void run_test(void)
         portEXIT_CRITICAL(&run->lock);
     }
     int64_t began = esp_timer_get_time(), last_report = began;
+    uint32_t last_net_bytes = 0;
     bool timeout_reported = false;
     while (expected_bits && (xEventGroupWaitBits(run->done, expected_bits, pdFALSE, pdTRUE, pdMS_TO_TICKS(1000)) & expected_bits) != expected_bits) {
         int64_t now = esp_timer_get_time();
@@ -291,8 +297,10 @@ static void run_test(void)
             uint32_t net_backlog = run->queue.enabled[STREAM_NET] ? run->queue.produced - run->queue.consumed[STREAM_NET] : 0;
             portEXIT_CRITICAL(&run->lock);
             printf("ARRAY E2E progress frames=%" PRIu32 " sd_bytes=%" PRIu32 " net_bytes=%" PRIu32
-                   " pending_blocks_sd=%" PRIu32 " pending_blocks_net=%" PRIu32 "\n",
-                   frames, sd_bytes, net_bytes, sd_backlog, net_backlog);
+                   " pending_blocks_sd=%" PRIu32 " pending_blocks_net=%" PRIu32 " net_Bps=%" PRIu32 " required_Bps=768000\n",
+                   frames, sd_bytes, net_bytes, sd_backlog, net_backlog,
+                   (uint32_t)((uint64_t)(net_bytes - last_net_bytes) * 1000000 / (now - last_report)));
+            last_net_bytes = net_bytes;
             last_report = now;
         }
         if (!timeout_reported && now - began > ((int64_t)run->config.seconds + 90) * 1000000) {
@@ -318,11 +326,13 @@ static void run_test(void)
     snprintf(metrics, sizeof metrics,
              "{\"elapsed_us\":%" PRId64 ",\"ring_overruns\":%" PRIu32 ",\"sd_high_water_bytes\":%" PRIu32
              ",\"net_high_water_bytes\":%" PRIu32 ",\"max_sd_write_us\":%" PRId64 ",\"max_net_write_us\":%" PRId64
-             ",\"sd_bytes\":%" PRIu32 ",\"net_bytes\":%" PRIu32 ",\"capture_error\":%d,\"sd_error\":%d,\"net_error\":%d,\"sys_evt_min_free_bytes\":%u}",
+             ",\"sd_bytes\":%" PRIu32 ",\"net_bytes\":%" PRIu32 ",\"capture_error\":%d,\"sd_error\":%d,\"net_error\":%d,\"sys_evt_min_free_bytes\":%u"
+             ",\"net_elapsed_us\":%" PRId64 ",\"net_average_Bps\":%" PRIu32 "}",
              run->elapsed_us, run->ring_overruns, run->queue.high_water[STREAM_SD] * STREAM_BLOCK_BYTES,
              run->queue.high_water[STREAM_NET] * STREAM_BLOCK_BYTES, run->max_sd_write_us, run->max_net_write_us,
              run->sd_bytes, run->net_bytes, run->capture_error, run->sd_error, run->net_error,
-             stream_wifi_event_stack_free());
+             stream_wifi_event_stack_free(), run->net_elapsed_us,
+             run->net_elapsed_us > 0 ? (uint32_t)((uint64_t)run->net_bytes * 1000000 / run->net_elapsed_us) : 0);
     if (sd_verified) {
         char metadata[1536];
         snprintf(metadata, sizeof metadata,

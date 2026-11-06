@@ -10,6 +10,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 import wave
 import zlib
 
@@ -99,6 +100,27 @@ class ReceiverTests(unittest.TestCase):
         corrupted = bytes([self.payload[0] ^ 1]) + self.payload[1:]
         self.assertEqual(self.upload(capture_id, corrupted)[0], 200)
         self.assertEqual(self.finish(capture_id)[0], 422)
+
+    def test_upload_acknowledgment_allows_immediate_finalization(self):
+        capture_id = self.create()
+        reply_sent, allow_return = threading.Event(), threading.Event()
+        original_reply = receiver.Handler.reply
+
+        def pause_after_audio_reply(handler, status, body):
+            original_reply(handler, status, body)
+            if handler.path == f"/v1/captures/{capture_id}/audio":
+                reply_sent.set()
+                allow_return.wait(3)
+
+        # Hold the upload handler after its response reaches the client. The
+        # completion endpoint must already be usable, regardless of scheduling.
+        with mock.patch.object(receiver.Handler, "reply", pause_after_audio_reply):
+            try:
+                self.assertEqual(self.upload(capture_id)[0], 200)
+                self.assertTrue(reply_sent.wait(1))
+                self.assertEqual(self.finish(capture_id)[0], 200)
+            finally:
+                allow_return.set()
 
     def test_wrong_lengths_bad_duration_and_quota_are_rejected(self):
         for value in (0, 301, True, "60"):

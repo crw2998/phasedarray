@@ -241,17 +241,20 @@ class Handler(BaseHTTPRequestHandler):
                             upload_finished_at=now(), upload_wall_seconds=time.monotonic() - started)
                 self.server.save_metadata(capture_id, meta)
             print(json.dumps({"capture": capture_id, "uploaded_bytes": received, "crc32": crc}), flush=True)
-            self.reply(200, {"bytes": received, "crc32": crc})
+            response_status, response = 200, {"bytes": received, "crc32": crc}
         except (OSError, ValueError) as error:
             with self.server.lock:
                 meta.update(status="incomplete", received_bytes=received, crc32=crc,
                             error=type(error).__name__)
                 self.server.save_metadata(capture_id, meta)
-            self.reply(400, {"error": "Incomplete upload", "bytes": received})
+            response_status, response = 400, {"error": "Incomplete upload", "bytes": received}
         finally:
             with self.server.lock:
                 self.server.receiving.discard(capture_id)
             self.server.slots.release()
+        # Receipt allows the client to call /finish immediately. Release the
+        # upload ownership before acknowledging, including incomplete uploads.
+        self.reply(response_status, response)
 
     def finalize_capture(self, capture_id):
         request = self.json_body()

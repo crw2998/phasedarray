@@ -45,11 +45,14 @@ If using the separate test worktree from the previous SD test:
 
 This image has a 3 MiB app partition for Wi-Fi/TLS and CPU frequency 240 MHz.
 It retains the tested octal PSRAM setting of 40 MHz and native PDM clocking.
-Version 0.3.1 reserves an 8 KiB system event-task stack. When updating an existing
-checkout, the set-target step above is required to replace the old generated
-sdkconfig values; editing sdkconfig.defaults alone does not update them. An
-undersized event stack is rejected at compile time. The stack-end watchpoint
-is enabled to provide an earlier backtrace if another overflow occurs.
+Version 0.3.2 retains the 8 KiB system event-task stack and increases the TCP
+send buffer to 64800 bytes and outgoing TLS record size to 16384 bytes. Network
+allocations can use PSRAM, with 32 static Wi-Fi TX buffers in internal memory.
+When updating an existing checkout, the set-target step above is required to
+replace old generated sdkconfig values; editing sdkconfig.defaults alone does
+not update them. Stale undersized stack or network settings are rejected at
+compile time. The stack-end watchpoint remains enabled. This app requires
+working PSRAM; it cannot record with PSRAM missing.
 Do not use old app-only flash commands with the previous 1 MiB partition table;
 idf.py flash writes this application's bootloader, partition table and app.
 
@@ -60,7 +63,9 @@ Startup must also report: ARRAY NOTE sys_evt configured stack=8192 bytes.
 Nothing records automatically. Keep idf_monitor open and briefly press/release
 BOOT (0.15..1.5 seconds). The device reads settings, connects Wi-Fi, synchronizes
 time, opens the receiver session and upload, and performs a fresh calibrated
-CC/fault check. Initial network setup can take tens of seconds.
+CC/fault check. Initial network setup can take tens of seconds. The connection
+log reports Wi-Fi RSSI/channel, TCP/TLS buffer settings and free internal heap.
+Expect upload TCP send buffer=64800 TLS record=16384 bytes.
 
 ARRAY E2E BEGIN means acquisition is about to start. Make test sounds throughout
 the run. Progress is printed every five seconds. Pressing BOOT during capture
@@ -123,12 +128,24 @@ buffer. Long per-slot PSRAM statistics are omitted during acquisition.
 
 Metrics: ring_overruns, maximum queued bytes for each sink, largest 16 KiB write
 duration for each sink, byte counts, capture elapsed time and per-sink errors.
+Progress net_Bps is the number of bytes accepted by the HTTPS writer per second
+over the last report interval. It should approach the input's required_Bps=768000
+with a bounded pending_blocks_net queue; it can exceed input speed while draining
+a backlog. It measures writes accepted by the client stack, not server receipt.
+net_elapsed_us and net_average_Bps measure the upload worker's body interval,
+including waits for audio, and exclude its final server reply and SD readback.
 The Wi-Fi connection log and sys_evt_min_free_bytes metric report the smallest
 observed free event-task stack, in bytes, to check its margin on the board.
 Queue high-water values count allocated whole blocks; they include at most one
 partially filled final block. A 5-second timeout applies to HTTP operations;
 partial writes are completed. There is no upload resume/retry of a partial
 stream. Save the successful SD copy if Wi-Fi fails, and repeat explicitly.
+
+TCP send space matters for an internet receiver: a 5760-byte send buffer can
+only keep about 0.14 MB/s in flight at a 40 ms round-trip time, below the required
+0.768 MB/s. The larger buffer and TLS records address this bottleneck without
+enlarging the finite audio queue. Actual performance still depends on Wi-Fi,
+uplink capacity and latency; the next board run must establish sustained rate.
 
 Receiver
 --------
