@@ -16,6 +16,7 @@ Short BOOT press/release (0.15..1.5 s):
 This is a buffered save after capture. It does not qualify simultaneous
 acquisition/SD writing, long recordings, card stall tolerance, or Wi-Fi load.
 There is no automatic capture on boot and no automatic card formatting.
+The next concurrent SD/Wi-Fi test is a separate application in ../stream/.
 
 Prepare the card on the Mac
 ---------------------------

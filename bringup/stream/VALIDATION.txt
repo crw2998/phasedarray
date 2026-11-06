@@ -1,0 +1,80 @@
+2026-11-06: simultaneous SD and HTTPS streaming bring-up
+======================================================
+
+Actual ESP32-S3 target build: PASS
+--------------------------------
+ESP-IDF v5.5.1; Xtensa GCC 14.2.0 (esp-14.2.0_20241119), Python 3.12.14.
+Clean target build of the app, partition table and bootloader, followed by
+incremental builds after the final code changes. Application version 0.3.0.
+Final binary size 0x10c5c0 (1099200) bytes; fits the new 3 MiB app partition.
+No application compiler warnings/errors. The SDK's optional ROM debug ELFs
+are absent in this VM, producing a non-fatal GDB-init configuration warning.
+This affects ROM debug symbols, not the flash images.
+
+Confirmed settings: ESP32-S3, flash 16 MiB, native USB Serial/JTAG console,
+octal PSRAM 40 MHz, CPU 240 MHz, main stack 12 KiB, full certificate bundle.
+The space-limited SDK was supplemented with its pinned Wi-Fi, PHY, coexistence,
+lwIP and cJSON submodules. IDF_SKIP_CHECK_SUBMODULES=1 excludes unrelated
+missing submodules; no SDK or API source was patched to achieve compilation.
+
+SHA256 of this VM's build (timestamps/build paths can change other builds):
+b9887931f3d4bc3df5b1c8bb00ad6fb820840c071d75d59507cfbff75ee3dcce  array_stream_bringup.bin
+65f52c26c9f1fc161deb5b4651f3063538ac20768a8fe776809e51ff4cab4e0b  bootloader.bin
+73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501  partition-table.bin
+
+Host tests: PASS (13 unittest cases)
+------------------------------------
+- Actual C broadcast queue: exhaustion/backpressure, independent consumers,
+  failed-consumer detach, wraparound, final partial block. A producer and two
+  real pthread consumers transfer 2400 blocks with bytewise order/content
+  checks. Copies are outside the queue-state lock, as in the ESP application.
+- Actual C SD configuration parser, linked to the pinned SDK's cJSON:
+  valid configuration, URL normalization, missing/malformed/oversized files,
+  credential field lengths, HTTP/header-injection rejection, and duration
+  bounds. Invalid parsed settings are cleared and no secrets are printed.
+- Receiver with actual sockets and temporary files: authentication on all
+  routes, unknown path rejection, content length and duration validation,
+  quota rejection, correct streaming CRC and WAV header, wrong CRC/length/
+  failed-capture rejection, idempotent finalization, finite metrics, partial
+  upload handling, and preserving a verified remote copy when SD failed.
+- A live-upload test proves receiver progress while a request body is still
+  being sent. Premature completion is rejected. Handler background-thread
+  exceptions are asserted absent, not ignored by the test harness.
+- git diff --check passes. The generated deployment password is absent from
+  source files and is kept outside the repository.
+
+Public HTTPS receiver: PASS
+---------------------------
+Receiver bound to 0.0.0.0:8796, managed by array-stream-receiver.service with
+restart-on-failure. The user opened port 8796 in the VM's Ports UI.
+Public HTTPS verification showed 401 without the password and 200 with it.
+All data/status/download endpoints require the generated Bearer password.
+
+A host smoke test sent the earlier five-second SD PCM recording through the
+real public HTTPS gateway at 768000 bytes/s. The receiver reported 851968 bytes
+before upload completion, confirming the gateway forwards streaming input.
+It received 3840000 PCM bytes, CRC32 730380314. The published and downloaded
+WAV was byte-for-byte identical to the original, SHA256:
+9b79f2e8525fa4844da6c0a577e2e7dfb6cd186b008e0de901e5914b078fd44b
+This host-generated session is explicitly labeled host-smoke-test and has
+synthetic_source=true; it is not presented as a concurrent ESP hardware run.
+
+The Mac check_capture.py tool also passed against a second, explicitly labeled
+host-checker-test fixture through public HTTPS. It verified 48000 frames/channel,
+768000 PCM bytes, CRC32 2563284013 and identical local/downloaded WAV SHA256.
+The comparison tool never copies CONFIG.TXT or prints its passwords.
+
+Hardware boundary
+-----------------
+Previous user-provided files demonstrated the two controllers' short PSRAM
+captures and a CRC-valid five-second save/readback to this card. The current
+concurrent image is compiled and its software components are tested, but no
+ESP32 is attached to this VM: concurrent PDM + SD + Wi-Fi/TLS performance has
+not yet been measured on the user's board. A 60-second run is the next bench
+step, with exact frame count, zero ring overruns, matching source/SD/server
+CRCs, both verification flags and card_unmounted=1 required for a full pass.
+
+The queue is finite (4 MiB, about 5.46 s at the nominal rate). A stalled sink
+can fill it and stop the capture; failure is explicit rather than hidden.
+Frame/CRC checks do not qualify connector mapping, phase calibration, absolute
+clock accuracy, electrical timing margin, power-loss recovery or Wi-Fi range.
