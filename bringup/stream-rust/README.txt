@@ -9,6 +9,16 @@ The existing Python receiver and check_capture.py protocol remain compatible.
 
 Flash the prebuilt package on the Mac
 ------------------------------------
+The prebuilt archive is also committed in releases/ on branch rust-sd-stream.
+To obtain it through the existing separate test worktree:
+
+    cd ~/projects/phasedarray-sd-test
+    git fetch origin
+    git switch --detach origin/rust-sd-stream
+    cd bringup/stream-rust
+    unzip releases/array-stream-rust-v0.4.0.zip
+    cd array-stream-rust-v0.4.0
+
 Close any idf.py monitor (Ctrl+]) or other program using the serial port.
 Download and unzip the supplied array-stream-rust-v0.4.0.zip, then run inside
 the extracted directory:

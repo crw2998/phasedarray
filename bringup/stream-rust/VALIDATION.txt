@@ -109,6 +109,12 @@ table exactly. Packaging includes these three images, matching ELF, manifest,
 README and flash.py. The flash script verifies all image hashes before serial
 access. A corrupted app image was deliberately rejected by --verify-only before
 any serial access. The final package records its source revision in the manifest.
+The archive was extracted to a fresh directory and verified again, including
+ELF SHA256 and manifest source commit 2ca1edcc70d242d7a3146a7d909ccbc3c2f3c548.
+The prebuilt ZIP is committed under releases/ so the Mac can fetch it over the
+existing Git connection without any Rust installation or additional download API.
+ZIP SHA256:
+0b0de1ae64048fa9d9209c6f6382d229736859e64e02472263f57e038ff7cc7a
 
 Acceptance on hardware
 ----------------------
