@@ -1,0 +1,11 @@
+# Mechanical references
+
+The case geometry is authored here. Electronic bodies are dimensioned envelopes; they are not supplier STEP models.
+
+- [Adafruit 4237 protected 350 mAh short-lead pack](https://www.adafruit.com/product/4237), with the PKCELL LP552530 primary PDF copied to `reference/PKCELL-LP552530-pack.pdf` and sourcing details in `../revisions/A3/battery/`. Maximum 32.5×25.5×5.7 mm includes the PCM; 25±5 mm factory leads. The drawing sets the maximum pack envelope. The current selected-SKU photo shows a later corner-exit cable arrangement; keep that evidence separate and inspect the purchased lot.
+- [Semitec JT thermistor primary sheet](https://www.semitec-global.com/uploads/2022/01/P9-JT-Thermistor.pdf), copied to `reference/Semitec-103JT-025.pdf`. 103JT-025 insulated film 25±1 mm plus 5±1 mm bare terminals; 0.5 mm maximum thickness. Keep bending ≥7 mm and fixation force ≥3 mm away from its sensing head.
+- [JST PH primary catalog](https://www.jst.com/wp-content/uploads/2021/08/ePH-new.pdf), saved here as `JST-PH-reference.pdf`. Header S2B-PH-SM4-TB side-entry SMT: 7.9 mm width, 6 mm depth, 5.5 mm height. PHR-2 housing: 5.8 mm width, 4.5 mm thickness, 6.35 mm overall length; part of that length inserts inside the header. The case uses a conservative full-housing service envelope rather than claiming a measured mating-depth model.
+- [Espressif ESP32-C3-MINI-1 datasheet](https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.html), module 13.2×16.6×2.4 mm with antenna portion extending 5.4 mm beyond the carrier PCB in this placement. The cell, connector metal and wiring remain at least 15 mm inboard of the antenna boundary.
+- [PUI AS01508MR-6-R primary drawing](https://puiaudio.com/file/specs-AS01508MR-6-R.pdf): 15 mm diameter, 4.4 mm depth, 8 Ω. The rear shoulder is not fully dimensioned, so the independent volume calculation subtracts a complete maximum 15.2×4.6 mm cylindrical driver as a conservative alternative to the drawing-shaped reference.
+
+Foam, cable routing, print clearance and battery-cavity margins are engineering allowances, not manufacturer specifications. The purchased pack, connectors and first print require a physical fit check.

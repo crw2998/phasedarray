@@ -6,10 +6,12 @@ A3 needs its own firmware; the earlier A2/nRF image does not apply. Complete the
 
 JLC places the bottom-face SMT parts. The protected Adafruit 4237 battery, PUI AS01508MR-6-R speaker, Semitec 103JT-025 external NTC and printed case are fitted separately.
 
+U1’s 5.4 mm antenna overhang is intentional. Keep adjacent boards, panel features and assembly fixtures clear of the module envelope; do not shift the module inward to match the PCB outline. The custom USB footprint retains the GCT land origin but has a different footprint name. Check that any stock-USB4110 fabrication-toolkit rules also match this custom name. Before ordering, check exported CPL origins and rotations against the supplier’s actual placement models. The CAD-review ZIP is not a PCBA order package.
+
 1. Inspect U1 module joints, U2/U4 exposed-pad soldering, U3/L1, USB contacts/stakes and battery header. Check resistance between each supply and ground before connecting power.
 2. With the battery still disconnected, identify the JST mating orientation physically. **J2 pin 1 is positive; pin 2 is ground.** Verify the actual pack plug with a meter. Similar JST-looking packs can reverse polarity.
 3. Bond the insulated NTC film against the battery pouch using the specified contact/tape arrangement in [battery/README.md](../battery/README.md). Do not crease the pouch or put a screw, PCB edge or solder joint against it. Route strain-relieved NTC leads to J3: pin 1=NTC node, pin 2=ground. Polarity of the thermistor itself is immaterial. Keep the sensor away from charger heat while maintaining direct cell contact.
-4. Solder two short flexible wires from LS1 to the case-mounted speaker. Retain consistent polarity for acoustic phase. Neither wire connects to ground. Keep the rear acoustic chamber sealed; prevent wires crossing the speaker gasket without its intended seal.
+4. Solder two short flexible wires from LS1 to the case-mounted speaker. Retain consistent polarity for acoustic phase. Neither wire connects to ground. Keep the rear acoustic chamber sealed; route the wires through the dedicated side feedthrough and seal around their jackets.
 5. Fit the pouch without compression, sharp edges or pressure from the PCB. Leave the specified battery swelling/lead clearance and antenna clearance. Follow the matching enclosure interface and screw lengths.
 
 ## Probe points
@@ -59,7 +61,7 @@ Test CC readings with both plug orientations and USB-A-to-C, default-current USB
 
 ## Audio and battery-current qualification
 
-Start with an external dummy 8 ohm load rated for the test and zero PCM. Verify mute at boot/reset and valid 48 kHz I2S clocks. Begin with the conservative 2900-count RMS /8800-count peak post-EQ limits. Check reconstructed differential baseband voltage, gain, DC and turn-on/off behavior before attaching the speaker. Never remove LRCLK while BCLK remains active; SD_MODE must go low before clocks stop.
+Start with zero PCM and an external test load of 8 Ω in series with 68 µH, following ADI’s specified 8 Ω test arrangement. Rate the resistor and inductor for the measured current, including the switching ripple; a bare resistor does not reproduce the speaker inductance required for filterless operation. Verify mute at boot/reset and valid 48 kHz I2S clocks. Begin with the conservative 2900-count RMS /8800-count peak post-EQ limits. Check reconstructed differential baseband voltage, gain, DC and turn-on/off behavior before attaching the speaker. Never remove LRCLK while BCLK remains active; SD_MODE must go low before clocks stop.
 
 Then test the actual speaker at low level. ADI's filterless-output guidance requires speaker series inductance above 10 uH. The selected PUI sheet does not guarantee that value. Measure its impedance/inductance and switching-current ripple with the actual short leads, and check coil/amp temperature; the baseband RMS limit alone does not bound carrier heating. Add output filtering or change the driver only if these measurements require it. Keep any added inductors within their saturation/current ratings.
 

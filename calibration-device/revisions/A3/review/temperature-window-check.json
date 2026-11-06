@@ -1,0 +1,100 @@
+{
+  "status": "analytical model; thermal/charge-inhibit qualification remains required",
+  "tolerances": "1% each resistor, R25 and B; cold threshold24.5\u201325.5%VIN; hot12\u201313%VIN; series101k for leakage stress",
+  "sources": [
+    "https://www.semitec-global.com/uploads/2022/01/P9-JT-Thermistor.pdf",
+    "https://www.ti.com/lit/ds/symlink/bq24072t.pdf"
+  ],
+  "previous_30k_18k": {
+    "top_ohm": 30000,
+    "parallel_ohm": 18000,
+    "series_ohm": 100000,
+    "nominal_trip_C": [
+      4.867209150874018,
+      40.9642815561791
+    ],
+    "cold_trip_C": [
+      2.118967654831007,
+      7.435053202529197
+    ],
+    "hot_trip_C": [
+      38.358071359548546,
+      43.72808246149228
+    ],
+    "leakage_at_VBUS_4_35V": {
+      "0C": {
+        "TS_ratio_range": [
+          0.2619885193157294,
+          0.2714356490170803
+        ],
+        "opposing_leakage_direction": "sink",
+        "minimum_leakage_budget_nA": 279.0577086336557
+      },
+      "40C": {
+        "TS_ratio_range": [
+          0.12505625644632729,
+          0.13044261467399076
+        ],
+        "opposing_leakage_direction": "source",
+        "minimum_leakage_budget_nA": -433.141777201596
+      },
+      "45C": {
+        "TS_ratio_range": [
+          0.11135426973536927,
+          0.11654123760664377
+        ],
+        "opposing_leakage_direction": "source",
+        "minimum_leakage_budget_nA": 144.0305648778547
+      }
+    }
+  },
+  "selected_39k_30k": {
+    "top_ohm": 39000,
+    "parallel_ohm": 30000,
+    "series_ohm": 100000,
+    "nominal_trip_C": [
+      4.41264392576438,
+      35.4197386796169
+    ],
+    "cold_trip_C": [
+      2.2335116489328612,
+      6.493099000939834
+    ],
+    "hot_trip_C": [
+      33.080693110080404,
+      37.826868952594126
+    ],
+    "leakage_at_VBUS_4_35V": {
+      "0C": {
+        "TS_ratio_range": [
+          0.2646991115164442,
+          0.27473706050107966
+        ],
+        "opposing_leakage_direction": "sink",
+        "minimum_leakage_budget_nA": 378.64543760080664
+      },
+      "40C": {
+        "TS_ratio_range": [
+          0.10856411866054685,
+          0.11342287992577606
+        ],
+        "opposing_leakage_direction": "source",
+        "minimum_leakage_budget_nA": 271.50003739275724
+      },
+      "45C": {
+        "TS_ratio_range": [
+          0.09532637450457045,
+          0.09994658014352571
+        ],
+        "opposing_leakage_direction": "source",
+        "minimum_leakage_budget_nA": 831.9021581683202
+      }
+    }
+  },
+  "omitted": [
+    "Maximum TS input leakage is not specified by TI",
+    "Thermal attachment, lag and temperature gradients",
+    "Long-term drift and exact between-table R/T shape"
+  ],
+  "selection_reason": "Earlier warm cutoff improves room-temperature charging margin without new area or component count. Reuse Basic30k and add Basic39k instead of18k."
+}

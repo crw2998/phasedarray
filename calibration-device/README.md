@@ -1,19 +1,16 @@
 # Wireless acoustic calibration source
 
-The current design is **A2**, a compact custom-BLE speaker for live calibration sounds and spoken instructions. It uses one specified high-drain **Murata CR2032R**, a Raytac/nRF52832 radio module, a buffered 3.2 V supply, MAX98360 digital class-D amplifier and a 15 mm PUI dynamic speaker.
+**A3** is the current redesign: an ESP32-C3 calibration speaker with Wi-Fi/Bluetooth LE, USB-C charging and a protected, removable 350 mAh LiPo pack. The PCB is 33 × 48 mm with SMT assembly on one face. Its three-piece printed case is approximately 41.3 × 62.1 × 26.6 mm and uses two ordinary M2 screws and nuts.
 
-**This is prototype CAD.** Firmware and the host streaming application are specified, not implemented. Clear speech at 1 m, uninterrupted streaming and battery performance must be verified with the assembled device and its final enclosure. The hardware design supports live playback; cached clips are optional.
+**This is prototype CAD.** A3 has passed PCB rule checks in both tools and the final PCB-to-case geometry checks. Supplier placement conventions and assembly-process acceptance still require review before a PCBA order. Streaming firmware and the host sender remain to be implemented. The intended live audio includes fresh arbitrary sounds and spoken instructions. Ordinary Bluetooth Classic speaker pairing is unavailable; use custom Wi-Fi or BLE software.
 
-- [A2 electronics](revisions/A2/README.md): hierarchy, PCB, selected parts, calculations, review and software interface.
-- [A2 printed enclosure](enclosure-A2/README.md): print files, seals, ordinary fasteners and assembly.
-- [A1 archive](revisions/A1/README.md) and [archive errata](revisions/A1/ERRATA.txt): preserved piezo-source predecessor.
+- [A3 electronics](revisions/A3/README.md): schematic, PCB, exact components, cost study, battery sourcing and qualification instructions.
+- [A3 printed enclosure](enclosure-A3/README.md): FreeCAD, STEP, STL, ordinary hardware, battery fitting and assembly.
+- [Preserved A2 electronics](revisions/A2/README.md) and [A2 enclosure](enclosure-A2/README.md): nRF52832/custom BLE, specified high-drain CR2032R, 33 × 40 mm board and 37 × 48.5 × 16.85 mm case.
+- [A1 archive](revisions/A1/README.md) and [archive errata](revisions/A1/ERRATA.txt): piezo-source predecessor.
 
-The A2 PCB is **33 × 40 mm**, with a replaceable coin cell and reservoir capacitors on the back. Its two-piece enclosure measures **37 × 48.5 × 16.85 mm** and closes with two ordinary M2 screws and nuts. The case includes a sealed rear chamber and an open front grille. It is part of the acoustic design.
+The A3 source uses a MAX98357A amplifier and a 15 mm dynamic speaker in an independent sealed chamber. Initial firmware must enforce the documented audio and radio limits. Closed-case speech at 1 m, 3–10 kHz output, radio streaming, battery current, charging and thermal behavior require physical qualification.
 
-The BLE link requires a small custom controller application. Audio is resampled to the device's hardware-clocked 31,250 samples/s; the microphone array continues capturing at 48 kHz. The proposed baseline transport is paced ADPCM with buffered I2S playback. Ordinary Bluetooth-speaker pairing and Wi-Fi are not provided.
+The A3 schematic/PCB viewer uses **port 8346**; its case preview uses **8347**. The preserved A2 viewers remain on 8344/8345. The separate [v7 long-05 microphone-array fixture](../mechanical/optimized-fixtures-v7/README.md) uses 8343. These scoped previews listen on 0.0.0.0; public gateway access depends on the port being open in the agent interface.
 
-Use the specified high-drain cell for qualification; generic CR2032 interchangeability and a fixed runtime are not established. Switch S1 off between sessions. The low-voltage supervisor gates the amplifier independently of firmware; deliberate restart and output-power limits remain software requirements. Keep the primary cell disconnected during soldering or external bench powering.
-
-The current schematic/PCB viewer uses **port 8344**; the enclosure preview uses **8345**. Both are read-only views bound to 0.0.0.0. The separate low-cost microphone-array fixture is [v7 long-05](../mechanical/optimized-fixtures-v7/README.md), previewed on **8343**.
-
-The root `hardware`, `generator`, `docs`, `exports` and `review` directories preserve A1 work. Use `revisions/A2/` for active electronics. The A1 archive erratum corrects an earlier interpretation of the switch actuator direction; its CAD is unchanged.
+Use `revisions/A3/` for current electronics. The root `hardware`, `generator`, `docs`, `exports` and `review` directories preserve A1 work. Do not overwrite older revisions when editing A3.

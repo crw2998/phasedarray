@@ -19,6 +19,8 @@ The PCB provides an ESP32-C3-MINI-1-N4, native USB serial/JTAG and a MAX98357A I
 
 `AMP_EN` is a request: the Schmitt hardware gate additionally requires BUCK_EN high. OFF/UVLO overrides the request before normal MCU supply decay; this does not replace the software shutdown sequence. `AMP_EN` and `USB_500` must be configured low before starting radio activity. Retain brownout detection and watchdogs. No RF or audio state is restored automatically after reset, undervoltage, disconnect or transport failure.
 
+Initialize GPIO4 and GPIO10 by loading LOW into their output latches, disabling internal pull-ups and then enabling their outputs. Do not use `gpio_reset_pin()` as the mute or USB100 operation: [Espressif’s GPIO API](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32c3/api-reference/peripherals/gpio.html) says that call enables a pull-up, which can oppose the external 100 kΩ pull-down. Keep these outputs explicitly low during teardown and recovery. Hardware reset defaults are a separate state from this API operation.
+
 ## Live transport
 
 A host must be able to send fresh arbitrary samples at arbitrary times, including spoken instructions. Prefer Wi-Fi for uncompressed 48 kHz mono 16-bit (768 kbit/s payload). BLE requires a custom service and a measured negotiated payload budget; use bounded-latency ADPCM or another validated codec if necessary. Do not promise an untested BLE PCM rate. The host needs explicit start/stop, stream ID, monotonically increasing sequence/sample position, format, length and integrity checks. Buffer perhaps 50–150 ms initially, then tune from measured underrun rate. This is a latency/robustness policy, not a fixed hardware limit.

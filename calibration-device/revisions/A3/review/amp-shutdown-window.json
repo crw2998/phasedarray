@@ -1,0 +1,20 @@
+{
+  "conditional_pass": true,
+  "gate": "TI SN74LVC1G97DBVR",
+  "function": "IN1(pin1)=GND: Y(pin4)=IN2(pin6) AND IN0(pin3)",
+  "SD_high_min_V": 1.6482553782672924,
+  "SD_low_max_V": 0.0696651051005805,
+  "SD_Ioff_max_V": 0.04547136509175411,
+  "B2_max_V": 1.5,
+  "B0_min_V": 0.08,
+  "assumptions": [
+    "Gate supply3.0..3.6V for normal operation; VOHmin2.4V at16mA, VOLmax0.1V at100uA",
+    "Actual high load<1mA and low load<16uA; R21=2k1%,R24=4.7k1%,internalSDpull92..108k",
+    "Gate Ioffmax10uA atVCC=0; intermediate undefined supply intervals are not unconditionally bounded",
+    "Controlled OFF/UVLO sequencing requires scope qualification; this is not a general rail-fault guarantee"
+  ],
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf"
+  ]
+}
