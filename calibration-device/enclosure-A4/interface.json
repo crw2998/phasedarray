@@ -1,0 +1,2557 @@
+{
+  "status": "final A4 PCB placement bound; physical print and battery sample fit remain",
+  "units": "mm",
+  "coordinate_system": "PCB XY, front soldermask z=0, back copper z=-1.6; antenna end is negative Y",
+  "pcb": {
+    "width": 33,
+    "length": 48,
+    "thickness": 1.6,
+    "front_z": 0,
+    "assembly_face": "B.Cu"
+  },
+  "speaker": {
+    "mpn": "AS01508MR-6-R",
+    "center": [
+      16.5,
+      34
+    ],
+    "front_z": 11.0,
+    "rear_z": 6.6000000000000005,
+    "diameter": 15,
+    "depth": 4.4,
+    "diameter_max": 15.2,
+    "depth_max": 4.6,
+    "contacts_facing": "-X",
+    "feedthrough_side": "left / -X"
+  },
+  "cup": {
+    "inner_diameter": 17.6,
+    "outer_diameter": 21.2,
+    "cap_back": 1.75,
+    "cap_front": 2.95,
+    "cap_thickness": 1.2,
+    "cap_radius": 11.2,
+    "ear_inner": 10.8,
+    "ear_outer": 12.8,
+    "ear_half_angle": 8,
+    "clip_inner": 13.3,
+    "clip_outer": 14.7,
+    "lip_inner": 11.5,
+    "lip_bottom": 0.7,
+    "lip_top": 1.5,
+    "entry_rotation": -30,
+    "clip_angles": [
+      20,
+      140,
+      260
+    ],
+    "orientation_note": "All ears/lips rotated+20deg from A3 to clear HRO through-hole shell solder on F.Cu. Relative30deg entry/lock travel unchanged."
+  },
+  "battery": {
+    "product": "FLYOUNG FLY.502728.390",
+    "jlc_part": "C5154896",
+    "capacity_mAh": 390,
+    "pack_max": [
+      30.5,
+      28,
+      5.3
+    ],
+    "supplier_LWT_mm": [
+      30.5,
+      28,
+      5.3
+    ],
+    "body_min": [
+      1.25,
+      24,
+      -12
+    ],
+    "body_max": [
+      31.75,
+      52,
+      -6.7
+    ],
+    "cavity_min": [
+      0.5,
+      22.75,
+      -13
+    ],
+    "cavity_max": [
+      32.5,
+      52.75,
+      -5.5
+    ],
+    "lead_exit": [
+      2.0,
+      24,
+      -9.35
+    ],
+    "lead_exit_direction": [
+      0,
+      -1,
+      0
+    ],
+    "lead_exit_uncertainty": "PDF page12 establishes corner/tangential exit but does not dimension exact centers or thickness-axis position. Nominal route endpoints are case engineering allowances; inspect actual lot without disturbing factory tape.",
+    "lead_minimum_length": 25,
+    "factory_lead_length_mm": [
+      28,
+      38
+    ],
+    "termination_prep_allowance_mm": 3,
+    "wire_diameter_max": 1.5,
+    "bend_radius_minimum": 2.5,
+    "no_compression": true,
+    "front_bias_foam": {
+      "min": [
+        6,
+        22.75,
+        -12
+      ],
+      "max": [
+        31.5,
+        23.75,
+        -8
+      ],
+      "purpose": "25.5x4x1mm soft strip backed by printed rail; left notch leaves factory corner leads free"
+    },
+    "corner_exit_orientation": "Rotate/flip the broad face so PCM is along the left edge and the drawn wire corner faces forward. In this pose the two leads initially point toward -Y. Do not peel tape or bend the factory foil/PCM termination.",
+    "termination": "Factory pack has tinned bare leads, not a plug. After reflow remove all tinned/wicked wire, strip fresh conductor and crimp genuine JST contacts into PHR-2; at least25mm prepared free lead and verified polarity required.",
+    "service_loop": {
+      "type": "relaxed U slack outside left battery edge; no printed former",
+      "prepared_target_mm": [
+        25,
+        26
+      ],
+      "note": "The 1mm outward straight run shown is optional service slack; the clear channel admits adjustment. Shown paths plus2mm contact capture fit25mm prepared wire. Actual corner/OD/crimp/mating require inspection; never force the factory termination."
+    },
+    "front_wire_notch_xmax": 6,
+    "routing": {
+      "type": "paired relaxed two-plane U paths",
+      "bend_radius": 2.5,
+      "outward_run": 1.0,
+      "contact_capture_allowance": 2.0,
+      "prepared_target_mm": [
+        25,
+        26
+      ],
+      "wires": [
+        {
+          "color": "red",
+          "source": [
+            1.25,
+            24,
+            -9.35
+          ],
+          "housing_entry": [
+            3.9,
+            20.2,
+            -4.15
+          ]
+        },
+        {
+          "color": "black",
+          "source": [
+            3.05,
+            24,
+            -9.35
+          ],
+          "housing_entry": [
+            3.9,
+            18.2,
+            -4.15
+          ]
+        }
+      ],
+      "adjustable_outward_run_mm": [
+        1.0,
+        2.1
+      ]
+    }
+  },
+  "ntc": {
+    "mpn": "Semitec 103JT-025",
+    "head_center": [
+      29.5,
+      38,
+      -12.25
+    ],
+    "film_length_nominal": 25,
+    "film_width_max": 4.1,
+    "film_thickness_max": 0.5,
+    "bare_termination_length_nominal": 5,
+    "total_length_max": 32,
+    "arrangement": "straight across broad rear battery face, leads exit -X; flexible wires outside cell footprint",
+    "head_fixation_min_distance": 3,
+    "head_bend_min_distance": 7,
+    "extension_length_mm": 40,
+    "extension_jacket_max_mm": 0.5,
+    "service": "Sensor remains bonded to the cell and wired to J3. After PH release support PCB and cell together; release sensor tape outside case before separating pack."
+  },
+  "case": {
+    "xmin": -8.2,
+    "xmax": 35.5,
+    "ymin": -7.6,
+    "ymax": 57.5,
+    "bottom": -14.4,
+    "floor_top": -13,
+    "seam": 0.9,
+    "front": 12.2,
+    "front_ledge": 11.0,
+    "grille_back": 11.6,
+    "wall": 1.6,
+    "corner_radius": 2.5
+  },
+  "screws": {
+    "centers": [
+      [
+        2,
+        54.5
+      ],
+      [
+        31,
+        54.5
+      ]
+    ],
+    "diameter": 2,
+    "length": 10,
+    "clearance": 2.4,
+    "head_diameter": 3.8,
+    "head_height": 2,
+    "head_base": 6.4,
+    "nut_bottom": -2.55,
+    "nut_height": 1.6,
+    "nut_af": 4,
+    "trap_af": 4.3
+  },
+  "antenna": {
+    "module": "ESP32-C3-MINI-1",
+    "radiator_min": [
+      9.9,
+      -5.4,
+      -4
+    ],
+    "radiator_max": [
+      23.1,
+      0,
+      0
+    ],
+    "metal_exclusion_min": [
+      -5.1,
+      -7.6,
+      -30
+    ],
+    "metal_exclusion_max": [
+      35.5,
+      15,
+      30
+    ],
+    "status": "verified module origin(16.5,2.9) Brot180; vendor antenna ends atY0, external metal reserve extends15mm toward body"
+  },
+  "ports": {
+    "usb": {
+      "side": "right",
+      "opening_min": [
+        32.5,
+        22.3,
+        -7.2
+      ],
+      "opening_max": [
+        36.0,
+        35.3,
+        1.05
+      ],
+      "external_plug_width": 12,
+      "external_plug_height": 7,
+      "status": "HRO primary drawing and actual PCB pose; shell slots checked on both board faces; physical cable fit remains",
+      "mpn": "HRO TYPE-C-31-M-12",
+      "mouth_center": [
+        34.45,
+        28.8,
+        -3.23
+      ],
+      "body_height_max": 3.36
+    },
+    "power": {
+      "side": "right",
+      "opening_min": [
+        31.5,
+        37.8,
+        -4.5
+      ],
+      "opening_max": [
+        36,
+        42.2,
+        3
+      ],
+      "status": "actual source F.Fab actuator points+X; tool slot checked against compound body"
+    },
+    "rear_tools": [
+      {
+        "ref": "S2",
+        "function": "RESET",
+        "xy": [
+          18.5,
+          18.2
+        ],
+        "diameter": 3.2
+      },
+      {
+        "ref": "S3",
+        "function": "BOOT",
+        "xy": [
+          25.5,
+          18.2
+        ],
+        "diameter": 3.2
+      }
+    ],
+    "rear_views": [
+      {
+        "ref": "D2",
+        "function": "status LED",
+        "xy": [
+          30.1,
+          21.05
+        ],
+        "diameter": 3.0
+      }
+    ]
+  },
+  "pcb_seats": {
+    "x_ranges": [
+      [
+        -0.4,
+        1
+      ],
+      [
+        32,
+        33.4
+      ]
+    ],
+    "y_ranges": [
+      [
+        5,
+        7
+      ],
+      [
+        45,
+        47
+      ]
+    ],
+    "front_keeper_clearance": 0.25,
+    "component_keepout_note": "reserve B-side pads/components in these small edge patches, plus solder/float allowance",
+    "edge_stops": {
+      "left_x": -0.15,
+      "right_x": 33.2,
+      "top_y": -0.15,
+      "tail_y": 48.2,
+      "top_z": 0,
+      "role": "FR4 edges retain board; not radio/USB/pack"
+    }
+  },
+  "components": [
+    {
+      "ref": "S3",
+      "min": [
+        22.9,
+        15.6,
+        -3.15
+      ],
+      "max": [
+        28.1,
+        20.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:TS-1187A-B-A-B",
+      "local_top_view_body": [
+        -2.6,
+        -2.6,
+        2.6,
+        2.6,
+        1.55
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C13",
+      "min": [
+        25.25,
+        10.2,
+        -2.2
+      ],
+      "max": [
+        26.35,
+        10.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.6
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "U2",
+      "min": [
+        16.4,
+        25.4,
+        -2.6
+      ],
+      "max": [
+        19.6,
+        28.6,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:VQFN-16_TI_RGT",
+      "local_top_view_body": [
+        -1.6,
+        -1.6,
+        1.6,
+        1.6,
+        1.0
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R9",
+      "min": [
+        28.25,
+        45.1,
+        -2.05
+      ],
+      "max": [
+        29.35,
+        45.7,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "U3",
+      "min": [
+        18.95,
+        33.15,
+        -2.2
+      ],
+      "max": [
+        21.05,
+        34.85,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:SOT-583_TI_DRL",
+      "local_top_view_body": [
+        -0.85,
+        -1.05,
+        0.85,
+        1.05,
+        0.6
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "J1",
+      "min": [
+        26.9,
+        24.1,
+        -4.96
+      ],
+      "max": [
+        34.7,
+        33.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+      "local_top_view_body": [
+        -4.7,
+        -3.9,
+        4.7,
+        3.9,
+        3.36
+      ],
+      "color": [
+        0.65,
+        0.67,
+        0.7
+      ]
+    },
+    {
+      "ref": "U6",
+      "min": [
+        22.1,
+        41.95,
+        -2.8
+      ],
+      "max": [
+        23.9,
+        45.05,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "local_top_view_body": [
+        -0.9,
+        -1.55,
+        0.9,
+        1.55,
+        1.2
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R16",
+      "min": [
+        20.65,
+        31.4,
+        -2.05
+      ],
+      "max": [
+        21.75,
+        32.0,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R3",
+      "min": [
+        12.45,
+        30.7,
+        -2.05
+      ],
+      "max": [
+        13.55,
+        31.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R31",
+      "min": [
+        29.45,
+        15.5,
+        -2.05
+      ],
+      "max": [
+        30.55,
+        16.1,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R12",
+      "min": [
+        28.95,
+        5.0,
+        -2.05
+      ],
+      "max": [
+        30.05,
+        5.6,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R1",
+      "min": [
+        12.1,
+        28.5,
+        -2.4
+      ],
+      "max": [
+        13.9,
+        29.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R7",
+      "min": [
+        29.45,
+        19.0,
+        -2.05
+      ],
+      "max": [
+        30.55,
+        19.6,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "J2",
+      "min": [
+        5.95,
+        15.15,
+        -7.3
+      ],
+      "max": [
+        13.75,
+        23.25,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+      "local_top_view_body": [
+        -4.05,
+        -3.3,
+        4.05,
+        4.5,
+        5.7
+      ],
+      "color": [
+        0.87,
+        0.86,
+        0.81
+      ]
+    },
+    {
+      "ref": "S1",
+      "min": [
+        29.375,
+        36.55,
+        -3.2
+      ],
+      "max": [
+        34.925,
+        43.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:MK-12C02-G025",
+      "local_top_view_body": [
+        -3.45,
+        -1.525,
+        3.45,
+        4.025,
+        1.6
+      ],
+      "sub_envelopes": [
+        {
+          "min": [
+            29.375,
+            36.550000000000004,
+            -3.2
+          ],
+          "max": [
+            32.425,
+            43.449999999999996,
+            -1.6
+          ]
+        },
+        {
+          "min": [
+            32.125,
+            38.300000000000004,
+            -3.2
+          ],
+          "max": [
+            34.925,
+            41.699999999999996,
+            -1.6
+          ]
+        }
+      ],
+      "model_note": "Two actual source F.Fab rectangles, each expanded0.15mm; aggregate box is not a filled solid.",
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C3",
+      "min": [
+        21.225,
+        23.1,
+        -3.0
+      ],
+      "max": [
+        23.375,
+        24.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "local_top_view_body": [
+        -1.075,
+        -0.7,
+        1.075,
+        0.7,
+        1.4
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C10",
+      "min": [
+        25.525,
+        7.375,
+        -2.15
+      ],
+      "max": [
+        26.075,
+        8.425,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "local_top_view_body": [
+        -0.525,
+        -0.275,
+        0.525,
+        0.275,
+        0.55
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R2",
+      "min": [
+        20.5,
+        27.05,
+        -2.05
+      ],
+      "max": [
+        21.1,
+        28.15,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C32",
+      "min": [
+        22.5,
+        12.0,
+        -2.6
+      ],
+      "max": [
+        23.5,
+        13.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C6",
+      "min": [
+        23.225,
+        38.8,
+        -3.0
+      ],
+      "max": [
+        25.375,
+        40.2,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "local_top_view_body": [
+        -1.075,
+        -0.7,
+        1.075,
+        0.7,
+        1.4
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "S2",
+      "min": [
+        15.9,
+        15.6,
+        -3.15
+      ],
+      "max": [
+        21.1,
+        20.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:TS-1187A-B-A-B",
+      "local_top_view_body": [
+        -2.6,
+        -2.6,
+        2.6,
+        2.6,
+        1.55
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R5",
+      "min": [
+        5.45,
+        28.0,
+        -2.05
+      ],
+      "max": [
+        6.55,
+        28.6,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C9",
+      "min": [
+        18.975,
+        45.725,
+        -2.15
+      ],
+      "max": [
+        20.025,
+        46.275,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "local_top_view_body": [
+        -0.525,
+        -0.275,
+        0.525,
+        0.275,
+        0.55
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C2",
+      "min": [
+        11.925,
+        25.8,
+        -3.0
+      ],
+      "max": [
+        14.075,
+        27.2,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "local_top_view_body": [
+        -1.075,
+        -0.7,
+        1.075,
+        0.7,
+        1.4
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R33",
+      "min": [
+        17.0,
+        12.35,
+        -2.05
+      ],
+      "max": [
+        17.6,
+        13.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R22",
+      "min": [
+        2.7,
+        37.45,
+        -2.05
+      ],
+      "max": [
+        3.3,
+        38.55,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R10",
+      "min": [
+        20.3,
+        29.5,
+        -2.4
+      ],
+      "max": [
+        22.1,
+        30.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R39",
+      "min": [
+        19.5,
+        12.35,
+        -2.05
+      ],
+      "max": [
+        20.1,
+        13.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C31",
+      "min": [
+        20.8,
+        12.0,
+        -2.6
+      ],
+      "max": [
+        21.8,
+        13.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R21",
+      "min": [
+        8.45,
+        35.7,
+        -2.05
+      ],
+      "max": [
+        9.55,
+        36.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "D1",
+      "min": [
+        22.6,
+        25.75,
+        -3.05
+      ],
+      "max": [
+        24.4,
+        28.85,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "local_top_view_body": [
+        -0.9,
+        -1.55,
+        0.9,
+        1.55,
+        1.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C11",
+      "min": [
+        24.65,
+        4.5,
+        -3.2
+      ],
+      "max": [
+        26.95,
+        6.1,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "local_top_view_body": [
+        -1.15,
+        -0.8,
+        1.15,
+        0.8,
+        1.6
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "U4",
+      "min": [
+        10.45,
+        38.45,
+        -2.4
+      ],
+      "max": [
+        13.55,
+        41.55,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:MAX98357A_T1633",
+      "local_top_view_body": [
+        -1.55,
+        -1.55,
+        1.55,
+        1.55,
+        0.8
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R38",
+      "min": [
+        6.95,
+        9.5,
+        -2.05
+      ],
+      "max": [
+        8.05,
+        10.1,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R24",
+      "min": [
+        15.3,
+        36.65,
+        -2.05
+      ],
+      "max": [
+        15.9,
+        37.75,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R13",
+      "min": [
+        3.45,
+        3.7,
+        -2.05
+      ],
+      "max": [
+        4.55,
+        4.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R34",
+      "min": [
+        26.9,
+        12.35,
+        -2.05
+      ],
+      "max": [
+        27.5,
+        13.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R18",
+      "min": [
+        27.3,
+        7.35,
+        -2.05
+      ],
+      "max": [
+        27.9,
+        8.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C1",
+      "min": [
+        17.2,
+        29.35,
+        -2.3
+      ],
+      "max": [
+        18.4,
+        30.05,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "local_top_view_body": [
+        -0.6,
+        -0.35,
+        0.6,
+        0.35,
+        0.7
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "L1",
+      "min": [
+        18.65,
+        35.7,
+        -2.8
+      ],
+      "max": [
+        21.35,
+        37.9,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:DFE252012P",
+      "local_top_view_body": [
+        -1.35,
+        -1.1,
+        1.35,
+        1.1,
+        1.2
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R23",
+      "min": [
+        11.45,
+        34.95,
+        -2.05
+      ],
+      "max": [
+        12.05,
+        36.05,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R37",
+      "min": [
+        6.95,
+        7.7,
+        -2.05
+      ],
+      "max": [
+        8.05,
+        8.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R14",
+      "min": [
+        3.45,
+        5.7,
+        -2.05
+      ],
+      "max": [
+        4.55,
+        6.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R32",
+      "min": [
+        29.45,
+        17.3,
+        -2.05
+      ],
+      "max": [
+        30.55,
+        17.9,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R11",
+      "min": [
+        28.95,
+        2.8,
+        -2.05
+      ],
+      "max": [
+        30.05,
+        3.4,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R8",
+      "min": [
+        26.2,
+        43.45,
+        -2.05
+      ],
+      "max": [
+        26.8,
+        44.55,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "D2",
+      "min": [
+        29.25,
+        20.6,
+        -2.1
+      ],
+      "max": [
+        30.95,
+        21.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "local_top_view_body": [
+        -0.85,
+        -0.45,
+        0.85,
+        0.45,
+        0.5
+      ],
+      "color": [
+        0.12,
+        0.63,
+        0.22
+      ]
+    },
+    {
+      "ref": "C4",
+      "min": [
+        16.8,
+        31.725,
+        -3.0
+      ],
+      "max": [
+        18.2,
+        33.875,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "local_top_view_body": [
+        -1.075,
+        -0.7,
+        1.075,
+        0.7,
+        1.4
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C7",
+      "min": [
+        18.9,
+        30.35,
+        -2.2
+      ],
+      "max": [
+        19.5,
+        31.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.6
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R15",
+      "min": [
+        3.45,
+        7.7,
+        -2.05
+      ],
+      "max": [
+        4.55,
+        8.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C21",
+      "min": [
+        14.925,
+        42.8,
+        -3.0
+      ],
+      "max": [
+        17.075,
+        44.2,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "local_top_view_body": [
+        -1.075,
+        -0.7,
+        1.075,
+        0.7,
+        1.4
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R40",
+      "min": [
+        24.4,
+        12.35,
+        -2.05
+      ],
+      "max": [
+        25.0,
+        13.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R4",
+      "min": [
+        5.45,
+        26.2,
+        -2.05
+      ],
+      "max": [
+        6.55,
+        26.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C23",
+      "min": [
+        8.625,
+        39.975,
+        -2.15
+      ],
+      "max": [
+        9.175,
+        41.025,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "local_top_view_body": [
+        -0.525,
+        -0.275,
+        0.525,
+        0.275,
+        0.55
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C22",
+      "min": [
+        15.075,
+        40.525,
+        -2.15
+      ],
+      "max": [
+        16.125,
+        41.075,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "local_top_view_body": [
+        -0.525,
+        -0.275,
+        0.525,
+        0.275,
+        0.55
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "U7",
+      "min": [
+        5.1,
+        37.45,
+        -3.05
+      ],
+      "max": [
+        6.9,
+        40.55,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "local_top_view_body": [
+        -0.9,
+        -1.55,
+        0.9,
+        1.55,
+        1.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R19",
+      "min": [
+        29.2,
+        7.35,
+        -2.05
+      ],
+      "max": [
+        29.8,
+        8.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C8",
+      "min": [
+        14.925,
+        38.5,
+        -3.0
+      ],
+      "max": [
+        17.075,
+        39.9,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "local_top_view_body": [
+        -1.075,
+        -0.7,
+        1.075,
+        0.7,
+        1.4
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R17",
+      "min": [
+        28.95,
+        10.5,
+        -2.05
+      ],
+      "max": [
+        30.05,
+        11.1,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R6",
+      "min": [
+        9.45,
+        29.2,
+        -2.05
+      ],
+      "max": [
+        10.55,
+        29.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "U1",
+      "min": [
+        9.75,
+        -5.55,
+        -4.15
+      ],
+      "max": [
+        23.25,
+        11.35,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:ESP32-C3-MINI-1",
+      "local_top_view_body": [
+        -6.75,
+        -8.45,
+        6.75,
+        8.45,
+        2.55
+      ],
+      "color": [
+        0.65,
+        0.67,
+        0.7
+      ]
+    },
+    {
+      "ref": "C5",
+      "min": [
+        23.225,
+        36.0,
+        -3.0
+      ],
+      "max": [
+        25.375,
+        37.4,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "local_top_view_body": [
+        -1.075,
+        -0.7,
+        1.075,
+        0.7,
+        1.4
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R35",
+      "min": [
+        18.25,
+        12.35,
+        -2.05
+      ],
+      "max": [
+        18.85,
+        13.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "R36",
+      "min": [
+        25.65,
+        12.35,
+        -2.05
+      ],
+      "max": [
+        26.25,
+        13.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "local_top_view_body": [
+        -0.55,
+        -0.3,
+        0.55,
+        0.3,
+        0.45
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    },
+    {
+      "ref": "C12",
+      "min": [
+        25.275,
+        2.825,
+        -2.15
+      ],
+      "max": [
+        26.325,
+        3.375,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "local_top_view_body": [
+        -0.525,
+        -0.275,
+        0.525,
+        0.275,
+        0.55
+      ],
+      "color": [
+        0.23,
+        0.24,
+        0.25
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "ref": "TP31",
+      "xy": [
+        6.8,
+        12.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/USB-C input and data/USB_DN"
+    },
+    {
+      "ref": "TP30",
+      "xy": [
+        9.0,
+        12.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/USB-C input and data/USB_DP"
+    },
+    {
+      "ref": "TP32",
+      "xy": [
+        4.6,
+        12.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP7",
+      "xy": [
+        22.0,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Charge and system power/CHG_N"
+    },
+    {
+      "ref": "TP14",
+      "xy": [
+        13.2,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP9",
+      "xy": [
+        6.6,
+        27.1
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP8",
+      "xy": [
+        24.2,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/3.3V and undervoltage cutoff/BUCK_EN"
+    },
+    {
+      "ref": "TP25",
+      "xy": [
+        13.0,
+        44.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/SPK_P"
+    },
+    {
+      "ref": "TP4",
+      "xy": [
+        15.4,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "+3V3"
+    },
+    {
+      "ref": "TP27",
+      "xy": [
+        17.4,
+        44.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "VSYS"
+    },
+    {
+      "ref": "TP10",
+      "xy": [
+        2.2,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Wi-Fi {slash} BLE controller/MCU_EN"
+    },
+    {
+      "ref": "TP11",
+      "xy": [
+        4.4,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Wi-Fi {slash} BLE controller/BOOT"
+    },
+    {
+      "ref": "TP22",
+      "xy": [
+        15.4,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/DIN"
+    },
+    {
+      "ref": "TP5",
+      "xy": [
+        4.4,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP2",
+      "xy": [
+        6.6,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "+BATT"
+    },
+    {
+      "ref": "TP24",
+      "xy": [
+        11.0,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP1",
+      "xy": [
+        2.2,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "VBUS"
+    },
+    {
+      "ref": "TP23",
+      "xy": [
+        17.6,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/AMP_SD"
+    },
+    {
+      "ref": "TP20",
+      "xy": [
+        8.8,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/BCLK"
+    },
+    {
+      "ref": "TP28",
+      "xy": [
+        15.2,
+        44.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP3",
+      "xy": [
+        11.0,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "VSYS"
+    },
+    {
+      "ref": "TP12",
+      "xy": [
+        6.6,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Wi-Fi {slash} BLE controller/UART_TX"
+    },
+    {
+      "ref": "TP26",
+      "xy": [
+        10.8,
+        44.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/SPK_N"
+    },
+    {
+      "ref": "TP21",
+      "xy": [
+        13.2,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/LRCLK"
+    },
+    {
+      "ref": "TP13",
+      "xy": [
+        26.4,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Charge and system power/PGOOD_N"
+    },
+    {
+      "ref": "TP16",
+      "xy": [
+        28.6,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/3.3V and undervoltage cutoff/VBAT_ADC"
+    },
+    {
+      "ref": "TP17",
+      "xy": [
+        17.6,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP6",
+      "xy": [
+        9.2,
+        27.1
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Charge and system power/NTC_NODE"
+    }
+  ],
+  "electronics_source": {
+    "bound": true,
+    "board_relative": "../revisions/A4/hardware/cal-source-a4.kicad_pcb",
+    "placement_map_relative": "../revisions/A4/review/mechanical-placements.json",
+    "board_sha256_at_snapshot": "e0d8cfe03349d48329ad107184ae1a56eef000d57e7be99f2e7fc30bf7020826",
+    "placement_map_sha256": "d49e02d3118a0b6dd16cc22fc73abcd8c05bf0e3f160bbb872e9fbf384d6a09d",
+    "physical_refs": [
+      "C1",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C2",
+      "C21",
+      "C22",
+      "C23",
+      "C3",
+      "C31",
+      "C32",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "D1",
+      "D2",
+      "J1",
+      "J2",
+      "J3",
+      "L1",
+      "LS1",
+      "R1",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R2",
+      "R21",
+      "R22",
+      "R23",
+      "R24",
+      "R3",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R36",
+      "R37",
+      "R38",
+      "R39",
+      "R4",
+      "R40",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "S1",
+      "S2",
+      "S3",
+      "TP1",
+      "TP10",
+      "TP11",
+      "TP12",
+      "TP13",
+      "TP14",
+      "TP16",
+      "TP17",
+      "TP2",
+      "TP20",
+      "TP21",
+      "TP22",
+      "TP23",
+      "TP24",
+      "TP25",
+      "TP26",
+      "TP27",
+      "TP28",
+      "TP3",
+      "TP30",
+      "TP31",
+      "TP32",
+      "TP4",
+      "TP5",
+      "TP6",
+      "TP7",
+      "TP8",
+      "TP9",
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U6",
+      "U7"
+    ],
+    "binding": "The live PCB hash plus every footprint pose, pad and drill must match this snapshot."
+  },
+  "battery_plug": {
+    "min": [
+      3.9,
+      16.3,
+      -6.5
+    ],
+    "max": [
+      10.4,
+      22.1,
+      -2
+    ],
+    "note": "Mated PHR-2 envelope derived from JST SMT assembly overall9.6mm/header7.6mm. Includes0.15mm longitudinal tolerance. Front overlaps header internal mating cavity; actual sample required.",
+    "nominal_mated_rear_x": 4.05,
+    "header_nominal_mouth_x": 6.05,
+    "mated_protrusion_mm": 2.0,
+    "withdrawal_mm": 4.5
+  },
+  "external_refs": [
+    "LS1",
+    "J3"
+  ],
+  "battery_plug_withdrawal": {
+    "min": [
+      -0.6,
+      16.3,
+      -6.5
+    ],
+    "max": [
+      10.4,
+      22.1,
+      -2
+    ],
+    "note": "Full4.5mm release sweep; checked against shell, not header solid envelope which has an internal cavity."
+  }
+}

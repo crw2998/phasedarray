@@ -1,0 +1,87 @@
+{
+  "conditional_engineering_screen_pass": true,
+  "bom_sha256": "77b63f3a02666fb2f2e700850912333bf37efb6f5163621431ed428665ae214b",
+  "voltage_bounds": {
+    "SYS_max_V": 4.51,
+    "SYS_bound_basis": "BAT4.24V + OUT offset270mV; not nominal4.425V",
+    "rail_max_V": 3.4,
+    "VBUS_screen_V": 5.479
+  },
+  "factors": {
+    "initial_tolerance_bulk": 0.8,
+    "initial_tolerance_1u": 0.9,
+    "temperature": 0.85,
+    "extra_engineering_aging": 0.9
+  },
+  "evaluated_parts": {
+    "bulk_at_SYS_max": {
+      "voltage_V": 4.51,
+      "bias_percent": -46.6196951086329,
+      "typical_uF": 11.743667076100763,
+      "screened_uF": 7.187124250573667,
+      "source": "datasheets/samsung-CL21A226MAQNNN-dcbias.json",
+      "source_sha256": "85a2768060a666387a52ff8e21f31ccbe675edb2ab5263c386e9875043c98998"
+    },
+    "bulk_at_rail_max": {
+      "voltage_V": 3.4,
+      "bias_percent": -33.63618921781059,
+      "typical_uF": 14.600038372081668,
+      "screened_uF": 8.935223483713983,
+      "source": "datasheets/samsung-CL21A226MAQNNN-dcbias.json",
+      "source_sha256": "85a2768060a666387a52ff8e21f31ccbe675edb2ab5263c386e9875043c98998"
+    },
+    "charger_input_4u7": {
+      "voltage_V": 5.479,
+      "bias_percent": -64.92027969291915,
+      "typical_uF": 1.6487468544328001,
+      "screened_uF": 1.0090330749128738,
+      "source": "datasheets/samsung-CL05A475MO5NUNC-characteristics.json",
+      "source_sha256": "609ed171a2e955fb0576d9f06eba7b3f7819a8c6f0a4ab3bfc07c6cbe34abf27"
+    },
+    "charger_input_1u": {
+      "voltage_V": 5.479,
+      "bias_percent": -48.900557365473304,
+      "typical_uF": 0.510994426345267,
+      "screened_uF": 0.3518196625387164,
+      "source": "datasheets/samsung-CL05A105KA5NQN-dcbias.json",
+      "source_sha256": "4845ec83df1e401f0f8b13134c09009069776e8ffc7a9329431b6c7ef57a2d7d"
+    }
+  },
+  "checks": {
+    "U2_input_C1_C7": {
+      "screened_uF": 1.3608527374515902,
+      "criterion_uF": 1.0,
+      "basis": "TI IN bypass lower guidance",
+      "screen_pass": true
+    },
+    "U2_BAT_and_OUT_each": {
+      "screened_uF": 7.187124250573667,
+      "criterion_uF": 4.7,
+      "basis": "Engineering effective-capacitance screen against TI 4.7uF bypass guidance",
+      "screen_pass": true
+    },
+    "U3_input_C4": {
+      "screened_uF": 7.187124250573667,
+      "criterion_uF": 4.2,
+      "basis": "TI effective input-capacitance minimum",
+      "screen_pass": true
+    },
+    "U3_output_C5_C6": {
+      "screened_uF": 17.870446967427966,
+      "criterion_uF": 10.4,
+      "basis": "TI effective output-capacitance minimum",
+      "screen_pass": true
+    },
+    "U4_bulk_C8_C21": {
+      "screened_uF": 14.374248501147335,
+      "criterion_uF": 10.0,
+      "basis": "Engineering effective-capacitance screen against ADI 10uF application bypass guidance",
+      "screen_pass": true
+    }
+  },
+  "limitations": [
+    "Manufacturer bias curves are typical, not guaranteed population minima.",
+    "Multiplying tolerance, temperature and aging allowances is a design screen, not a statistical or guaranteed PVT bound.",
+    "Validate actual supply startup, stability, ripple and transients; 3.40V rail transient ceiling requires measurement."
+  ]
+}

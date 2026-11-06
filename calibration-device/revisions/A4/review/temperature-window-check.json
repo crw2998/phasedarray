@@ -1,0 +1,63 @@
+{
+  "status": "independent source-bound analytical model; thermal/charge-inhibit qualification remains required",
+  "source_bound_resistors_ohm": {
+    "R4": 49900.0,
+    "R5": 100000.0,
+    "R6": 100000.0
+  },
+  "source_topology_checked": true,
+  "tolerances": "1% each resistor, R25 and B; cold threshold24.5\u201325.5%VIN; hot12\u201313%VIN; series101k for leakage stress",
+  "sources": [
+    "https://www.semitec-global.com/uploads/2022/01/P9-JT-Thermistor.pdf",
+    "https://www.ti.com/lit/ds/symlink/bq24072t.pdf"
+  ],
+  "selected_49k9_100k": {
+    "top_ohm": 49900.0,
+    "parallel_ohm": 100000.0,
+    "series_ohm": 100000,
+    "nominal_trip_C": [
+      7.680663733805915,
+      32.195902352451
+    ],
+    "cold_trip_C": [
+      6.187334196622215,
+      9.141647775716617
+    ],
+    "hot_trip_C": [
+      30.17466981482316,
+      34.29706246330343
+    ],
+    "leakage_at_VBUS_4_35V": {
+      "0C": {
+        "TS_ratio_range": [
+          0.2970532781609504,
+          0.3089882391592662
+        ],
+        "opposing_leakage_direction": "sink",
+        "minimum_leakage_budget_nA": 1577.3897197486178
+      },
+      "40C": {
+        "TS_ratio_range": [
+          0.09691611527890973,
+          0.10142074956565586
+        ],
+        "opposing_leakage_direction": "source",
+        "minimum_leakage_budget_nA": 762.3763890880045
+      },
+      "45C": {
+        "TS_ratio_range": [
+          0.08364818832250172,
+          0.08786615771842018
+        ],
+        "opposing_leakage_direction": "source",
+        "minimum_leakage_budget_nA": 1326.953833566074
+      }
+    }
+  },
+  "omitted": [
+    "Maximum TS input leakage is not specified by TI",
+    "Thermal attachment, lag and temperature gradients",
+    "Long-term drift and exact between-table R/T shape"
+  ],
+  "selection_reason": "Reuse exact controller inventory while deliberately restricting charging to a guarded room-temperature window."
+}

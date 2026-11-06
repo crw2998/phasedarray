@@ -1,0 +1,105 @@
+{
+  "source": "../exports/bom.csv",
+  "sha256": "77b63f3a02666fb2f2e700850912333bf37efb6f5163621431ed428665ae214b",
+  "source_line_items": 68,
+  "smt_placements": 65,
+  "smt_unique_mpns": 29,
+  "all_smt_on_bottom": true,
+  "exact_mpn_and_code_match": true,
+  "unmatched": [],
+  "hand_fitted": [
+    {
+      "reference": "BT1",
+      "value": "FLY.502728.390 / 390mAh",
+      "manufacturer_part": "FLY.502728.390",
+      "manufacturer": "FLYOUNG",
+      "lcsc": "C5154896",
+      "footprint": "",
+      "assembly": "Post-reflow protected battery; fit crimped PH plug",
+      "sheet": "power"
+    },
+    {
+      "reference": "J3",
+      "value": "CELL NTC / 103JT-025",
+      "manufacturer_part": "103JT-025",
+      "manufacturer": "Semitec",
+      "lcsc": "",
+      "footprint": "CalSource:NTC_2Wire_Pads",
+      "assembly": "Hand-fit cell-contact NTC and two wires",
+      "sheet": "power"
+    },
+    {
+      "reference": "LS1",
+      "value": "AS01508MR-6-R",
+      "manufacturer_part": "AS01508MR-6-R",
+      "manufacturer": "PUI Audio",
+      "lcsc": "",
+      "footprint": "CalSource:AS01508MR_CaseMounted_2Wire",
+      "assembly": "Hand-fit speaker and two wires",
+      "sheet": "audio"
+    }
+  ],
+  "battery_is_jlc_sourced_post_reflow_not_smt": true,
+  "mechanical_extras": [
+    {
+      "role": "Battery plug housing",
+      "references": "BT1 harness",
+      "quantity_per_device": 1,
+      "mpn": "PHR-2",
+      "manufacturer": "JST",
+      "code": "C157955",
+      "process": "Post-reflow mechanical assembly"
+    },
+    {
+      "role": "Battery crimp contacts",
+      "references": "BT1 harness",
+      "quantity_per_device": 2,
+      "mpn": "SPH-002T-P0.5S",
+      "manufacturer": "JST",
+      "code": "C111515",
+      "process": "Post-reflow crimp; actual insulation OD must be 0.9\u20131.5 mm"
+    }
+  ],
+  "catalog_source": "catalog-live-2026-11-06",
+  "snapshot_file_sha256": {
+    "C111515.json": "2c7c61784923273ea51fedf6bd081a5841206989510eecad0db96cb237434838",
+    "C115052.json": "7b914a47445f760d35a001681ea5718b443cc1fe8bca1b0556434dc29786da3c",
+    "C11702.json": "a9250de4f6d3cd8333f5de69be9d8014ba0bc06f6e9fb0d5e6d7775ede7fbbf0",
+    "C128411.json": "baf915a1f637419ce836348dab2c39931a1ab41269e591eb32c25581ee8c3520",
+    "C129319.json": "23e67ae0ecbcf677ea626c33fc2b0c766998420081db01fbc444c8141a03e683",
+    "C13612.json": "3700de485601a001eb39135c1ae55aaca0e730a0ffba85b4f8489be5e47cb49c",
+    "C1525.json": "6dde2c70e6c97651145208cc8a612fe05d9b8a7402504742b031940eeb39270e",
+    "C157955.json": "dc8fe5536161b917fb940fbd50a48aa61fbb8fd05f7def0393d57e8c2b9a450b",
+    "C15850.json": "85e202625e5dbcbe035e34a870e8d4c0b44bbc8da40788b555650c822b222537",
+    "C160351.json": "94903039c75d7ab4b6090e15ccb18844331eed18139415bc54b91f6937f20fef",
+    "C165948.json": "af0b122354ab967eb1738904dc4a18f558aa49a139b9a8023edada81f575df20",
+    "C22909.json": "5ff007613d0557c4e49b3f0e5f858a95c00b612839eb9fb4b44de7a89a97ef50",
+    "C23203.json": "db82e56ed05495d9719da1c96ed4de62bded81960d6a29bee6dedf96fe1f6483",
+    "C25092.json": "9c4cd25a8540b152d6fb9c87277138686efd1dde0241fcbbdb8e1198895c62c9",
+    "C25741.json": "81a8b4ea1facbe04013ae821bc85d6428cd305e2b41a5072db9137d8fd1a31a4",
+    "C25744.json": "f1f709bbcac6c12c12fe7cdaa089e80ce71fe895d33a507ee6e1b18ffb753840",
+    "C25879.json": "6d0ef9648b0ecb0e8ddfec0ddf74a831efe539957f695dd79888c36f3364ee57",
+    "C25897.json": "60087d03e9d1a27baed73a2da9e3a1395714a15e8d9570e54de50dac966ef4a4",
+    "C25905.json": "9e2c843d55bce2658685581186b84a8caa7c7f3eaf81a7445bd67e4fee6c1ee3",
+    "C26083.json": "61349dee6ed3694d2ad4375013a9274b95256a65220d3c92c363791f384470b1",
+    "C2838502.json": "24a9339891889c076f046dd83b11174e5de6812f46fb87a4d9f50f654ccd6841",
+    "C295747.json": "5e151c1f0d37ee41db7811dcc96d73e31234ed8d4f13118de5f1bfe7e04e2202",
+    "C318563.json": "8149a36a349261f63e7993200fc9419cd7adcd7cbc4b266c2f927258ab7fbf47",
+    "C318884.json": "d71c95248f7ee65f891444f8d4339b4d6dfb39da500eaee3246b832cda294961",
+    "C45783.json": "80b5aa9410af0af63cb31c41c12e1ae463b8f27b13de7f453c6f612618db4c7f",
+    "C485802.json": "fcd519115da81f0bcd87cf65894487a2e218d7a2b79d236c3b56f9b4f020036f",
+    "C5154896.json": "80cd92cfd6d4bbde0f26ed0975ca22e985ecf22f37a1a3123c6df80fc6524cb8",
+    "C5219190.json": "a3e188c1f16cccabf09f6310006ab9690b7d560269c3cc1abdfb6b4637b6f4bc",
+    "C52923.json": "9053e992f112c74d92289f58902a3d8dd3c00420105ba8b677c597e63bcb5a20",
+    "C5579781.json": "863a15b5199afa32448f15bfe6a9b2f14a8b4fcc7764a694b2c264808739f9d7",
+    "C778186.json": "ce48526208832c7638b192fb0be3cb2118f6c14728bafbb20306126d25e5a226",
+    "C882955.json": "706666de6ff2e3bd752505762290766cf52ae6bf15e2363aa202df6b98474a62",
+    "C910544.json": "6f856442ef79493974a79fbdaf084b147f8e1016dcc72e2a518ae875f14c20df"
+  },
+  "scenario_stock_status": {
+    "2": true,
+    "10": true,
+    "100": false
+  },
+  "supplier_manual_process_approved": false
+}

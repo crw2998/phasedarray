@@ -1,0 +1,53 @@
+{
+  "product": "FLYOUNG FLY.502728.390",
+  "source_pdf": "reference/FLYOUNG-FLY502728390-C5154896.pdf",
+  "source_page": 12,
+  "drawing_pose": "L along X, W along Y, PCM left; drawn corner points toward -Y",
+  "exit_centers_status": "PDF page12 establishes corner/tangential exit but does not dimension exact centers or thickness-axis position. Nominal route endpoints are case engineering allowances; inspect actual lot without disturbing factory tape.",
+  "mated_connector": "JST PH catalog p1 SMT side-entry assembly: overall 9.6 mm vs 7.6 mm header; rear protrusion 2.0 mm, tolerance envelope uses X3.9",
+  "prepared_target_mm": [
+    25,
+    26
+  ],
+  "not_a_cutting_template": "Preserve factory tape, remove all solder-wicked conductor, qualify exact OD/contact/tool; never cut prepared leads below 25 mm. Actual lot/crimp/mating fit is required.",
+  "routes": [
+    {
+      "color": "red",
+      "centerline_length_mm": 20.23487312298897,
+      "capture_allowance_mm": 2.0,
+      "prepared_minimum_mm": 25,
+      "remaining_slack_at_minimum_mm": 2.7651268770110313,
+      "source": [
+        1.25,
+        24,
+        -9.35
+      ],
+      "housing_entry": [
+        3.9,
+        20.2,
+        -4.15
+      ],
+      "wire_diameter_mm": 1.5,
+      "main_bend_radius_mm": 2.5
+    },
+    {
+      "color": "black",
+      "centerline_length_mm": 20.436484703939716,
+      "capture_allowance_mm": 2.0,
+      "prepared_minimum_mm": 25,
+      "remaining_slack_at_minimum_mm": 2.5635152960602845,
+      "source": [
+        3.05,
+        24,
+        -9.35
+      ],
+      "housing_entry": [
+        3.9,
+        18.2,
+        -4.15
+      ],
+      "wire_diameter_mm": 1.5,
+      "main_bend_radius_mm": 2.5
+    }
+  ]
+}

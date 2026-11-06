@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "timestamp": "2026-11-06T21:50:34.035465+00:00",
+  "scope": "Final A4 schematic inventory/style/paper-check correction; physical PCB DRC/library inventory is separately reviewed",
+  "fresh_directory": "/root/workspace/.calibration-a4-final-repro",
+  "current_and_fresh_erc": {
+    "kicad_rs": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "native_kicad9": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "pcb_connectivity": {
+    "scope": "PCB-facing netlist; physical PCB population is a separate gate",
+    "components": 95,
+    "nodes": 274,
+    "net_partitions": 66,
+    "native_memberships_equal": true,
+    "pre_style_exact_memberships_equal": true
+  },
+  "procurement": {
+    "line_items": 68,
+    "smt_placements": 65,
+    "smt_mpns": 29,
+    "hand_parts": 3,
+    "frozen_and_fresh_attributes_equal": true,
+    "datasheet_metadata_equal": true,
+    "BOM_unchanged_by_style_and_check_corrections": true
+  },
+  "paper_checks": {
+    "selected_resistors_bound_to_current_schematic_and_netlist": true,
+    "amp_R21_R24_ohm": [
+      1000,
+      2200
+    ],
+    "temperature_R4_R5_R6_ohm": [
+      49900,
+      100000,
+      100000
+    ],
+    "independent_temperature_calculations_agree": true,
+    "stale_or_changed_values_and_topology_rejected": true,
+    "local_battery_datasheet_resolves_in_frozen_and_fresh_projects": true
+  },
+  "style": {
+    "all_six_sheets": "ISO A3 landscape 420\u00d7297mm",
+    "non_display_metadata_hidden": true,
+    "hierarchical_ports_on_circuit_nodes": true,
+    "U7_R21_SD_actual_wire_flow": true,
+    "battery_fields_near_body": true,
+    "idempotent": true,
+    "symbol_pin_instance_and_hierarchical_port_UUIDs_preserved": true
+  },
+  "source_hashes": {
+    "battery/FLY-502728-390-C5154896.pdf": "779ce59c99a9a84019c66772d40db4603dd497778eeb6b305fd464601829be02",
+    "exports/bom.csv": "77b63f3a02666fb2f2e700850912333bf37efb6f5163621431ed428665ae214b",
+    "exports/schematic-inventory-review.pdf": "5bfbb8a8a444646d91debb80d543e52c435ea7b7c54f4ca2d0ed6d93ad32c57a",
+    "generator/README.md": "8a6742f5051e8b2049c00608eed082a7ca1f0cf03e811678f6db2b57f1e9fe82",
+    "generator/check_amp_shutdown.py": "0667ac269c4a82ad13f6a1c0c2dc86ed061bb6e0d0101900d89af4a17d69f984",
+    "generator/check_inventory_window.py": "8cc025c5f0d2c14822b503231b49aa8ab146e798f2c550e601fdcec752216635",
+    "generator/check_metadata_sources.py": "1c024d91b19e08a0229ab16901098d8a3b3c02e173aec3743c6df2aafbce595d",
+    "generator/check_ts_window.py": "32bdcd821ba7bc9e7319a3a58163e049b7ad6fc8d0c56f54eaeee6667b2b0abc",
+    "generator/circuit_parameters.py": "fc39fae78c7d8abd47dac08b34a1dd26782ff93311688f5b645b467738eb1667",
+    "generator/export_pcb_netlist.py": "f36d98d23e72ed42e884b4c7ecb10a88cbb7484d6ae3ea23f34bab6e141b93ad",
+    "generator/finish_schematic.py": "9c21cc08caf0d5b9f1efc794ca758109f41d18795b037a3881c721396cdf7541",
+    "generator/polish_schematic.py": "d95167d67cb65a636a49bba578c4c10d0f2f8586788bf0007ca2e99b91fbecc8",
+    "generator/src/main.rs": "f5ae39c0d96ed22c1c8f5a03dd53ba55a97547dcfdfb489d4ba639cf96ff25f0",
+    "hardware/CalSource.kicad_sym": "8eb7ffd3ee27e694169bcdebddf8ba32303946540254caf9d32e872f3f6319e5",
+    "hardware/audio.kicad_sch": "e45cec32bcd9fae25cb684e05624bc181cd51d8fc2091fae4e5020f76458da0e",
+    "hardware/cal-source-a4.kicad_sch": "e8e692e0efb24edc29ea65f3f50239bc39c59d4b83bdc535dde9fa55c62692c9",
+    "hardware/cal-source-a4.net": "938dc5839c7185a75a8a3cb54bec03f80ffdd08f84ef1d43d679b3dea0ef7d75",
+    "hardware/power.kicad_sch": "b5609bcdc1c13e5462b56d99f45ae30914fbc6d28b0ced786e7a50cdd5218409",
+    "hardware/radio.kicad_sch": "ead91621b927678c9e8deab1286f26c9cc03a998ac321d04aeafd42f12bd4951",
+    "hardware/regulator.kicad_sch": "0cac11d2d3b06b7f8c54bec0b9ce2412b65b9e458b8d82da7cc511857bb84a18",
+    "hardware/symbols/Connector.kicad_sym": "33e25085c0a2e239c8321328e7d81280357a2b011d7788865d3729a156ad58f3",
+    "hardware/symbols/Connector_Generic.kicad_sym": "264559d6f4023710cd91c715459ecd7ff73b79c76add80d6c47f0d9c709a7f9f",
+    "hardware/symbols/Device.kicad_sym": "793b1475df7592949275c3c221ed7b23d90859f456aa0a2ae80e798a30ef33f0",
+    "hardware/symbols/Switch.kicad_sym": "f540cff91a880da56dbeba73b06ecb33cfebdd7ecffc246b338cef487dce52cf",
+    "hardware/symbols/power.kicad_sym": "e36345896a2b2af156d02e4eefdbf94384aed3928cbb7385170a1a712945b330",
+    "hardware/usb.kicad_sch": "7b9157083ffc3fc0afdad4d98837ad6297babde6b808acce4b9a7b5234522ef5",
+    "review/check_temperature_window.py": "3a59e17a27c638cdbc3287b9575da16d46a9232e4de746fbe1ccdcf6e8ec8388",
+    "generator/apply_inventory_eco.py": "ba09ffaf37664c701c227d88591ba0d8c650e2b66b9977f483dbf5cd14b4ea83",
+    "review/capacitor-note-update.json": "945bb2c22d211a7288df188a4f86f57c63e0bef5e3a7324cb26b5cafbf81699f"
+  },
+  "limitations": [
+    "No prototype measurements claimed. Battery RF current, ADC cutoff, converter efficiency, charging and acoustic behavior require the documented qualification.",
+    "PCB source/native inventory, library equality and DRC are owned by separate physical review; schematic-netlist counts alone do not prove physical PCB completion."
+  ],
+  "latest_change": {
+    "scope": "One regulator note text corrected to TPS631000 effective-capacitance requirement",
+    "text_uuid": "0e141a43-6cb8-4473-badb-93914c465530",
+    "only_drawing_text_changed": true,
+    "UUIDs_net_memberships_and_BOM_preserved": true,
+    "text": "C5+C6: at least 10.4 uF effective over bias/temperature. Keep VOUT/GND connections short."
+  }
+}

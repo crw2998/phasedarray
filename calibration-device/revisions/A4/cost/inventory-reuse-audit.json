@@ -1,0 +1,557 @@
+{
+  "status": "Exact identity comparison against manufactured BOMs; not an account-inventory balance",
+  "a4_bom_sha256": "77b63f3a02666fb2f2e700850912333bf37efb6f5163621431ed428665ae214b",
+  "baseline_bom_sha256": {
+    "jlcpcb/E7-D1/controller/jlc-smt-bom.csv": "64b7805c02c986810fce3d1f8e94984d3f4f2e5debe5af86b2d675576598bc4f",
+    "jlcpcb/module-D2/jlc-smt-bom.csv": "ac52423cbd30ac50589a7a7a6be060954d835002bc141540d662dd86f8e2cf49"
+  },
+  "unique_smt_types": 29,
+  "reused_unique_types": 17,
+  "new_unique_types": 12,
+  "reused_smt_placements": 52,
+  "total_smt_placements": 65,
+  "owned_inventory_quantities_verified": false,
+  "types": [
+    {
+      "mpn": "CL05A475MO5NUNC",
+      "code": "C318563",
+      "a4_references": "C1",
+      "quantity_per_device": 1,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C25"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C49"
+        }
+      ]
+    },
+    {
+      "mpn": "CL21A226MAQNNNE",
+      "code": "C45783",
+      "a4_references": "C2,C3,C4,C5,C6,C8,C21",
+      "quantity_per_device": 7,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C1"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C6"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C7"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C12"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C14"
+        }
+      ]
+    },
+    {
+      "mpn": "CL05A105KA5NQNC",
+      "code": "C52923",
+      "a4_references": "C7,C13",
+      "quantity_per_device": 2,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C18"
+        },
+        {
+          "board": "jlcpcb/module-D2/jlc-smt-bom.csv",
+          "references": "C2"
+        }
+      ]
+    },
+    {
+      "mpn": "CL05B104KO5NNNC",
+      "code": "C1525",
+      "a4_references": "C9,C10,C12,C22,C23",
+      "quantity_per_device": 5,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C2"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C4"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C5"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C8"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C13"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C16"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C17"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C19"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C20"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C21"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C22"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C23"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C24"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C28"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C29"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C30"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C31"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C32"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C33"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C34"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C46"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C47"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C48"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C54"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C55"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C56"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C57"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C59"
+        },
+        {
+          "board": "jlcpcb/module-D2/jlc-smt-bom.csv",
+          "references": "C1"
+        }
+      ]
+    },
+    {
+      "mpn": "CL21A106KAYNNNE",
+      "code": "C15850",
+      "a4_references": "C11",
+      "quantity_per_device": 1,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C3"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C11"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C15"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C45"
+        }
+      ]
+    },
+    {
+      "mpn": "CC0603KRX7R0BB472",
+      "code": "C115052",
+      "a4_references": "C31,C32",
+      "quantity_per_device": 2,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "C43"
+        },
+        {
+          "board": "jlcpcb/module-D2/jlc-smt-bom.csv",
+          "references": "C3"
+        }
+      ]
+    },
+    {
+      "mpn": "SRV05-4.TCT",
+      "code": "C13612",
+      "a4_references": "D1",
+      "quantity_per_device": 1,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "U25"
+        }
+      ]
+    },
+    {
+      "mpn": "CTL0603FGR3T",
+      "code": "C5579781",
+      "a4_references": "D2",
+      "quantity_per_device": 1,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "D2"
+        }
+      ]
+    },
+    {
+      "mpn": "TYPE-C-31-M-12",
+      "code": "C165948",
+      "a4_references": "J1",
+      "quantity_per_device": 1,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "J1"
+        }
+      ]
+    },
+    {
+      "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+      "code": "C295747",
+      "a4_references": "J2",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "DFE252012P-1R0M=P2",
+      "code": "C882955",
+      "a4_references": "L1",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "0603WAF2941T5E",
+      "code": "C22909",
+      "a4_references": "R1",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "0402WGF2201TCE",
+      "code": "C25879",
+      "a4_references": "R2,R24",
+      "quantity_per_device": 2,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R60"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R61"
+        }
+      ]
+    },
+    {
+      "mpn": "0402WGF1002TCE",
+      "code": "C25744",
+      "a4_references": "R3,R8,R11,R12,R13,R14",
+      "quantity_per_device": 6,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R6"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R7"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R8"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R10"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R36"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R53"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R54"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R55"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R56"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R57"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R59"
+        }
+      ]
+    },
+    {
+      "mpn": "0402WGF4992TCE",
+      "code": "C25897",
+      "a4_references": "R4",
+      "quantity_per_device": 1,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R5"
+        }
+      ]
+    },
+    {
+      "mpn": "0402WGF1003TCE",
+      "code": "C25741",
+      "a4_references": "R5,R6,R9,R15,R16,R18,R19,R22,R23,R35,R36,R39,R40",
+      "quantity_per_device": 13,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R4"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R38"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R62"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R63"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R66"
+        },
+        {
+          "board": "jlcpcb/module-D2/jlc-smt-bom.csv",
+          "references": "R1"
+        }
+      ]
+    },
+    {
+      "mpn": "0402WGF1001TCE",
+      "code": "C11702",
+      "a4_references": "R7,R21",
+      "quantity_per_device": 2,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R11"
+        }
+      ]
+    },
+    {
+      "mpn": "0603WAF5603T5E",
+      "code": "C23203",
+      "a4_references": "R10",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "0402WGF1004TCE",
+      "code": "C26083",
+      "a4_references": "R17,R33,R34",
+      "quantity_per_device": 3,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R50"
+        },
+        {
+          "board": "jlcpcb/module-D2/jlc-smt-bom.csv",
+          "references": "R3"
+        }
+      ]
+    },
+    {
+      "mpn": "0402WGF5101TCE",
+      "code": "C25905",
+      "a4_references": "R31,R32",
+      "quantity_per_device": 2,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R1"
+        },
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R2"
+        }
+      ]
+    },
+    {
+      "mpn": "0402WGF220JTCE",
+      "code": "C25092",
+      "a4_references": "R37,R38",
+      "quantity_per_device": 2,
+      "matches_manufactured": true,
+      "manufactured_uses": [
+        {
+          "board": "jlcpcb/E7-D1/controller/jlc-smt-bom.csv",
+          "references": "R58"
+        }
+      ]
+    },
+    {
+      "mpn": "MK-12C02-G025",
+      "code": "C778186",
+      "a4_references": "S1",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "TS-1187A-B-A-B",
+      "code": "C318884",
+      "a4_references": "S2,S3",
+      "quantity_per_device": 2,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "ESP32-C3-MINI-1-N4",
+      "code": "C2838502",
+      "a4_references": "U1",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "BQ24072TRGTR",
+      "code": "C129319",
+      "a4_references": "U2",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "TPS631000DRLR",
+      "code": "C5219190",
+      "a4_references": "U3",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "MAX98357AETE+T",
+      "code": "C910544",
+      "a4_references": "U4",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "TPS3839G33DBZR",
+      "code": "C485802",
+      "a4_references": "U6",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    },
+    {
+      "mpn": "SN74LVC1G97DBVR",
+      "code": "C128411",
+      "a4_references": "U7",
+      "quantity_per_device": 1,
+      "matches_manufactured": false,
+      "manufactured_uses": []
+    }
+  ]
+}

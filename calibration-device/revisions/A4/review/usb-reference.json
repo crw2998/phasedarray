@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "native_board_sha256": "3e0575539ee343ab5ca69a6ba1cc262d2bef6908dad9950888d449c4283d4a5f",
+  "usb_connector_to_mcu_paths": {
+    "DP": {
+      "A6": {
+        "planar_centreline_mm": 42.34337,
+        "through_via_sites": 2,
+        "via_xy": [
+          [
+            7.5,
+            6.5
+          ],
+          [
+            28.5,
+            28.55
+          ]
+        ],
+        "resistor_body_length_included": false
+      },
+      "B6": {
+        "planar_centreline_mm": 43.34337,
+        "through_via_sites": 2,
+        "via_xy": [
+          [
+            7.5,
+            6.5
+          ],
+          [
+            28.5,
+            28.55
+          ]
+        ],
+        "resistor_body_length_included": false
+      }
+    },
+    "DN": {
+      "A7": {
+        "planar_centreline_mm": 38.557005,
+        "through_via_sites": 2,
+        "via_xy": [
+          [
+            7.5,
+            11.3
+          ],
+          [
+            24.6,
+            29.6
+          ]
+        ],
+        "resistor_body_length_included": false
+      },
+      "B7": {
+        "planar_centreline_mm": 39.557005,
+        "through_via_sites": 2,
+        "via_xy": [
+          [
+            7.5,
+            11.3
+          ],
+          [
+            24.6,
+            29.6
+          ]
+        ],
+        "resistor_body_length_included": false
+      }
+    }
+  },
+  "max_same_side_planar_skew_mm": 3.786365,
+  "path_method": "Dijkstra on native track endpoints and solder-pad centres. Resistor body excluded. Copper inside pad lands counted. Via barrel lengths excluded; series via sites separately counted. These are geometric planning estimates, not propagation-delay measurements.",
+  "reference": {
+    "layer": "In1.Cu",
+    "actual_filled_ground_samples": 4920,
+    "step_mm": 0.05,
+    "trace_width_sampled_mm": 0.27,
+    "missing_under_trace_samples": 0,
+    "failures": [],
+    "extra_normal_band_mm": 0.7662,
+    "extra_band_missing_samples": 0,
+    "extra_band_missing_locations": [],
+    "scope": "Coupled F.Cu main section only; connector/resistor/ESD launches are explicitly nonuniform. Wider band is diagnostic, while ground directly beneath both traces is mandatory."
+  },
+  "via_tenting": {
+    "total": 114,
+    "front_and_back_tented": 114,
+    "untented": []
+  }
+}
