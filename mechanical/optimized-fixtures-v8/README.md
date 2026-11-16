@@ -1,0 +1,79 @@
+# Printable long-05 fixture, revision 8
+
+V8 is v7 with the frame narrowed to the mic towers. In v7 the outer side rails sat at x = ±108 mm, but the outermost station tower and its bolt bosses end at about ±62 mm, so roughly 40 mm on each side carried nothing but the two front stand rods. V8 moves the outer rails to x = ±66 mm (`brace_outer_x_mm`), and everything that was positioned relative to them moves with them. Microphone positions, board yaws, towers, PCB seats/stops, controller pose and the hardware list are unchanged. Previous revisions are preserved. This is a prototype print package: printed fit, stiffness, cable boots, slicing and acoustic performance still need a physical check.
+
+Use `optimized-fixture-v8-long-05-print-package.zip`. Print individual STLs in `variants/long-05/output/` at 100% scale in millimeters. Do not print the assembled STEP or FCStd as one object. The native FreeCAD file and assembly STEP include nominal fasteners for understanding assembly; threads and electronics bodies are simplified.
+
+## What changed in v8
+
+- **Outer rails at ±66 mm instead of ±108 mm.** The frame is 140 mm wide instead of 224 mm. Its 180 mm depth is unchanged; the front and rear crossbars already sit just outside the towers in Y. The outermost tower bolt boss reaches |x| = 62.3 mm, so the 8 mm outer rail (62–70 mm) still lies under every tower foot. Each transverse beam still runs rail to rail.
+- **Dependent positions move with the rail.** These are now derived from `brace_outer_x_mm` in `build_fixture.py`, `verify_fixture.py` and `make_guides.py`, instead of hard-coded: crossbar clamp screws at ±(outer − 25) and ±(outer − 11) mm, i.e. ±41 and ±55 mm (v7: ±83 and ±97); crossbar keys at ±34 and ±49 mm (v7: ±76 and ±91); front stand rods and feet at (±66, −84) mm (v7: ±108); the rear crossbar ends at ±55 mm; the controller carrier's front arms reach the new rod positions.
+- **Re-routed cables.** In v7 the leads rose through the frame between x ≈ 63 and 95 mm, where the new outer rail now sits. `route_harness.py` was rerun against the narrower frame (same 20 mm departures, 3.4 mm screening clearance and 20 mm slack). Several leads now drop outside the outer rail instead of threading between beams. The longest screened route is 141.54 mm (v7: 143.71 mm). Connector mouths and departures are unchanged.
+- **Less material.** The printed set is 209.02 cm³ full-solid (about 259 g PLA), down from 283.88 cm³ (about 352 g). The largest part is the 182 mm controller carrier; the front crossbar is now 148 mm (v7: 232 mm).
+- **Unchanged:** all eight towers, PCB seats and edge stops, mic aperture coordinates and yaws, controller pose and antenna exclusion, Z heights, and every hardware item and quantity (167 pieces, same shopping list).
+- **Trade-offs to know about.**
+  - The outermost boards (stations 1, 3, 7 and 8) overhang the outer rail by up to about 17 mm. They always overhung their towers by that much; the frame used to extend under them.
+  - The RJ45 leads still need their 20 mm straight departure outward from each board, so the overall envelope including cables is still about 208 mm wide.
+  - The front feet are closer together. The stand's tip margin about the front–rear foot lines drops from about 45 mm to about 31 mm, measured from the frame center in plan. That is fine on a bench; don't hang weight off one side.
+
+## What changed in v7 (still applies)
+
+- All 40 purchased locating dowels are removed. Frame keys are 5 mm wide and 1.8 mm high, with 5.4 mm receivers and 0.4 mm clearance above their tops. The keys locate; the flat joint faces carry the load and two screws clamp each joint.
+- Every PCB seats at the original three component-face contacts. Two broad stops touch its rear edge; a third touches its left edge. The opposite edges remain open. Two M2 screws clamp it; there are no tiny printed pins or snap latches.
+- All 16 special small M2 washers are removed. M2 socket heads bear directly on the bare acoustic face at H3/H4. Ordinary M3 DIN 125 washers and ordinary 0.8 mm M4 DIN 125 washers replace specialty choices.
+- Three ready-made 90 mm M4 rods require no cutting. Keep the specified frame/controller heights; their extra 5 mm extends upward.
+
+The array's acoustic openings face up. Microphone bodies and RJ45 sockets face down. The supporting frame and controller sit underneath; nothing is suspended above the microphones.
+
+## Printing
+
+Use plain PLA for the first indoor prototype, with a calibrated 0.4 mm nozzle, 0.20 mm layers, 5–6 walls and 35–50% infill as starting settings. Use the same filament and settings for coupons and final parts. Hot/outdoor use needs separate material and creep qualification. The full-solid equivalent is 209.02 cm³, about 259 g of PLA at 1.24 g/cm³. Actual filament use depends on infill and supports; this is not a slicer estimate.
+
+1. Print the separate **key-male** and **key-receiver** coupons. They are two independent prints: no sawing or snipping required. Receiver labels 5.2, 5.3, 5.4, 5.5, 5.6 give the modeled bore diameters. The assembly uses 5.4 mm. The key should enter by hand without forcing. If needed, set `registration_receiver_diameter_mm` in `variants/long-05/parameters.json` to the coupon’s best fit and rebuild. Do not scale the whole array.
+2. Print station 3 (low) and station 1 (high). Check the real boards, screw/nut access, rear bridge, edge-stop arms and cable latch. Local supports may be needed under the approximately 16 mm rear bridge, side nut-slot roofs and short 2.4 mm stop-arm overhangs. Keep support debris off seating surfaces and out of nut pockets.
+3. Print one bank and crossbar and test a keyed joint. Reject a warped or rocking part. Keys must not bottom out before the flat faces meet.
+4. Try the longest actual 150 mm Ethernet lead before the complete batch. The screened route is 141.54 mm including 20 mm slack; actual boots and bends can consume the remaining length.
+
+There are 167 rigid hardware pieces and 16 installed printed pieces: left/right banks, front/rear crossbars, eight numbered towers, one controller carrier and **three** bench feet. Two optional coupon STLs bring the number of unique STL files to 16. Maximum part span is 182 mm, within the 240 mm CAD print screen and the P2S build plate.
+
+## Hardware and cost
+
+`hardware-shopping-list.csv` gives ordinary hardware, required quantities, purchase quantities, links and prices. `bolt-depot-quick-order.tsv` uses **pieces**, not packs. The rod quantity is **two packs of two** from goBILDA, supplying one spare. All threads are right-hand metric coarse: M2×0.4, M3×0.5 and M4×0.7.
+
+The published catalog subtotal is **$18.26** for the specified screws, nuts, washers and rods; allow **$2** for cable ties if needed. This excludes shipping, tax, filament, tools and the Ethernet leads already owned. It is a catalog-based estimate, not a checkout quote or live stock confirmation. A 100-piece bag of M3 washers is cheaper than 51 individual washers. No precision dowels, specialty small washers or McMaster purchases are needed.
+
+Tools: 1.5 mm and 2.5 mm hex keys, 4/5.5/7 mm nut tools, and cable-tie cutters. Screws retain the assembly; printed keys are not a substitute for tightening the joints. Tighten gently against plastic, without distorting the boards. Standard hardware dimensions and nominal engagement are checked in CAD; inspect actual thread protrusion when assembling.
+
+## Assembly
+
+1. Key the two banks and both crossbars together. Crossbars sit on top of the bank end tabs. Use eight M3×20 screws, with heads above and locknuts below; one M3 washer at each clamp face.
+2. Fit each numbered tower to its pair of printed keys. Use two M3×20 screws upward from below, washers at both faces and locknuts above. Check that each foot sits flat before tightening.
+3. Insert the M2 nuts through the tower's side passages. Place the PCB on H1/H3/H4 seats. Gently bias the board's **rear edge (opposite the RJ45 mouth) against both rear stops**, then its **left edge beside H1/H3 against the side stop**. Keep that bias while tightening the two M2×10 clamps alternately. No washers are used on these two screws. H2 is unused and supplies no fourth Z support.
+4. PCB outline and hole tolerances can differ. This is an open three-datum arrangement, not a tight four-sided pocket. If the real board cannot reach all three stops with the M2 screws inserted loosely, remove burrs and check the two trial towers before printing more. Do not bend a board or force screws to pull it into position. Small stop-face relief can be tuned in the model after this trial; acoustic calibration handles the remaining small coordinate differences.
+5. Fit feet, rods and controller carrier. Carrier posts touch the controller's bare/bottom face; its components face down. Three controller screws are M3×14, with heads directly against the ground mounting annuli and a washer only on the carrier/locknut side. No head-side washers are used; the shorter standard screws clear the frame. The fourth mounting location remains unused to protect antenna clearance. Rod nuts set the stand and carrier heights; do not move microphone coordinates to accommodate rod length.
+6. Route leads along the supplied cable plan. Support the RJ45 jack when plugging/unplugging. Leave smooth bends and slack; use cable ties only for gentle retention at the tower feet. Keep cables and added hardware clear of the ESP32 antenna exclusion. Never connect microphone ports to Ethernet or PoE.
+
+Check for rocking or movement after cable insertion. Mark hardware and record module serials/ports with `calibration-registration-template.csv`. Recheck fasteners after the first assembly has settled.
+
+## Calibration and position expectations
+
+The coordinate CSV gives nominal CAD aperture centers, not a claim of exact printed positions. Proposed starting goals are roughly 0.5–1 mm placement error and less than 0.2 mm movement after clamping; these have not been certified on a real print. Acoustic calibration is intended to estimate effective microphone positions and channel delays from sweeps played at multiple stationary, initially unknown speaker locations. That calibration solver and procedure are separate software work; this print package does not claim they are already implemented.
+
+A manual survey of every microphone is **not required by this design**. `optional-check-datums.csv` is provided only for inspection or troubleshooting. Fit the boards firmly, calibrate acoustically, save the geometry/profile and validate with additional recordings. Recalibrate after moving boards, disassembly, impact or loosening. The original sub-layer 0.001 mm/0.01 mm height differences remain in CAD for traceability; a printer is not expected to reproduce them.
+
+## Verification and rebuilding
+
+The builder checks solid/manifold print geometry, component/PCB interference, three seating contacts, antenna exclusion and cable paths. The separate verifier reopens exported STL, STEP and FCStd files; checks actual aperture coordinates, printed keys/receivers, edge stops, supported load paths, hardware engagement and clearances, fine-tip probe access, cables and upward acoustic openings. Actual printed fit, stiffness and acoustic response remain physical checks.
+
+Requires FreeCAD 1.0+ Python modules (`FreeCAD`, `Part`, `Mesh`), NumPy and Pillow. Run `rebuild.FCMacro` in a suitable FreeCAD installation, or run these scripts with its Python modules available:
+
+```
+python3 build_fixture.py
+python3 make_guides.py
+python3 verify_fixture.py
+python3 audit_bom.py
+python3 make_previews.py
+python3 package_fixture.py
+```
+
+The included `run-freecad.sh` optionally accepts `FREECAD_PYTHON_LIB`, `FREECAD_SHARED_LIBS` and `FREECAD_PYTHON_BIN` for a headless installation. Sources, inputs and exported artifacts are bound by hashes in the reports and ZIP manifest. The acoustic geometry optimization is not rerun in this revision.
