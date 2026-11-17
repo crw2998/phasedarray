@@ -1,0 +1,345 @@
+{
+  "revision": "optimized-fixture-v8-long-05",
+  "layout": "long-05",
+  "bed_mm": [
+    256.0,
+    256.0
+  ],
+  "application_tag": "BambuStudio-02.00.00.00",
+  "generator_sha256": "05834edf38ab8bd902ea1c12f5ba35c5a5693b6f589f13b26474922073af6c17",
+  "presets_to_select": {
+    "printer": "Bambu Lab P2S 0.4 nozzle",
+    "filament": "Bambu PLA Basic @BBL P2S (or your PLA)",
+    "process": "0.20mm Standard @BBL P2S"
+  },
+  "object_overrides": {
+    "frame_parts": {
+      "wall_loops": "3",
+      "sparse_infill_density": "15%"
+    },
+    "towers": {
+      "wall_loops": "5",
+      "sparse_infill_density": "40%"
+    }
+  },
+  "plates": [
+    {
+      "plate": 1,
+      "file": "bambu-p2s-plate-1-fit-coupons.3mf",
+      "name": "Fit coupons (print first)",
+      "sha256": "837023c04424b3abcf0880bec1760610ec9b76158aa44a56be4a26666704599d",
+      "objects": [
+        {
+          "name": "key-receiver-coupon-test-only",
+          "stl": "key-receiver-coupon-test-only.stl",
+          "stl_sha256": "7529de0c08dc837cd4210c71772e98bfd83b3d2d2491315df3b4e586fc008cd2",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            128.0,
+            150.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 8044
+        },
+        {
+          "name": "key-male-coupon-test-only",
+          "stl": "key-male-coupon-test-only.stl",
+          "stl_sha256": "ef52fe69ece4879b67f4c2c8b296db997127f3a5635e4dcc5f73033375aa0b4e",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            128.0,
+            105.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 516
+        }
+      ]
+    },
+    {
+      "plate": 2,
+      "file": "bambu-p2s-plate-2-trial-towers.3mf",
+      "name": "Trial towers: station 1 (high) and 3 (low)",
+      "sha256": "763c24405f72cd44c40b865327376ad1fe1427781b06d6cefe7dc4f5fb0356c5",
+      "objects": [
+        {
+          "name": "station-1-vertical-tower",
+          "stl": "station-1-vertical-tower.stl",
+          "stl_sha256": "5be9de888d3e16b6e68a24bf18daedd71155a4ebc43340f7f842444ba7762c18",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            110.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 8614
+        },
+        {
+          "name": "station-3-vertical-tower",
+          "stl": "station-3-vertical-tower.stl",
+          "stl_sha256": "c370fc250fc060be19db0ae4efdc3072f875d7868834a3bece2899f3c3de52ee",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            146.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 8674
+        }
+      ]
+    },
+    {
+      "plate": 3,
+      "file": "bambu-p2s-plate-3-left-rail-front-crossbar.3mf",
+      "name": "Left rail + front crossbar (test a keyed joint)",
+      "sha256": "9344b760ce9c1e28bc60d61eaad231483aab3c7129a8771c4d5cf3657d834a8b",
+      "objects": [
+        {
+          "name": "side-rail-left",
+          "stl": "side-rail-left.stl",
+          "stl_sha256": "d9cd209ba7509ac6ff51e2c66d120a5f1430209f6ab85e2a2f00ef0cac13655d",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            100.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 15140
+        },
+        {
+          "name": "crossbar-front",
+          "stl": "crossbar-front.stl",
+          "stl_sha256": "53977ba9713a05dd0117e1e272b5591f3a699730adb45e713a96d620fd858af7",
+          "rotation_z_deg": 90,
+          "bed_center_xy_mm": [
+            165.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 5824
+        }
+      ]
+    },
+    {
+      "plate": 4,
+      "file": "bambu-p2s-plate-4-right-rail-rear-crossbar-feet.3mf",
+      "name": "Right rail + rear crossbar + 3 feet",
+      "sha256": "03030c08c1884d9e4fa43771ae1e420432af6ad417bc189450350a50fc4f180f",
+      "objects": [
+        {
+          "name": "side-rail-right",
+          "stl": "side-rail-right.stl",
+          "stl_sha256": "0c7eee71299352013cb1f53259d7d8445eb13bb7911d3ae829e2e4bb98eb3550",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            95.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 15852
+        },
+        {
+          "name": "crossbar-rear",
+          "stl": "crossbar-rear.stl",
+          "stl_sha256": "f3270151b444a00a6a3da6a2d47425fb77077cdf0aaa43d653fb985d4b69e029",
+          "rotation_z_deg": 90,
+          "bed_center_xy_mm": [
+            155.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 4328
+        },
+        {
+          "name": "bench-foot-print-three-1",
+          "stl": "bench-foot-print-three.stl",
+          "stl_sha256": "dbf202f46052edbfd3d1913274fa80177ea1c227b8b42ae66ee66f0c50989527",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            195.0,
+            85.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 1910
+        },
+        {
+          "name": "bench-foot-print-three-2",
+          "stl": "bench-foot-print-three.stl",
+          "stl_sha256": "dbf202f46052edbfd3d1913274fa80177ea1c227b8b42ae66ee66f0c50989527",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            195.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 1910
+        },
+        {
+          "name": "bench-foot-print-three-3",
+          "stl": "bench-foot-print-three.stl",
+          "stl_sha256": "dbf202f46052edbfd3d1913274fa80177ea1c227b8b42ae66ee66f0c50989527",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            195.0,
+            171.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 1910
+        }
+      ]
+    },
+    {
+      "plate": 5,
+      "file": "bambu-p2s-plate-5-towers-2-4-5-6-7-8.3mf",
+      "name": "Remaining towers 2, 4, 5, 6, 7, 8",
+      "sha256": "905f813503729df7ca349af428de1f47d7e6b3d51140d017ac688143a7932465",
+      "objects": [
+        {
+          "name": "station-2-vertical-tower",
+          "stl": "station-2-vertical-tower.stl",
+          "stl_sha256": "a68d45cc525331c589b9708b69fae3a02e156181b99c232db79e0b77584741cd",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            78.0,
+            98.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 8586
+        },
+        {
+          "name": "station-4-vertical-tower",
+          "stl": "station-4-vertical-tower.stl",
+          "stl_sha256": "7241efdf4a768ee1cdbd66ed88f4b1d74323ea134c45025f9bc3af8279a2d216",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            128.0,
+            98.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 8664
+        },
+        {
+          "name": "station-5-vertical-tower",
+          "stl": "station-5-vertical-tower.stl",
+          "stl_sha256": "2b153f951565054eda4775fae791a290da9ae6f5e9c0628b40799ae25a8f6fe8",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            178.0,
+            98.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 8694
+        },
+        {
+          "name": "station-6-vertical-tower",
+          "stl": "station-6-vertical-tower.stl",
+          "stl_sha256": "676a64b23f54b7e4846148c71bdb02e106d39b8a6ef1be5ba9848449e3084dc1",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            78.0,
+            158.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 8654
+        },
+        {
+          "name": "station-7-vertical-tower",
+          "stl": "station-7-vertical-tower.stl",
+          "stl_sha256": "242ebae17a3b1805bbccabae1e5a37503f5b0007ce29b1dfe9fbf29f8d8b2742",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            128.0,
+            158.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 8562
+        },
+        {
+          "name": "station-8-vertical-tower",
+          "stl": "station-8-vertical-tower.stl",
+          "stl_sha256": "435e53dff76422fce26c303f8e757f3d1f3ebca887f26d4a9d8770d763eb3636",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            178.0,
+            158.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 8702
+        }
+      ]
+    },
+    {
+      "plate": 6,
+      "file": "bambu-p2s-plate-6-controller-carrier.3mf",
+      "name": "Controller carrier",
+      "sha256": "4487320f139d7e63760ff0a30fc8bc4dc7661eec3eadb018a756c3e5377ce4c0",
+      "objects": [
+        {
+          "name": "controller-carrier",
+          "stl": "controller-carrier.stl",
+          "stl_sha256": "e605eec8da20f402ad014a73826b12a24eee581869993588445b872e5053db38",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            128.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 5978
+        }
+      ]
+    }
+  ]
+}

@@ -27,7 +27,28 @@ The array's acoustic openings face up. Microphone bodies and RJ45 sockets face d
 
 ## Printing
 
-Use plain PLA for the first indoor prototype, with a calibrated 0.4 mm nozzle, 0.20 mm layers, 5–6 walls and 35–50% infill as starting settings. Use the same filament and settings for coupons and final parts. Hot/outdoor use needs separate material and creep qualification. The full-solid equivalent is 209.02 cm³, about 259 g of PLA at 1.24 g/cm³. Actual filament use depends on infill and supports; this is not a slicer estimate.
+Use plain PLA for the first indoor prototype, with a calibrated 0.4 mm nozzle and 0.20 mm layers. Settings differ by part. **Towers:** 5 walls and 40% infill. They set the mic positions and take the RJ45 plug-in force. **Rails, crossbars, carrier and feet:** 3 walls and 15% infill. Their loads are small, and 3 walls already make the 8 mm frame members nearly solid at the edges. Print each coupon with the settings of the parts it tests: the key-receiver coupon like the towers, and the key-male coupon like the frame. Use the same filament for coupons and final parts. Hot/outdoor use needs separate material and creep qualification. The full-solid equivalent is 209.02 cm³, about 259 g of PLA at 1.24 g/cm³. Actual filament use depends on infill and supports; this is not a slicer estimate.
+
+### Bambu Studio (P2S)
+
+`variants/long-05/output/bambu-studio/` has one Bambu Studio project per print plate. Each is already laid out for a 256 × 256 mm bed and named in print order:
+
+| File | Contents |
+|---|---|
+| `bambu-p2s-plate-1-fit-coupons.3mf` | key-receiver and key-male coupons |
+| `bambu-p2s-plate-2-trial-towers.3mf` | towers 1 (high) and 3 (low) |
+| `bambu-p2s-plate-3-left-rail-front-crossbar.3mf` | left rail and front crossbar, to test a keyed joint |
+| `bambu-p2s-plate-4-right-rail-rear-crossbar-feet.3mf` | right rail, rear crossbar and the 3 feet |
+| `bambu-p2s-plate-5-towers-2-4-5-6-7-8.3mf` | the remaining six towers |
+| `bambu-p2s-plate-6-controller-carrier.3mf` | controller carrier |
+
+1. In Bambu Studio, select printer **Bambu Lab P2S 0.4 nozzle**, filament **Bambu PLA Basic** (or your PLA) and process **0.20mm Standard @BBL P2S**.
+2. Then open a plate file. The files carry geometry, part names and the per-part wall and infill overrides above, but no printer or filament presets, so your selected presets apply. Bambu Studio shows a notice like "load geometry data only"; that is expected. If a project is already open, choose to open it as a new project.
+3. Check that each part shows its override in the object list: towers 5 walls / 40%, everything else 3 walls / 15%. Leave supports off. The tower overhangs are short bridges (longest about 16 mm). Look at the sliced preview of the trial towers before printing the rest.
+
+`make_bambu_project.py` regenerates these files from the STLs. `bambu-plates.json` records the layout, the overrides and the source STL hashes. The format follows Bambu Studio's own 3MF writer (v02.09.01.70 source). The files were checked by re-parsing them and by slicing every plate in PrusaSlicer 2.9.2 on a 256 mm bed. They were not opened in Bambu Studio itself here.
+
+### Print order
 
 1. Print the separate **key-male** and **key-receiver** coupons. They are two independent prints: no sawing or snipping required. Receiver labels 5.2, 5.3, 5.4, 5.5, 5.6 give the modeled bore diameters. The assembly uses 5.4 mm. The key should enter by hand without forcing. If needed, set `registration_receiver_diameter_mm` in `variants/long-05/parameters.json` to the coupon’s best fit and rebuild. Do not scale the whole array.
 2. Print station 3 (low) and station 1 (high). Check the real boards, screw/nut access, rear bridge, edge-stop arms and cable latch. Local supports may be needed under the approximately 16 mm rear bridge, side nut-slot roofs and short 2.4 mm stop-arm overhangs. Keep support debris off seating surfaces and out of nut pockets.
@@ -73,6 +94,7 @@ python3 make_guides.py
 python3 verify_fixture.py
 python3 audit_bom.py
 python3 make_previews.py
+python3 make_bambu_project.py
 python3 package_fixture.py
 ```
 

@@ -5,5 +5,5 @@ root=Path(__file__).resolve().parent
 os.environ['ARRAY_LAYOUT']='long-05'
 if str(root) not in sys.path:sys.path.insert(0,str(root))
 sys.modules.pop('fixture_config',None)
-for name in ('build_fixture.py','make_guides.py','verify_fixture.py','audit_bom.py','make_previews.py','package_fixture.py'):
+for name in ('build_fixture.py','make_guides.py','verify_fixture.py','audit_bom.py','make_previews.py','make_bambu_project.py','package_fixture.py'):
  runpy.run_path(str(root/name),run_name='__main__')

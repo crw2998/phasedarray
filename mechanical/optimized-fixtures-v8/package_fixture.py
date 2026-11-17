@@ -14,9 +14,15 @@ for k,d in A['input_sha256'].items():assert sha(R/P[k])==d,'Stale input '+k
 B=json.loads((O/'assembly-bom-check.json').read_text());assert B['passed']
 assert B['native_assembly_sha256']==sha(O/P['native_filename'])
 assert B['shopping_list_sha256']==sha(SOURCE/'hardware-shopping-list.csv')
+# Bambu Studio plate projects must come from the current STLs and generator.
+BS=O/'bambu-studio';M=json.loads((BS/'bambu-plates.json').read_text())
+assert M['generator_sha256']==sha(SOURCE/'make_bambu_project.py'),'Stale Bambu generator'
+for plate in M['plates']:
+ assert sha(BS/plate['file'])==plate['sha256'],'Stale Bambu plate '+plate['file']
+ for o in plate['objects']:assert sha(O/o['stl'])==o['stl_sha256'],'Bambu plate built from stale STL '+o['stl']
 required=['assembly-bom-check.json','preview.html','print-plan.csv','fastener-bom.csv','assembly-guide.svg','optional-check-datums.csv','nominal-microphone-coordinates.csv','calibration-registration-template.csv','printability-screen.json']
 for n in required:assert (O/n).is_file(),n
-files=sorted([p for p in SOURCE.iterdir() if p.suffix in {'.py','.md','.json','.FCMacro','.csv','.tsv','.sh'}]+[R/'parameters.json']+list(R.glob('*.FCMacro'))+list((R/'inputs').glob('*.json'))+[p for p in O.iterdir() if p.suffix in {'.stl','.step','.FCStd','.csv','.json','.png','.html','.svg'}])
+files=sorted([p for p in SOURCE.iterdir() if p.suffix in {'.py','.md','.json','.FCMacro','.csv','.tsv','.sh'}]+[R/'parameters.json']+list(R.glob('*.FCMacro'))+list((R/'inputs').glob('*.json'))+[p for p in O.iterdir() if p.suffix in {'.stl','.step','.FCStd','.csv','.json','.png','.html','.svg'}]+sorted(BS.glob('*.3mf'))+[BS/'bambu-plates.json'])
 manifest={'revision':P['revision'],'layout':LAYOUT,'created_utc':datetime.now(timezone.utc).isoformat(),'units':'mm','status':'Prototype print package; slicing, physical fit, stiffness, real cable bends and acoustic calibration pending','files':{str(p.relative_to(SOURCE)):sha(p) for p in files}}
 path=SOURCE/('optimized-fixture-v8-'+LAYOUT+'-print-package.zip')
 with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
