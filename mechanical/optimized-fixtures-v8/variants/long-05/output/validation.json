@@ -165,11 +165,11 @@
       "detail": [
         [
           -8.2,
-          28.43603745955413
+          39.823100409571374
         ],
         [
           -66.0,
-          45.77603745955413
+          39.823100409571374
         ]
       ]
     },
@@ -179,11 +179,11 @@
       "detail": [
         [
           -8.2,
-          49.475618769712
+          61.66140533589879
         ],
         [
           -66.0,
-          66.815618769712
+          61.66140533589879
         ]
       ]
     },
@@ -225,11 +225,11 @@
       "detail": [
         [
           0.2,
-          -13.841815843632954
+          -30.180358834686686
         ],
         [
           66.0,
-          -33.58181584363295
+          -30.180358834686686
         ]
       ]
     },
@@ -239,11 +239,11 @@
       "detail": [
         [
           0.2,
-          -35.15784897556318
+          -52.09091888279137
         ],
         [
           66.0,
-          -54.89784897556317
+          -52.09091888279137
         ]
       ]
     },
@@ -261,11 +261,11 @@
       "detail": [
         [
           0.2,
-          -9.195764539994212
+          -8.971205283008862
         ],
         [
           66.0,
-          0.6742354600057894
+          -8.971205283008862
         ]
       ]
     },
@@ -275,11 +275,11 @@
       "detail": [
         [
           0.2,
-          -31.440727201112804
+          -30.760005344636564
         ],
         [
           66.0,
-          -21.570727201112803
+          -30.760005344636564
         ]
       ]
     },
@@ -536,8 +536,8 @@
       "check": "station-3-vertical-tower fits print envelope",
       "passed": true,
       "detail": [
-        21.053092670072903,
-        46.60277672635886,
+        13.667310969455393,
+        45.933254898050194,
         15.75
       ]
     },
@@ -565,9 +565,9 @@
       "check": "station-4-vertical-tower fits print envelope",
       "passed": true,
       "detail": [
-        27.54565730083098,
-        49.76367575918752,
-        47.75000000000001
+        22.723984275385998,
+        39.35847304532146,
+        47.75
       ]
     },
     {
@@ -594,9 +594,9 @@
       "check": "station-5-vertical-tower fits print envelope",
       "passed": true,
       "detail": [
-        17.60928501105611,
+        22.438457131032457,
         39.55929396173217,
-        47.74000000000001
+        47.74
       ]
     },
     {
@@ -681,8 +681,8 @@
       "check": "station-8-vertical-tower fits print envelope",
       "passed": true,
       "detail": [
-        31.49826592231127,
-        37.60116958271134,
+        24.428695625120795,
+        39.994298811043286,
         47.750000000000014
       ]
     },
@@ -893,11 +893,6 @@
       "detail": 0.0
     },
     {
-      "check": "Cradle_3 clear Module_RJ45_3",
-      "passed": true,
-      "detail": 0.0
-    },
-    {
       "check": "Cradle_3 clear MEMS_body_3",
       "passed": true,
       "detail": 0.0
@@ -923,12 +918,22 @@
       "detail": 0.0
     },
     {
+      "check": "Cradle_4 clear MEMS_body_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
       "check": "Cradle_4 clear Module_other_components_3",
       "passed": true,
       "detail": 0.0
     },
     {
       "check": "Cradle_4 clear Microphone_board_4",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Cradle_4 clear Module_RJ45_4",
       "passed": true,
       "detail": 0.0
     },
@@ -973,6 +978,11 @@
       "detail": 0.0
     },
     {
+      "check": "Cradle_5 clear Module_RJ45_5",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
       "check": "Cradle_5 clear MEMS_body_5",
       "passed": true,
       "detail": 0.0
@@ -984,6 +994,11 @@
     },
     {
       "check": "Cradle_6 / Side_rail_left",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Cradle_6 / Cradle_5",
       "passed": true,
       "detail": 0.0
     },
@@ -1038,11 +1053,6 @@
       "detail": 0.0
     },
     {
-      "check": "Cradle_8 clear Module_RJ45_8",
-      "passed": true,
-      "detail": 0.0
-    },
-    {
       "check": "Cradle_8 clear MEMS_body_8",
       "passed": true,
       "detail": 0.0
@@ -1076,6 +1086,11 @@
       "check": "Cradle_2 only three component-face contacts 2",
       "passed": true,
       "detail": null
+    },
+    {
+      "check": "Cradle_4 acoustic column 3",
+      "passed": true,
+      "detail": 0.0
     },
     {
       "check": "Cradle_4 no acoustic face contact 3",
@@ -1143,12 +1158,17 @@
       "detail": 0.0
     },
     {
-      "check": "Cradle_1 cable 2 segment 2",
+      "check": "Side_rail_right cable 2 segment 2",
       "passed": true,
       "detail": 0.0
     },
     {
-      "check": "Cradle_3 cable 2 segment 2",
+      "check": "Cradle_1 cable 2 segment 3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Cradle_3 cable 2 segment 3",
       "passed": true,
       "detail": 0.0
     },
@@ -1252,24 +1272,24 @@
     "side-rail-left": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 63.40915625390747,
+      "volume_cm3_each": 67.15839047252695,
       "bounds_mm": [
         65.80000000000005,
         180.0,
         9.8
       ],
-      "triangles": 15140
+      "triangles": 14700
     },
     "side-rail-right": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 65.45330864407396,
+      "volume_cm3_each": 65.25687612809753,
       "bounds_mm": [
         73.80000000000001,
         180.0,
         9.8
       ],
-      "triangles": 15852
+      "triangles": 14746
     },
     "crossbar-front": {
       "quantity": 1,
@@ -1318,35 +1338,35 @@
     "station-3-vertical-tower": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 2.5770838799616813,
+      "volume_cm3_each": 2.450325578655739,
       "bounds_mm": [
-        21.053092670072903,
-        46.60277672635886,
+        13.667310969455393,
+        45.933254898050194,
         15.75
       ],
-      "triangles": 8674
+      "triangles": 8586
     },
     "station-4-vertical-tower": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 6.528320368002808,
+      "volume_cm3_each": 6.258396222064261,
       "bounds_mm": [
-        27.54565730083098,
-        49.76367575918752,
-        47.75000000000001
+        22.723984275385998,
+        39.35847304532146,
+        47.75
       ],
-      "triangles": 8656
+      "triangles": 8742
     },
     "station-5-vertical-tower": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 6.18381938551363,
+      "volume_cm3_each": 6.25586029529381,
       "bounds_mm": [
-        17.60928501105611,
+        22.438457131032457,
         39.55929396173217,
-        47.74000000000001
+        47.74
       ],
-      "triangles": 8694
+      "triangles": 8758
     },
     "station-6-vertical-tower": {
       "quantity": 1,
@@ -1373,13 +1393,13 @@
     "station-8-vertical-tower": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 6.411321941295604,
+      "volume_cm3_each": 6.3364212352182685,
       "bounds_mm": [
-        31.49826592231127,
-        37.60116958271134,
+        24.428695625120795,
+        39.994298811043286,
         47.750000000000014
       ],
-      "triangles": 8702
+      "triangles": 8666
     },
     "controller-carrier": {
       "quantity": 1,
@@ -1426,8 +1446,8 @@
       "triangles": 516
     }
   },
-  "parameters_sha256": "fa226b7112187cebce5da20392e90afb36a06b51fe919e5a439f98b5707b251f",
-  "builder_sha256": "26dff95a2d401910b25bca2beb45a25599f86197c1337245e828de93e18fb806",
+  "parameters_sha256": "b22de4af46920e24a1b932f81df2d17a0fbbae1fb8563a34580e9e6f1cb84f14",
+  "builder_sha256": "d0359f21e22abf16a41068b6da4a4ebaa4caabc6a062ca4ea966c44fe424b254",
   "shared_source_sha256": {
     "fixture_config.py": "33ad450258cd325cf2251272855173788e4e7923821435ae5867b373dd554ec0",
     "board-compatibility.json": "6a62fc9f12ed66df97712975945e18057c1b52fdc1536635fe7b5fce677879cb"
@@ -1438,10 +1458,10 @@
   },
   "input_sha256": {
     "geometry_file": "6ddeccfb4b8b7f35217a671ddb481a8b2a035f4826c74b66050d80011a5de297",
-    "cables_file": "806ab15f26a84771bbb1dfea954cd00d69dfe2d5a67b9d8d8c6dccc503bcced9",
+    "cables_file": "aefb4e16e2b7a297a0023e56e8c8cabf0f1ea23612655764f622d285f2c6cbfd",
     "hardware_file": "49735299adc40816c9cc2ae5020738360271013d9f616bbbf1f341f9cf61ae81",
     "component_courtyards_file": "de681c1e140df75744f0adb8f68fd9d30c9da2e6a3a13e11974d9cda560636ff",
     "assessed_geometry_file": "66cc518c3c6d5e866a2d1dbf7eeb95bb552af37f58b9183fca1acf998e1b506e"
   },
-  "total_installed_full_solid_volume_cm3": 208.64069247356656
+  "total_installed_full_solid_volume_cm3": 211.79395193266797
 }

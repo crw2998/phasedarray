@@ -304,6 +304,7 @@ def bank(side):
         for px in (side*CB_SCREWS[0],side*CB_SCREWS[1]):cuts.append(hole(px,y,3.4))
         for px in (side*CB_KEYS[0],side*CB_KEYS[1]):
             pieces.append(cylinder(px,y,T,P['registration_key_diameter_mm']/2,P['registration_key_height_mm']))
+    spans=[(-END-6,-END+6),(END-6,END+6)]
     for i,p in enumerate(G['positions_mm']):
         if station_side(i)!=side:continue
         bolts,keys=tower_mounts(i)
@@ -313,9 +314,18 @@ def bank(side):
             left=(inner,py+slope*(inner-px));right=(outer,py+slope*(outer-px))
             check('beam ends within rails '+str((i,j)),max(abs(left[1]),abs(right[1]))<=END-1,[left,right])
             pieces.append(bar(left,right,P['brace_width_mm'],0,T))
+            if slope==0:spans.append((py-P['brace_width_mm']/2,py+P['brace_width_mm']/2))
             bx,by=bolts[j]
             pieces += [bar((px,py),(bx,by),8,0,T),cylinder(bx,by,0,5,T)]
             cuts.append(hole(bx,by,3.4));pieces.append(cylinder(px,py,T,P['registration_key_diameter_mm']/2,P['registration_key_height_mm']))
+    # Fill slots between square beams that are too narrow to be useful openings;
+    # no cable fits through them and they would only print as slivers.
+    merged=[]
+    for a0,a1 in sorted(spans):
+        if merged and a0<=merged[-1][1]:merged[-1]=(merged[-1][0],max(merged[-1][1],a1))
+        else:merged.append((a0,a1))
+    for (a0,a1),(b0,b1) in zip(merged,merged[1:]):
+        if b0-a1<P['min_frame_opening_mm']:pieces.append(bar((inner,(a1+b0)/2),(outer,(a1+b0)/2),b0-a1+.4,0,T))
     # Vertical access to low-board clock/data/ground/power test points.
     for i,point in enumerate(G['positions_mm']):
         if point[2]>P['probe_access_max_mic_z_mm']:continue

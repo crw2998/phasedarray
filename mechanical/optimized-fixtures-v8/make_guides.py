@@ -35,6 +35,19 @@ for q,beta in zip(G['positions_mm'],G['module_yaw_deg']):
   yy=q[1]+si*(xx-14.68)-co*7
   px=q[0]+co*(xx-14.68)+si*7;slope=P['beam_slope_by_station'][G['positions_mm'].index(q)];ix=P['brace_inner_x_by_side_mm'][str(side)];ox=side*OX
   line(op(ix,yy+slope*(ix-px)),op(ox,yy+slope*(ox-px)),'#8497a6',12)
+# Slots narrower than min_frame_opening_mm between square beams print solid (see bank()).
+spans={-1:[(-90,-78),(78,90)],1:[(-90,-78),(78,90)]}
+for i,(q,beta) in enumerate(zip(G['positions_mm'],G['module_yaw_deg'])):
+ if P['beam_slope_by_station'][i]:continue
+ co,si=math.cos(math.radians(beta)),math.sin(math.radians(beta));support_x=[q[0]+co*(xx-14.68)+si*7 for xx in (4,26)];side=1 if sum(support_x)/2>P['frame_split_x_mm'] else -1
+ for xx in (4,26):yy=q[1]+si*(xx-14.68)-co*7;spans[side].append((yy-P['brace_width_mm']/2,yy+P['brace_width_mm']/2))
+for side,sp in spans.items():
+ merged=[]
+ for a0,a1 in sorted(sp):
+  if merged and a0<=merged[-1][1]:merged[-1]=(merged[-1][0],max(merged[-1][1],a1))
+  else:merged.append((a0,a1))
+ for (a0,a1),(b0,b1) in zip(merged,merged[1:]):
+  if b0-a1<P['min_frame_opening_mm']:line(op(P['brace_inner_x_by_side_mm'][str(side)],(a1+b0)/2),op(side*OX,(a1+b0)/2),'#8497a6',12)
 for i,(q,beta) in enumerate(zip(G['positions_mm'],G['module_yaw_deg'])):
  co,si=math.cos(math.radians(beta)),math.sin(math.radians(beta))
  def local(x,y):return op(q[0]+co*(x-14.68)+si*(y-23),q[1]+si*(x-14.68)-co*(y-23))
