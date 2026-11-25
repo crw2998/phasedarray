@@ -77,11 +77,15 @@ def carrier():
     left=(-41,-42);right=(40.5,-42);lower_left=(-41,42);lower_right=(40.5,42)
     back_left=(-39,-(END-cy));back_right=(39,-(END-cy));back=(0-cx,-(END-cy))
     front_rods=[(-OX-cx,END+cy),(OX-cx,END+cy)]
+    # Straight front arms. v7 bent each arm at half the rod x; with v8's narrower
+    # frame that elbow fell inboard of the carrier corner and made an 80° dogleg.
     segments=[(left,lower_left),(right,lower_right),(lower_left,lower_right),
-              (lower_left,(-OX/2-cx,65+cy)),((-OX/2-cx,65+cy),front_rods[0]),
-              (lower_right,(OX/2-cx,65+cy)),((OX/2-cx,65+cy),front_rods[1]),
+              (lower_left,front_rods[0]),(lower_right,front_rods[1]),
               (left,back_left),(right,back_right),(back_left,back_right)]
     pieces=[bar(a,b,6,0,base) for a,b in segments]
+    # Square bar ends leave a V notch on the outside of every bend; a
+    # bar-width disc at each joint makes it a clean round joint.
+    pieces += [cylinder(x,y,0,3,base) for x,y in sorted({p for s in segments for p in s})]
     pieces += [cylinder(x,y,base,3,seat-base) for x,y in mount]
     pieces += [cylinder(x,y,0,7,base) for x,y in front_rods+[back]]
     cuts=[hole(x,y,3.4) for x,y in mount]+[hole(x,y,4.6) for x,y in front_rods+[back]]
@@ -235,9 +239,13 @@ def xzbrace(y,a,b,width,depth):
 
 def station_mark(i,z):
     # Small seven-segment station number engraved into the top of the foot.
+    # Read from above (+Z) with the digit's top toward +Y, so it reads upright
+    # from the rear (v7 had 'a' at -Y, which mirrored every digit).
     segments={'1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgecd','7':'abc','8':'abcdefg'}[str(i+1)]
-    lines={'a':(12.8,-32.2,3.4,.5),'g':(12.8,-29.7,3.4,.5),'d':(12.8,-27.2,3.4,.5),
-           'f':(12.8,-31.9,.5,2.1),'b':(15.7,-31.9,.5,2.1),'e':(12.8,-29.4,.5,2.1),'c':(15.7,-29.4,.5,2.1)}
+    lines={'a':(12.8,-27.2,3.4,.5),'g':(12.8,-29.7,3.4,.5),'d':(12.8,-32.2,3.4,.5),
+           'f':(12.8,-29.4,.5,2.1),'b':(15.7,-29.4,.5,2.1),'e':(12.8,-31.9,.5,2.1),'c':(15.7,-31.9,.5,2.1)}
+    check('station '+str(i+1)+' mark reads unmirrored from above',
+          lines['a'][1]>lines['g'][1]>lines['d'][1] and lines['b'][0]>lines['f'][0] and lines['f'][1]>lines['e'][1])
     return fuse([box(*lines[k][:2],z,*lines[k][2:],.65) for k in segments])
 
 

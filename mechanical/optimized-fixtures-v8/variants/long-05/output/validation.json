@@ -460,6 +460,11 @@
       "detail": null
     },
     {
+      "check": "station 1 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
       "check": "station-1-vertical-tower valid single solid",
       "passed": true,
       "detail": 1
@@ -480,6 +485,11 @@
     },
     {
       "check": "station-1-vertical-tower manifold and no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 2 mark reads unmirrored from above",
       "passed": true,
       "detail": null
     },
@@ -508,6 +518,11 @@
       "detail": null
     },
     {
+      "check": "station 3 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
       "check": "station-3-vertical-tower valid single solid",
       "passed": true,
       "detail": 1
@@ -528,6 +543,11 @@
     },
     {
       "check": "station-3-vertical-tower manifold and no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 4 mark reads unmirrored from above",
       "passed": true,
       "detail": null
     },
@@ -556,6 +576,11 @@
       "detail": null
     },
     {
+      "check": "station 5 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
       "check": "station-5-vertical-tower valid single solid",
       "passed": true,
       "detail": 1
@@ -576,6 +601,11 @@
     },
     {
       "check": "station-5-vertical-tower manifold and no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 6 mark reads unmirrored from above",
       "passed": true,
       "detail": null
     },
@@ -604,6 +634,11 @@
       "detail": null
     },
     {
+      "check": "station 7 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
       "check": "station-7-vertical-tower valid single solid",
       "passed": true,
       "detail": 1
@@ -624,6 +659,11 @@
     },
     {
       "check": "station-7-vertical-tower manifold and no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 8 mark reads unmirrored from above",
       "passed": true,
       "detail": null
     },
@@ -1267,7 +1307,7 @@
     "station-2-vertical-tower": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 2.4503255785681928,
+      "volume_cm3_each": 2.4503255785681923,
       "bounds_mm": [
         14.976319267173334,
         45.65440010084533,
@@ -1289,18 +1329,18 @@
     "station-4-vertical-tower": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 6.528260369001757,
+      "volume_cm3_each": 6.528320368002808,
       "bounds_mm": [
         27.54565730083098,
         49.76367575918752,
         47.75000000000001
       ],
-      "triangles": 8664
+      "triangles": 8656
     },
     "station-5-vertical-tower": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 6.183819385513631,
+      "volume_cm3_each": 6.18381938551363,
       "bounds_mm": [
         17.60928501105611,
         39.55929396173217,
@@ -1311,7 +1351,7 @@
     "station-6-vertical-tower": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 6.208991233400419,
+      "volume_cm3_each": 6.208991233399396,
       "bounds_mm": [
         18.438253132985192,
         45.45244610985732,
@@ -1322,13 +1362,13 @@
     "station-7-vertical-tower": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 2.4524208056526655,
+      "volume_cm3_each": 2.4523608059500757,
       "bounds_mm": [
         13.6413818729605,
         45.94664178703255,
         15.751129682310253
       ],
-      "triangles": 8562
+      "triangles": 8570
     },
     "station-8-vertical-tower": {
       "quantity": 1,
@@ -1344,13 +1384,13 @@
     "controller-carrier": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 10.197987806653066,
+      "volume_cm3_each": 9.823044699748714,
       "bounds_mm": [
         146.0,
         182.0,
         4.8155
       ],
-      "triangles": 5978
+      "triangles": 6142
     },
     "bench-foot-print-three": {
       "quantity": 3,
@@ -1387,7 +1427,7 @@
     }
   },
   "parameters_sha256": "fa226b7112187cebce5da20392e90afb36a06b51fe919e5a439f98b5707b251f",
-  "builder_sha256": "9f48df30fb1c8c98530b66991065ef625c23819ff5d88636ab8db904bbe8ae9f",
+  "builder_sha256": "26dff95a2d401910b25bca2beb45a25599f86197c1337245e828de93e18fb806",
   "shared_source_sha256": {
     "fixture_config.py": "33ad450258cd325cf2251272855173788e4e7923821435ae5867b373dd554ec0",
     "board-compatibility.json": "6a62fc9f12ed66df97712975945e18057c1b52fdc1536635fe7b5fce677879cb"
@@ -1403,5 +1443,5 @@
     "component_courtyards_file": "de681c1e140df75744f0adb8f68fd9d30c9da2e6a3a13e11974d9cda560636ff",
     "assessed_geometry_file": "66cc518c3c6d5e866a2d1dbf7eeb95bb552af37f58b9183fca1acf998e1b506e"
   },
-  "total_installed_full_solid_volume_cm3": 209.01563558117348
+  "total_installed_full_solid_volume_cm3": 208.64069247356656
 }
