@@ -6,20 +6,20 @@ ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'variants/long-05/output'
 path=OUT/'optimized-fixture-v8-long-05.FCStd'
 doc=App.openDocument(str(path))
-counts={k:0 for k in ('6365','7362','23065','23070','4792','4524','4774','4525','2808-0004-0090')}
+counts={k:0 for k in ('91292A833','91828A111','91292A123','93625A100','93475A210','91828A211','94185A578')}
 for obj in doc.Objects:
  if obj.TypeId!='Part::Feature':continue
  n=obj.Name
  part=None
- if n.startswith('Metal_M4_stand_rod_'):part='2808-0004-0090'
- elif n.startswith('Fastener_PCB_nut_'):part='7362'
- elif n.startswith('Fastener_PCB_'):part='6365'
+ if n.startswith('Metal_M3_stand_rod_'):part='94185A578'
+ elif n.startswith('Fastener_PCB_nut_'):part='91828A111'
+ elif n.startswith('Fastener_PCB_'):part='91292A833'
  elif n.startswith(('Fastener_tower_','Fastener_cross_')):
-  part='4792' if n.endswith('_nut') else '4524' if '_washer_' in n else '23065'
+  part='93625A100' if n.endswith('_nut') else '93475A210' if '_washer_' in n else '91292A123'
  elif n.startswith('Fastener_controller_'):
-  part='4792' if n.endswith('_nut') else '4524' if n.endswith('_washer') else '23070'
+  part='93625A100' if n.endswith('_nut') else '93475A210' if n.endswith('_washer') else '91292A123'
  elif n.startswith('Fastener_stand_'):
-  part='4525' if n.endswith('_washer') else '4774'
+  part='93475A210' if n.endswith('_washer') else '91828A211'
  if part:counts[part]+=1
 expected={r['part_number']:int(r['installed_quantity']) for r in csv.DictReader((ROOT/'hardware-shopping-list.csv').open()) if r['part_number']}
 assert counts==expected,(counts,expected)

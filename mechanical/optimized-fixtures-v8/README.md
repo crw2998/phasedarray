@@ -17,8 +17,13 @@ Use `optimized-fixture-v8-long-05-print-package.zip`. Print individual STLs in `
   - Slots narrower than 8 mm between slats are printed solid (`min_frame_opening_mm`); no cable fits through them.
   - Cables were rerouted. Station 2's lead now passes outside the right rail (125.2 mm, was 100.1 mm); the longest is still 141.54 mm.
   - Diagonal braces were considered and left out. Each bank is one printed piece with slats 10–35 mm apart, so racking is already small; vertical sag depends on the 8 mm frame depth, not on diagonals in plan.
-- **Less material.** The printed set is 211.79 cm³ full-solid (about 263 g PLA), down from 283.88 cm³ (about 352 g). The largest part is the 182 mm controller carrier; the front crossbar is now 148 mm (v7: 232 mm).
-- **Unchanged:** the towers' seats, walls and stops (only their number marks and screw tabs changed), PCB seats and edge stops, mic aperture coordinates and yaws, controller pose and antenna exclusion, Z heights, and every hardware item and quantity (167 pieces, same shopping list).
+- **Two screw sizes, one M3 length, all McMaster stainless.** The mic boards' 2.4 mm holes need M2 and the controller's 3.2 mm holes need M3; nothing else forces a size, so the rest of the fixture now uses those two.
+  - The stand rods are M3 instead of M4, with plain M3 nuts and the same M3 washers as the joints. Cut three 90 mm pieces from one 300 mm 316 stainless rod (McMaster 94185A578). The rod holes in the feet, carrier, crossbars and front rail tabs shrink to suit.
+  - The three controller screws are M3×20 like the other 24 M3 screws, instead of M3×14. Their extra 6 mm rises into a Ø5 mm relief through the side rail above each one.
+  - M3 rods are about three times springier sideways than M4. In practice the feet slide on the bench before the rods take much load, and they carry only the fixture's weight, with over 100× margin against buckling.
+  - Seven hardware items instead of nine, all from McMaster (`hardware-shopping-list.csv`, `mcmaster-quick-order.tsv`): 18-8 stainless screws, nuts and washers, and a 316 stainless rod, since McMaster lists no 18-8 M3 rod.
+- **Less material.** The printed set is 212.67 cm³ full-solid (about 264 g PLA), down from 283.88 cm³ (about 352 g). The largest part is the 182 mm controller carrier; the front crossbar is now 148 mm (v7: 232 mm).
+- **Unchanged:** the towers' seats, walls and stops (only their number marks and screw tabs changed), PCB seats and edge stops, mic aperture coordinates and yaws, controller pose and antenna exclusion, Z heights, and the hardware count (167 pieces).
 - **Trade-offs to know about.**
   - The outermost boards (stations 1, 3, 7 and 8) overhang the outer rail by up to about 17 mm. They always overhung their towers by that much; the frame used to extend under them.
   - The RJ45 leads still need their 20 mm straight departure outward from each board, so the overall envelope including cables is still about 208 mm wide.
@@ -28,9 +33,9 @@ Use `optimized-fixture-v8-long-05-print-package.zip`. Print individual STLs in `
 
 - All 40 purchased locating dowels are removed. Frame keys are 5 mm wide and 1.8 mm high, with 5.4 mm receivers and 0.4 mm clearance above their tops. The keys locate; the flat joint faces carry the load and two screws clamp each joint.
 - Every PCB seats at the original three component-face contacts. Two broad stops touch its rear edge; a third touches its left edge. The opposite edges remain open. Two M2 screws clamp it; there are no tiny printed pins or snap latches.
-- All 16 special small M2 washers are removed. M2 socket heads bear directly on the bare acoustic face at H3/H4. Ordinary M3 DIN 125 washers and ordinary 0.8 mm M4 DIN 125 washers replace specialty choices.
-- Three ready-made 90 mm M4 rods require no cutting. Keep the specified frame/controller heights; their extra 5 mm extends upward.
-  - No rod? Use a **fully threaded** M4×70 screw (65–75 mm works) per rod, head on top in place of the top nut; keep the washer under the head. The head then sits 10.2 mm above the frame bottom, and the tip must pass the nut in the foot (≥ 63.3 mm under the head) without bottoming in the foot's blind hole (≤ 77.8 mm). A 90 or 100 mm screw is too long: it bottoms in the foot 12–22 mm before the head reaches the washer. Long M4 screws are usually threaded only for the last 20 mm, which won't take the frame and carrier nuts, so check for full threading. Otherwise cut 90 mm pieces from M4 threaded rod.
+- All 16 special small M2 washers are removed. M2 socket heads bear directly on the bare acoustic face at H3/H4. Ordinary M3 DIN 125 washers replace specialty choices.
+- Three 90 mm M3 stand rods are cut from one 300 mm stainless threaded rod, leaving 27 mm over. Keep the specified frame/controller heights; their extra 5 mm extends upward.
+  - Run a nut onto the rod past each cut mark before cutting, then back it off over the cut to clean the thread, and lightly chamfer each end. Any length from 85 to 95 mm works.
 
 The array's acoustic openings face up. Microphone bodies and RJ45 sockets face down. The supporting frame and controller sit underneath; nothing is suspended above the microphones.
 
@@ -68,11 +73,23 @@ There are 167 rigid hardware pieces and 16 installed printed pieces: left/right 
 
 ## Hardware and cost
 
-`hardware-shopping-list.csv` gives ordinary hardware, required quantities, purchase quantities, links and prices. `bolt-depot-quick-order.tsv` uses **pieces**, not packs. The rod quantity is **two packs of two** from goBILDA, supplying one spare. All threads are right-hand metric coarse: M2×0.4, M3×0.5 and M4×0.7.
+`hardware-shopping-list.csv` lists the hardware with McMaster part numbers, required quantities, pack sizes where confirmed and links. `mcmaster-quick-order.tsv` gives one line per part: one pack each (mostly 100 pieces) and one 300 mm rod. Screws, nuts and washers are 18-8 stainless, and the rod is 316 stainless. All threads are right-hand metric coarse: M2×0.4 and M3×0.5.
 
-The published catalog subtotal is **$18.26** for the specified screws, nuts, washers and rods; allow **$2** for cable ties if needed. This excludes shipping, tax, filament, tools and the Ethernet leads already owned. It is a catalog-based estimate, not a checkout quote or live stock confirmation. A 100-piece bag of M3 washers is cheaper than 51 individual washers. No precision dowels, specialty small washers or McMaster purchases are needed.
+| Item | McMaster | Used |
+|---|---|---|
+| M2×10 socket head screw, DIN 912 | 91292A833 | 16 |
+| M2 hex nut, DIN 934 | 91828A111 | 16 |
+| M3×20 socket head screw, DIN 912 | 91292A123 | 27 |
+| M3 nylon-insert locknut, DIN 985 | 93625A100 | 27 |
+| M3 washer, DIN 125 | 93475A210 | 63 |
+| M3 hex nut, DIN 934 | 91828A211 | 15 |
+| M3 threaded rod, 300 mm, 316 | 94185A578 | 1 rod → 3 × 90 mm |
 
-Tools: 1.5 mm and 2.5 mm hex keys, 4/5.5/7 mm nut tools, and cable-tie cutters. Screws retain the assembly; printed keys are not a substitute for tightening the joints. Tighten gently against plastic, without distorting the boards. Standard hardware dimensions and nominal engagement are checked in CAD; inspect actual thread protrusion when assembling.
+McMaster prices couldn't be read automatically, so no subtotal is given; check the cart. Allow about $2 for cable ties if needed. This excludes shipping, tax, filament, tools and the Ethernet leads already owned. No precision dowels or specialty small washers are needed.
+
+Stainless nuts on stainless threads can gall (seize) if spun fast or tightened hard. Run them on by hand or slowly, and tighten gently; these joints clamp plastic and need little torque.
+
+Tools: 1.5 mm and 2.5 mm hex keys, 4 and 5.5 mm nut tools, a hacksaw or rotary cutter for the rod, and cable-tie cutters. Screws retain the assembly; printed keys are not a substitute for tightening the joints. Tighten gently against plastic, without distorting the boards. Standard hardware dimensions and nominal engagement are checked in CAD; inspect actual thread protrusion when assembling.
 
 ## Assembly
 
@@ -80,7 +97,7 @@ Tools: 1.5 mm and 2.5 mm hex keys, 4/5.5/7 mm nut tools, and cable-tie cutters. 
 2. Fit each numbered tower to its pair of printed keys. Use two M3×20 screws upward from below, washers at both faces and locknuts above. Check that each foot sits flat before tightening.
 3. Insert the M2 nuts through the tower's side passages. Place the PCB on H1/H3/H4 seats. Gently bias the board's **rear edge (opposite the RJ45 mouth) against both rear stops**, then its **left edge beside H1/H3 against the side stop**. Keep that bias while tightening the two M2×10 clamps alternately. No washers are used on these two screws. H2 is unused and supplies no fourth Z support.
 4. PCB outline and hole tolerances can differ. This is an open three-datum arrangement, not a tight four-sided pocket. If the real board cannot reach all three stops with the M2 screws inserted loosely, remove burrs and check the two trial towers before printing more. Do not bend a board or force screws to pull it into position. Small stop-face relief can be tuned in the model after this trial; acoustic calibration handles the remaining small coordinate differences.
-5. Fit feet, rods and controller carrier. Carrier posts touch the controller's bare/bottom face; its components face down. Three controller screws are M3×14, with heads directly against the ground mounting annuli and a washer only on the carrier/locknut side. No head-side washers are used; the shorter standard screws clear the frame. The fourth mounting location remains unused to protect antenna clearance. Rod nuts set the stand and carrier heights; do not move microphone coordinates to accommodate rod length.
+5. Fit feet, rods and controller carrier. Carrier posts touch the controller's bare/bottom face; its components face down. Three controller screws are M3×20, the same as every other M3 screw, with heads directly against the ground mounting annuli and a washer only on the carrier/locknut side. No head-side washers are used. About 9 mm of thread stands above each locknut; the tips rise into Ø5 mm reliefs in the side rails and stay at least 3 mm below the rail top. The fourth mounting location remains unused to protect antenna clearance. Rod nuts set the stand and carrier heights; do not move microphone coordinates to accommodate rod length.
 6. Route leads along the supplied cable plan. Support the RJ45 jack when plugging/unplugging. Leave smooth bends and slack; use cable ties only for gentle retention at the tower feet. Keep cables and added hardware clear of the ESP32 antenna exclusion. Never connect microphone ports to Ethernet or PoE.
 
 Check for rocking or movement after cable insertion. Mark hardware and record module serials/ports with `calibration-registration-template.csv`. Recheck fasteners after the first assembly has settled.

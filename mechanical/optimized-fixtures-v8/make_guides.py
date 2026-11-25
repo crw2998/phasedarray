@@ -12,10 +12,10 @@ with (O/'print-plan.csv').open('w',newline='') as f:
   w.writerow([n+'.stl',0 if d['test_only'] else d['quantity'],d['test_only'],*d['bounds_mm'],d['volume_cm3_each'],orientation,note])
 screws=Counter()
 for r in rows:screws[int(float(r['tower_M3_screw_length_mm']))]+=2
-screws[20]+=8;screws[14]+=3
-bom=[('M2 x10 socket screw DIN 912',16,'Head OD<=4 mm and height<=2 mm; no washer; ordinary zinc steel or stainless'),('M2 nut DIN 934 AF4 height 1.6',16,'Ordinary nuts in side-entry pockets; not locknuts')]
-bom += [('M3 x'+str(length)+' socket screw DIN 912',q,'Commodity metric; head OD<=6 mm height<=3 mm') for length,q in sorted(screws.items())]
-bom += [('M3 locknut DIN 985 AF5.5 height<=4',27,'16 tower +8 crossbar +3 controller'),('M3 washer DIN 125 OD 7 thickness 0.5',51,'Two per tower/crossbar joint; one on carrier side of each controller screw'),('M4 threaded rod M4×0.7 length 90',3,'Ready-made; no cutting; 5 mm extra above original stand'),('M4 ordinary nut DIN 934 AF7 height 3.2',15,'Feet and frame/controller height adjustments'),('M4 washer DIN 125 OD 9 thickness 0.8',12,'Ordinary flat washers; no specialty thin washers'),('Zip tie width<=2.5 thickness<=1.3',16,'Gentle retention only; use existing ties if available'),('Ethernet lead nominal 150 mm',8,'Existing leads; straight through; never Ethernet/PoE')]
+screws[20]+=8+3  # crossbar joints + controller screws
+bom=[('M2 x10 socket screw DIN 912, 18-8 stainless',16,'McMaster 91292A833; head OD<=4 mm and height<=2 mm; no washer'),('M2 nut DIN 934 AF4 height 1.6, 18-8 stainless',16,'McMaster 91828A111; ordinary nuts in side-entry pockets; not locknuts')]
+bom += [('M3 x'+str(length)+' socket screw DIN 912, 18-8 stainless',q,'McMaster 91292A123; head OD<=6 mm height<=3 mm') for length,q in sorted(screws.items())]
+bom += [('M3 locknut DIN 985 AF5.5 height<=4, 18-8 stainless',27,'McMaster 93625A100; 16 tower +8 crossbar +3 controller'),('M3 washer DIN 125 OD 7 thickness 0.5, 18-8 stainless',63,'McMaster 93475A210; two per tower/crossbar joint; one on carrier side of each controller screw; four per stand rod'),('M3 threaded rod M3×0.5 length 90, 316 stainless',3,'McMaster 94185A578 (300 mm); cut three 90 mm pieces; 5 mm extra above original stand'),('M3 ordinary nut DIN 934 AF5.5 height 2.4, 18-8 stainless',15,'McMaster 91828A211; plain nuts spin freely along the rods: one in each foot, two clamping the carrier, two clamping the frame'),('Zip tie width<=2.5 thickness<=1.3',16,'Gentle retention only; use existing ties if available'),('Ethernet lead nominal 150 mm',8,'Existing leads; straight through; never Ethernet/PoE')]
 with (O/'fastener-bom.csv').open('w',newline='') as f:
  w=csv.writer(f,lineterminator='\n');w.writerow(['item','quantity','notes']);w.writerows(bom)
 s=['<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">','<rect width="1500" height="1000" fill="#edf1f5"/>','<g font-family="sans-serif" fill="#17212e">']

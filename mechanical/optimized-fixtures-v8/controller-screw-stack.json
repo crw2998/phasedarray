@@ -1,21 +1,24 @@
 {
-  "controller_screw_nominal_mm": 14,
-  "nominal_protrusion_above_max_4mm_locknut_mm": 3.0845,
+  "controller_screw_nominal_mm": 20,
+  "same_screw_as": "tower and crossbar joints (M3×20 18-8 stainless, McMaster 91292A123)",
+  "nominal_protrusion_above_max_4mm_locknut_mm": 9.0845,
   "allowances_mm": {
     "screw_length": 0.35,
     "pcb_thickness": 0.16,
     "printed_stack": 0.3,
     "washer_thickness": 0.05
   },
-  "minimum_protrusion_after_allowances_mm": 2.2245,
-  "nominal_tip_below_frame_mm": 1.9155,
+  "minimum_protrusion_after_allowances_mm": 8.2245,
+  "nominal_tip_above_frame_bottom_mm": 4.0845,
+  "nominal_tip_below_frame_top_mm": 3.9155,
   "maximum_upward_tip_allowance_mm": 0.81,
-  "minimum_tip_below_frame_mm": 1.1055,
-  "qualification": "Conservative engineering allowance budget, not certification of actual printed or supplier tolerances. Nominal locknut height uses the catalog maximum4mm. Inspect actual seating and thread protrusion on first assembly.",
+  "minimum_tip_below_frame_top_mm": 3.1055,
+  "frame_relief": "Ø5 mm hole through the side rail at each controller screw axis; the tip rises into it. The verifier's Ø4 worst-case tip envelope clears the rail.",
+  "qualification": "Conservative engineering allowance budget, not certification of actual printed or supplier tolerances. Nominal locknut height uses the catalog maximum 4 mm. Inspect actual seating and thread protrusion on first assembly.",
   "source_urls": [
-    "https://boltdepot.com/Product-Details?product=23070",
-    "https://boltdepot.com/Product-Details?product=4792",
-    "https://boltdepot.com/Product-Details?product=4524",
+    "https://www.mcmaster.com/91292A123/",
+    "https://www.mcmaster.com/93625A100/",
+    "https://www.mcmaster.com/93475A210/",
     "https://eshop.boellhoff.de/out/media/pdf/ISO_4762_Stahl_8.8_zdpb1___en.pdf"
   ]
 }

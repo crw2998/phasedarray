@@ -211,29 +211,32 @@ for y in (-E,E):
   addfast(n+'_shaft',cyl(x,y,head-20,1.5,20));addfast(n+'_head',cyl(x,y,head,3,3));addfast(n+'_nut',hexnut(x,y,F-.5-4,5.5,4,3.2))
   for wz in (head-.5,F-.5):addfast(n+'_washer_'+str(wz),cyl(x,y,wz,3.5,.5).cut(cyl(x,y,wz-.01,1.7,.52)))
 x,y,z=G['controller_bottom_face_xyz_mm'];CT=P['controller_carrier_top_z_mm'];CD=P['controller_carrier_thickness_mm']
+L=20  # controller screws share the M3×20 used everywhere else
 for k,(dx,dy) in enumerate([(-41,42),(40.5,42),(-20,-42)]):
  head=z-1.6;px=x+dx;py=y+dy;n='controller_'+str(k)
- addfast(n+'_shaft',cyl(px,py,head,1.5,14));addfast(n+'_head',cyl(px,py,head-3,3,3));addfast(n+'_nut',hexnut(px,py,CT+.5,5.5,4,3.2))
+ addfast(n+'_shaft',cyl(px,py,head,1.5,L));addfast(n+'_head',cyl(px,py,head-3,3,3));addfast(n+'_nut',hexnut(px,py,CT+.5,5.5,4,3.2))
  addfast(n+'_carrier_washer',cyl(px,py,CT,3.5,.5).cut(cyl(px,py,CT-.01,1.7,.52)))
- check(n+' locknut protrusion >=1mm',head+14-(CT+.5+4)>=1)
+ check(n+' locknut protrusion >=1mm',head+L-(CT+.5+4)>=1)
  # Conservative allowances: screw length+.35, PCB thickness-.16, printed
  # controller seat+.30 move the tip upward by .81mm. Radial envelope2.0
- # allows .5mm extra lateral clearance around the1.5mm shank.
- worst_tip=head+14+.81
- check(n+' maximum-tip envelope >=1mm below frame',F-worst_tip>=1,F-worst_tip)
+ # allows .5mm extra lateral clearance around the1.5mm shank. The tip rises
+ # into a relief bored through the frame; it must stay below the frame top.
+ worst_tip=head+L+.81
+ check(n+' maximum-tip envelope >=1mm below frame top',F+T-worst_tip>=1,F+T-worst_tip)
  tip_envelope=cyl(px,py,F-.01,2.0,max(.01,worst_tip-F+.01))
  for name,shape in fixtures.items():
   if name.startswith(('Side_rail_','crossbar_','Cradle_')):clear(n+' worst-tip allowance clears '+name,tip_envelope,shape)
- minimum_protrusion=head+14-(CT+.5+4)-(.35+.16+.30+.05)
+ minimum_protrusion=head+L-(CT+.5+4)-(.35+.16+.30+.05)
  check(n+' conservative locknut protrusion >=1.5mm',minimum_protrusion>=1.5,minimum_protrusion)
 for j,(x,y) in enumerate([(-OX,-E),(OX,-E),(0,E)]):
  # Front rods clamp the bank AND crossbar; rear rod clamps the crossbar alone.
- frame_lower=F-.8 if j<2 else F+T-.8
- for tag,wz in [('carrier_upper',CT),('carrier_lower',CT-CD-.8),('frame_upper',F+T+CB),('frame_lower',frame_lower)]:
-  addfast('M4washer_'+str(j)+tag,cyl(x,y,wz,4.5,.8).cut(cyl(x,y,wz-.01,2.3,.82)))
-  nz=wz+.8 if tag.endswith('upper') else wz-3.2
-  addfast('M4nut_'+str(j)+tag,hexnut(x,y,nz,7,3.2,4.3))
- addfast('M4footnut_'+str(j),hexnut(x,y,P['ground_z_mm']+P['foot_height_mm']-3.5,7,3.2,4.3))
+ # M3 rod: DIN 125 M3 washers (OD7 x0.5) and plain DIN 934 M3 nuts (AF5.5 x2.4).
+ frame_lower=F-.5 if j<2 else F+T-.5
+ for tag,wz in [('carrier_upper',CT),('carrier_lower',CT-CD-.5),('frame_upper',F+T+CB),('frame_lower',frame_lower)]:
+  addfast('M3washer_'+str(j)+tag,cyl(x,y,wz,3.5,.5).cut(cyl(x,y,wz-.01,1.6,.52)))
+  nz=wz+.5 if tag.endswith('upper') else wz-2.4
+  addfast('M3nut_'+str(j)+tag,hexnut(x,y,nz,5.5,2.4,3.2))
+ addfast('M3footnut_'+str(j),hexnut(x,y,P['ground_z_mm']+P['foot_height_mm']-2.7,5.5,2.4,3.2))
 print('Fastener and support checks complete',flush=True)
 # Independently recover cable connector mouths and straight departures from
 # the actual operating poses, and recompute each route/slack length.

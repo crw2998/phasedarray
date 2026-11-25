@@ -14,6 +14,8 @@ OX=P['brace_outer_x_mm']
 CB_SCREWS=(OX-25,OX-11)  # crossbar clamp screws (v7: 83, 97 with OX=108)
 CB_KEYS=(OX-32,OX-17)    # crossbar registration keys (v7: 76, 91)
 STAND=[(-OX,-END),(OX,-END),(0.,END)]
+# Controller M3×20 screw axes, offset from the controller bottom-face origin.
+CONTROLLER_SCREWS=((-41,42),(40.5,42),(-20,-42))
 PRINTS={};MODELS={};COLORS={};AUDIT={'revision':P['revision'],'checks':[],'parts':{}}
 def check(name, ok, detail=None):
     AUDIT['checks'].append({'check':name,'passed':bool(ok),'detail':detail})
@@ -62,7 +64,7 @@ def crossbar(front):
     pieces=[bar((ends[0],0),(ends[1],0),12,0,5)]
     rods=ends if front else [0.]
     pieces += [cylinder(x,0,0,8,5) for x in rods]
-    cuts=[hole(x,0,4.6) for x in rods]
+    cuts=[hole(x,0,P['m3_clearance_mm']) for x in rods]
     for side in (-1,1):
         for x in (side*CB_SCREWS[0],side*CB_SCREWS[1]):cuts.append(hole(x,0,P['m3_clearance_mm']))
         cuts += [cylinder(side*CB_KEYS[0],0,-.1,P['registration_receiver_diameter_mm']/2,P['registration_receiver_depth_mm']+.1),slot(side*CB_KEYS[1],0,-.1,P['registration_receiver_diameter_mm'],1,P['registration_receiver_depth_mm']+.1)]
@@ -88,12 +90,12 @@ def carrier():
     pieces += [cylinder(x,y,0,3,base) for x,y in sorted({p for s in segments for p in s})]
     pieces += [cylinder(x,y,base,3,seat-base) for x,y in mount]
     pieces += [cylinder(x,y,0,7,base) for x,y in front_rods+[back]]
-    cuts=[hole(x,y,3.4) for x,y in mount]+[hole(x,y,4.6) for x,y in front_rods+[back]]
+    cuts=[hole(x,y,P['m3_clearance_mm']) for x,y in mount+front_rods+[back]]
     return fuse(pieces).cut(fuse(cuts)).removeSplitter()
 
 def foot():
     height=P['foot_height_mm']
-    return Part.makeCone(12,7,height).cut(fuse([hole(0,0,4.8,2,height),hexagon(0,0,height-3.5,7.3,3.6)])).removeSplitter()
+    return Part.makeCone(12,7,height).cut(fuse([hole(0,0,3.6,2,height),hexagon(0,0,height-2.7,5.8,2.8)])).removeSplitter()
 
 def coupon():
     # Female receiver ladder; separate male coupon avoids sawing a test part.
@@ -296,11 +298,16 @@ def bank(side):
     inner=P['brace_inner_x_by_side_mm'][str(side)];outer=side*P['brace_outer_x_mm']
     pieces=[bar((px,-END),(px,END),8,0,T) for px in (inner,outer)]
     # Rear stand washer seats on the crossbar. Relieve only the inner rail
-    # corners beside it so a standard OD9 washer has 0.5mm radial clearance.
-    cuts=[hole(0,END,10)]
+    # corners beside it so a standard OD7 M3 washer has 0.5mm radial clearance.
+    cuts=[hole(0,END,8)]
+    # The controller screws are M3×20 like every other M3 screw; their extra
+    # length rises into the frame here. Ø5 leaves 0.5mm around the verifier's
+    # worst-case tip envelope.
+    cx,cy,_=G['controller_bottom_face_xyz_mm']
+    cuts += [hole(cx+dx,cy+dy,5) for dx,dy in CONTROLLER_SCREWS]
     for y in (-END,END):
         pieces.append(bar((inner,y),(outer,y),12,0,T))
-        if y<0:cuts.append(hole(outer,y,4.6))
+        if y<0:cuts.append(hole(outer,y,P['m3_clearance_mm']))
         for px in (side*CB_SCREWS[0],side*CB_SCREWS[1]):cuts.append(hole(px,y,3.4))
         for px in (side*CB_KEYS[0],side*CB_KEYS[1]):
             pieces.append(cylinder(px,y,T,P['registration_key_diameter_mm']/2,P['registration_key_height_mm']))
@@ -417,16 +424,17 @@ def add_hardware():
             screw(stem,xx,yy,head,20,3,5.68,3);nut(stem+'_nut',xx,yy,Z-.5-4,5.5,4,3.2)
             for k,wz in enumerate((head-.5,Z-.5)):washer(stem+'_washer_'+str(k),xx,yy,wz,3.2,7,.5)
     cx,cy,cz=G['controller_bottom_face_xyz_mm'];CT=P['controller_carrier_top_z_mm'];CD=P['controller_carrier_thickness_mm']
-    for j,(dx,dy) in enumerate(((-41,42),(40.5,42),(-20,-42))):
+    for j,(dx,dy) in enumerate(CONTROLLER_SCREWS):
         px,py=cx+dx,cy+dy;stem='controller_'+str(j);head=cz-1.6
-        screw(stem,px,py,head,14,3,5.68,3,True);nut(stem+'_nut',px,py,CT+.5,5.5,4,3.2)
+        screw(stem,px,py,head,20,3,5.68,3,True);nut(stem+'_nut',px,py,CT+.5,5.5,4,3.2)
         washer(stem+'_carrier_washer',px,py,CT,3.2,7,.5)
     for j,(xx,yy) in enumerate(STAND):
-        lower=Z-.8 if j<2 else Z+T-.8
-        for tag,wz in [('carrier_upper',CT),('carrier_lower',CT-CD-.8),('frame_upper',Z+T+5),('frame_lower',lower)]:
-            washer('stand_'+str(j)+'_'+tag+'_washer',xx,yy,wz,4.3,9,.8)
-            nut('stand_'+str(j)+'_'+tag+'_nut',xx,yy,wz+.8 if tag.endswith('upper') else wz-3.2,7,3.2,4.3)
-        nut('stand_'+str(j)+'_footnut',xx,yy,P['ground_z_mm']+P['foot_height_mm']-3.5,7,3.2,4.3)
+        # M3 DIN 125 washers (0.5) and plain DIN 934 M3 nuts (AF5.5, 2.4 high).
+        lower=Z-.5 if j<2 else Z+T-.5
+        for tag,wz in [('carrier_upper',CT),('carrier_lower',CT-CD-.5),('frame_upper',Z+T+5),('frame_lower',lower)]:
+            washer('stand_'+str(j)+'_'+tag+'_washer',xx,yy,wz,3.2,7,.5)
+            nut('stand_'+str(j)+'_'+tag+'_nut',xx,yy,wz+.5 if tag.endswith('upper') else wz-2.4,5.5,2.4,3.2)
+        nut('stand_'+str(j)+'_footnut',xx,yy,P['ground_z_mm']+P['foot_height_mm']-2.7,5.5,2.4,3.2)
 
 
 def main():
@@ -450,7 +458,7 @@ def main():
     a=foot();export_operating('bench-foot-print-three',a,3)
     for j,(x,y) in enumerate(STAND):
         b=a.copy();b.translate(V(x,y,P['ground_z_mm']));add('Bench_foot_'+str(j+1),b)
-        add('Metal_M4_stand_rod_'+str(j+1),cylinder(x,y,P['ground_z_mm']+5,2,P['m4_rod_length_mm']),(.7,.7,.72))
+        add('Metal_M3_stand_rod_'+str(j+1),cylinder(x,y,P['ground_z_mm']+5,1.5,P['m3_rod_length_mm']),(.7,.7,.72))
     export_operating('key-receiver-coupon-test-only',coupon(),test=True)
     export_operating('key-male-coupon-test-only',key_coupon(),test=True)
     check_assembly();add_hardware();save_native()
