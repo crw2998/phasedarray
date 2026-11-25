@@ -73,19 +73,19 @@ There are 167 rigid hardware pieces and 16 installed printed pieces: left/right 
 
 ## Hardware and cost
 
-`hardware-shopping-list.csv` lists the hardware with McMaster part numbers, required quantities, pack sizes where confirmed and links. `mcmaster-quick-order.tsv` gives one line per part: one pack each (mostly 100 pieces) and one 300 mm rod. Screws, nuts and washers are 18-8 stainless, and the rod is 316 stainless. All threads are right-hand metric coarse: M2×0.4 and M3×0.5.
+`hardware-shopping-list.csv` lists the hardware with McMaster part numbers, required quantities, pack sizes, prices and links. `mcmaster-quick-order.tsv` gives one line per part: one pack each (mostly 100 pieces) and one 300 mm rod. Screws, nuts and washers are 18-8 stainless, and the rod is 316 stainless. All threads are right-hand metric coarse: M2×0.4 and M3×0.5.
 
-| Item | McMaster | Used |
-|---|---|---|
-| M2×10 socket head screw, DIN 912 | 91292A833 | 16 |
-| M2 hex nut, DIN 934 | 91828A111 | 16 |
-| M3×20 socket head screw, DIN 912 | 91292A123 | 27 |
-| M3 nylon-insert locknut, DIN 985 | 93625A100 | 27 |
-| M3 washer, DIN 125 | 93475A210 | 63 |
-| M3 hex nut, DIN 934 | 91828A211 | 15 |
-| M3 threaded rod, 300 mm, 316 | 94185A578 | 1 rod → 3 × 90 mm |
+| Item | McMaster | Used | Pack price |
+|---|---|---|---|
+| M2×10 socket head screw, DIN 912 | 91292A833 | 16 | $7.57 |
+| M2 hex nut, DIN 934 | 91828A111 | 16 | $7.41 |
+| M3×20 socket head screw, DIN 912 | 91292A123 | 27 | $9.69 |
+| M3 nylon-insert locknut, DIN 985 | 93625A100 | 27 | $6.94 |
+| M3 washer, DIN 125 | 93475A210 | 63 | $2.89 |
+| M3 hex nut, DIN 934 | 91828A211 | 15 | $5.68 |
+| M3 threaded rod, 300 mm, 316 | 94185A578 | 1 rod → 3 × 90 mm | $8.33 |
 
-McMaster prices couldn't be read automatically, so no subtotal is given; check the cart. Allow about $2 for cable ties if needed. This excludes shipping, tax, filament, tools and the Ethernet leads already owned. No precision dowels or specialty small washers are needed.
+The McMaster order of 25 Nov 2026 cost **$48.51** for these seven lines (one pack of 100 of each fastener and one rod), or $63.78 with $10.07 shipping and $5.20 tax. The packs leave plenty of spares, except the rod. Allow about $2 for cable ties if needed. None of this covers filament, tools or the Ethernet leads already owned. No precision dowels or specialty small washers are needed.
 
 Stainless nuts on stainless threads can gall (seize) if spun fast or tightened hard. Run them on by hand or slowly, and tighten gently; these joints clamp plastic and need little torque.
 
