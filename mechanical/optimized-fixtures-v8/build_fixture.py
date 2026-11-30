@@ -99,17 +99,24 @@ def foot():
 
 def coupon():
     # Female receiver ladder; separate male coupon avoids sawing a test part.
-    pieces=[box(0,0,0,84,26,3)]
-    for j in range(5):pieces.append(cylinder(9+15*j,8,3,4,3))
+    # Bore diameters come from registration_coupon_diameters_mm. The first ladder (5.2-5.6) was loose
+    # throughout on a P2S in PETG: its holes print close to true size (2026-11-28).
+    dias=P['registration_coupon_diameters_mm'];n=len(dias)
+    pieces=[box(0,0,0,15*n+9,26,3)]
+    for j in range(n):pieces.append(cylinder(9+15*j,8,3,4,3))
     shape=fuse(pieces)
-    cuts=[cylinder(9+15*j,8,3.8,d/2,3) for j,d in enumerate((5.2,5.3,5.4,5.5,5.6))]
+    cuts=[cylinder(9+15*j,8,3.8,d/2,3) for j,d in enumerate(dias)]
     segments={'0':'ab cdef'.replace(' ',''),'1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgecd','7':'abc','8':'abcdefg','9':'abfgcd'}
     strokes={'a':(0,3.5,2.4,.4),'g':(0,1.75,2.4,.4),'d':(0,0,2.4,.4),'f':(0,1.9,.4,1.8),'b':(2,1.9,.4,1.8),'e':(0,.2,.4,1.8),'c':(2,.2,.4,1.8)}
-    for j in range(5):
-        for offset,digit in ((0,'5'),(4,str(j+2))):
-            for seg in segments[digit]:
-                x,y,dx,dy=strokes[seg];cuts.append(box(5.7+15*j+offset+x,17+y,2.6,dx,dy,.5))
-        cuts.append(cylinder(8.8+15*j,17.2,2.6,.25,.5))
+    for j,d in enumerate(dias):
+        # Label e.g. "4.95": 2.4 mm digits on a 3 mm pitch; the decimal point widens its gap to 1.2 mm.
+        label='%.2f'%d;digits=len(label)-1
+        x=9+15*j-3*digits/2
+        for ch in label:
+            if ch=='.':cuts.append(cylinder(x,17.2,2.6,.25,.5));x+=.6;continue
+            for seg in segments[ch]:
+                sx,sy,dx,dy=strokes[seg];cuts.append(box(x+sx,17+sy,2.6,dx,dy,.5))
+            x+=3
     return shape.cut(fuse(cuts)).removeSplitter()
 
 def key_coupon():

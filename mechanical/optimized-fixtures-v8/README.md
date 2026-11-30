@@ -31,7 +31,7 @@ Use `optimized-fixture-v8-long-05-print-package.zip`. Print individual STLs in `
 
 ## What changed in v7 (still applies)
 
-- All 40 purchased locating dowels are removed. Frame keys are 5 mm wide and 1.8 mm high, with 5.4 mm receivers and 0.4 mm clearance above their tops. The keys locate; the flat joint faces carry the load and two screws clamp each joint.
+- All 40 purchased locating dowels are removed. Frame keys are 5 mm wide and 1.8 mm high, with 5.15 mm receivers (from the P2S/PETG fit coupon) and 0.4 mm clearance above their tops. The keys locate; the flat joint faces carry the load and two screws clamp each joint.
 - Every PCB seats at the original three component-face contacts. Two broad stops touch its rear edge; a third touches its left edge. The opposite edges remain open. Two M2 screws clamp it; there are no tiny printed pins or snap latches.
 - All 16 special small M2 washers are removed. M2 socket heads bear directly on the bare acoustic face at H3/H4. Ordinary M3 DIN 125 washers replace specialty choices.
 - Three 90 mm M3 stand rods are cut from one 300 mm stainless threaded rod, leaving 27 mm over. Keep the specified frame/controller heights; their extra 5 mm extends upward.
@@ -64,7 +64,7 @@ Use plain PLA for the first indoor prototype, with a calibrated 0.4 mm nozzle an
 
 ### Print order
 
-1. Print the separate **key-male** and **key-receiver** coupons. They are two independent prints: no sawing or snipping required. Receiver labels 5.2, 5.3, 5.4, 5.5, 5.6 give the modeled bore diameters. The assembly uses 5.4 mm. The key should enter by hand without forcing. If needed, set `registration_receiver_diameter_mm` in `variants/long-05/parameters.json` to the coupon’s best fit and rebuild. Do not scale the whole array.
+1. Print the separate **key-male** and **key-receiver** coupons. They are two independent prints: no sawing or snipping required. Receiver labels give the modeled bore diameters, set by `registration_coupon_diameters_mm` (now 4.95, 5.00, 5.05, 5.10, 5.15 and 5.20). The first ladder, 5.2–5.6, was loose throughout on a Bambu P2S in PETG (2026-11-28). The slicer reproduced the bores exactly, and that printer holds holes close to true size, so the allowance for undersized holes was too large. On the P2S in PETG, the 5.00 key fits freely in 5.15. It needs force in 5.10 and 5.05 (2026-11-29), so the assembly uses 5.15 mm. The key should enter by hand without forcing. If needed, set `registration_receiver_diameter_mm` in `variants/long-05/parameters.json` to the coupon’s best fit and rebuild. Do not scale the whole array.
 2. Print station 3 (low) and station 1 (high). Check the real boards, screw/nut access, rear bridge, edge-stop arms and cable latch. Local supports may be needed under the approximately 16 mm rear bridge, side nut-slot roofs and short 2.4 mm stop-arm overhangs. Keep support debris off seating surfaces and out of nut pockets.
 3. Print one bank and crossbar and test a keyed joint. Reject a warped or rocking part. Keys must not bottom out before the flat faces meet.
 4. Try the longest actual 150 mm Ethernet lead before the complete batch. The screened route is 141.54 mm including 20 mm slack; actual boots and bends can consume the remaining length.
