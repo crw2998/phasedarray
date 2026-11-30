@@ -57,35 +57,25 @@
         -84
       ]
     ],
-    "rear_beam": [
-      [
-        -66,
-        84
-      ],
-      [
-        66,
-        84
-      ]
-    ],
     "left_rail": [
       [
         -66,
         -84
       ],
-      [
-        -66,
-        84
-      ]
+      {
+        "x": -66,
+        "y_of": "S7H4"
+      }
     ],
     "right_rail": [
       [
         66,
         -84
       ],
-      [
-        66,
-        84
-      ]
+      {
+        "x": 66,
+        "y_of": "S3H4"
+      }
     ],
     "spine": [
       [
@@ -94,6 +84,10 @@
       ],
       [
         -3,
+        78
+      ],
+      [
+        0,
         84
       ]
     ],
@@ -142,6 +136,21 @@
         "x": 66,
         "y_of": "S3H4"
       }
+    ],
+    "t8_tie": [
+      "S8H4",
+      "S8H3",
+      [
+        -15.708,
+        30.828
+      ]
+    ],
+    "t8_boss": [
+      "S8H4",
+      [
+        0,
+        84
+      ]
     ]
   },
   "frame_stub_min_offset_mm": 0.5,
@@ -157,5 +166,6 @@
   "material": "PETG",
   "material_density_g_cm3": 1.27,
   "m2_pilot_note": "1.9 mm from the 2026-11-30 PETG coupon (vertical through-holes in 6 mm posts, 8.5 mm tall, printed upright with 5 walls/40%): 1.9 is super snug with no cracking; 1.8 does not accept the screw. Do not go below 1.9. PETG only; ABS needs its own coupon. Print the towers with at least 5 walls.",
-  "m2_seat_column_diameter_mm": 6.0
+  "m2_seat_column_diameter_mm": 6.0,
+  "frame_paths_note": "2026-11-30: rear ring corners removed (they lay outside the feet triangle and duplicated the diagonals); tower 8 tied to the left diagonal and to the rear rod boss instead; rails end at their last attachment."
 }

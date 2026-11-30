@@ -1,5 +1,5 @@
 {
- "file": "/mnt/agent/scratch/phasedarray-v9-2026-11-30/v9-plate-2-array-frame-one-piece-petg.gcode.3mf",
+ "file": "/tmp/claude-0/-root-workspace/e0c5a108-9494-4a14-9017-3718f7e379c9/scratchpad/v9slice/v9-plate-2-array-frame-one-piece-petg.gcode.3mf",
  "object": "array-frame-one-piece",
  "plate_centre_xy": [
   128.0,
@@ -18,88 +18,38 @@
   220.0
  ],
  "extrusion_mm_by_feature": {
-  "Bottom surface": 11475.5,
-  "Bridge": 13198.6,
-  "Floating vertical shell": 6750.9,
-  "Gap infill": 26103.4,
-  "Inner wall": 752841.6,
-  "Internal solid infill": 126488.5,
-  "Outer wall": 333606.1,
+  "Bottom surface": 9217.3,
+  "Bridge": 10547.9,
+  "Floating vertical shell": 4938.1,
+  "Gap infill": 25999.3,
+  "Inner wall": 692763.3,
+  "Internal solid infill": 113190.5,
+  "Outer wall": 304752.1,
   "Overhang wall": 1734.8,
-  "Sparse infill": 212893.8,
-  "Top surface": 28191.8
+  "Sparse infill": 177972.4,
+  "Top surface": 24255.9
  },
  "watched_mm_by_design_feature": {
   "X-brace (as v8)": {
-   "Bridge": 668.4
+   "Bridge": 842.2
   },
   "frame member": {
-   "Bridge": 7701.3
+   "Bridge": 5185.3
   },
   "rear bar bridge between posts (16 mm, as v8)": {
    "Overhang wall": 1248.0
   },
   "rear edge-stop arm (2.4 mm overhang, as v8)": {
-   "Overhang wall": 304.5
+   "Overhang wall": 304.4
   },
   "side edge-stop arm (2.4 mm overhang, as v8)": {
    "Overhang wall": 182.4
   },
   "tower other": {
-   "Bridge": 4828.5
+   "Bridge": 4520.2
   }
  },
  "clusters": [
-  {
-   "label": "frame member",
-   "bed_xyz_centre": [
-    193.84,
-    146.45,
-    7.2
-   ],
-   "assembly_xyz_centre": [
-    65.84,
-    18.45,
-    -16.8
-   ],
-   "bed_z_range": [
-    7.2,
-    7.2
-   ],
-   "xy_extent_mm": [
-    5.24,
-    26.33
-   ],
-   "mm_by_feature": {
-    "Bridge": 268.8
-   },
-   "mm": 268.8
-  },
-  {
-   "label": "frame member",
-   "bed_xyz_centre": [
-    146.13,
-    124.14,
-    7.2
-   ],
-   "assembly_xyz_centre": [
-    18.13,
-    -3.86,
-    -16.8
-   ],
-   "bed_z_range": [
-    7.2,
-    7.2
-   ],
-   "xy_extent_mm": [
-    10.47,
-    6.16
-   ],
-   "mm_by_feature": {
-    "Bridge": 60.6
-   },
-   "mm": 60.6
-  },
   {
    "label": "frame member",
    "bed_xyz_centre": [
@@ -117,13 +67,38 @@
     7.2
    ],
    "xy_extent_mm": [
-    3.41,
+    3.4,
     24.02
    ],
    "mm_by_feature": {
-    "Bridge": 149.2
+    "Bridge": 148.9
    },
-   "mm": 149.2
+   "mm": 148.9
+  },
+  {
+   "label": "frame member",
+   "bed_xyz_centre": [
+    146.12,
+    124.14,
+    7.2
+   ],
+   "assembly_xyz_centre": [
+    18.12,
+    -3.86,
+    -16.8
+   ],
+   "bed_z_range": [
+    7.2,
+    7.2
+   ],
+   "xy_extent_mm": [
+    10.47,
+    6.16
+   ],
+   "mm_by_feature": {
+    "Bridge": 60.6
+   },
+   "mm": 60.6
   },
   {
    "label": "frame member",
@@ -149,31 +124,6 @@
     "Bridge": 232.7
    },
    "mm": 232.7
-  },
-  {
-   "label": "frame member",
-   "bed_xyz_centre": [
-    65.22,
-    190.53,
-    11.2
-   ],
-   "assembly_xyz_centre": [
-    -62.78,
-    62.53,
-    -12.8
-   ],
-   "bed_z_range": [
-    11.2,
-    11.2
-   ],
-   "xy_extent_mm": [
-    5.87,
-    6.5
-   ],
-   "mm_by_feature": {
-    "Bridge": 58.2
-   },
-   "mm": 58.2
   },
   {
    "label": "frame member",
@@ -228,13 +178,13 @@
   {
    "label": "frame member",
    "bed_xyz_centre": [
-    126.44,
-    187.29,
+    120.15,
+    176.25,
     15.2
    ],
    "assembly_xyz_centre": [
-    -1.56,
-    59.29,
+    -7.85,
+    48.25,
     -8.8
    ],
    "bed_z_range": [
@@ -242,13 +192,13 @@
     15.2
    ],
    "xy_extent_mm": [
-    137.24,
-    92.56
+    62.42,
+    92.57
    ],
    "mm_by_feature": {
-    "Bridge": 5332.8
+    "Bridge": 3164.7
    },
-   "mm": 5332.8
+   "mm": 3164.7
   },
   {
    "label": "frame member",
@@ -403,13 +353,13 @@
   {
    "label": "frame member",
    "bed_xyz_centre": [
-    191.57,
-    120.1,
+    77.99,
+    74.43,
     15.2
    ],
    "assembly_xyz_centre": [
-    63.57,
-    -7.9,
+    -50.01,
+    -53.57,
     -8.8
    ],
    "bed_z_range": [
@@ -417,13 +367,13 @@
     15.2
    ],
    "xy_extent_mm": [
-    20.98,
-    47.61
+    0.0,
+    0.0
    ],
    "mm_by_feature": {
-    "Bridge": 658.4
+    "Bridge": 2.0
    },
-   "mm": 658.4
+   "mm": 2.0
   },
   {
    "label": "frame member",
@@ -453,13 +403,13 @@
   {
    "label": "frame member",
    "bed_xyz_centre": [
-    77.99,
-    74.42,
+    191.03,
+    119.41,
     15.2
    ],
    "assembly_xyz_centre": [
-    -50.01,
-    -53.58,
+    63.03,
+    -8.59,
     -8.8
    ],
    "bed_z_range": [
@@ -467,13 +417,13 @@
     15.2
    ],
    "xy_extent_mm": [
-    0.0,
-    0.0
+    21.02,
+    43.01
    ],
    "mm_by_feature": {
-    "Bridge": 2.0
+    "Bridge": 637.8
    },
-   "mm": 2.0
+   "mm": 637.8
   },
   {
    "label": "frame member",
@@ -504,12 +454,12 @@
    "label": "station 1: rear bar bridge between posts (16 mm, as v8)",
    "bed_xyz_centre": [
     183.65,
-    86.86,
+    86.87,
     48.2
    ],
    "assembly_xyz_centre": [
     55.65,
-    -41.14,
+    -41.13,
     24.2
    ],
    "bed_z_range": [
@@ -603,13 +553,13 @@
   {
    "label": "station 1: tower other",
    "bed_xyz_centre": [
-    184.75,
-    75.58,
+    184.82,
+    75.6,
     11.4
    ],
    "assembly_xyz_centre": [
-    56.75,
-    -52.42,
+    56.82,
+    -52.4,
     -12.6
    ],
    "bed_z_range": [
@@ -653,13 +603,13 @@
   {
    "label": "station 2: X-brace (as v8)",
    "bed_xyz_centre": [
-    128.77,
-    108.09,
+    128.9,
+    108.22,
     10.8
    ],
    "assembly_xyz_centre": [
-    0.77,
-    -19.91,
+    0.9,
+    -19.78,
     -13.2
    ],
    "bed_z_range": [
@@ -667,23 +617,23 @@
     10.8
    ],
    "xy_extent_mm": [
-    7.07,
-    8.56
+    7.34,
+    8.27
    ],
    "mm_by_feature": {
-    "Bridge": 72.5
+    "Bridge": 74.4
    },
-   "mm": 72.5
+   "mm": 74.4
   },
   {
    "label": "station 2: X-brace (as v8)",
    "bed_xyz_centre": [
-    130.67,
+    130.66,
     98.01,
     11.2
    ],
    "assembly_xyz_centre": [
-    2.67,
+    2.66,
     -29.99,
     -12.8
    ],
@@ -696,9 +646,9 @@
     5.62
    ],
    "mm_by_feature": {
-    "Bridge": 65.6
+    "Bridge": 65.8
    },
-   "mm": 65.6
+   "mm": 65.8
   },
   {
    "label": "station 2: X-brace (as v8)",
@@ -729,12 +679,12 @@
    "label": "station 2: rear bar bridge between posts (16 mm, as v8)",
    "bed_xyz_centre": [
     131.22,
-    108.13,
+    108.14,
     16.2
    ],
    "assembly_xyz_centre": [
     3.22,
-    -19.87,
+    -19.86,
     -7.8
    ],
    "bed_z_range": [
@@ -896,9 +846,9 @@
     3.17
    ],
    "mm_by_feature": {
-    "Overhang wall": 19.1
+    "Overhang wall": 19.0
    },
-   "mm": 19.1
+   "mm": 19.0
   },
   {
    "label": "station 3: side edge-stop arm (2.4 mm overhang, as v8)",
@@ -928,14 +878,14 @@
   {
    "label": "station 3: tower other",
    "bed_xyz_centre": [
-    155.57,
-    156.72,
-    11.3
+    155.3,
+    156.76,
+    11.31
    ],
    "assembly_xyz_centre": [
-    27.57,
-    28.72,
-    -12.7
+    27.3,
+    28.76,
+    -12.69
    ],
    "bed_z_range": [
     11.2,
@@ -1128,6 +1078,31 @@
   {
    "label": "station 5: X-brace (as v8)",
    "bed_xyz_centre": [
+    122.04,
+    81.75,
+    11.3
+   ],
+   "assembly_xyz_centre": [
+    -5.96,
+    -46.25,
+    -12.7
+   ],
+   "bed_z_range": [
+    11.2,
+    11.4
+   ],
+   "xy_extent_mm": [
+    6.86,
+    7.94
+   ],
+   "mm_by_feature": {
+    "Bridge": 95.5
+   },
+   "mm": 95.5
+  },
+  {
+   "label": "station 5: X-brace (as v8)",
+   "bed_xyz_centre": [
     122.06,
     59.53,
     11.3
@@ -1149,31 +1124,6 @@
     "Bridge": 117.6
    },
    "mm": 117.6
-  },
-  {
-   "label": "station 5: X-brace (as v8)",
-   "bed_xyz_centre": [
-    121.96,
-    81.65,
-    11.3
-   ],
-   "assembly_xyz_centre": [
-    -6.04,
-    -46.35,
-    -12.7
-   ],
-   "bed_z_range": [
-    11.2,
-    11.4
-   ],
-   "xy_extent_mm": [
-    6.89,
-    7.94
-   ],
-   "mm_by_feature": {
-    "Bridge": 96.3
-   },
-   "mm": 96.3
   },
   {
    "label": "station 5: rear bar bridge between posts (16 mm, as v8)",
@@ -1278,13 +1228,13 @@
   {
    "label": "station 5: tower other",
    "bed_xyz_centre": [
-    115.93,
-    58.1,
+    116.15,
+    58.04,
     15.2
    ],
    "assembly_xyz_centre": [
-    -12.07,
-    -69.9,
+    -11.85,
+    -69.96,
     -8.8
    ],
    "bed_z_range": [
@@ -1292,13 +1242,13 @@
     15.2
    ],
    "xy_extent_mm": [
-    145.2,
+    145.21,
     87.63
    ],
    "mm_by_feature": {
-    "Bridge": 3692.1
+    "Bridge": 3692.0
    },
-   "mm": 3692.1
+   "mm": 3692.0
   },
   {
    "label": "station 6: rear bar bridge between posts (16 mm, as v8)",
@@ -1379,12 +1329,12 @@
    "label": "station 6: side edge-stop arm (2.4 mm overhang, as v8)",
    "bed_xyz_centre": [
     92.3,
-    98.03,
+    98.04,
     50.0
    ],
    "assembly_xyz_centre": [
     -35.7,
-    -29.97,
+    -29.96,
     26.0
    ],
    "bed_z_range": [
@@ -1403,12 +1353,12 @@
   {
    "label": "station 6: tower other",
    "bed_xyz_centre": [
-    100.87,
+    100.89,
     123.23,
     11.29
    ],
    "assembly_xyz_centre": [
-    -27.13,
+    -27.11,
     -4.77,
     -12.71
    ],
@@ -1421,9 +1371,9 @@
     6.15
    ],
    "mm_by_feature": {
-    "Bridge": 155.8
+    "Bridge": 155.2
    },
-   "mm": 155.8
+   "mm": 155.2
   },
   {
    "label": "station 6: tower other",
@@ -1553,13 +1503,13 @@
   {
    "label": "station 7: tower other",
    "bed_xyz_centre": [
-    73.62,
-    129.18,
+    73.63,
+    128.96,
     11.33
    ],
    "assembly_xyz_centre": [
-    -54.38,
-    1.18,
+    -54.37,
+    0.96,
     -12.67
    ],
    "bed_z_range": [
@@ -1567,13 +1517,13 @@
     11.4
    ],
    "xy_extent_mm": [
-    13.35,
-    5.55
+    13.31,
+    5.59
    ],
    "mm_by_feature": {
-    "Bridge": 155.8
+    "Bridge": 144.3
    },
-   "mm": 155.8
+   "mm": 144.3
   },
   {
    "label": "station 7: tower other",
@@ -1592,13 +1542,63 @@
     11.2
    ],
    "xy_extent_mm": [
-    10.22,
+    10.24,
     3.83
    ],
    "mm_by_feature": {
     "Bridge": 86.2
    },
    "mm": 86.2
+  },
+  {
+   "label": "station 8: X-brace (as v8)",
+   "bed_xyz_centre": [
+    82.52,
+    167.42,
+    11.33
+   ],
+   "assembly_xyz_centre": [
+    -45.48,
+    39.42,
+    -12.67
+   ],
+   "bed_z_range": [
+    11.2,
+    11.4
+   ],
+   "xy_extent_mm": [
+    9.29,
+    5.95
+   ],
+   "mm_by_feature": {
+    "Bridge": 96.9
+   },
+   "mm": 96.9
+  },
+  {
+   "label": "station 8: X-brace (as v8)",
+   "bed_xyz_centre": [
+    80.24,
+    190.21,
+    11.33
+   ],
+   "assembly_xyz_centre": [
+    -47.76,
+    62.21,
+    -12.67
+   ],
+   "bed_z_range": [
+    11.2,
+    11.4
+   ],
+   "xy_extent_mm": [
+    6.7,
+    6.18
+   ],
+   "mm_by_feature": {
+    "Bridge": 75.6
+   },
+   "mm": 75.6
   },
   {
    "label": "station 8: rear bar bridge between posts (16 mm, as v8)",
@@ -1699,56 +1699,6 @@
     "Overhang wall": 22.8
    },
    "mm": 22.8
-  },
-  {
-   "label": "station 8: tower other",
-   "bed_xyz_centre": [
-    76.65,
-    189.54,
-    11.32
-   ],
-   "assembly_xyz_centre": [
-    -51.35,
-    61.54,
-    -12.68
-   ],
-   "bed_z_range": [
-    11.2,
-    11.4
-   ],
-   "xy_extent_mm": [
-    10.45,
-    4.74
-   ],
-   "mm_by_feature": {
-    "Bridge": 107.5
-   },
-   "mm": 107.5
-  },
-  {
-   "label": "station 8: tower other",
-   "bed_xyz_centre": [
-    74.56,
-    168.04,
-    11.32
-   ],
-   "assembly_xyz_centre": [
-    -53.44,
-    40.04,
-    -12.68
-   ],
-   "bed_z_range": [
-    11.2,
-    11.4
-   ],
-   "xy_extent_mm": [
-    21.73,
-    5.92
-   ],
-   "mm_by_feature": {
-    "Bridge": 188.6
-   },
-   "mm": 188.6
   }
  ],
  "pilots": [
@@ -1764,13 +1714,13 @@
     54.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1311.6,
-    "Outer wall": 689.9,
-    "Gap infill": 291.7,
+    "Inner wall": 1310.3,
+    "Outer wall": 690.0,
+    "Gap infill": 291.2,
     "Top surface": 69.0
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.903
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 1,
@@ -1784,13 +1734,13 @@
     54.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1500.7,
-    "Outer wall": 894.4,
-    "Gap infill": 347.8,
+    "Inner wall": 1500.3,
+    "Outer wall": 894.9,
+    "Gap infill": 347.4,
     "Top surface": 80.7
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.903
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 2,
@@ -1804,13 +1754,13 @@
     22.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1316.1,
-    "Outer wall": 690.0,
-    "Gap infill": 287.3,
+    "Inner wall": 1307.6,
+    "Outer wall": 694.4,
+    "Gap infill": 285.6,
     "Top surface": 78.2
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.903
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 2,
@@ -1824,13 +1774,13 @@
     22.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1490.6,
-    "Outer wall": 979.8,
-    "Gap infill": 369.7,
+    "Inner wall": 1493.1,
+    "Outer wall": 975.4,
+    "Gap infill": 369.1,
     "Top surface": 77.7
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.903
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 3,
@@ -1844,13 +1794,13 @@
     22.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1310.2,
-    "Outer wall": 688.8,
-    "Gap infill": 285.5,
+    "Inner wall": 1312.8,
+    "Outer wall": 688.7,
+    "Gap infill": 282.7,
     "Top surface": 72.3
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.904
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 3,
@@ -1864,13 +1814,13 @@
     22.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1493.9,
-    "Outer wall": 975.4,
-    "Gap infill": 326.1,
+    "Inner wall": 1495.1,
+    "Outer wall": 977.3,
+    "Gap infill": 329.1,
     "Top surface": 76.3
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.904
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 4,
@@ -1884,13 +1834,13 @@
     54.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1311.9,
-    "Outer wall": 690.0,
-    "Gap infill": 273.0,
-    "Top surface": 61.4
+    "Inner wall": 1305.6,
+    "Outer wall": 694.5,
+    "Gap infill": 272.9,
+    "Top surface": 61.5
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.903
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 4,
@@ -1904,13 +1854,13 @@
     54.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1500.9,
-    "Outer wall": 894.9,
-    "Gap infill": 319.4,
+    "Inner wall": 1502.8,
+    "Outer wall": 890.5,
+    "Gap infill": 318.7,
     "Top surface": 68.8
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.903
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 5,
@@ -1924,13 +1874,13 @@
     54.39
    ],
    "features_within_column_mm": {
-    "Inner wall": 1298.5,
-    "Outer wall": 670.4,
-    "Gap infill": 295.2,
+    "Inner wall": 1289.7,
+    "Outer wall": 669.7,
+    "Gap infill": 294.0,
     "Top surface": 95.9
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.903
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 5,
@@ -1944,13 +1894,13 @@
     54.39
    ],
    "features_within_column_mm": {
-    "Inner wall": 1484.6,
-    "Outer wall": 1022.9,
-    "Gap infill": 353.6,
+    "Inner wall": 1481.3,
+    "Outer wall": 1022.3,
+    "Gap infill": 353.4,
     "Top surface": 80.9
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.903
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 6,
@@ -1964,13 +1914,13 @@
     54.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1303.5,
-    "Outer wall": 653.6,
-    "Gap infill": 294.1,
+    "Inner wall": 1298.4,
+    "Outer wall": 654.2,
+    "Gap infill": 295.6,
     "Top surface": 58.0
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.904
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 6,
@@ -1984,13 +1934,13 @@
     54.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1500.2,
+    "Inner wall": 1500.8,
     "Outer wall": 1028.0,
-    "Gap infill": 354.9,
+    "Gap infill": 353.0,
     "Top surface": 70.5
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.904
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 7,
@@ -2004,13 +1954,13 @@
     22.401129682310245
    ],
    "features_within_column_mm": {
-    "Inner wall": 1275.3,
+    "Inner wall": 1276.5,
     "Outer wall": 677.0,
-    "Gap infill": 273.6,
+    "Gap infill": 270.9,
     "Top surface": 64.6
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.904
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 7,
@@ -2024,13 +1974,13 @@
     22.401129682310245
    ],
    "features_within_column_mm": {
-    "Inner wall": 1456.4,
+    "Inner wall": 1456.7,
     "Outer wall": 1007.4,
-    "Gap infill": 329.8,
+    "Gap infill": 328.1,
     "Top surface": 77.0
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.903
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 8,
@@ -2044,13 +1994,13 @@
     54.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1302.6,
-    "Outer wall": 694.5,
-    "Gap infill": 282.5,
-    "Top surface": 79.0
+    "Inner wall": 1309.3,
+    "Outer wall": 689.1,
+    "Gap infill": 281.7,
+    "Top surface": 79.1
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.904
+   "hole_diameter_from_path_mm": 1.905
   },
   {
    "station": 8,
@@ -2064,13 +2014,13 @@
     54.4
    ],
    "features_within_column_mm": {
-    "Inner wall": 1500.5,
-    "Outer wall": 1034.0,
-    "Gap infill": 325.2,
-    "Top surface": 78.1
+    "Inner wall": 1499.7,
+    "Outer wall": 1033.3,
+    "Gap infill": 324.8,
+    "Top surface": 78.2
    },
    "forbidden_mm": {},
-   "hole_diameter_from_path_mm": 1.904
+   "hole_diameter_from_path_mm": 1.905
   }
  ],
  "wall_probe_crossings": {

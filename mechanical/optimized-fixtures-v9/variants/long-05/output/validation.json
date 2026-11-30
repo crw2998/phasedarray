@@ -71,7 +71,7 @@
         ],
         [
           -3.0,
-          -30.76000534463656
+          -30.760005344636568
         ]
       ]
     },
@@ -113,35 +113,7 @@
         ],
         [
           -66.0,
-          23.23233070969293
-        ]
-      ]
-    },
-    {
-      "check": "station 8 H3 stub short and inside frame",
-      "passed": true,
-      "detail": [
-        [
-          -46.15687650005749,
-          39.823100409571374
-        ],
-        [
-          -66.0,
-          39.82310040957137
-        ]
-      ]
-    },
-    {
-      "check": "station 8 H4 stub short and inside frame",
-      "passed": true,
-      "detail": [
-        [
-          -48.81928855395598,
-          61.661405335898785
-        ],
-        [
-          -66.0,
-          61.66140533589879
+          23.232330709692945
         ]
       ]
     },
@@ -265,15 +237,15 @@
     {
       "check": "station-1-trial-tower-test-only bed at Z0",
       "passed": true,
-      "detail": 0.0
+      "detail": -3.552713678800501e-15
     },
     {
       "check": "station-1-trial-tower-test-only fits print envelope",
       "passed": true,
       "detail": [
-        19.540674370626846,
+        19.54067437062685,
         35.52105853181975,
-        55.75000000000001
+        55.75
       ]
     },
     {
@@ -297,7 +269,7 @@
       "detail": [
         18.4851084451622,
         34.47069324281127,
-        23.750000000000007
+        23.750000000000004
       ]
     },
     {
@@ -616,11 +588,6 @@
       "detail": 0.0
     },
     {
-      "check": "Array_frame cable 4 segment 3",
-      "passed": true,
-      "detail": 0.0
-    },
-    {
       "check": "cable 4 screened length within limit",
       "passed": true,
       "detail": null
@@ -715,14 +682,14 @@
     "array-frame-one-piece": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 183.6317100476714,
-      "mass_g_full_solid_each": 233.21227176054268,
+      "volume_cm3_each": 159.3769244930383,
+      "mass_g_full_solid_each": 202.40869410615863,
       "bounds_mm": [
         148.0,
         184.0,
         55.750000000000014
       ],
-      "triangles": 50712,
+      "triangles": 50818,
       "print_offset_mm": [
         74.0,
         92.0,
@@ -769,36 +736,36 @@
       "volume_cm3_each": 10.18573152300776,
       "mass_g_full_solid_each": 12.935879034219855,
       "bounds_mm": [
-        19.540674370626846,
+        19.54067437062685,
         35.52105853181975,
-        55.75000000000001
+        55.75
       ],
       "triangles": 5802,
       "print_offset_mm": [
         -47.602716477915756,
         58.32704444899905,
-        24.000000000000007
+        24.000000000000004
       ]
     },
     "station-3-trial-tower-test-only": {
       "quantity": 1,
       "test_only": true,
-      "volume_cm3_each": 5.690802532336155,
-      "mass_g_full_solid_each": 7.227319216066918,
+      "volume_cm3_each": 5.6908025323361535,
+      "mass_g_full_solid_each": 7.227319216066915,
       "bounds_mm": [
         18.4851084451622,
         34.47069324281127,
-        23.750000000000007
+        23.750000000000004
       ],
       "triangles": 5694,
       "print_offset_mm": [
         -27.55273000190868,
-        1.514775933896296,
-        24.000000000000007
+        1.5147759338962956,
+        24.000000000000004
       ]
     }
   },
-  "parameters_sha256": "489ed8636e07c8c0c6f25fa721985e8731497927f562dbe63ae3d3990d2afda1",
+  "parameters_sha256": "59856eeac6beba5fcbd03b73bbf985e775ed3515f5c83d1de0dcd619e4e2fc21",
   "builder_sha256": "d825279bf4b36667f11be26326d5716a29e828048e350157765b1583cdf111f2",
   "shared_source_sha256": {
     "fixture_config.py": "f62099f67adbdaa44eddabfe2d5320d5308523de03ebaa67f7136ec3e73dc896",
@@ -811,7 +778,7 @@
   },
   "input_sha256": {
     "geometry_file": "6ddeccfb4b8b7f35217a671ddb481a8b2a035f4826c74b66050d80011a5de297",
-    "cables_file": "0e686a975ae87bce9ea7d0023af5d6af0140109724f6aa4978cb538d75c568d3",
+    "cables_file": "725085677b6070729b7d3794a6f75b394b778019e37fc2ef49aa067e5d6112cb",
     "hardware_file": "49735299adc40816c9cc2ae5020738360271013d9f616bbbf1f341f9cf61ae81",
     "component_courtyards_file": "de681c1e140df75744f0adb8f68fd9d30c9da2e6a3a13e11974d9cda560636ff",
     "assessed_geometry_file": "66cc518c3c6d5e866a2d1dbf7eeb95bb552af37f58b9183fca1acf998e1b506e",
@@ -827,7 +794,7 @@
       ],
       "to_xy": [
         -3.0,
-        -30.76000534463656
+        -30.760005344636568
       ],
       "length_mm": 7.738145709841603
     },
@@ -866,37 +833,11 @@
       ],
       "to_xy": [
         -66.0,
-        23.23233070969293
+        23.232330709692945
       ],
       "length_mm": 11.36002643617448
-    },
-    {
-      "station": 8,
-      "post": "H3",
-      "from_xy": [
-        -46.15687650005749,
-        39.823100409571374
-      ],
-      "to_xy": [
-        -66.0,
-        39.82310040957137
-      ],
-      "length_mm": 19.843123499942507
-    },
-    {
-      "station": 8,
-      "post": "H4",
-      "from_xy": [
-        -48.81928855395598,
-        61.661405335898785
-      ],
-      "to_xy": [
-        -66.0,
-        61.66140533589879
-      ],
-      "length_mm": 17.180711446044022
     }
   ],
-  "total_installed_full_solid_volume_cm3": 210.22385329042905,
-  "total_installed_full_solid_mass_g": 266.9842936788449
+  "total_installed_full_solid_volume_cm3": 185.96906773579596,
+  "total_installed_full_solid_mass_g": 236.18071602446088
 }

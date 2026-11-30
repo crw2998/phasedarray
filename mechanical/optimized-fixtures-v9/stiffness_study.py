@@ -19,7 +19,7 @@ Supports: the three stand rods, pinned (z and in-plane), rotations free.
 Load cases (10 N):
   press   - 10 N down shared by H1/H3/H4 of one station (a board pressed down at
             its tower top: clamp screws, handling); stiffness = F / mean seat deflection
-  twist   - +5 N / -5 N at the rear corners (+-66, 84); the couple is reacted by
+  twist   - +5 N / -5 N at tower 4 (H3) and tower 8 (H4), the rear-most towers; the couple is reacted by
             the front rods: torque / relative rotation of the rear edge
   centre  - 10 N down at the centre seam (v8: shared by both inner rails at y=0;
             v9: on the spine); plus, for v8, the opening between each inner rail
@@ -238,7 +238,7 @@ def cases(m, meta):
         pts = [meta['loads'][(i, k)] for k in ('H1', 'H3', 'H4')]
         u = m.solve([(p, [0, 0, -F/3]) for p in pts]); r['press_N_per_mm'][i+1] = F/abs(np.mean([m.w(u, p) for p in pts]))
     v = list(r['press_N_per_mm'].values()); r['press_min_N_per_mm'] = min(v); r['press_mean_N_per_mm'] = float(np.mean(v))
-    L, Rr = meta['corners']; u = m.solve([(Rr, [0, 0, F/2]), (L, [0, 0, -F/2])])
+    L, Rr = meta['loads'][(7, 'H4')], meta['loads'][(3, 'H3')]; u = m.solve([(Rr, [0, 0, F/2]), (L, [0, 0, -F/2])])   # twist through towers 8 and 4
     phi = (m.w(u, Rr)-m.w(u, L))/(Rr[0]-L[0]); r['twist_Nm_per_deg'] = F/2*(Rr[0]-L[0])/phi/1000*math.pi/180
     c = meta['centre']; u = m.solve([(p, [0, 0, -F/len(c)]) for p in c])
     r['centre_N_per_mm'] = F/abs(np.mean([m.w(u, p) for p in c]))
