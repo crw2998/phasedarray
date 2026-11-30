@@ -1,0 +1,230 @@
+{
+  "revision": "optimized-fixture-v9-long-05",
+  "layout": "long-05",
+  "bed_mm": [
+    256.0,
+    256.0
+  ],
+  "application_tag": "BambuStudio-02.00.00.00",
+  "tower_modifier_local_xy_mm": [
+    [
+      -2.5,
+      19.5
+    ],
+    [
+      32.0,
+      37.0
+    ]
+  ],
+  "generator_sha256": "75e812f7f04ce402a1a8aa08fd541e7ef4e8e128b36007cd370fb11f7a3d4d33",
+  "presets_to_select": {
+    "printer": "Bambu Lab P2S 0.4 nozzle",
+    "filament": "Generic PETG @BBL P2S (the PETG on the printer); Textured PEI plate",
+    "process": "0.20mm Standard @BBL P2S"
+  },
+  "object_overrides": {
+    "frame_parts": {
+      "wall_loops": "3",
+      "sparse_infill_density": "15%"
+    },
+    "towers": {
+      "wall_loops": "5",
+      "sparse_infill_density": "40%"
+    }
+  },
+  "plates": [
+    {
+      "plate": 1,
+      "file": "bambu-p2s-plate-1-trial-towers.3mf",
+      "name": "Optional trial: station 1 (tall) and station 3 (low) towers on their frame base",
+      "sha256": "9d34ee84197996d377285a47e90002b44a2299b2888ff7d4e8444ad671bdc0ed",
+      "objects": [
+        {
+          "name": "station-1-trial-tower-test-only",
+          "stl": "station-1-trial-tower-test-only.stl",
+          "stl_sha256": "752328886e5d4ee39ea562b7d4f640501f7ab27564bd59a82ffbae53073cfafa",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            105.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 5802,
+          "modifiers": []
+        },
+        {
+          "name": "station-3-trial-tower-test-only",
+          "stl": "station-3-trial-tower-test-only.stl",
+          "stl_sha256": "b1161457c5dd676f8d15e0f005acf59f3faf7683cc569ecd316e384b9bc9785a",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            151.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "5",
+            "sparse_infill_density": "40%"
+          },
+          "triangles": 5694,
+          "modifiers": []
+        }
+      ]
+    },
+    {
+      "plate": 2,
+      "file": "bambu-p2s-plate-2-array-frame-one-piece.3mf",
+      "name": "One-piece frame with all eight towers",
+      "sha256": "6040a4c8b2f72aa302686cbe8aadbe2388d68e15c2f6f16e3495ae75751135a3",
+      "objects": [
+        {
+          "name": "array-frame-one-piece",
+          "stl": "array-frame-one-piece.stl",
+          "stl_sha256": "133f289102d0af57877bc314da80279fbb9c25dfa179924b7a894a9de9946c20",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            128.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 50712,
+          "modifiers": [
+            {
+              "name": "tower-1-modifier",
+              "settings": {
+                "wall_loops": "5",
+                "sparse_infill_density": "40%"
+              }
+            },
+            {
+              "name": "tower-2-modifier",
+              "settings": {
+                "wall_loops": "5",
+                "sparse_infill_density": "40%"
+              }
+            },
+            {
+              "name": "tower-3-modifier",
+              "settings": {
+                "wall_loops": "5",
+                "sparse_infill_density": "40%"
+              }
+            },
+            {
+              "name": "tower-4-modifier",
+              "settings": {
+                "wall_loops": "5",
+                "sparse_infill_density": "40%"
+              }
+            },
+            {
+              "name": "tower-5-modifier",
+              "settings": {
+                "wall_loops": "5",
+                "sparse_infill_density": "40%"
+              }
+            },
+            {
+              "name": "tower-6-modifier",
+              "settings": {
+                "wall_loops": "5",
+                "sparse_infill_density": "40%"
+              }
+            },
+            {
+              "name": "tower-7-modifier",
+              "settings": {
+                "wall_loops": "5",
+                "sparse_infill_density": "40%"
+              }
+            },
+            {
+              "name": "tower-8-modifier",
+              "settings": {
+                "wall_loops": "5",
+                "sparse_infill_density": "40%"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "plate": 3,
+      "file": "bambu-p2s-plate-3-controller-carrier-feet.3mf",
+      "name": "Controller carrier + 3 feet (unchanged from v8; reuse the printed v8 parts)",
+      "sha256": "67937f5dc3c45dd62447cd51d19abf100b48e909326b8ba73963e363b82404ea",
+      "objects": [
+        {
+          "name": "controller-carrier",
+          "stl": "controller-carrier.stl",
+          "stl_sha256": "635def7a6fcf6f3d57090aaeedcce5e32bcf1ab2ac6005bad4ed7ef87d095308",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            93.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 6142,
+          "modifiers": []
+        },
+        {
+          "name": "bench-foot-print-three-1",
+          "stl": "bench-foot-print-three.stl",
+          "stl_sha256": "1155aed9ebb9016b0057240a68aceab4acc3b0ee3b58c402e53aec1824d3e33f",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            207.0,
+            80.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 1910,
+          "modifiers": []
+        },
+        {
+          "name": "bench-foot-print-three-2",
+          "stl": "bench-foot-print-three.stl",
+          "stl_sha256": "1155aed9ebb9016b0057240a68aceab4acc3b0ee3b58c402e53aec1824d3e33f",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            207.0,
+            128.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 1910,
+          "modifiers": []
+        },
+        {
+          "name": "bench-foot-print-three-3",
+          "stl": "bench-foot-print-three.stl",
+          "stl_sha256": "1155aed9ebb9016b0057240a68aceab4acc3b0ee3b58c402e53aec1824d3e33f",
+          "rotation_z_deg": 0,
+          "bed_center_xy_mm": [
+            207.0,
+            176.0
+          ],
+          "settings": {
+            "wall_loops": "3",
+            "sparse_infill_density": "15%"
+          },
+          "triangles": 1910,
+          "modifiers": []
+        }
+      ]
+    }
+  ]
+}

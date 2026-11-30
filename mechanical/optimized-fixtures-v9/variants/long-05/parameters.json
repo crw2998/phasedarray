@@ -1,0 +1,161 @@
+{
+  "revision": "optimized-fixture-v9-long-05",
+  "geometry_file": "inputs/operating-pose.json",
+  "cables_file": "inputs/underboard-cables.json",
+  "hardware_file": "inputs/hardware_constraints.json",
+  "frame_bottom_z_mm": -24,
+  "frame_thickness_mm": 8.0,
+  "crossbar_y_mm": 84.0,
+  "m3_clearance_mm": 3.4,
+  "controller_carrier_top_z_mm": -33.5,
+  "controller_carrier_thickness_mm": 3.0,
+  "ground_z_mm": -90.0,
+  "foot_height_mm": 20.0,
+  "m3_rod_length_mm": 90,
+  "mesh_tolerance_mm": 0.06,
+  "printer_max_part_bounds_mm": 240.0,
+  "assumed_process": "Bambu Lab P2S, 0.4 mm nozzle, 0.20 mm layers, PETG on textured PEI; holes print at true size (2026-11-28/29 coupons). No support material.",
+  "component_courtyards_file": "inputs/module-component-courtyards.json",
+  "brace_outer_x_mm": 66.0,
+  "tower_base_thickness_mm": 4.0,
+  "cable_screen_limit_mm": 145.0,
+  "assessed_geometry_file": "inputs/optimized-pose.json",
+  "native_filename": "optimized-fixture-v9-long-05.FCStd",
+  "source_board_paths": {
+    "controller": "cad/kicad9-pcb/controller-E7/mic-controller.kicad_pcb",
+    "module": "cad/kicad9-pcb/module-D2/mic-module.kicad_pcb"
+  },
+  "probe_access_bore_diameter_mm": 2,
+  "probe_access_max_mic_z_mm": 15,
+  "pcb_edge_stop_height_below_acoustic_mm": 0.25,
+  "frame_member_width_mm": 8.0,
+  "frame_member_depth_mm": 16.0,
+  "frame_thickness_note": "frame_thickness_mm (8) is now the frame-top level kept under the low boards' RJ45 bodies (0.4 mm clearance); tower feet end at frame_thickness_mm + tower_base_thickness_mm above the bed, as in v8.",
+  "jack_keepout_margin_mm": 1.0,
+  "cable_departure_keepout_radius_mm": 6.5,
+  "tower_footprint_local_xy_mm": [
+    [
+      -1.5,
+      21.0
+    ],
+    [
+      31.0,
+      35.5
+    ]
+  ],
+  "rod_boss_radius_mm": 8.0,
+  "controller_screw_relief_diameter_mm": 5.0,
+  "controller_screw_relief_top_z_mm": -18.0,
+  "frame_paths": {
+    "front_beam": [
+      [
+        -66,
+        -84
+      ],
+      [
+        66,
+        -84
+      ]
+    ],
+    "rear_beam": [
+      [
+        -66,
+        84
+      ],
+      [
+        66,
+        84
+      ]
+    ],
+    "left_rail": [
+      [
+        -66,
+        -84
+      ],
+      [
+        -66,
+        84
+      ]
+    ],
+    "right_rail": [
+      [
+        66,
+        -84
+      ],
+      [
+        66,
+        84
+      ]
+    ],
+    "spine": [
+      [
+        -3,
+        -84
+      ],
+      [
+        -3,
+        84
+      ]
+    ],
+    "right_diagonal": [
+      [
+        0,
+        84
+      ],
+      "S4H3",
+      "S4H4",
+      "S3H3",
+      "S3H4",
+      "S1H3",
+      "S1H4",
+      [
+        66,
+        -84
+      ]
+    ],
+    "left_diagonal": [
+      [
+        0,
+        84
+      ],
+      "S6H4",
+      "S6H3",
+      [
+        -66,
+        -84
+      ]
+    ],
+    "cross_tie": [
+      {
+        "x": -66,
+        "y_of": "S7H3"
+      },
+      "S7H3",
+      "S6H4",
+      [
+        -3,
+        -7
+      ],
+      "S2H3",
+      "S3H4",
+      {
+        "x": 66,
+        "y_of": "S3H4"
+      }
+    ]
+  },
+  "frame_stub_min_offset_mm": 0.5,
+  "m2_pilot_diameter_mm": 1.9,
+  "m2_pilot_depth_below_screw_tip_mm": 2.0,
+  "m2_pilot_lead_in_diameter_mm": 2.4,
+  "m2_screw_length_mm": 10.0,
+  "trial_tower_stations": [
+    1,
+    3
+  ],
+  "trial_tower_margin_mm": 1.0,
+  "material": "PETG",
+  "material_density_g_cm3": 1.27,
+  "m2_pilot_note": "1.9 mm from the 2026-11-30 PETG coupon (vertical through-holes in 6 mm posts, 8.5 mm tall, printed upright with 5 walls/40%): 1.9 is super snug with no cracking; 1.8 does not accept the screw. Do not go below 1.9. PETG only; ABS needs its own coupon. Print the towers with at least 5 walls.",
+  "m2_seat_column_diameter_mm": 6.0
+}
