@@ -7,6 +7,11 @@ Pure Python (no FreeCAD). Paths in parameters.json are lists of tokens:
 Every member is a straight bar of frame_member_width_mm whose bottom is the
 print bed. Posts that are not on a path get a short perpendicular stub to the
 nearest path.
+
+Tower feet: a tower listed in tower_feet_full_depth_stations has its foot top
+at the member top (frame_member_depth_mm), so members run through its footprint
+at full depth; the others keep v8's foot top (frame_thickness_mm +
+tower_base_thickness_mm) and members are capped to it inside their footprint.
 """
 import math
 from fixture_config import P, G
@@ -55,6 +60,19 @@ def stubs():
             d, q = min((nearest_on_segment(p, a, b) for _, a, b in segs), key=lambda r: r[0])
             if d > P['frame_stub_min_offset_mm']: out.append((i, k, p, q))
     return out
+
+
+def foot_top(i):
+    """Global z of tower i's (0-based) foot top."""
+    Z = P['frame_bottom_z_mm']
+    if i+1 in P.get('tower_feet_full_depth_stations', []): return Z+P['frame_member_depth_mm']
+    return Z+P['frame_thickness_mm']+P['tower_base_thickness_mm']
+
+
+def footprint(i):
+    """Plan polygon of tower i's footprint (tower_footprint_local_xy_mm, board-local)."""
+    (x0, y0), (x1, y1) = P['tower_footprint_local_xy_mm']
+    return [board_xy(i, x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
 
 
 def rods():

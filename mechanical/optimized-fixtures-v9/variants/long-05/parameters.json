@@ -43,6 +43,14 @@
       35.5
     ]
   ],
+  "tower_feet_full_depth_stations": [
+    1,
+    4,
+    5,
+    6,
+    8
+  ],
+  "tower_feet_note": "2026-12-01: the tall towers (1, 4, 5, 6, 8) have their foot top at the member top (16 mm), so members cross them at full depth; their station number and tie slots move up with the foot. The low towers (2, 3, 7) keep the v8 foot top (12 mm): their M2 pilots end there and the zip ties pass over the foot under the 4 mm-high rear bridge.",
   "rod_boss_radius_mm": 8.0,
   "controller_screw_relief_diameter_mm": 5.0,
   "controller_screw_relief_top_z_mm": -18.0,
@@ -65,16 +73,6 @@
       {
         "x": -66,
         "y_of": "S7H4"
-      }
-    ],
-    "right_rail": [
-      [
-        66,
-        -84
-      ],
-      {
-        "x": 66,
-        "y_of": "S3H4"
       }
     ],
     "spine": [
@@ -131,19 +129,15 @@
         -7
       ],
       "S2H3",
-      "S3H4",
-      {
-        "x": 66,
-        "y_of": "S3H4"
-      }
+      "S3H4"
     ],
-    "t8_tie": [
-      "S8H4",
-      "S8H3",
-      [
-        -15.708,
-        30.828
-      ]
+    "t7_t8": [
+      {
+        "x": -66,
+        "y_of": "S7H4"
+      },
+      "S7H4",
+      "S8H3"
     ],
     "t8_boss": [
       "S8H4",
@@ -167,5 +161,5 @@
   "material_density_g_cm3": 1.27,
   "m2_pilot_note": "1.9 mm from the 2026-11-30 PETG coupon (vertical through-holes in 6 mm posts, 8.5 mm tall, printed upright with 5 walls/40%): 1.9 is super snug with no cracking; 1.8 does not accept the screw. Do not go below 1.9. PETG only; ABS needs its own coupon. Print the towers with at least 5 walls.",
   "m2_seat_column_diameter_mm": 6.0,
-  "frame_paths_note": "2026-11-30: rear ring corners removed (they lay outside the feet triangle and duplicated the diagonals); tower 8 tied to the left diagonal and to the rear rod boss instead; rails end at their last attachment."
+  "frame_paths_note": "2026-12-01: tower 7 to tower 8 tie (t7_t8: left rail end, through T7 H4, into T8 H3) replaces the tower 8 tie to the left diagonal; the right rail and the cross-tie end around tower 1 removed, the cross-tie ends at T3 H4 on the right diagonal. 2026-11-30: rear ring corners removed (they lay outside the feet triangle and duplicated the diagonals); rails end at their last attachment."
 }

@@ -97,7 +97,9 @@ def addfast(n,s,skip=()):
 with (O/'nominal-microphone-coordinates.csv').open() as f:rows=list(csv.DictReader(f))
 snapshot=json.loads((R/P['component_courtyards_file']).read_text())
 check('component snapshot tied to reviewed module',snapshot['source_board_sha256']==A['source_board_sha256']['module'])
-F=P['frame_bottom_z_mm'];T=P['frame_thickness_mm'];E=P['crossbar_y_mm'];OX=P['brace_outer_x_mm'];DEPTH=P['frame_member_depth_mm'];FOOT=F+T+P['tower_base_thickness_mm']
+F=P['frame_bottom_z_mm'];T=P['frame_thickness_mm'];E=P['crossbar_y_mm'];OX=P['brace_outer_x_mm'];DEPTH=P['frame_member_depth_mm']
+# Tower-foot top per tower: the member top for tower_feet_full_depth_stations, else v8's level.
+FOOTS=[F+DEPTH if i+1 in P.get('tower_feet_full_depth_stations',[]) else F+T+P['tower_base_thickness_mm'] for i in range(8)]
 STAND=[(-OX,-E),(OX,-E),(0.,E)]
 cx,cy,cz=G['controller_bottom_face_xyz_mm']
 CSCREWS=[(cx+dx,cy+dy) for dx,dy in [(-41,42),(40.5,42),(-20,-42)]]
@@ -113,7 +115,7 @@ for i,q in enumerate(G['positions_mm']):
  if q[2]<=P['probe_access_max_mic_z_mm']:
   for xx,yy in ((10.95,23.85),(10.95,22.15),(10.95,23),(12.048,18.15),(10.8,18.15)):
    pp=point(i,xx,yy,0);voids.append(cyl(pp.x,pp.y,F-1,P['probe_access_bore_diameter_mm']/2+.001,q[2]-F))
- for xx in (10,20):voids.append(placed(i,rect(xx-1.3,28.55,q[2]-FOOT-.2,2.6,2.9,FOOT-F+1.3)))
+ for xx in (10,20):voids.append(placed(i,rect(xx-1.3,28.55,q[2]-FOOTS[i]-.2,2.6,2.9,FOOTS[i]-F+1.3)))
 def in_void(p):return any(v.isInside(p,1e-6,True) for v in voids if v.BoundBox.isInside(p))
 pilot_r=P['m2_pilot_diameter_mm']/2;screw_len=P['m2_screw_length_mm']
 for i,q in enumerate(G['positions_mm']):
@@ -161,7 +163,10 @@ for i,q in enumerate(G['positions_mm']):
   check(n+' pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)',bottom-F>=5,round(bottom-F,3))
   check(n+' no cavity anywhere below the pilot (solid to the bed)',frame.common(cyl(p.x,p.y,F+.05,pilot_r+1.5,bottom-.05-F-.05)).Volume>=math.pi*(pilot_r+1.5)**2*(bottom-.05-F-.05)-1e-3)
  # Tie slots through the foot and frame, open at both ends.
- for xx in (10,20):clear(str(j)+' tie slot '+str(xx),frame,placed(i,rect(xx-1.2,28.7,z-FOOT-.1,2.4,2.6,FOOT-F+.2)))
+ for xx in (10,20):clear(str(j)+' tie slot '+str(xx),frame,placed(i,rect(xx-1.2,28.7,z-FOOTS[i]-.1,2.4,2.6,FOOTS[i]-F+.2)))
+ # Foot top at its level: material just below it at the station mark, none just above it there.
+ mk=point(i,14.5,29.7,0)
+ check(str(j)+' foot top at '+str(round(FOOTS[i]-F,2))+' mm above the bed',frame.isInside(V(mk.x,mk.y,FOOTS[i]-.8),1e-6,True) and not frame.isInside(V(mk.x,mk.y,FOOTS[i]+.3),1e-6,True))
  # Integral tower: continuous material from every seat down to the print bed.
  for xx,yy in [(4,25),(4,30),(26,30)]:
   for dx in (-2.65,2.65):
@@ -186,7 +191,8 @@ for i,q in enumerate(G['positions_mm']):
  if q[2]<=P['probe_access_max_mic_z_mm']:
   caps.append(([(point(i,x,y,0).x,point(i,x,y,0).y) for x,y in ((2.78-mg,-mg),(22.34+mg,-mg),(22.34+mg,16.75+mg),(2.78-mg,16.75+mg))],F+T))
 (fx0,fy0),(fx1,fy1)=P['tower_footprint_local_xy_mm']
-for i in range(8):caps.append(([(point(i,x,y,0).x,point(i,x,y,0).y) for x,y in ((fx0,fy0),(fx1,fy0),(fx1,fy1),(fx0,fy1))],FOOT))
+for i in range(8):
+ if FOOTS[i]<F+DEPTH-1e-9:caps.append(([(point(i,x,y,0).x,point(i,x,y,0).y) for x,y in ((fx0,fy0),(fx1,fy0),(fx1,fy1),(fx0,fy1))],FOOTS[i]))
 rr=P['cable_departure_keepout_radius_mm']
 for c in EP['cables']:
  a,b=c['module_departure_end_xyz_mm'],c['module_mouth_xyz_mm']

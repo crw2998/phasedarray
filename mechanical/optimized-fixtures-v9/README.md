@@ -10,17 +10,21 @@ Use `optimized-fixture-v9-long-05-print-package.zip`, or the Bambu Studio plate 
 
 - **One printed frame with integral towers.** Each v8 tower (seats, posts, edge stops, rear bar, X-braces, station number, tie slots) is fused onto the frame, and its foot now runs down to the print bed. Nothing in a tower is printed in mid-air: every seat has a continuous column of material down to the bed. The bolt tabs, keys and receivers are gone.
 - **Frame redesigned for stiffness per gram** (see *Stiffness and mass*). Members are 8 mm wide and 16 mm deep (v8: 8 mm deep), with their bottoms on the bed. The layout in plan (`frame_paths` in `parameters.json`):
-  - a front beam and left and right rails at x = ±66 mm. There is no rear beam: the rails stop at their last attachment (the left rail at tower 7, the right at the cross-tie by tower 3). The rear ring corners in the first v9 layout lay outside the feet triangle and only duplicated the diagonals; removing them took 14 g off the slice and made the frame stiffer per gram (see *Stiffness and mass*);
+  - a front beam and a left rail at x = −66 mm. There is no rear beam and no right rail:
+    - the rear ring corners of the first v9 layout lay outside the feet triangle and only duplicated the diagonals (removed 30 Nov);
+    - the right rail ran from the front-right rod up the outside of tower 1 and turned in along the cross-tie to tower 3: a loop around a tower that already sits on the right diagonal (removed 1 Dec; it cost 9.2 g, see *Stiffness and mass*);
   - a centre spine at x = −3 mm from the front beam into the rear rod boss;
   - two zig-zag diagonals from the rear rod (0, 84) to the front rods (±66, −84) that pass *through* the tower feet: right through towers 4, 3 and 1, left through tower 6. The tower feet are part of these members, so the tower loads go straight to the rods;
-  - a cross-tie through towers 7, 6 and 2, the spine and tower 3, rail to rail;
-  - tower 8, which would otherwise hang off the rail end, is tied in two ways: from its posts to the left diagonal (32 mm) and from its H4 post straight to the rear rod boss;
-  - short stubs from the remaining posts (towers 2, 5, 7) to the nearest member.
+  - a cross-tie from the left rail through towers 7, 6 and 2 and the spine to tower 3, where it ends on the right diagonal;
+  - towers 7 and 8 tied together: the left rail's end turns in through tower 7's H4 post and runs on to tower 8's H3 post (`t7_t8`), and tower 8's H4 post is tied straight to the rear rod boss (`t8_boss`). This replaced the 30 Nov tie from tower 8 to the left diagonal;
+  - short stubs from the remaining posts (towers 2 and 5) to the spine.
   - Joints and ends are rounded (no V notches); the rod bosses are Ø16 mm and 16 mm deep.
-- **Members are lowered only where they must be:**
-  - to 8 mm (the v8 frame top) under the RJ45 bodies of the three low boards (stations 2, 3, 7), keeping v8's 0.4 mm clearance;
-  - below z = −13.5 mm under the low boards' 20 mm straight RJ45 departures (the strict 6 mm cable capsule);
-  - to the v8 foot top (12 mm) inside each tower's footprint, so the station number, tie slots and rear bridge work exactly as in v8.
+- **Members are lowered only at the three low boards (stations 2, 3, 7), where they must be:**
+  - to 8 mm (the v8 frame top) under their RJ45 bodies, keeping v8's 0.4 mm clearance;
+  - below z = −13.5 mm (10.5 mm deep) under their 20 mm straight RJ45 departures (the strict 6 mm cable capsule);
+  - to the v8 foot top (12 mm) inside the low towers' footprints. Their M2 pilots end at that level, and the zip ties come up through the tie slots and pass over the foot under the rear bridge, which sits 4 mm above it.
+  - The five tall towers (1, 4, 5, 6, 8; `tower_feet_full_depth_stations`) have their foot top at 16 mm, level with the members, so members run through them at full depth. The engraved station number sits on that top, the tie slots run the full 16 mm, and the X-braces still start 1 mm above the foot. Until 1 Dec every tower's foot stayed at 12 mm and cut the members down with it; see *Why the members used to dip at the towers*.
+  - The foot's round ends are r 4.25 mm (v8: 4.2) so that the post boxes' corners, 4.24 mm out, lie inside them. Otherwise they leave 0.04 mm slivers on the foot top, which on the tall towers is now the members' top face too.
 - **The central flex is gone.** In v8 the two banks met the crossbars only at screws 41 and 55 mm from the centre line, so a load near the middle pulled the inner rail ends away from the crossbars (0.23 mm per 10 N in the beam model) and the two banks could shear past each other along the seam. In v9 there is no seam and no interface: the spine and both diagonals are continuous material from the middle of the frame to the rods.
 - **M2 board screws thread into pilots; no nuts.** `m2_pilot_diameter_mm` = 1.9, from the 2026-11-30 PETG coupon (vertical through-holes in Ø6 posts, 8.5 mm tall, printed upright with 5 walls and 40 % infill): 1.9 is a snug fit with no cracking, and 1.8 doesn't take the screw. Do not go below 1.9. **This was measured in PETG; ABS needs its own coupon.**
   - Each pilot is vertical, printed in the same orientation as the coupon, and sits in a solid Ø6 mm column up to 1 mm below the seat. A 45° chamfer then narrows it to v8's Ø4 seat face, so the board contact is unchanged.
@@ -29,7 +33,7 @@ Use `optimized-fixture-v9-long-05-print-package.zip`, or the Bambu Studio plate 
   - The pilot opens upward and has no roof. The v8 nut side-passages, whose roofs printed as mid-air overhang walls and blocked the nuts, no longer exist.
   - A 45° lead-in from Ø1.9 to Ø2.4 at the seat keeps any tapping burr below the board.
 - **No support material, and no roofs over narrow voids.** The only downward-facing surfaces on the frame are the four v8 tower features that printed well on v8 (the low towers' 16 mm rear bridge and the 2.4 mm edge-stop arms; the tall towers' X-braces are steeper than 45°). The controller-screw reliefs open onto the bed and end in 45° cones. The tie slots, probe bores and rod holes go straight through. See *Printability* for the G-code review.
-- **Cables re-routed.** `route_harness.py` was rerun against the new frame (same 20 mm departures, 3.4 mm clearance and 20 mm slack). The longest screened route is still 141.54 mm (station 1). Station 2's lead now rises straight through the open bay next to tower 1 (100.05 mm, was 125.18). Station 5's lead got shorter (137.66, was 140.70). After the rear corners were removed it was rerun again: station 4's lead dropped to 132.4 mm (was 135.8); the others are unchanged.
+- **Cables re-routed.** `route_harness.py` was rerun against the new frame (same 20 mm departures, 3.4 mm clearance and 20 mm slack). The longest screened route is still 141.54 mm (station 1). Station 2's lead now rises straight through the open bay next to tower 1 (100.05 mm, was 125.18). Station 5's lead got shorter (137.66, was 140.70). After the rear corners were removed it was rerun again: station 4's lead dropped to 132.4 mm (was 135.8); the others are unchanged. Rerun on 1 Dec after the tower 7–8 tie and the right-rail removal: no route changed.
 - **Carrier and feet unchanged.** `controller-carrier.stl` and `bench-foot-print-three.stl` are byte-identical to v8's, so the printed v8 carrier and feet can be reused. All three rods now clamp the frame the same way: a washer and nut under and over a 16 mm boss.
 - **Hardware: 55 pieces instead of 167, all from the 2026-11-25 order.** Nothing new to buy (see *Hardware*). The M2 nuts are no longer used.
 - **Mic geometry unchanged, and tested.** The verifier opens v8's FCStd and compares every exported board: the acoustic port bore centre, the H3/H4 clamp-hole centres, every board vertex, the yaw, and all 28 pairwise port distances. The largest difference is 0.0 mm. It also keeps v8's checks: exact assessed nominal coordinates, the exported bore centre, and "microphone geometry unchanged from assessed layout".
@@ -41,8 +45,8 @@ v9 is one piece. The frame with its towers measures 148 × 184 × 55.75 mm. On t
 
 | | One piece (chosen) | Split at the centre line (two halves + joint) |
 |---|---|---|
-| Print time | 5 h 30 min, one job (sliced) | About the same in total, as two jobs plus a joint |
-| Failure risk | A late failure costs the whole 131 g job. Mitigated by the optional 1 h 24 min trial plate first | A failure costs half |
+| Print time | 5 h 20 min, one job (sliced) | About the same in total, as two jobs plus a joint |
+| Failure risk | A late failure costs the whole 125 g job. Mitigated by the optional 1 h 20 min trial plate first | A failure costs half |
 | Stiffness | No joints anywhere | The joint is exactly where v8 was weakest (see below); screws clamp plastic, which slips and opens |
 | Central flex | Gone: there is no interface to open | Needs extra screws along the seam to fight it, and they bring back the slip plane |
 | Warping | PETG on textured PEI at 70 °C. The part is an open grid of 8 mm wide members over a 148 × 184 footprint, with rounded corners and ends and no large flat areas | Shorter parts warp less, but the joint then has to pull them flat |
@@ -54,33 +58,83 @@ The split option only reduces the cost of a failed print. It gives up the stiffn
 
 **Method.** `stiffness_study.py` (NumPy/SciPy, no FreeCAD; output in `stiffness-study.json`) builds a 3D beam-frame finite-element model of each frame. It uses 12-DOF frame elements of about 6 mm with each member's real width and depth, and caps depths where the keep-outs lower them. It was checked against closed-form cantilever, simply supported and torsion cases to 0.01 %.
 - **v8:** two ladder banks (8 × 8 mm rails, 10 × 8 slats, gap fills). The 12 × 5 mm crossbars are stacked on top and tied to the banks **only at the eight M3 screws**, as rigid links, which is generous to v8. The front rods clamp both layers; the rear rod clamps only the crossbar.
-- **v9:** the one-piece layout from `parameters.json`, tower feet included.
+- **v9:** the one-piece layout from `parameters.json`, tower feet included. A tower foot bar that lies along a member is the same material and is counted once. Elements inside a tower footprint use the tower print settings (5 walls, 40 %), as the slicer's modifier volumes do.
+- **Joints:** points closer than 0.25 mm, or within 0.25 mm of another member, are one joint, and every solve checks its residual (it stops on a relative residual above 1e-6). See *Correction* below for why.
 - **Supports and material:** both frames are pinned at the three rods. E is 2050 MPa (Bambu PETG HF bending modulus, X-Y), ν = 0.38.
 - **Two section bases.**
   - *Solid* is the full CAD rectangle.
   - *Printed* is how the slicer builds a solid-modelled bar: perimeter walls (3, or 5 in the towers), 1.0/0.6 mm top/bottom skins, and 15 % grid infill counted at a quarter of its volume fraction. That is a closed thin-walled box.
 - **Mass** is from the real slices, PETG, same profile and per-part settings:
   - v8 rails + crossbars + 8 towers = 136.7 g (v8 plates 2–5, feet removed);
-  - v9 one-piece frame = 131.2 g.
-  - Full-solid CAD volumes: v8 186.2 cm³ (236 g), v9 159.4 cm³ (202 g).
+  - v9 one-piece frame = 125.0 g.
+  - Full-solid CAD volumes: v8 186.2 cm³ (236 g), v9 149.1 cm³ (189 g).
 
 **Load cases** (10 N):
 - *Board press:* 10 N down, shared by the H1/H3/H4 seats of one station, as from the M2 clamp and handling. Stiffness is 10 N divided by the mean seat deflection.
-- *Twist:* +5/−5 N at the two rear-most towers (tower 8 H4 down, tower 4 H3 up). The couple is reacted by the rods, which twists the frame about its long axis. (The first v9 layout loaded the rear ring corners here; with the corners gone, both frames are now loaded at the towers.)
+- *Twist:* +5/−5 N at the two rear-most towers (tower 8 H4 down, tower 4 H3 up). The couple is reacted by the rods, which twists the frame about its long axis.
 - *Centre:* 10 N down at the centre seam. On v8 it is shared by the two inner rails at y = 0; on v9 it sits on the spine.
 
 | Printed basis, PETG | v8 | v9 | v9/v8 | v9/v8 per gram |
 |---|---|---|---|---|
-| Board press, weakest station (8) | 6.8 N/mm | 21.8 N/mm | 3.2× | 3.4× |
-| Board press, mean of 8 stations | 12.6 N/mm | 67.4 N/mm | 5.4× | 5.6× |
-| Twist (tower 8 vs tower 4) | 0.24 N·m/° | 0.67 N·m/° | 2.8× | 2.9× |
-| Centre load | 15.8 N/mm | 145.5 N/mm | 9.2× | 9.6× |
+| Board press, weakest station (8) | 6.8 N/mm | 19.8 N/mm | 2.9× | 3.2× |
+| Board press, mean of 8 stations | 12.6 N/mm | 45.7 N/mm | 3.6× | 4.0× |
+| Twist (tower 8 vs tower 4) | 0.24 N·m/° | 0.69 N·m/° | 2.8× | 3.1× |
+| Centre load | 15.8 N/mm | 71.0 N/mm | 4.5× | 4.9× |
 | Inner rail end opening from crossbar, per 10 N at the centre | 0.23 mm | none (one piece) | | |
-| Mass, sliced | 136.7 g | 131.2 g | 0.96× | |
+| Mass, sliced | 136.7 g | 125.0 g | 0.91× | |
 
-On the solid basis the ratios are 3.7× (weakest press), 6.0× (mean press), 3.2× (twist) and 10.2× (centre).
+On the solid basis the ratios are 3.2× (weakest press), 3.9× (mean press), 3.2× (twist) and 4.7× (centre).
 
-**Rear corners removed (2026-11-30, late).** The first v9 layout closed the frame with a rear beam and rear rail ends. Those corners lay outside the triangle of the three feet and duplicated the diagonals. Run through this model: removing them alone made tower 8 three times floppier (18.9 → 6.3 N/mm), because it then hung on the rail end. Tying tower 8 to the left diagonal and to the rear rod boss instead gave, against the cornered layout, 13 % less frame mass, the weakest tower +15 % (18.9 → 21.8 N/mm), mean press +42 %, centre +97 %, and twist −10 %. Towers 3 and 4 lost about 20 % each (now 24 and 35 N/mm) but stay above the weakest tower.
+**Correction (1 Dec).** The stiffness figures published with the 30 Nov layout (commit cb07399: weakest tower 21.8 N/mm, mean 67.4, twist 0.67 N·m/°, centre 145.5, "+97 % at the centre" from the tower 8 ties, and up to 9.6× v8 per gram) were **wrong**. That layout's tower 8 tie ended at a coordinate rounded to 0.001 mm, 0.00004 mm off the left diagonal. The model joined the two with a beam 0.00004 mm long, whose bending stiffness made the stiffness matrix singular (condition number 1.6e21; the solution missed the applied load by 2.5 times its size). The model now merges such joints and checks every solve. The first v9 layout (f49093c) had no such element, and its published figures were close (weakest 18.9 N/mm); the small differences below come from counting the tower feet once. The v8 model was well conditioned and is unchanged.
+
+All v9 layouts, corrected, in the same model (printed basis, PETG, twist through towers 8 and 4):
+
+| Board press, N/mm | v8 | v9 first layout, ring with rear corners (f49093c) | v9 rear corners removed, tower 8 tied to the diagonal (cb07399) | **v9 now** |
+|---|---|---|---|---|
+| Tower 1 | 21.0 | 47.4 | 39.1 | **40.2** |
+| Tower 2 | 8.8 | 66.1 | 54.7 | **63.3** |
+| Tower 3 | 9.6 | 28.2 | 21.7 | **22.2** |
+| Tower 4 | 10.1 | 38.9 | 30.8 | **35.2** |
+| Tower 5 | 21.5 | 80.4 | 75.3 | **88.1** |
+| Tower 6 | 14.5 | 61.0 | 47.4 | **71.8** |
+| Tower 7 | 8.1 | 23.6 | 15.0 | **25.2** |
+| Tower 8 | 6.8 | 17.9 | 12.6 | **19.8** |
+| Mean | 12.6 | 45.5 | 37.1 | **45.7** |
+| Twist, N·m/° | 0.243 | 0.684 | 0.529 | **0.688** |
+| Centre, N/mm | 15.8 | 73.0 | 57.8 | **71.0** |
+| Beam-model mass, g | 111.3 | 121.0 | 104.2 | **100.9** |
+| Sliced PETG, g | 136.7 | 145.6 | 131.2 | **125.0** |
+
+- Removing the rear corners on 30 Nov made every tower weaker (weakest −30 %, twist −23 %, centre −21 %) for 10 % less PETG. The tower 8 tie to the left diagonal helped tower 8 only (7.2 → 12.6 N/mm without and with it); the gains credited to it elsewhere were the artifact.
+- The current layout is stiffer than cb07399 at every tower (weakest +57 %, mean +23 %, twist +30 %, centre +23 %) with 5 % less PETG.
+- Against the first layout it has the weakest tower +11 %, the same mean and twist, centre −3 %, towers 1, 3 and 4 down 10–21 % and tower 2 down 4 %, with 14 % less PETG.
+
+**What changed on 1 Dec, one step at a time** (same model; sliced plate 2 for each variant, `slice-report.json` `variant_slices_2026_12_01`):
+- *Tower 7–8 tie instead of tower 8 to the left diagonal* (on the cb07399 layout): tower 8 12.6 → 17.1 N/mm, tower 7 15.0 → 22.0, tower 6 47.4 → 58.6, twist +16 %, centre +13 %, and 1 g lighter in the model. Joining the left rail's end, tower 7's H4 post and tower 8's H3 post makes the left rail, towers 7 and 8 and the tie to the rear boss one continuous path from the front-left rod to the rear rod. Ending at tower 8's H1 instead, or bending the rail straight into tower 8 and leaving tower 7 on its stub, came within 3 %.
+- *Members at full depth through the tall towers' feet:* see the next section. Weakest +22 %, mean +18 %, twist +20 %, centre +13 %, for +3.2 g.
+- *Right rail and the cross-tie end around tower 1 removed:* −9.2 g and −17 min of printing (plate 2 sliced with it: 134.2 g, 5 h 37 min). Tower 1 drops from 47.8 to 40.2 N/mm (−16 %), tower 3 −9 %, tower 4 −7 %, the others −1 to −5 %; twist −6 %, centre −3 %. Per gram the frame gets slightly stiffer (weakest +3 %, mean +2 %, centre +4 %). Tower 1 still sits on the right diagonal between tower 3 and the front-right rod and stays twice as stiff as the weakest tower. The cross-tie now ends at tower 3's H4 post on the right diagonal.
+
+### Why the members used to dip at the towers
+
+Until 1 Dec every member was cut down to 12 mm inside every tower's footprint (the 32.5 × 14.5 mm rectangle under its posts), 272 mm of member length in all. The cut was there only to keep v8's tower-foot top at 12 mm, so that the tower features worked exactly as on v8:
+- the engraved station number on the foot top;
+- the two zip-tie slots through the foot. The tie comes up one slot, crosses the foot top and goes down the other;
+- on the low towers, the rear bridge 4 mm above the foot, under which that tie passes, and the M2 pilots, which end at 12 mm.
+
+On the **tall towers** (1, 4, 5, 6, 8) none of this needs the 12 mm level: their seats, pilots and rear bar are 30 mm or more above it, and the X-braces still leave at least 4.9 mm over the tie slots (v8: 5.5 mm). So their feet now rise to 16 mm with the members, the station number is engraved on the new top, and the tie slots run the full depth. On the **low towers** (2, 3, 7) the cut stays. A full-depth member there would close the tie passage under the rear bridge and fill the bottom of the pilots. The other low-board caps (RJ45 bodies, cable departures, 23 mm of member) are physical clearances.
+
+Cole's question was whether all members could sit at the height they had under the tall towers (12 mm) without losing stiffness. They can't. Bending stiffness grows roughly with the square to the cube of the depth, while the mass grows less than linearly (the walls and skins stay the same), so a shallower frame is weaker and also weaker per gram. Same layout, sliced plate 2 for each:
+
+| Same 1 Dec layout | All members 12 mm | Tall-tower caps kept (12 mm feet) | **Chosen: tall feet at 16 mm** |
+|---|---|---|---|
+| Sliced PETG | 108.8 g, 4 h 48 min | 121.7 g, 5 h 13 min | **125.0 g, 5 h 20 min** |
+| Weakest press (tower 8) | 11.7 N/mm (−41 %) | 16.2 (−18 %) | **19.8** |
+| Mean press | 26.4 (−42 %) | 38.6 (−15 %) | **45.7** |
+| Twist | 0.437 N·m/° (−37 %) | 0.573 (−17 %) | **0.688** |
+| Centre | 40.7 N/mm (−43 %) | 63.0 (−11 %) | **71.0** |
+| Per sliced gram vs chosen | −27 to −34 % | −9 to −16 % | |
+
+Raising the low towers' feet too would add about 5 g (beam model) for a further +6 % (weakest), +10 % (mean), +10 % (twist) and +15 % (centre), with tower 3 +23 %. That needs a new zip-tie path and deeper pilots on the low towers, so it is not done.
 
 Where v8 was weak:
 - its joints (the crossbars pivot about screws 41–55 mm from the centre);
@@ -91,11 +145,11 @@ v9 gets its stiffness from:
 - depth: 16 mm instead of 8, which gives 8× the second moment for 2× the material;
 - no joints;
 - members that run straight from the towers to the rods;
-- triangulating diagonals from the rear rod to the front rods for twist, with tower 8 tied into them.
+- triangulating diagonals from the rear rod to the front rods for twist, with towers 7 and 8 tied between the left rail and the rear rod.
 
 The material removed was mostly v8's sixteen full-width slats and gap fills.
 
-**Limits of the model.** It is a beam model: no local flexibility in the tower posts, the members joined at one node per intersection, and composite action of the different depths ignored (conservative for v9). A press load on v8 does open the joint, so the linear tie at the screws is a fair model; real stiffness also depends on the print. Use the numbers as a v8/v9 comparison, not as absolute predictions.
+**Limits of the model.** It is a beam model: no local flexibility in the tower posts, the members joined at one node per intersection, and composite action of the different depths ignored (conservative for v9). The rods are pinned with free rotation. A press load on v8 does open the joint, so the linear tie at the screws is a fair model; real stiffness also depends on the print. Use the numbers as comparisons between frames, not as absolute predictions.
 
 ## Material: PETG (recommended) or ABS
 
@@ -108,13 +162,13 @@ The material removed was mostly v8's sixteen full-width slats and gap fills.
 | Vicat | 70 °C | 94 °C |
 
 The values are from Bambu-brand datasheets, used because generic filament values vary by maker; the user's ABS brand is not known.
-- **Stiffness per gram:** ABS is about 12 % better (E/ρ). The FE model of the same v9 frame in ABS gives 20.2 N/mm weakest press and 0.62 N·m/° twist. The ABS slice weighs 107.5 g and takes 5 h 11 min (PETG: 131.2 g, 5 h 30 min). So ABS is 7 % less stiff and 18 % lighter, which is +13 % per gram. Geometry has already bought 2–4×.
+- **Stiffness per gram:** ABS is about 12 % better (E/ρ). The FE model of the same v9 frame in ABS gives 18.4 N/mm weakest press and 0.64 N·m/° twist (PETG: 19.8 and 0.69). The ABS slice weighs 102.3 g and takes 5 h 2 min (PETG: 125.0 g, 5 h 20 min). So ABS is 7 % less stiff and 18 % lighter, which is +13 % per gram. Geometry has already bought 2–4×.
 - **Creep and heat:** ABS holds its shape about 18 °C hotter. At room temperature both creep little at these loads: the M2 preload is small and spread over an 8 mm thread. That changes if the array sits in a hot car or in the sun.
 - **Warping:** Bambu's own ABS datasheet says it "warps easily". It asks for glue on the plate and a 45–60 °C chamber. A 184 mm one-piece part with 16 mm deep members is the shape most likely to lift at the corners or split between layers. The P2S enclosure helps, but this is still the main risk. PETG prints this shape reliably on textured PEI.
 - **Fits:** every fit figure for this printer is PETG: holes at true size, 0.15 elephant-foot, and the 1.9 mm M2 pilot (snug, no cracking; 1.8 refuses the screw). ABS behaves differently in a thread-forming joint, being stiffer to cut and more prone to cracking. **Before printing the frame in ABS, print an ABS pilot coupon** (1.8/1.9/2.0 in Ø6 posts, upright, 5 walls) **and a shrink check.** For the shrink check, measure the 132 mm rod-hole spacing and set the filament shrink if needed, because mic spacing scales with it. The trial-tower plate then checks seats and stops with a real board. v9 has no keys, so no key coupon is needed.
 - **Profiles:** "Generic ABS @BBL P2S" and "Bambu ABS @BBL P2S" both exist in Bambu Studio 02.09.01.70. The ABS slice above used Generic ABS on textured PEI (90 °C bed, 270 °C nozzle).
 
-**Recommendation: PETG.** It is proven on this printer, every fit is qualified in it, it is lower risk for a 6 h one-piece print, and it is already loaded. Switch to ABS only if the array must live above about 60 °C, and run the ABS coupons first. The design is the same for either: only `material`, `material_density_g_cm3` and, if a coupon says so, `m2_pilot_diameter_mm` change.
+**Recommendation: PETG.** It is proven on this printer, every fit is qualified in it, it is lower risk for a 5.3 h one-piece print, and it is already loaded. Switch to ABS only if the array must live above about 60 °C, and run the ABS coupons first. The design is the same for either: only `material`, `material_density_g_cm3` and, if a coupon says so, `m2_pilot_diameter_mm` change.
 
 ## Printing
 
@@ -126,25 +180,25 @@ Times and grams are from real slices (Bambu Studio 02.09.01.70 CLI, via the bamb
 
 | Plate | Parts | Orientation | Time | PETG | Layers |
 |---|---|---|---|---|---|
-| 1 (optional, first) | trial towers: station 1 (tall) and station 3 (low), each on its frame base | frame bottom on the bed | 1 h 24 min | 17.7 g | 279 |
-| 2 | **one-piece frame with towers 1–8** | frame bottom on the bed, towers up | **5 h 30 min** | **131.2 g** | 279 |
+| 1 (optional, first) | trial towers: station 1 (tall) and station 3 (low), each on its frame base | frame bottom on the bed | 1 h 20 min | 16.1 g | 279 |
+| 2 | **one-piece frame with towers 1–8** | frame bottom on the bed, towers up | **5 h 20 min** | **125.0 g** | 279 |
 | 3 (only if needed) | controller carrier + 3 feet: identical to v8, so reuse the printed ones | as exported | 55 min | 19.8 g | 100 |
 
-For comparison, plate 2 in Generic ABS slices to 5 h 11 min and 107.5 g.
+For comparison, plate 2 in Generic ABS slices to 5 h 2 min and 102.3 g. The 30 Nov slices are kept in `pre-t7t8-2026-12-01/` and `pre-corner-trim/` in the G-code folder.
 
 ### Printability (G-code review)
 
-`check_gcode.py` walks the toolpaths of plate 2 (`output/slices/plate-2-petg-gcode-check.json`). A FreeCAD pass then tests what lies directly under every bridge and overhang extrusion (`output/slices/plate-2-petg-bridge-support.json`). `check_overhang_air.py` repeats that test from the G-code alone (`output/slices/plate-2-petg-overhang-air.json`): a bridge or overhang point counts as over air when no wall or skin of the layer below lies within 0.46 mm and no sparse infill within 3.2 mm. On the current slice: 2.3 mm of 10.5 m of bridge over air (two ~1 mm specks at member corners), and 1734.5 mm of overhang wall, all on the tower rear bars and edge-stop arms below. The previous slice gave 2.8 mm and 1734.8 mm.
-- **M2 pilots (all 16):** within the Ø6 column, over the whole threaded length, there are no overhang-wall, bridge or sparse-infill paths. The hole recovered from the innermost wall path is 1.903–1.904 mm (nominal 1.9). The same holds on the trial plate (1.903/1.904).
-- **"Bridge" extrusions (10.5 m since the rear corners were removed; 13.2 m before):** every millimetre has solid part material directly below it. These are the first top-skin layers over sparse infill (at 15.2 mm in the 16 mm members, 11.2 in feet and stubs, 7.2 and 9.8 under the keep-outs), not spans over air. **No bridge spans an internal cavity.**
+`check_gcode.py` walks the toolpaths of plate 2 (`output/slices/plate-2-petg-gcode-check.json`). A FreeCAD pass then tested what lies directly under every bridge and overhang extrusion of the first v9 layout's slice (`output/slices/plate-2-petg-bridge-support.json`). `check_overhang_air.py` repeats that test from the G-code alone (`output/slices/plate-2-petg-overhang-air.json`): a bridge or overhang point counts as over air when no wall or skin of the layer below lies within 0.46 mm and no sparse infill within 3.2 mm. On the current slice (1 Dec): 2.3 mm of 9.4 m of bridge over air (two ~1 mm specks at member corners), and 1734.5 mm of overhang wall, all on the tower rear bars and edge-stop arms below. The 30 Nov slices gave 2.3 mm and 1734.5 mm (rear corners removed) and 2.8 mm and 1734.8 mm (first layout).
+- **M2 pilots (all 16):** within the Ø6 column, over the whole threaded length, there are no overhang-wall, bridge or sparse-infill paths. The hole recovered from the innermost wall path is 1.905–1.906 mm (nominal 1.9). The same holds on the trial plate (1.903/1.904).
+- **"Bridge" extrusions (9.4 m now; 10.5 m and 13.2 m in the 30 Nov slices):** apart from the two specks, every millimetre has solid part material directly below it. These are the first top-skin layers over sparse infill (at 15.2 mm in the 16 mm members and the tall towers' feet, 11.2 in the low towers' feet and the stubs to them, 7.2 and 9.8 under the keep-outs), not spans over air. **No bridge spans an internal cavity.**
 - **"Overhang wall" over air (1.7 m),** only on v8 features that printed well on v8:
   - each tower's rear bar between its posts: about 156 mm per tower at the bar's first layer (v8's slice: 154 mm per tower);
   - the 2.4 mm edge-stop arms: about 61 mm per tower. v8 had 134 mm per tower at that height, because the nut-passage roofs, the failure, sat at the same layer. Those roofs are gone.
 - **Nothing else** prints over air. The CAD screen agrees: the frame's only downward faces are those two features (print z 16.0/17.8 on the low towers, 48.0/49.8 on the tall ones).
 - **Risks to watch:**
-  - first-layer adhesion at the rounded front corners and the member ends of a 5.5 h PETG print;
+  - first-layer adhesion at the rounded front corners and the member ends of a 5.3 h PETG print;
   - stringing between the towers (trim it, as on v8);
-  - the eight low-tower rear-bar first layers, the same as v8.
+  - the eight rear-bar first layers, the same as v8.
   - No brim was added by auto-brim.
 
 ## Hardware
@@ -188,20 +242,20 @@ for s in build_fixture make_guides verify_fixture audit_bom stiffness_study make
 ```
 
 - `route_harness.py` regenerates `inputs/underboard-cables.json`. Rerun it, then the steps above, whenever the frame changes.
-- `check_gcode.py PLATE.gcode.3mf STL_STEM CENTRE_X CENTRE_Y OUT.json` reviews a slice.
+- `check_gcode.py PLATE.gcode.3mf STL_STEM CENTRE_X CENTRE_Y OUT.json` reviews a slice; `python3 -I check_overhang_air.py PLATE.gcode.3mf OUT.json` finds bridge and overhang extrusion over air.
 
 Results at this revision:
-- **Builder:** 124 checks pass. These cover:
+- **Builder:** 123 checks pass (124 before 1 Dec; tower 7's H4 stub became part of the tower 7–8 tie). These cover:
   - solid, manifold print parts that fit the bed;
   - clearance from electronics, the antenna, the acoustic columns and the cables;
   - only the three seat contacts per board;
   - the M2 pilot not below 1.9 mm, and pilots at least 5 mm above the bed;
   - the station-number orientation;
   - short stubs.
-- **Independent verifier (`verify_fixture.py`):** 1021 checks pass. It re-reads the STL, STEP and FCStd and adds:
+- **Independent verifier (`verify_fixture.py`):** 992 checks pass (1021 on 30 Nov: fewer member-core samples with the right rail and tower 8's diagonal tie gone, plus 8 new foot-level checks). It re-reads the STL, STEP and FCStd and adds:
   - per pilot: 8.18 mm thread engagement, a solid Ø6 column from the tip to 1 mm below the seat, the pilot open 1.5 mm or more below the tip, and solid material from the pilot down to the bed;
   - a continuous seat column to the bed under every seat;
-  - 333 member-core samples along every frame path (246 at the full 16 mm);
+  - 255 member-core samples along every frame path (215 at the full 16 mm), with each tower's foot level (16 mm for the tall towers, 12 mm for the low ones) checked under its station number;
   - the rod bosses;
   - the fastener envelopes;
   - the cables (all at most 145 mm);

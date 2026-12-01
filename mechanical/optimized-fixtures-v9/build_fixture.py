@@ -16,7 +16,9 @@ H=json.loads((ROOT/P['hardware_file']).read_text())
 V=App.Vector;Z=P['frame_bottom_z_mm'];T=P['frame_thickness_mm'];END=P['crossbar_y_mm']
 OX=P['brace_outer_x_mm']
 W=P['frame_member_width_mm'];D=P['frame_member_depth_mm']
-FOOT_TOP=Z+T+P['tower_base_thickness_mm']   # v8 tower-foot top level, global z
+# Tower-foot top, global z, per tower (frame_layout.foot_top): v8's level (frame
+# top + tower base) for the low towers; the member top for the towers listed in
+# tower_feet_full_depth_stations (the tall ones), so members run through them at full depth.
 STAND=FL.rods()
 # Controller M3×20 screw axes, offset from the controller bottom-face origin.
 CONTROLLER_SCREWS=((-41,42),(40.5,42),(-20,-42))
@@ -234,9 +236,11 @@ def cradle(i):
     of the frame, with nothing printed in mid-air), drops the bolt tabs, keys
     and nut passages, and threads the M2 clamp screws into vertical pilots.
     """
-    port=G['positions_mm'][i][2];base=Z+T-port;bed=Z-port;top=base+P['tower_base_thickness_mm']
+    port=G['positions_mm'][i][2];bed=Z-port;top=FL.foot_top(i)-port
     pieces=[bar((4,-30),(26,-30),8,bed,top-bed)]
-    pieces += [cylinder(x,-30,bed,4.2,top-bed) for x in (4,26)]
+    # Foot round ends r 4.25 (v8: 4.2) so the 6 mm post boxes' corners (4.24 mm out) lie inside
+    # them: no 0.04 mm slivers on the foot top, which the tall towers share with the members.
+    pieces += [cylinder(x,-30,bed,4.25,top-bed) for x in (4,26)]
     pieces.append(bar((4,-25),(4,-30),8,bed,top-bed))
     pieces += [box(x-3,-33,bed,6,11 if x==4 else 6,top-bed) for x in (4,26)]
     col=P['m2_seat_column_diameter_mm']/2
@@ -279,8 +283,9 @@ def frame_pieces():
     for name,a,b in FL.segments():pieces.append(bar(a,b,W,Z,D))
     # Round every joint and end: no V notches at bends.
     for pts in FL.paths().values():pieces += [cylinder(x,y,Z,W/2,D) for x,y in pts]
-    foot_h=FOOT_TOP-Z
-    for i,k,p,q in FL.stubs():pieces += [bar(p,q,W,Z,foot_h),cylinder(q[0],q[1],Z,W/2,foot_h)]
+    for i,k,p,q in FL.stubs():
+        foot_h=FL.foot_top(i)-Z
+        pieces += [bar(p,q,W,Z,foot_h),cylinder(q[0],q[1],Z,W/2,foot_h)]
     pieces += [cylinder(x,y,Z,P['rod_boss_radius_mm'],D) for x,y in STAND]
     return pieces
 
@@ -302,8 +307,10 @@ def frame_keepouts():
         keep.append(prism(pts,b[2]-r,200))
     (x0,y0),(x1,y1)=P['tower_footprint_local_xy_mm']
     for i in range(8):
-        # Keep each tower's foot top exposed at the v8 level (station mark, tie slots, rear bridge).
-        keep.append(board_prism(i,x0,x1,y0,y1,FOOT_TOP,200))
+        # Low towers: keep the foot top at the v8 level, where the pilots end and the zip
+        # ties pass over the foot under the 4 mm-high rear bridge. Tall towers have their
+        # foot top at the member top, so members cross them at full depth.
+        if FL.foot_top(i)<Z+D-1e-9:keep.append(board_prism(i,x0,x1,y0,y1,FL.foot_top(i),200))
     return keep
 
 
@@ -326,7 +333,7 @@ def array_frame():
         for local in ((10.95,23.85),(10.95,22.15),(10.95,23),(12.048,18.15),(10.8,18.15)):
             px,py=xy(i,local);cuts.append(hole(px,py,P['probe_access_bore_diameter_mm'],Z-1,point[2]-4.2-(Z-1)))
     for i in range(8):
-        port=G['positions_mm'][i][2];base=Z+T-port;bed=Z-port;top=base+P['tower_base_thickness_mm']
+        port=G['positions_mm'][i][2];bed=Z-port;top=FL.foot_top(i)-port
         local=[station_mark(i,top-.6)]
         # Tie slots through the foot and everything below it, open at both ends.
         local += [box(x-1.25,-31.4,bed-1,2.5,2.8,top-bed+1.1) for x in (10,20)]

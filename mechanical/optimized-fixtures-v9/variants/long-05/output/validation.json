@@ -104,20 +104,6 @@
       ]
     },
     {
-      "check": "station 7 H4 stub short and inside frame",
-      "passed": true,
-      "detail": [
-        [
-          -54.63997356382552,
-          23.23233070969295
-        ],
-        [
-          -66.0,
-          23.232330709692945
-        ]
-      ]
-    },
-    {
       "check": "station 1 mark reads unmirrored from above",
       "passed": true,
       "detail": null
@@ -237,14 +223,14 @@
     {
       "check": "station-1-trial-tower-test-only bed at Z0",
       "passed": true,
-      "detail": -3.552713678800501e-15
+      "detail": 0.0
     },
     {
       "check": "station-1-trial-tower-test-only fits print envelope",
       "passed": true,
       "detail": [
-        19.54067437062685,
-        35.52105853181975,
+        15.29680938074436,
+        34.761789501287296,
         55.75
       ]
     },
@@ -267,9 +253,9 @@
       "check": "station-3-trial-tower-test-only fits print envelope",
       "passed": true,
       "detail": [
-        18.4851084451622,
+        15.757830108330243,
         34.47069324281127,
-        23.750000000000004
+        23.75
       ]
     },
     {
@@ -682,14 +668,14 @@
     "array-frame-one-piece": {
       "quantity": 1,
       "test_only": false,
-      "volume_cm3_each": 159.3769244930383,
-      "mass_g_full_solid_each": 202.40869410615863,
+      "volume_cm3_each": 149.1414311700666,
+      "mass_g_full_solid_each": 189.4096175859846,
       "bounds_mm": [
         148.0,
         184.0,
         55.750000000000014
       ],
-      "triangles": 50818,
+      "triangles": 50324,
       "print_offset_mm": [
         74.0,
         92.0,
@@ -733,43 +719,43 @@
     "station-1-trial-tower-test-only": {
       "quantity": 1,
       "test_only": true,
-      "volume_cm3_each": 10.18573152300776,
-      "mass_g_full_solid_each": 12.935879034219855,
+      "volume_cm3_each": 9.252186555134806,
+      "mass_g_full_solid_each": 11.750276925021204,
       "bounds_mm": [
-        19.54067437062685,
-        35.52105853181975,
+        15.29680938074436,
+        34.761789501287296,
         55.75
       ],
-      "triangles": 5802,
+      "triangles": 5762,
       "print_offset_mm": [
         -47.602716477915756,
         58.32704444899905,
-        24.000000000000004
+        24.0
       ]
     },
     "station-3-trial-tower-test-only": {
       "quantity": 1,
       "test_only": true,
-      "volume_cm3_each": 5.6908025323361535,
-      "mass_g_full_solid_each": 7.227319216066915,
+      "volume_cm3_each": 5.1940162492478255,
+      "mass_g_full_solid_each": 6.596400636544739,
       "bounds_mm": [
-        18.4851084451622,
+        15.757830108330243,
         34.47069324281127,
-        23.750000000000004
+        23.75
       ],
-      "triangles": 5694,
+      "triangles": 5702,
       "print_offset_mm": [
-        -27.55273000190868,
-        1.5147759338962956,
-        24.000000000000004
+        -27.552730001908685,
+        1.5147759338962958,
+        24.0
       ]
     }
   },
-  "parameters_sha256": "59856eeac6beba5fcbd03b73bbf985e775ed3515f5c83d1de0dcd619e4e2fc21",
-  "builder_sha256": "d825279bf4b36667f11be26326d5716a29e828048e350157765b1583cdf111f2",
+  "parameters_sha256": "dd5f1b193f55f9162f3d36403744ca0c710af35d5edc0a24e3f5d5bbf4232b5b",
+  "builder_sha256": "34a9a1e525117aa4fa263ad9a366e8416824ecdf0f3316e8f47c234381122edd",
   "shared_source_sha256": {
     "fixture_config.py": "f62099f67adbdaa44eddabfe2d5320d5308523de03ebaa67f7136ec3e73dc896",
-    "frame_layout.py": "c5b35987c6b0bcd1eeeff12f615435ed161655f8dcd71f250b1265028a2e643a",
+    "frame_layout.py": "6f5df8106a79cc507473cc1c32b07148234be7e8aafc31bcc826f138e09da093",
     "board-compatibility.json": "6a62fc9f12ed66df97712975945e18057c1b52fdc1536635fe7b5fce677879cb"
   },
   "source_board_sha256": {
@@ -823,21 +809,8 @@
         -46.44607511405899
       ],
       "length_mm": 4.826044773289098
-    },
-    {
-      "station": 7,
-      "post": "H4",
-      "from_xy": [
-        -54.63997356382552,
-        23.23233070969295
-      ],
-      "to_xy": [
-        -66.0,
-        23.232330709692945
-      ],
-      "length_mm": 11.36002643617448
     }
   ],
-  "total_installed_full_solid_volume_cm3": 185.96906773579596,
-  "total_installed_full_solid_mass_g": 236.18071602446088
+  "total_installed_full_solid_volume_cm3": 175.73357441282425,
+  "total_installed_full_solid_mass_g": 223.1816395042868
 }

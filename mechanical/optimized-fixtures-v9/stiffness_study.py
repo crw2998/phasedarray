@@ -14,7 +14,14 @@ the eight M3 clamp screws (rigid links, generous to v8); elsewhere the stacked
 parts are free to separate, which is the "rail pulls away from the crossbar"
 mechanism. The front rods clamp both layers; the rear rod clamps the crossbar.
 v9: one solid; members and depths from parameters.json frame_paths, stubs and
-keep-out caps (low-board RJ45 bodies, RJ45 departure corridors, tower feet).
+keep-out caps (low-board RJ45 bodies, RJ45 departure corridors, and the feet of
+the towers not in tower_feet_full_depth_stations). A tower foot bar that lies
+along a path member is the same material and is counted once; elements inside
+a tower footprint use the tower print settings (5 walls, 40 %), as the slicer
+modifiers do.
+Joints: points within TOL (0.25 mm) of each other, or of another member, are
+one node, so no near-zero-length element can make the stiffness matrix
+singular; every solve checks its residual.
 Supports: the three stand rods, pinned (z and in-plane), rotations free.
 Load cases (10 N):
   press   - 10 N down shared by H1/H3/H4 of one station (a board pressed down at
@@ -41,6 +48,7 @@ MATERIALS = {  # bending modulus X-Y (MPa), density g/cm3, Poisson; Bambu datash
 V8DIR = SOURCE.parent/'optimized-fixtures-v8'
 P8 = json.loads((V8DIR/'variants'/LAYOUT/'parameters.json').read_text())
 F = 10.0
+TOL = 0.25   # mm: joint tolerance (node merge, intersections, extra points)
 
 
 def rect_torsion(a, b):
@@ -69,7 +77,7 @@ class Model:
         p = np.asarray(p, float)
         if self.nodes:
             d = np.linalg.norm(np.asarray(self.nodes)-p, axis=1); k = int(np.argmin(d))
-            if d[k] < 1e-6: return k
+            if d[k] < TOL: return k
         if not create: raise KeyError(p)
         self.nodes.append(p); return len(self.nodes)-1
 
@@ -106,7 +114,9 @@ class Model:
         Fv = np.zeros(N)
         for p, f in loads: k = self.node(p, False); Fv[6*k:6*k+len(f)] += f
         fixed = sorted(6*k+d for k, ds in self.fixed.items() for d in ds); free = np.setdiff1d(np.arange(N), fixed)
-        u = np.zeros(N); u[free] = spla.spsolve(K[free][:, free].tocsc(), Fv[free])
+        Kf = K[free][:, free].tocsc(); u = np.zeros(N); u[free] = spla.spsolve(Kf, Fv[free])
+        res = np.linalg.norm(Kf@u[free]-Fv[free])/np.linalg.norm(Fv)
+        if not res < 1e-6: raise ArithmeticError('ill-conditioned beam model: relative residual %.2e' % res)
         return u.reshape(n, 6)
 
     def w(self, u, p): return u[self.node(p, False), 2]
@@ -121,25 +131,28 @@ def split(members, extra):
             den = r[0]*s[1]-r[1]*s[0]
             if abs(den) < 1e-12: continue
             t = ((c-a)[0]*s[1]-(c-a)[1]*s[0])/den; u = ((c-a)[0]*r[1]-(c-a)[1]*r[0])/den
-            if -1e-9 <= t <= 1+1e-9 and -1e-9 <= u <= 1+1e-9: segs[m][4].append(min(1, max(0, t))); segs[k][4].append(min(1, max(0, u)))
+            tr, ts = TOL/np.linalg.norm(r), TOL/np.linalg.norm(s)
+            if -tr <= t <= 1+tr and -ts <= u <= 1+ts: segs[m][4].append(min(1, max(0, t))); segs[k][4].append(min(1, max(0, u)))
     out = []
     for a, b, wh, o, ts in segs:
         d = b-a
         for p in extra:
             t = np.dot(p-a, d)/np.dot(d, d)
-            if 0 < t < 1 and np.linalg.norm(a+t*d-p) < 1e-6: ts.append(t)
+            if 0 < t < 1 and np.linalg.norm(a+t*d-p) < TOL: ts.append(t)
         pts = [a+t*d for t in sorted(set(ts))]
-        out += [(p, q, wh, o) for p, q in zip(pts, pts[1:]) if np.linalg.norm(q-p) > 1e-6]
+        out += [(p, q, wh, o) for p, q in zip(pts, pts[1:]) if np.linalg.norm(q-p) > TOL]
     return out
 
 
-def add_members(m, members, extra, z, basis, cap=None):
+def add_members(m, members, extra, z, basis, cap=None, zone=None):
+    """zone(mid) -> print settings for an element (e.g. tower modifier regions), or None."""
     for p, q, (w, h), o in split(members, [np.asarray(e, float) for e in extra]):
         n = max(1, int(np.linalg.norm(q-p)//6))
         for k in range(n):
             a, b = p+(q-p)*k/n, p+(q-p)*(k+1)/n
             hh = cap((a+b)/2, h) if cap and not o.get('nocap') else h
-            m.beam(np.r_[a, z], np.r_[b, z], section(w, hh, basis, **o.get('print', {})))
+            pr = o.get('print') or (zone((a+b)/2) if zone else None) or {}
+            m.beam(np.r_[a, z], np.r_[b, z], section(w, hh, basis, **pr))
 
 
 def posts():
@@ -196,8 +209,8 @@ def v9_caps():
     def rect(i, x0, x1, y0, y1): return [FL.board_xy(i, x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
     for i, q in enumerate(G['positions_mm']):
         if q[2] <= P['probe_access_max_mic_z_mm']: caps.append((rect(i, 2.78-mg, 22.34+mg, -mg, 16.75+mg), Z+T))
-    (x0, y0), (x1, y1) = P['tower_footprint_local_xy_mm']
-    for i in range(8): caps.append((rect(i, x0, x1, y0, y1), Z+T+P['tower_base_thickness_mm']))
+    for i in range(8):
+        if FL.foot_top(i) < Z+P['frame_member_depth_mm']: caps.append((FL.footprint(i), FL.foot_top(i)))
     r = P['cable_departure_keepout_radius_mm']
     for c in json.loads((ROOT/'inputs/connector-endpoints.json').read_text())['cables']:
         a, b = c['module_departure_end_xyz_mm'], c['module_mouth_xyz_mm']
@@ -209,23 +222,30 @@ def v9_caps():
 
 def v9_model(basis, mat):
     m = Model(mat['E'], mat['nu']); Z = P['frame_bottom_z_mm']; W = P['frame_member_width_mm']; D = P['frame_member_depth_mm']
-    FOOT = P['frame_thickness_mm']+P['tower_base_thickness_mm']; caps = v9_caps(); zb = Z+D/2
+    caps = v9_caps(); zb = Z+D/2; feet = [FL.footprint(i) for i in range(8)]
     def cap(p, h):
         top = Z+h
         for poly, zmax in caps:
             if inside(p, poly): top = min(top, zmax)
         return top-Z
-    tower = {'print': {'walls': 5, 'infill': .4}, 'nocap': True}
-    mem = [(a, b, (W, D), {}) for _, a, b in FL.segments()]
-    mem += [(p, q, (W, FOOT), {}) for _, _, p, q in FL.stubs()]
+    TOWER_PRINT = {'walls': 5, 'infill': .4}
+    tower = {'print': TOWER_PRINT, 'nocap': True}
+    def zone(p): return TOWER_PRINT if any(inside(p, f) for f in feet) else None
+    segs = FL.segments()
+    mem = [(a, b, (W, D), {}) for _, a, b in segs]
+    mem += [(p, q, (W, FL.foot_top(i)-Z), {}) for i, _, p, q in FL.stubs()]
     PO = posts()
-    for i in range(8): mem += [(PO[i]['H3'], PO[i]['H4'], (8, FOOT), tower), (PO[i]['H1'], PO[i]['H3'], (8, FOOT), tower)]
+    def on_path(a, b):   # a tower foot bar that a path member already covers
+        return any(min(np.linalg.norm(a-np.asarray(c))+np.linalg.norm(b-np.asarray(d)), np.linalg.norm(a-np.asarray(d))+np.linalg.norm(b-np.asarray(c))) < TOL for _, c, d in segs)
+    for i in range(8):
+        for a, b in ((PO[i]['H3'], PO[i]['H4']), (PO[i]['H1'], PO[i]['H3'])):
+            if not on_path(a, b): mem.append((a, b, (8, FL.foot_top(i)-Z), tower))
     OX = P['brace_outer_x_mm']; END = P['crossbar_y_mm']
     inners = [P8['brace_inner_x_by_side_mm'][k] for k in ('-1', '1')]
     spine = [s for s in FL.segments() if s[0] == 'spine'][0]; sx = spine[1][0]
     extra = [tuple(v) for i in range(8) for v in PO[i].values()]+FL.rods()+[(-OX, END), (OX, END), (sx, 0.)]
     # v8's seam points, carried onto the nearest v9 member points at y=0
-    add_members(m, mem, extra+[(sx, 0.)], zb, basis, cap)
+    add_members(m, mem, extra+[(sx, 0.)], zb, basis, cap, zone)
     for p in FL.rods(): m.fix([p[0], p[1], zb])
     meta = {'loads': {(i, k): np.r_[PO[i][k], zb] for i in range(8) for k in ('H1', 'H3', 'H4')},
             'corners': ([-OX, END, zb], [OX, END, zb]), 'centre': [[sx, 0., zb]], 'gaps': []}
