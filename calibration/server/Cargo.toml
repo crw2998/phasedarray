@@ -1,0 +1,23 @@
+[package]
+name = "pacal-server"
+description = "Phased-array calibration server: authenticated audio ingest, live call detection and direction finding, self-calibration solver, phone web app."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pacal-proto = { path = "../proto" }
+pacal-core = { path = "../core" }
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "signal"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rustfft = "6.4"
+sha2 = "0.10"
+getrandom = "0.3"
+base64 = "0.22"
+ed25519-dalek = "2"
+ureq = { version = "3", default-features = false, features = ["rustls", "json"] }
+
+[dev-dependencies]
+pacal-sim = { path = "../sim" }

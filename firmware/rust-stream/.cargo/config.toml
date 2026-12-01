@@ -1,0 +1,20 @@
+[build]
+target = "xtensa-esp32s3-espidf"
+
+[target.xtensa-esp32s3-espidf]
+linker = "ldproxy"
+runner = "espflash flash --monitor --partition-table partitions.csv"
+rustflags = ["--cfg", "espidf_time64"]
+
+[unstable]
+build-std = ["std", "panic_abort"]
+
+[env]
+# embuild otherwise derives the "workspace" from the target dir; with a
+# CARGO_TARGET_DIR elsewhere it would silently ignore [package.metadata.esp-idf-sys]
+# (extra component, sdkconfig.defaults).
+CARGO_WORKSPACE_DIR = { value = "", relative = true }
+ESP_IDF_SDKCONFIG_DEFAULTS = { value = "sdkconfig.defaults", relative = true }
+MCU = "esp32s3"
+# Same ESP-IDF release the C capture component was target-built and validated with.
+ESP_IDF_VERSION = "v5.5.1"

@@ -1,0 +1,43 @@
+[package]
+name = "pacal-firmware"
+description = "ESP32-S3 (controller E7) firmware: 8-channel PDM capture via the validated native_pdm.c, 24 kHz lossless stream to the calibration server over HTTPS."
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.82"
+
+# Standalone workspace (different target from calibration/).
+[workspace]
+
+[[bin]]
+name = "pacal-firmware"
+harness = false
+
+[profile.release]
+opt-level = "s"
+debug = true          # symbols stay in the ELF, not in the flashed image
+codegen-units = 1
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[dependencies]
+log = "0.4"
+esp-idf-svc = "0.54"
+pacal-proto = { path = "../../calibration/proto" }
+pacal-fw-logic = { path = "../rust-logic" }
+
+[build-dependencies]
+embuild = "0.33"
+
+[package.metadata.esp-idf-sys]
+# ESP-IDF and its tools go to ~/.espressif, not into the repository.
+esp_idf_tools_install_dir = "global"
+esp_idf_sdkconfig_defaults = ["sdkconfig.defaults"]
+
+# The validated C capture component (firmware/native_pdm.c, ESP-IDF v5.5.1).
+[[package.metadata.esp-idf-sys.extra_components]]
+component_dirs = [".."]
+bindings_header = "src/pdm.h"
+bindings_module = "pdm"

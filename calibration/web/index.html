@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<title>Array calibration</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">Array calibration</div>
+  <div id="devpill" class="pill off" title="Device stream">device offline</div>
+</header>
+
+<main>
+  <section id="signin" class="card hidden">
+    <h2>Sign in</h2>
+    <p class="muted">This page controls the phased-array calibration. Sign in to continue.</p>
+    <a id="oidcbtn" class="btn primary hidden" href="/auth/login">Sign in with login.east</a>
+    <form id="codeform" class="hidden">
+      <label for="code">Access key</label>
+      <input id="code" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="xxxxxx-xxxxxx-xxxxxx-xxxxxx">
+      <button class="btn primary" type="submit">Sign in</button>
+      <p class="muted small">Create a key in your own shell (it is printed once; only its hash is stored):<br><code>PACAL_DATA_DIR=/mnt/agent/appdata/phasedarray-cal /mnt/agent/apps/phasedarray-cal/pacal-server access-key-add my-phone</code><br>Don't paste the key into a chat.</p>
+      <p id="codeerr" class="err"></p>
+    </form>
+  </section>
+
+  <div id="app" class="hidden">
+    <section class="card" id="devicecard">
+      <div class="row between">
+        <h2>Device</h2>
+        <span id="devdetail" class="muted small"></span>
+      </div>
+      <div id="meters" class="meters" aria-label="Channel levels"></div>
+      <p id="devwarn" class="warn small hidden"></p>
+    </section>
+
+    <section class="card" id="setupcard">
+      <h2>Calibration run</h2>
+      <div class="grid2">
+        <label>Room temperature (&deg;C)<input id="temp" type="number" step="0.5" value="21" inputmode="decimal"></label>
+        <label>Hard surface below the ports
+          <select id="surface">
+            <option value="">40 cm or more (recommended)</option>
+            <option value="250">about 25 cm</option>
+            <option value="150">about 15 cm</option>
+            <option value="100">about 10 cm</option>
+          </select>
+        </label>
+        <label>Call
+          <select id="calltype">
+            <option value="chirp">Chirp 2&ndash;10 kHz, 50 ms</option>
+            <option value="wide">Chirp 1&ndash;11 kHz, 60 ms</option>
+            <option value="low">Chirp 1&ndash;8 kHz, 80 ms (weak phone speaker)</option>
+            <option value="noise">Noise burst 2&ndash;10 kHz, 60 ms</option>
+          </select>
+        </label>
+        <label>Every (s)<input id="interval" type="number" step="0.25" min="1" max="5" value="1.5" inputmode="decimal"></label>
+        <label>Run for (min)<input id="duration" type="number" step="0.5" min="0.5" max="15" value="4" inputmode="decimal"></label>
+        <label>Volume<input id="volume" type="range" min="0.1" max="1" step="0.05" value="1"></label>
+      </div>
+      <div class="row gap">
+        <button id="testbtn" class="btn">Test sound</button>
+        <button id="startbtn" class="btn primary grow">Start</button>
+        <button id="stopbtn" class="btn danger grow hidden">Finish</button>
+      </div>
+      <div id="runstate" class="small muted"></div>
+      <div id="sync" class="small muted"></div>
+    </section>
+
+    <section class="card" id="skycard">
+      <div class="row between">
+        <h2>Directions</h2>
+        <span id="verdict" class="badge">no data</span>
+      </div>
+      <div class="skywrap"><canvas id="sky" width="600" height="600" aria-label="Hemisphere plot of call directions"></canvas></div>
+      <div id="latest" class="small"></div>
+      <div class="progress"><div id="scorebar"></div></div>
+      <p id="hint" class="hint"></p>
+      <ul id="checks" class="checks"></ul>
+      <details class="small muted"><summary>How to read this plot</summary>
+        <p>Seen from above. Centre = straight up, edge = horizon (level with the ports). Top = rear (+Y), bottom = front (&minus;Y, the side with the two front stand rods), right = +X. Each dot is one detected call; the ring around it is its 95% error cone. The shaded heat patch is the latest call's probability map. Sky cells turn green once a call came from them; the hatched ones are still missing.</p>
+      </details>
+    </section>
+
+    <section class="card hidden" id="resultcard">
+      <div class="row between">
+        <h2>Calibration</h2>
+        <span id="calmeta" class="muted small"></span>
+      </div>
+      <div class="tablewrap"><table id="caltable"></table></div>
+      <ul id="calwarn" class="warnlist"></ul>
+      <div id="exports" class="row gap hidden">
+        <a id="dljson" class="btn" href="#">Download JSON</a>
+        <a id="dlcsv" class="btn" href="#">Download CSV</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <details id="devtokens"><summary><h2 class="inline">Device tokens</h2></summary>
+        <p class="small muted">The firmware uploads with a bearer token. Create one, copy it once, and set it on the device over USB serial (<code>set token &lt;token&gt;</code>). Only a hash is stored here.</p>
+        <div class="row gap"><input id="toklabel" placeholder="label, e.g. E7 #1"><button id="tokbtn" class="btn">Create token</button></div>
+        <div id="newtok" class="newtok hidden"></div>
+        <ul id="toklist" class="toklist"></ul>
+      </details>
+    </section>
+
+    <section class="card">
+      <details id="past"><summary><h2 class="inline">Past runs</h2></summary>
+        <ul id="sesslist" class="toklist"></ul>
+      </details>
+    </section>
+
+    <p class="center small muted"><a href="#" id="logout">Sign out</a></p>
+  </div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

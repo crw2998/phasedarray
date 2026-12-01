@@ -1,3 +1,5 @@
+Calibration streaming firmware (Rust, links this component via FFI): [`rust-stream/`](rust-stream/README.md), host-tested logic in [`rust-logic/`](rust-logic/).
+
 # Native PDM acquisition component
 
 Controller diagnostics are in `../bringup/controller/` (see its `README.txt`). That separate ESP-IDF application checks PSRAM, USB CC sensing and BMP388 identity. Microphone power defaults off; stage 2 adds a guarded 60-second rail test requested with BOOT. Clocks remain disabled and PDM capture is not yet integrated.

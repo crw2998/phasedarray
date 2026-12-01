@@ -1,0 +1,21 @@
+#!/bin/sh
+# phasedarray-cal (calibration/deploy/): the pacal-server binary, copied to
+# VM-local disk and run. State (sessions, device-token hashes, UI sessions,
+# the owner code) lives in $APP_DATA_DIR = /mnt/agent/appdata/phasedarray-cal.
+# Exactly one instance (scale min=max=1): device uploads and phones must
+# reach the same in-memory stream.
+set -eu
+cd "$(dirname "$0")"
+here=$(pwd)
+mkdir -p /run/pacal
+cp "$here/pacal-server" /run/pacal/pacal-server
+chmod +x /run/pacal/pacal-server
+export PACAL_DATA_DIR="${APP_DATA_DIR:?app runtime did not set APP_DATA_DIR}"
+export PACAL_BIND=0.0.0.0:8000
+export PACAL_PUBLIC_ORIGIN=https://phasedarray-cal.east.colewinstanley.com
+# login.east OIDC: active only once a client id is registered with login
+# (see calibration/README.md, "Sign-in").
+if [ -f "$here/allowed-users" ]; then export PACAL_ALLOWED_USERS_FILE="$here/allowed-users"; fi
+if [ -f "$here/oidc-client-id" ]; then PACAL_OIDC_CLIENT_ID=$(cat "$here/oidc-client-id"); export PACAL_OIDC_CLIENT_ID; fi
+if [ -d "$here/firmware" ]; then export PACAL_FIRMWARE_DIR="$here/firmware"; fi
+exec /run/pacal/pacal-server

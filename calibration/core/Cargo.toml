@@ -1,0 +1,12 @@
+[package]
+name = "pacal-core"
+description = "Acoustic self-calibration for the 8-mic phased array: call synthesis, detection, GCC-PHAT TDOA, hemisphere direction posterior, joint mic/delay/source solver, coverage."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pacal-proto = { path = "../proto" }
+rustfft = "6.4"
+serde = { version = "1", features = ["derive"] }
+

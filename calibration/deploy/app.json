@@ -1,0 +1,9 @@
+{
+  "snapshot": "app-runtime",
+  "port": 8000,
+  "machine": { "vcpu": 1, "mem_mib": 1024 },
+  "routes": [
+    { "listener": "https", "host": "phasedarray-cal.east.colewinstanley.com", "cert": "_.east.colewinstanley.com" }
+  ],
+  "scale": { "min": 1, "max": 1 }
+}
