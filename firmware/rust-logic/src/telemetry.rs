@@ -128,6 +128,20 @@ impl Json {
         let _ = write!(self.out, "{v}");
         self
     }
+    pub fn null(&mut self, k: &str) -> &mut Self {
+        self.sep(Some(k));
+        self.out.push_str("null");
+        self
+    }
+    /// A finite float with `decimals` places; `null` for NaN/infinity.
+    pub fn float(&mut self, k: &str, v: f64, decimals: usize) -> &mut Self {
+        if !v.is_finite() {
+            return self.null(k);
+        }
+        self.sep(Some(k));
+        let _ = write!(self.out, "{v:.decimals$}");
+        self
+    }
     pub fn bool(&mut self, k: &str, v: bool) -> &mut Self {
         self.sep(Some(k));
         self.out.push_str(if v { "true" } else { "false" });
@@ -243,5 +257,11 @@ mod tests {
         let mut j = Json::new();
         j.arr("log").end_arr().obj(Some("timing")).end_obj();
         assert_eq!(j.finish(), "{\"log\":[],\"timing\":{}}");
+        // null and floats (non-finite -> null).
+        let mut j = Json::new();
+        j.null("env").float("t", 23.456, 2).float("bad", f64::NAN, 2).float("p", 101325.04, 1);
+        let s = j.finish();
+        assert_eq!(s, "{\"env\":null,\"t\":23.46,\"bad\":null,\"p\":101325.0}");
+        assert!(serde_json::from_str::<serde_json::Value>(&s).is_ok());
     }
 }

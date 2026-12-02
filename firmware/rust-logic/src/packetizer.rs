@@ -25,7 +25,14 @@ use pacal_proto::halfband::Decimator;
 use pacal_proto::packet::{PacketHeader, CODEC_RAW, CODEC_RICE, FLAG_CLIPPED, FLAG_EPOCH_START, FLAG_GAP_BEFORE, FLAG_SYNCED, HEADER_LEN};
 use pacal_proto::{CAPTURE_RATE_HZ, CHANNELS};
 
+/// Packet length of `new` (the firmware's default is 20 ms since 0.3.0,
+/// set with `set pktms 20|50|100`).
 pub const PACKET_MS: u32 = 100;
+/// Rice-coding work per step, in samples: one 2400-frame channel (100 ms at
+/// 24 kHz). Shorter packets encode several channels per step (20 ms: 5 + 3
+/// channels, then CRC/emit), so a packet is done in 3 steps, inside the 7.5
+/// DMA blocks before the next one completes.
+const STEP_SAMPLES: usize = 2400;
 /// Input frames decimated per chunk (one DMA read).
 const CHUNK_FRAMES: usize = 128;
 
@@ -37,7 +44,7 @@ pub struct PacketTiming {
     pub decim_us: u32,
     /// Rice coding, all eight channel steps together.
     pub encode_us: u32,
-    /// Longest single channel step.
+    /// Longest single encoding step (`channels_per_step` channels).
     pub encode_step_max_us: u32,
     /// Padding, raw fallback check, CRC and header.
     pub finish_us: u32,
@@ -107,30 +114,46 @@ pub struct Stamp {
 
 impl Packetizer {
     /// `decim`: 2 for 24 kHz output, 1 for 48 kHz.
+    /// 100 ms packets ([`PACKET_MS`]).
     pub fn new(boot_id: u32, decim: u8) -> Self {
-        let fpp = Self::fpp(decim);
-        Self::build(boot_id, decim, Scratch::Owned(vec![0; fpp]))
+        Self::new_ms(boot_id, decim, PACKET_MS)
     }
 
-    /// As [`new`](Self::new), with caller-supplied per-channel working space
-    /// of at least [`frames_per_packet_for`](Self::frames_per_packet_for) elements.
-    pub fn with_scratch(boot_id: u32, decim: u8, scratch: &'static mut [i32]) -> Self {
-        assert!(scratch.len() >= Self::fpp(decim), "scratch too small");
-        Self::build(boot_id, decim, Scratch::Borrowed(scratch))
+    /// `pkt_ms`: packet length (20, 50 or 100 ms).
+    pub fn new_ms(boot_id: u32, decim: u8, pkt_ms: u32) -> Self {
+        let fpp = Self::fpp(decim, pkt_ms);
+        Self::build(boot_id, decim, pkt_ms, Scratch::Owned(vec![0; fpp]))
     }
 
-    /// Frames per packet at the output rate for `decim`.
-    pub fn frames_per_packet_for(decim: u8) -> usize {
-        Self::fpp(decim)
+    /// As [`new_ms`](Self::new_ms), with caller-supplied per-channel working
+    /// space of at least [`frames_per_packet_for`](Self::frames_per_packet_for) elements.
+    pub fn with_scratch(boot_id: u32, decim: u8, pkt_ms: u32, scratch: &'static mut [i32]) -> Self {
+        assert!(scratch.len() >= Self::fpp(decim, pkt_ms), "scratch too small");
+        Self::build(boot_id, decim, pkt_ms, Scratch::Borrowed(scratch))
     }
 
-    fn fpp(decim: u8) -> usize {
-        (CAPTURE_RATE_HZ / decim.max(1) as u32 * PACKET_MS / 1000) as usize
+    /// Frames per packet at the output rate.
+    pub fn frames_per_packet_for(decim: u8, pkt_ms: u32) -> usize {
+        Self::fpp(decim, pkt_ms)
     }
 
-    fn build(boot_id: u32, decim: u8, scratch: Scratch) -> Self {
+    fn fpp(decim: u8, pkt_ms: u32) -> usize {
+        (CAPTURE_RATE_HZ / decim.max(1) as u32 * pkt_ms.clamp(5, 1000) / 1000) as usize
+    }
+
+    /// Channels Rice-coded per step (see [`STEP_SAMPLES`]).
+    pub fn channels_per_step(&self) -> usize {
+        STEP_SAMPLES.div_ceil(self.frames_per_packet).clamp(1, CHANNELS)
+    }
+
+    /// Steps from a packet's completion to its `emit`.
+    pub fn steps_per_packet(&self) -> usize {
+        CHANNELS.div_ceil(self.channels_per_step()) + 1
+    }
+
+    fn build(boot_id: u32, decim: u8, pkt_ms: u32, scratch: Scratch) -> Self {
         let rate = CAPTURE_RATE_HZ / decim.max(1) as u32;
-        let fpp = Self::fpp(decim);
+        let fpp = Self::fpp(decim, pkt_ms);
         let cap = (fpp + CHUNK_FRAMES) * CHANNELS;
         Self {
             decim: if decim == 2 { Some(Decimator::new()) } else { None },
@@ -231,12 +254,21 @@ impl Packetizer {
         self.job.is_some()
     }
 
-    /// One unit of pending work: one channel, or CRC + header + `emit`.
-    /// Returns whether work remains.
+    /// One unit of pending work: `channels_per_step` channels, or CRC +
+    /// header + `emit`. Returns whether work remains.
     pub fn step(&mut self, mut emit: impl FnMut(&[u8]) -> bool) -> bool {
         let Some(job) = self.job.as_ref() else { return false };
         if job.next_channel < CHANNELS {
-            self.encode_next();
+            let t0 = self.now();
+            for _ in 0..self.channels_per_step() {
+                if self.job.as_ref().is_some_and(|j| j.next_channel < CHANNELS) {
+                    self.encode_next();
+                }
+            }
+            let dt = (self.now() - t0).min(u32::MAX as u64) as u32;
+            if let Some(job) = self.job.as_mut() {
+                job.timing.encode_step_max_us = job.timing.encode_step_max_us.max(dt);
+            }
             true
         } else {
             self.finish(&mut emit);
@@ -303,7 +335,6 @@ impl Packetizer {
         let dt = (self.now() - t0).min(u32::MAX as u64) as u32;
         let job = self.job.as_mut().expect("job");
         job.timing.encode_us = job.timing.encode_us.saturating_add(dt);
-        job.timing.encode_step_max_us = job.timing.encode_step_max_us.max(dt);
     }
 
     fn finish(&mut self, emit: &mut impl FnMut(&[u8]) -> bool) {
@@ -431,6 +462,73 @@ mod tests {
         assert!(p.busy());
         p.flush(&mut check);
         assert_eq!(n, 1);
+    }
+
+    /// 20 ms packets (480 frames at 24 kHz): parse, match packet::build,
+    /// finish within 3 steps (well inside the 7.5 DMA blocks per packet, so
+    /// no synchronous catch-up), and Rice overhead vs 100 ms packets stays
+    /// small.
+    #[test]
+    fn short_packets_480_frames() {
+        let mut p = Packetizer::new_ms(0x480, 2, 20);
+        assert_eq!(p.frames_per_packet(), 480);
+        assert_eq!(p.channels_per_step(), 5);
+        assert_eq!(p.steps_per_packet(), 3);
+        assert_eq!(Packetizer::new_ms(1, 2, 50).steps_per_packet(), 5);
+        assert_eq!(Packetizer::new_ms(1, 2, 100).steps_per_packet(), 9);
+        assert_eq!(Packetizer::frames_per_packet_for(2, 20), 480);
+        let mut seed = 3u64;
+        let mut input = Vec::new();
+        for k in 0..375usize {
+            // 1 s of 128-frame reads
+            let mut x = frames(128, k * 128);
+            for v in x.iter_mut() {
+                seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+                *v = v.wrapping_add(((seed >> 59) as i16) - 16);
+            }
+            input.push(x);
+        }
+        let mut emitted: Vec<(usize, Vec<u8>)> = Vec::new();
+        let mut completions = Vec::new();
+        for (call, x) in input.iter().enumerate() {
+            let before = p.next_frame;
+            p.feed(x, Stamp { timer_us: call as u64, unix_us: Some(1) }, |b| {
+                emitted.push((call, b.to_vec()));
+                true
+            });
+            if p.next_frame != before {
+                completions.push(call);
+            }
+        }
+        assert_eq!(emitted.len() + 1, completions.len(), "all but the last one emitted");
+        let mut total = 0;
+        for (i, (at, bytes)) in emitted.iter().enumerate() {
+            let (pk, used) = pacal_proto::packet::parse(bytes).unwrap();
+            assert_eq!((used, pk.header.frames, pk.header.first_frame), (bytes.len(), 480, i as u64 * 480));
+            let mut rebuilt = Vec::new();
+            pacal_proto::packet::build(&pk.header, &pk.samples, &mut rebuilt, &mut Vec::new(), &mut Vec::new());
+            assert_eq!(&rebuilt, bytes);
+            // One step per feed: emitted within steps_per_packet - 1 feeds.
+            assert!(at - completions[i] <= 2, "packet {i}: completed {} emitted {at}", completions[i]);
+            total += bytes.len();
+        }
+        // Same audio as 100 ms packets: the 20 ms stream is at most ~8% bigger.
+        let mut q = Packetizer::new(0x480, 2);
+        let mut total100 = 0;
+        for x in &input {
+            q.feed(x, Stamp::default(), |b| {
+                total100 += b.len();
+                true
+            });
+        }
+        q.flush(|b| {
+            total100 += b.len();
+            true
+        });
+        let per_frame_20 = total as f64 / (emitted.len() * 480) as f64;
+        let per_frame_100 = total100 as f64 / 24_000.0;
+        eprintln!("20 ms {per_frame_20:.3} B/frame vs 100 ms {per_frame_100:.3}");
+        assert!(per_frame_20 < per_frame_100 * 1.08, "20 ms {per_frame_20:.2} B/frame vs 100 ms {per_frame_100:.2}");
     }
 
     /// Pipelined packets are byte-identical to packet::build of the same

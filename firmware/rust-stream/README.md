@@ -108,9 +108,9 @@ Streams all eight microphone slots to the calibration server
   completed it, a SYNCED flag, cumulative dropped frames (ring full, packet
   marked GAP_BEFORE), DMA-overflow restarts (new epoch, EPOCH_START).
 - **Bandwidth:** 24 kHz x 8 x 16 bit = 3.07 Mbit/s raw, ~0.75 Mbit/s after
-  coding in simulation (real noise floors compress less). Requests carry up
-  to 1.6 s of packets on a keep-alive TLS connection; a batch is freed only
-  after HTTP 200 and retried otherwise.
+  coding in simulation (real noise floors compress less).
+- **Uplink (0.3.0):** WebSocket streaming of 20 ms packets (see "Uplink
+  transport"), with the HTTPS POST batches of 0.2.x as the fallback.
 
 ## Provisioning (runtime, never in the repo)
 
@@ -126,8 +126,10 @@ set portmap 0,1,2,3,4,5,6,7    (DMA slot of ports 1A,1B,2A,2B,3A,3B,4A,4B once m
 set decim 2                    (2 = 24 kHz stream, default; 1 = 48 kHz)
 set autostart 0|1
 set supply usbc|usb-default    (CC gate 380..1000 mV, default; or 150..1000 mV for USB-A/default-USB ports)
+set pktms 20|50|100            (packet length, default 20 ms; reboot to apply)
+set wifips none|min            (Wi-Fi modem sleep, default none; reboot to apply)
 reboot
-show | status | start | stop | scan | bootloader | clear <key> | erase | help
+show | status | start | stop | scan | env | bootloader | clear <key> | erase | help
 ```
 
 Secrets are never printed. `show` and the `set` echo give only "(set, N
@@ -145,8 +147,46 @@ wrong password; `201 (NO_AP_FOUND)`). The connect line shows the channel,
 RSSI and security. The auth threshold is WPA2-Personal as a minimum, so WPA2
 and WPA3-SAE (verified on the E7: WPA3-SAE, channel 1) both connect.
 
+**Connecting (0.3.2).** With 0.3.1, each boot took ~40 s to join a WPA2/WPA3
+transition-mode AP:
+1. attempt 1 got `reason 4 (ASSOC_EXPIRE)`;
+2. attempt 2 got `205 (CONNECTION_FAIL)`;
+3. attempt 3 connected.
+
+The cause was mostly our wait: esp-idf-svc's blocking `connect()` waits out
+its 15 s timeout even when the driver has already reported the disconnect,
+and then we waited another 5 s. The rejections themselves fit the PMF
+(802.11w, mandatory with WPA3) behaviour after a reboot without
+deauthentication: the AP still holds the old protected association and
+rejects the new one until its SA Query times out (~1..3 s). The fixes:
+- **Event-driven attempts.** An attempt ends as soon as the interface has an
+  IP address, the driver reports a disconnect, or after 15 s.
+- **Fast first retries.** 1, 1, 2, 3 s, then every 5 s.
+- **Deauthenticate before software restarts** (`reboot`, `bootloader`), so
+  the AP drops the association at once. After a hard reset or esptool's
+  reset the fast retries cover the AP's SA Query time.
+- **PMF and SAE settings:** PMF capable but not required (WPA2-only APs
+  still work), and `sae_pwe_h2e = WPA3_SAE_PWE_BOTH`, so the station uses
+  hash-to-element when the AP offers it and hunting-and-pecking otherwise.
+  The threshold is still WPA2-Personal.
+- **Logging:** the connect line gives the time and attempt number, e.g.
+  `Wi-Fi connected in 2.4 s after boot (attempt 2), ... WPA3-SAE`.
+- **Options considered and not used:**
+  - an NVS hint (BSSID/channel): it would mean a flash write when the AP
+    changes, and the fast scan finds the AP on channel 1 first anyway;
+  - the driver's `failure_retry_cnt`: it needs the slower all-channel scan,
+    and our 1 s retries do the same job.
+
+**Modem sleep.** It has been off since 0.2.0 (`esp_wifi_set_ps(WIFI_PS_NONE)`
+after start). The driver's `wifi:pm start, type: 0` line confirms it: type
+0 is WIFI_PS_NONE, and MIN_MODEM would be type 1. Since 0.3.2 it is a setting,
+`set wifips none|min` (default none; reboot to apply), and it is re-applied
+after every (re)connect. No Bluetooth is used, so coexistence does not force
+modem sleep. With PS none the receiver stays on: more current (USB powered),
+and no waiting for DTIM beacons.
+
 Values are stored in NVS namespace `pacal`; `show` prints the password and
-token masked (length and last 4 characters). Lines starting `PACAL` are the
+token masked as "(set, N chars)". Lines starting `PACAL` are the
 firmware's output.
 
 **Port mapping:** the DMA word order is still unmeasured
@@ -283,6 +323,12 @@ command shows them without resetting).
 |---|---|
 | `dma_overflows` | capture restarts because the I2S DMA ring overflowed (the reader was more than 85 ms late) |
 | `queue_overflows` | restarts because the block queue was full (processing more than the queue depth behind) |
+| `temp_c`, `p_hpa` | BMP388 board temperature (reads above room air once warm) and pressure; `-` if unavailable |
+| `uplink` | `ws` (WebSocket streaming) or `post` (HTTPS POST fallback) |
+| `ws_conn` / `ws_fail` | WebSocket connections made / failed connection attempts since boot |
+| `rtt_ms` | WebSocket round trip from the last timestamped ping (every 10 s) |
+| `ring_age_ms` | age of the oldest queued (unacked) packet: the device-side part of the latency |
+| `pktms` | packet length (ms) |
 | `supply_mode` | `usbc` or `usb-default`: the supply mode whose CC window is in force (latched while capturing, else the configured one) |
 | `last_stop` | cause of the latest stop: `stop`, `dma_overflow`, `dma_overflow_at_start` (during the 100 ms mic settling), `queue_full`, `read_error`, `start_error`, `supply_gate` (pre-capture gate or in-capture CC check) |
 | `cc_mv` | latest CC range (mV) and where it was measured: `/gate` (pre-capture, 64 samples, all must be in the window), `/capture` (in-capture check, judged by the median), `/idle` (non-gating reading every ~2 s while stopped) |
@@ -343,7 +389,11 @@ one is dropped, never queued behind audio. The console only prints changes
 
 Fields:
 - `fw` (`0.2.0+<git sha>[-dirty]`), `boot_id`, `uptime_ms`, `run`,
-  `capturing`, `stop_reason`;
+  `capturing`, `stop_reason`, `cmd_ack`, `cmd_result` (remote start/stop);
+- `uplink_transport` (`ws` | `post`), `ws_connects`, `ws_failures`,
+  `ws_rtt_ms`, `ring_age_ms`, `pkt_ms`;
+- `env {temp_c, pressure_pa, age_ms, temp_boot_c, boot_at_ms}` (BMP388), or
+  `env: null` if the sensor is missing or failing;
 - the STATUS counters: `epoch`, `dma_overflows`, `queue_overflows`,
   `dropped_frames`, `queued`, `sent`, `sent_bytes`, `rejected`, `ring_used`,
   `ring_cap`, `http_last`, `failed_posts`, `sntp`;
@@ -362,7 +412,285 @@ It never contains the token, the Wi-Fi password or the SSID. While idle, the
 main loop takes a non-gating 16-sample CC reading every ~2 s so the supply
 voltage stays live. That reading never starts or stops anything.
 
+## Temperature and pressure: onboard BMP388 (0.3.1)
+
+The speed of sound changes ~0.17 %/C, and the solved array scales with it.
+Calibration used a hand-entered room temperature, often the 21 C default.
+The controller's BMP388 is U24 at I2C 0x77 (SDA GPIO1, SCL GPIO2, external
+pull-ups, 100 kHz; CHIP_ID 0x50 confirmed by `bringup/controller`).
+
+- **Driver** (`src/env.rs`; the compensation in `rust-logic/src/bmp388.rs`):
+  - Reads the 21 NVM calibration bytes once and uses the datasheet's
+    floating-point compensation, the same as Bosch BMP3_SensorAPI with
+    `BMP3_FLOAT_COMPENSATION`, with its clamps.
+  - Host test: it matches Bosch's independent 64-bit integer path within
+    0.01 C and 0.02 Pa over 615 temperature/pressure points.
+  - Settings: pressure x8 / temperature x2 oversampling, IIR coefficient 3,
+    normal mode at 1.5 Hz (a measurement takes ~21 ms).
+  - Read once a second from the main loop on core 0, never from the capture
+    threads; a read is a 7-byte I2C transfer, < 1 ms.
+  - It uses esp-idf-hal's I2C driver (ESP-IDF's legacy driver). The legacy
+    driver's object is linked into the firmware anyway, and its start-up
+    check aborts the boot if the new `i2c_master` driver is linked as well.
+- **Boot reading:** one forced measurement right after reset, before Wi-Fi
+  starts, reported as `temp_boot_c` (and `boot_at_ms`). Normal mode follows.
+- **No correction in firmware.** The board warms the sensor; the server
+  holds a calibratable offset and can model the warm-up from `uptime_ms`.
+- **Missing or failed sensor:** logged once (`BMP388 not available ...`,
+  or after 5 failed reads in a row); telemetry then has `env: null` and
+  STATUS `temp_c=- p_hpa=-`.
+- **Reporting:**
+  - telemetry: `env {temp_c, pressure_pa, age_ms, temp_boot_c, boot_at_ms}`
+    plus top-level `uptime_ms`;
+  - STATUS: `temp_c=` and `p_hpa=`;
+  - console: `env`.
+
+**Where the sensor sits** (`cad/native/controller-E7/mic-controller.kicad_pcb`):
+- **Board:** 90 x 94 mm, four layers.
+- **Position:** U24 is at (56, 59) mm, near the middle of the board, about
+  34 mm from the nearest board edge.
+- **Heat sources:**
+
+| part | position | distance from U24 |
+|---|---|---|
+| ESP32-S3-WROOM-1 (U5), body x 36..54, y -4.6..21 | top edge | ~38 mm to the nearest point of the module, ~52 mm to its centre |
+| 3.3 V buck AP63203 (U2) | (44, 68) | 15.0 mm |
+| buck inductor L1 | (50, 70) | 12.5 mm |
+| TPS2553 mic power switch (U4) | (43, 83) | 27 mm |
+| TPS7A20 mic LDO (U31) | (43, 90) | 34 mm |
+| PDM clock buffers SN74AUC1G125 (U39, U38) | | 4.1 / 5.0 mm (low power) |
+| 100 nF decoupling caps C46/C47 | | 2.4..2.8 mm |
+
+- **Thermal isolation: none.**
+  - No slots or cut-outs: no Edge.Cuts item within 15 mm.
+  - No keep-out around it (the board's keep-outs are at the antenna).
+  - Solid GND planes on In1 and In2 and a GND pour on B.Cu run under the
+    sensor. F.Cu GND pour comes within 0.4 mm. Pads use the default
+    thermal reliefs.
+  - So the sensor sits on copper planes that also spread the heat of the
+    ESP32 (Wi-Fi TX) and the buck converter. Expect it to read several
+    degrees above room air once warm, rising over minutes after boot.
+  - The 15 mm to the buck converter matters more than the 38 mm to the
+    module. Compare the boot reading and the warm reading with a reference
+    thermometer to set the server's offset.
+
+## Uplink transport (0.3.0)
+
+The aim is lower end-to-end latency. With 0.2.x the ring held 2..7 packets
+of 100 ms, there were ~4.6 batched POSTs/s, and the phone's level bars lagged
+1..2 s. The targets are ~100..200 ms for the levels and 250..400 ms for chirp
+placement.
+
+**Packets:** `set pktms 20|50|100` sets the length (default **20 ms** = 480
+frames at 24 kHz); it applies after a reboot.
+- The wire format is unchanged (PAC1, `frames` in the header).
+- Rice partitions are still 256 samples. A 20 ms channel is 1.9 partitions,
+  and the whole stream is ~2 % bigger than with 100 ms packets (mostly the
+  64-byte header; host test).
+- The coder does about one 2400-sample channel's worth of work per step,
+  i.e. 5 channels per step at 20 ms. A packet is done in 3 steps (5 + 3
+  channels, then CRC/emit), inside the 7.5 DMA blocks before the next one
+  completes. 50 ms takes 5 steps, 100 ms 9, so `proc_max_us` stays where
+  0.2.x had it.
+- The ring is 4 MB of PSRAM in slots sized for a raw packet: 541 x 7.7 kB at
+  20 ms, ~10 s of audio.
+
+**WebSocket** (`wss://{host}/api/ingest/ws`, derived from the ingest URL;
+`Authorization: Bearer <token>` on the upgrade; TLS with the CA bundle;
+component `espressif/esp_websocket_client` 1.4.0 from the ESP registry,
+pinned in `components_esp32s3.lock`):
+- Device to server, **binary** frames: one PAC1 packet each, sent as soon
+  as it is encoded. The uplink polls the ring every 5 ms.
+- Device to server, **text** frames: the telemetry JSON (the same body as
+  `/api/ingest/status`, including `cmd_ack`), every 2 s and on events.
+- Server to device, text:
+  - `{"t":"ack","boot_id":u32,"epoch":u32,"end_frame":u64}` (at least every
+    250 ms while data flows) frees ring slots through the newest queued
+    packet of that boot/epoch ending at or before `end_frame`, and everything
+    queued before it (sent earlier on the same, ordered connection).
+    `end_frame` may jump over rejected packets.
+  - `{"t":"cmd","id":u64,"name":"start"|"stop"}` runs start/stop exactly as
+    the telemetry-response commands do: same dedupe by id, acked through
+    `cmd_ack`, telemetry sent soon after.
+  - `{"t":"reject","boot_id":..,"epoch":..,"first_frame":..,"reason":".."}`
+    drops that packet from the ring (never resent) and counts it in
+    `rejected`.
+- Unacked packets stay in the ring. After a reconnect everything unacked is
+  sent again from the oldest; the server de-duplicates by frame index.
+- **TCP_NODELAY (0.3.3).** esp_websocket_client never sets it, so Nagle
+  could hold each ~0.9 kB 20 ms frame until the peer's (delayed) ACK.
+  - **WebSocket:** the firmware builds the client's transport itself (SSL
+    or TCP + WS, configured exactly as esp_websocket_client 1.4.0 does), so
+    the socket is reachable. It passes the transport as `ext_transport`,
+    sets `TCP_NODELAY` once connected (every connection is a new client and
+    socket) and reads it back. The log line is `uplink: TCP_NODELAY on
+    (WebSocket, fd N)`, or why it could not be set.
+  - **HTTPS POST fallback:** esp_http_client keeps its socket private, so
+    after each request NODELAY is set on any TCP socket that lacks it (the
+    uplink's are the only TCP sockets in this firmware): `uplink:
+    TCP_NODELAY on (HTTPS POST, fd N)`.
+  - lwIP send buffer and window stay at 64 kB.
+- Keep-alive: the client pings every 10 s and drops the connection with no
+  pong for 30 s. The uplink also sends a timestamped ping every 10 s; its
+  pong gives `ws_rtt_ms`.
+- Reconnect: 1 s after a drop, then backoff 1, 2 s. After **3 failed
+  attempts in a row** it falls back to the HTTPS POST uplink and telemetry
+  of 0.2.x (commands in the status response), and retries the WebSocket
+  every 60 s. The console logs which transport is in use (`uplink:
+  WebSocket connected ...`, `... using HTTPS POST ...`). STATUS and
+  telemetry show `uplink_transport`, `ws_connects` and `ws_failures`.
+- `ring_age_ms` is the age of the oldest unacked packet. Packet headers
+  carry SNTP `unix_us`, so the server can also compute packet age itself.
+
+## Remote start/stop (0.2.5)
+
+The web app can start and stop capture. The command rides on the telemetry
+POST, so there is no extra connection or listener on the device.
+
+- **Server to device:** the `/api/ingest/status` response is
+  `{"ok":true,"server_us":...}`. If a command is pending it also carries
+  `"cmd":{"id":<u64>,"name":"start"|"stop"}`. `id` is the server's wall-clock
+  ms, monotonic across server restarts.
+- **Device to server:** every telemetry body has `cmd_ack` (the id of the
+  last command handled this boot, 0 if none). After a command it also has
+  `cmd_result`: `"ok"` when run, `"unknown command"` for other names.
+- **Running a command:**
+  - The device runs a command once, when its id is above the last one it
+    handled.
+  - `start` is exactly the console `start`: `cc_stop` cleared, run
+    requested. The supply gate, the CC checks and /FAULT still apply; if the
+    gate refuses, that shows as the normal ERROR and `stop_reason`.
+  - `stop` is exactly the console `stop`.
+  - Unknown names are acked and not run.
+  - Each command logs `PACAL remote <name> (id N) from server` and asks for
+    the next telemetry post right away (>= 250 ms after the previous one).
+    The ack and the new run state reach the UI quickly; the normal 2 s
+    telemetry rate is unchanged, so a command lands within ~2 s.
+- **Robustness:**
+  - The response is parsed with a small strict JSON reader
+    (`rust-logic/src/remote.rs`): at most 512 bytes, depth limit 8.
+  - Anything malformed is ignored without a panic. The host tests cover
+    truncations, bad numbers and ids, deep nesting and 20,000 random inputs.
+- **Security:**
+  - Commands are only taken from the HTTPS response of the configured server
+    (certificate checked against the ESP-IDF CA bundle). If the URL is not
+    `https://`, commands are ignored.
+  - Only `start` and `stop` exist; no other console command is reachable
+    remotely.
+- **State:** the last handled id is kept in RAM only. After a reboot it is
+  0, so a command the server still holds (it expires them after 30 s) runs
+  once more. The server should drop a command once it sees
+  `cmd_ack >= id` for the current `boot_id`.
+
 ## Build record
+
+**Eleventh build, 2026-12-02 (firmware 0.3.3, `0.3.3+db45548-dirty`):**
+TCP_NODELAY on the uplink sockets (WebSocket through our own
+`ext_transport`; HTTPS POST by socket scan); nothing else changed. Same
+build script, no warnings. Host tests pass: rust-logic 28, proto 15,
+`firmware/tests/run.sh`. App image 1,425,136 bytes, image_info valid.
+Bootloader and partition table are byte-identical to 0.2.2..0.3.2.
+
+| file | offset | sha256 |
+|---|---|---|
+| `pacal-firmware.bin` | 0x10000 | `73d18f41cef3…` |
+| `bootloader.bin` | 0x0 | `c9a10920370a…` (same as 0.2.2) |
+| `partitions.bin` | 0x8000 | `73c0b5c3e5fc…` (unchanged) |
+| `pacal-firmware-merged.bin` | 0x0 | `647f98bf72ca…` (erases NVS) |
+| `pacal-firmware.elf` | | `d72f820df88a…` |
+
+0.3.2 images: `/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/v0.3.2/`.
+
+**Tenth build, 2026-12-02 (firmware 0.3.2, `0.3.2+db45548-dirty`):**
+- Wi-Fi connect: event-driven attempts, fast retries, deauthentication
+  before software restarts, PMF capable / SAE PWE both, time-to-connect
+  logging;
+- `set wifips none|min`, re-applied on every connect.
+
+Same build script, no warnings. Host tests pass: rust-logic 28 (`wifips`
+parsing added), proto 15, `firmware/tests/run.sh`. App image 1,422,464
+bytes, image_info valid. Bootloader and partition table are byte-identical
+to 0.2.2..0.3.1, so updating with the app alone is enough.
+
+| file | offset | sha256 |
+|---|---|---|
+| `pacal-firmware.bin` | 0x10000 | `482b8e130a40…` |
+| `bootloader.bin` | 0x0 | `c9a10920370a…` (same as 0.2.2) |
+| `partitions.bin` | 0x8000 | `73c0b5c3e5fc…` (unchanged) |
+| `pacal-firmware-merged.bin` | 0x0 | `119a1504c986…` (erases NVS) |
+| `pacal-firmware.elf` | | `a21de4119175…` |
+
+0.3.1 images: `/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/v0.3.1/`.
+
+**Ninth build, 2026-12-02 (firmware 0.3.1, `0.3.1+db45548-dirty`):** adds
+the BMP388 (temperature, pressure, boot reading; `env` in telemetry,
+STATUS and the console) on top of 0.3.0. Same build script, no warnings.
+Only the legacy I2C driver is linked (`i2c_driver_install`, no
+`i2c_acquire_bus_handle`), so the legacy driver's conflict check passes at
+boot. Host tests pass: rust-logic 28 (new: BMP388 NVM parsing, float vs
+Bosch integer compensation, clamps, register settings, JSON null/float,
+`env`), proto 15, `firmware/tests/run.sh`. App image 1,424,336 bytes,
+image_info valid. Bootloader and partition table are byte-identical to
+0.2.2..0.3.0.
+
+| file | offset | sha256 |
+|---|---|---|
+| `pacal-firmware.bin` | 0x10000 | `2c0b2fb23fdf…` |
+| `bootloader.bin` | 0x0 | `c9a10920370a…` (same as 0.2.2) |
+| `partitions.bin` | 0x8000 | `73c0b5c3e5fc…` (unchanged) |
+| `pacal-firmware-merged.bin` | 0x0 | `fadf4e7bf7f9…` (erases NVS) |
+| `pacal-firmware.elf` | | `8c319fea8abd…` |
+
+0.3.0 images: `/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/v0.3.0/`.
+
+**Eighth build, 2026-12-02 (firmware 0.3.0, `0.3.0+db45548-dirty`):**
+- WebSocket streaming uplink with acks, resend, reject, commands and a POST
+  fallback;
+- `set pktms` (default 20 ms) with adaptive encoding steps;
+- ring slots sized by packet length;
+- latency fields (`uplink_transport`, `ws_*`, `ring_age_ms`).
+
+New dependency: `espressif/esp_websocket_client` 1.4.0 (ESP component
+registry; downloaded at build time into the esp-idf-sys out dir;
+`components_esp32s3.lock` belongs in the repo).
+
+Same build script, no warnings. Host tests pass: rust-logic 24 (new: ring
+ack/resend/reject, 480-frame packets, WebSocket message parsing, `pktms`),
+proto 15, `firmware/tests/run.sh`. App image 1,404,288 bytes, image_info
+valid. Bootloader and partition table are byte-identical to 0.2.2..0.2.5, so
+updating with the app alone is enough (the app still fits the 3 MB factory
+partition).
+
+| file | offset | sha256 |
+|---|---|---|
+| `pacal-firmware.bin` | 0x10000 | `5e3c0dea3b4b…` |
+| `bootloader.bin` | 0x0 | `c9a10920370a…` (same as 0.2.2) |
+| `partitions.bin` | 0x8000 | `73c0b5c3e5fc…` (unchanged) |
+| `pacal-firmware-merged.bin` | 0x0 | `a42c167dc4c6…` (erases NVS) |
+| `pacal-firmware.elf` | | `d973492c5896…` |
+
+0.2.5 images: `/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/v0.2.5/`.
+
+**Seventh build, 2026-12-02 (firmware 0.2.5, `0.2.5+db45548-dirty`):**
+- remote start/stop from the web app through the telemetry response
+  (`cmd` / `cmd_ack` / `cmd_result`, see "Remote start/stop");
+- console `start`/`stop` and remote commands share one code path.
+
+Same build script, no warnings. Host tests pass: rust-logic 19 (3 new remote
+tests, also run in debug with overflow checks), proto 15,
+`firmware/tests/run.sh`. App image 1,376,816 bytes, image_info valid.
+Bootloader and partition table are byte-identical to 0.2.2..0.2.4, so
+updating with the app alone is enough.
+
+| file | offset | sha256 |
+|---|---|---|
+| `pacal-firmware.bin` | 0x10000 | `79d61a1c05b3…` |
+| `bootloader.bin` | 0x0 | `c9a10920370a…` (same as 0.2.2) |
+| `partitions.bin` | 0x8000 | `73c0b5c3e5fc…` (unchanged) |
+| `pacal-firmware-merged.bin` | 0x0 | `f80a56e98df4…` (erases NVS) |
+| `pacal-firmware.elf` | | `0e8e2b79bb46…` |
+
+0.2.4 images: `/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/v0.2.4/`.
 
 **Sixth build, 2026-12-02 (firmware 0.2.4, `0.2.4+a123f24-dirty`):**
 

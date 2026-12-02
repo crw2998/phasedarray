@@ -21,6 +21,10 @@ pub struct Config {
     pub decim: u8,
     pub autostart: bool,
     pub supply: Supply,
+    /// Packet length, ms (20, 50, 100; default 20).
+    pub pktms: u32,
+    /// Wi-Fi power save: 0 none (default), 1 min modem sleep.
+    pub wifips: u8,
 }
 
 pub struct Store {
@@ -45,6 +49,8 @@ impl Store {
         let decim = nvs.get_u8("decim").ok().flatten().filter(|d| *d == 1 || *d == 2).unwrap_or(2);
         let autostart = nvs.get_u8("autostart").ok().flatten().unwrap_or(0) == 1;
         let supply = Supply::from_u8(nvs.get_u8("supply").ok().flatten().unwrap_or(0));
+        let pktms = nvs.get_u8("pktms").ok().flatten().filter(|v| matches!(v, 20 | 50 | 100)).unwrap_or(20) as u32;
+        let wifips = nvs.get_u8("wifips").ok().flatten().filter(|v| *v <= 1).unwrap_or(0);
         Config {
             ssid,
             pass,
@@ -55,6 +61,8 @@ impl Store {
             decim,
             autostart,
             supply,
+            pktms,
+            wifips,
         }
     }
 
@@ -66,6 +74,8 @@ impl Store {
             Value::Decim(d) => nvs.set_u8(k.nvs(), *d),
             Value::Bool(b) => nvs.set_u8(k.nvs(), *b as u8),
             Value::Supply(m) => nvs.set_u8(k.nvs(), m.to_u8()),
+            Value::Pktms(ms) => nvs.set_u8(k.nvs(), *ms),
+            Value::Wifips(v) => nvs.set_u8(k.nvs(), *v),
         };
         r.map_err(|e| format!("NVS write failed: {e}"))
     }
@@ -75,7 +85,7 @@ impl Store {
     }
 
     pub fn erase(&self) -> Result<(), String> {
-        for k in [Key::Ssid, Key::Pass, Key::Token, Key::Url, Key::Portmap, Key::Decim, Key::Autostart, Key::Supply] {
+        for k in [Key::Ssid, Key::Pass, Key::Token, Key::Url, Key::Portmap, Key::Decim, Key::Autostart, Key::Supply, Key::Pktms, Key::Wifips] {
             self.clear(k)?;
         }
         Ok(())
@@ -85,11 +95,13 @@ impl Store {
 pub fn print(c: &Config) {
     println!("PACAL CONFIG ssid={} pass={} token={}", if c.ssid.is_empty() { "(not set)" } else { &c.ssid }, mask(&c.pass), mask(&c.token));
     println!(
-        "PACAL CONFIG url={} portmap={:?}{} rate={} Hz autostart={} supply={} (CC gate {}..{} mV)",
+        "PACAL CONFIG url={} portmap={:?}{} rate={} Hz pktms={} wifips={} autostart={} supply={} (CC gate {}..{} mV)",
         c.url,
         c.portmap,
         if c.portmap_measured { "" } else { " (identity, UNMEASURED)" },
         48_000 / c.decim as u32,
+        c.pktms,
+        if c.wifips == 1 { "min" } else { "none" },
         c.autostart as u8,
         c.supply.name(),
         c.supply.cc_window_mv().0,

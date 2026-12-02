@@ -110,11 +110,11 @@ unsafe impl Send for BlockQueue {}
 unsafe impl Sync for BlockQueue {}
 
 impl BlockQueue {
-    fn alloc(decim: u8) -> Self {
+    fn alloc(decim: u8, pkt_ms: u32) -> Self {
         use sys::{heap_caps_get_free_size, heap_caps_malloc, MALLOC_CAP_8BIT, MALLOC_CAP_INTERNAL, MALLOC_CAP_SPIRAM};
         let free = unsafe { heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) };
         // The processor's working set first, in internal RAM (9.6 kB at 24 kHz).
-        let scratch_len = Packetizer::frames_per_packet_for(decim);
+        let scratch_len = Packetizer::frames_per_packet_for(decim, pkt_ms);
         let bytes = scratch_len * std::mem::size_of::<i32>();
         let mut scratch = unsafe { heap_caps_malloc(bytes, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) } as *mut i32;
         let scratch_internal = !scratch.is_null();
@@ -198,13 +198,13 @@ fn now_us() -> i64 {
 
 /// The queue and the processor's working space, allocated at the first
 /// start once Wi-Fi has taken its internal RAM (or after 15 s).
-fn queue(status: &Status, decim: u8) -> &'static BlockQueue {
+fn queue(status: &Status, decim: u8, pkt_ms: u32) -> &'static BlockQueue {
     QUEUE.get_or_init(|| {
         let t0 = now_us();
         while !status.net_ready.load(Ordering::SeqCst) && now_us() - t0 < 15_000_000 {
             std::thread::sleep(Duration::from_millis(50));
         }
-        let q = BlockQueue::alloc(decim);
+        let q = BlockQueue::alloc(decim, pkt_ms);
         status.queue_cap.store(q.blocks.len() as u32, Ordering::Relaxed);
         status.queue_internal.store(q.internal as u32, Ordering::Relaxed);
         q
@@ -235,7 +235,7 @@ fn reader(cfg: Config, status: Arc<Status>, adc: Adc) {
             std::thread::sleep(Duration::from_millis(50));
             continue;
         }
-        let q = queue(&status, cfg.decim);
+        let q = queue(&status, cfg.decim, cfg.pktms);
         // USB supply qualification: 64 calibrated CC samples in the bench
         // window, and /FAULT high (bringup/capture source_allows_capture).
         // The `supply` setting as of this start (`set supply` applies at the
@@ -422,7 +422,7 @@ fn processor(cfg: Config, boot_id: u32, ring: Arc<Ring>, status: Arc<Status>) {
     };
     // Only this thread ever uses the scratch (allocated once, never freed).
     let scratch: &'static mut [i32] = unsafe { std::slice::from_raw_parts_mut(q.scratch, q.scratch_len) };
-    let mut pk = Packetizer::with_scratch(boot_id, cfg.decim, scratch);
+    let mut pk = Packetizer::with_scratch(boot_id, cfg.decim, cfg.pktms, scratch);
     pk.set_clock(clock_us);
     let mut emit = |bytes: &[u8]| {
         let ok = ring.push(bytes);

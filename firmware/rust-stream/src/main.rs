@@ -24,10 +24,13 @@ mod telemetry;
 mod capture;
 mod config;
 mod console_io;
+mod env;
 mod net;
 mod power;
 mod ring;
+mod sock;
 mod uplink;
+mod ws;
 
 use esp_idf_svc::eventloop::EspSystemEventLoop;
 use esp_idf_svc::hal::peripherals::Peripherals;
@@ -114,6 +117,22 @@ pub struct Status {
     /// used at the next start) and active (latched by the capture gate).
     pub supply_cfg: AtomicU32,
     pub supply_active: AtomicU32,
+    /// Uplink: WebSocket streaming (else HTTPS POST), connections made,
+    /// failed attempts, last ping RTT, packet length.
+    pub uplink_ws: AtomicBool,
+    pub ws_connects: AtomicU32,
+    pub ws_failures: AtomicU32,
+    pub ws_rtt_ms: AtomicU32,
+    pub pkt_ms: AtomicU32,
+    /// BMP388 (env.rs): latest temperature / pressure (f32 bits), when,
+    /// valid; first reading after boot (before Wi-Fi).
+    pub env_valid: AtomicBool,
+    pub env_temp_c: AtomicU32,
+    pub env_p_pa: AtomicU32,
+    pub env_at_ms: AtomicU32,
+    pub env_boot_valid: AtomicBool,
+    pub env_boot_c: AtomicU32,
+    pub env_boot_at_ms: AtomicU32,
 }
 
 impl Status {
@@ -150,10 +169,21 @@ fn main() {
 
     let status = Arc::new(Status::default());
     status.supply_cfg.store(cfg.supply.to_u8() as u32, Ordering::SeqCst);
+    status.pkt_ms.store(cfg.pktms, Ordering::Relaxed);
     status.supply_active.store(cfg.supply.to_u8() as u32, Ordering::SeqCst);
-    let ring = Arc::new(ring::Ring::new());
-    println!("PACAL ring {} slots x {} bytes in {}", ring.nslots(), ring::SLOT_BYTES, if ring.in_psram() { "PSRAM" } else { "internal RAM (PSRAM missing!)" });
+    let fpp = pacal_fw_logic::packetizer::Packetizer::frames_per_packet_for(cfg.decim, cfg.pktms);
+    let ring = Arc::new(ring::Ring::new(fpp));
+    println!(
+        "PACAL ring {} slots x {} bytes in {} ({} ms packets, {:.1} s)",
+        ring.nslots(),
+        ring.slot_bytes(),
+        if ring.in_psram() { "PSRAM" } else { "internal RAM (PSRAM missing!)" },
+        cfg.pktms,
+        ring.nslots() as f64 * cfg.pktms as f64 / 1000.0
+    );
 
+    // BMP388 boot reading before Wi-Fi starts warming the board.
+    let mut env_sensor = env::Env::start(&status, peripherals.i2c0, peripherals.pins.gpio1, peripherals.pins.gpio2);
     net::spawn(peripherals.modem, sysloop, nvs_part, cfg.clone(), status.clone());
     uplink::spawn(cfg.clone(), boot_id, ring.clone(), status.clone());
     capture::spawn(cfg.clone(), boot_id, ring.clone(), status.clone(), adc.clone());
@@ -220,6 +250,8 @@ fn main() {
                 status.run.store(false, Ordering::SeqCst);
             }
         }
+        // BMP388 about once a second (main loop only: never the capture threads).
+        env_sensor.poll(&status);
         // While idle, a non-gating CC reading every ~2 s keeps the supply
         // voltage live in telemetry. It never starts or stops anything.
         if !status.run.load(Ordering::SeqCst) && !status.capturing.load(Ordering::SeqCst) && now - last_idle_cc >= 2000 {
@@ -236,6 +268,20 @@ fn main() {
         }
         std::thread::sleep(Duration::from_millis(10));
     }
+}
+
+/// Console `start` (and the web app's remote start): the capture reader
+/// still applies the supply gate, the CC checks and /FAULT.
+pub fn request_start(status: &Status) {
+    status.cc_stop.store(false, Ordering::SeqCst);
+    status.run.store(true, Ordering::SeqCst);
+    println!("PACAL streaming requested (USB supply check, then mic power on)");
+}
+
+/// Console `stop` (and the web app's remote stop).
+pub fn request_stop(status: &Status) {
+    status.run.store(false, Ordering::SeqCst);
+    println!("PACAL stopping: mic power and clocks off");
 }
 
 pub fn now_ms() -> u64 {
@@ -267,10 +313,18 @@ fn print_status(s: &Status, ring: &ring::Ring, window_ms: Option<u64>) {
     use esp_idf_svc::sys::{heap_caps_get_free_size, heap_caps_get_minimum_free_size, MALLOC_CAP_INTERNAL};
     let (int_free, int_min) = unsafe { (heap_caps_get_free_size(MALLOC_CAP_INTERNAL), heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL)) };
     println!(
-        "PACAL STATUS run={} capturing={} supply_mode={} wifi={} sntp={} epoch={} queued={} sent={} ({} kB) ring={}/{} dropped_frames={} dma_overflows={} queue_overflows={} last_stop={} http={} failed_posts={} rejected={} cc_mv={}..{}/{} cc_med_mv={} cc_outliers={} | read_gap_max_us={} proc_max_us={} proc_load={} queue_max={}/{} {pkt} int_free_kb={} int_min_kb={}{}",
+        "PACAL STATUS run={} capturing={} temp_c={} p_hpa={} supply_mode={} uplink={} ws_conn={} ws_fail={} rtt_ms={} ring_age_ms={} pktms={} wifi={} sntp={} epoch={} queued={} sent={} ({} kB) ring={}/{} dropped_frames={} dma_overflows={} queue_overflows={} last_stop={} http={} failed_posts={} rejected={} cc_mv={}..{}/{} cc_med_mv={} cc_outliers={} | read_gap_max_us={} proc_max_us={} proc_load={} queue_max={}/{} {pkt} int_free_kb={} int_min_kb={}{}",
         s.run.load(Ordering::Relaxed) as u8,
         s.capturing.load(Ordering::Relaxed) as u8,
+        env::current(s).map_or("-".to_string(), |(t, _, _)| format!("{t:.2}")),
+        env::current(s).map_or("-".to_string(), |(_, p, _)| format!("{:.2}", p / 100.0)),
         s.supply().name(),
+        if s.uplink_ws.load(Ordering::Relaxed) { "ws" } else { "post" },
+        s.ws_connects.load(Ordering::Relaxed),
+        s.ws_failures.load(Ordering::Relaxed),
+        s.ws_rtt_ms.load(Ordering::Relaxed),
+        ring.age_ms(),
+        s.pkt_ms.load(Ordering::Relaxed),
         s.wifi_up.load(Ordering::Relaxed) as u8,
         s.sntp_synced.load(Ordering::Relaxed) as u8,
         s.epoch.load(Ordering::Relaxed),
@@ -317,25 +371,32 @@ fn handle(line: &str, store: &config::Store, status: &Status, ring: &ring::Ring)
                 std::thread::sleep(Duration::from_millis(10));
             }
             power::safe_init();
+            net::disconnect_before_restart();
             println!("PACAL entering ROM download mode");
             console_io::reboot_to_download_mode();
         }
+        Ok(Command::Env) => match env::current(status) {
+            Some((t, p, age)) => {
+                let boot = env::boot(status).map_or(String::new(), |(b, at)| format!("; at boot {b:.2} C ({:.1} s after reset, before Wi-Fi)", at as f64 / 1000.0));
+                println!(
+                    "PACAL ENV {t:.2} C (board sensor, reads above room air), {p:.0} Pa ({:.2} hPa), {:.1} s old; uptime {:.0} s{boot}",
+                    p / 100.0,
+                    age as f64 / 1000.0,
+                    now_ms() as f64 / 1000.0
+                );
+            }
+            None => println!("PACAL ENV BMP388 not available"),
+        },
         Ok(Command::Scan) => {
             status.scan_requested.store(true, Ordering::SeqCst);
             println!("PACAL Wi-Fi scan requested (a few seconds)");
         }
-        Ok(Command::Start) => {
-            status.cc_stop.store(false, Ordering::SeqCst);
-            status.run.store(true, Ordering::SeqCst);
-            println!("PACAL streaming requested (USB supply check, then mic power on)");
-        }
-        Ok(Command::Stop) => {
-            status.run.store(false, Ordering::SeqCst);
-            println!("PACAL stopping: mic power and clocks off");
-        }
+        Ok(Command::Start) => request_start(status),
+        Ok(Command::Stop) => request_stop(status),
         Ok(Command::Reboot) => {
             status.run.store(false, Ordering::SeqCst);
             std::thread::sleep(Duration::from_millis(300));
+            net::disconnect_before_restart();
             unsafe { esp_idf_svc::sys::esp_restart() };
         }
         Ok(Command::Erase) => match store.erase() {
@@ -357,6 +418,8 @@ fn handle(line: &str, store: &config::Store, status: &Status, ring: &ring::Ring)
                         (_, Value::Decim(d)) => d.to_string(),
                         (_, Value::Bool(b)) => b.to_string(),
                         (_, Value::Supply(m)) => format!("{} (CC gate {}..{} mV)", m.name(), m.cc_window_mv().0, m.cc_window_mv().1),
+                        (_, Value::Pktms(ms)) => format!("{ms} ms"),
+                        (_, Value::Wifips(v)) => (if *v == 1 { "min" } else { "none" }).to_string(),
                     };
                     if let Value::Supply(m) = v {
                         // Takes effect at the next start, no reboot needed.

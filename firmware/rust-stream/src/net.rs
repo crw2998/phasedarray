@@ -139,6 +139,54 @@ fn scan(wifi: &mut BlockingWifi<EspWifi<'static>>) {
     }
 }
 
+/// Delays after failed connect attempts 1, 2, 3, 4, 5+ (ms).
+const RETRY_MS: [u64; 5] = [1000, 1000, 2000, 3000, 5000];
+/// One attempt: association + DHCP.
+const ATTEMPT_TIMEOUT_MS: u64 = 15_000;
+
+/// `set wifips none|min`: modem sleep off (default; the board is USB
+/// powered) or WIFI_PS_MIN_MODEM.
+fn apply_power_save(wifips: u8) {
+    let (mode, name) = if wifips == 1 { (sys::wifi_ps_type_t_WIFI_PS_MIN_MODEM, "min modem sleep") } else { (sys::wifi_ps_type_t_WIFI_PS_NONE, "off") };
+    let e = unsafe { sys::esp_wifi_set_ps(mode) };
+    if e != sys::ESP_OK {
+        log_warn!("Wi-Fi power save {name}: esp_wifi_set_ps error {e}");
+    }
+}
+
+/// Start one connection attempt and wait until the interface has an IP
+/// address, the driver reports a disconnect (fail at once, instead of
+/// waiting out a fixed timeout), or ATTEMPT_TIMEOUT_MS passes.
+fn connect_once(wifi: &mut BlockingWifi<EspWifi<'static>>, status: &Status) -> Result<(), String> {
+    let disc0 = status.wifi_disc_count.load(Ordering::Acquire);
+    wifi.wifi_mut().connect().map_err(|e| e.to_string())?;
+    let t0 = crate::now_ms();
+    loop {
+        if wifi.wifi().is_up().unwrap_or(false) {
+            return Ok(());
+        }
+        if status.wifi_disc_count.load(Ordering::Acquire) != disc0 {
+            let r = status.wifi_disc_reason.load(Ordering::Relaxed) as u16;
+            return Err(format!("reason {r} {}", reason_name(r)));
+        }
+        if crate::now_ms() - t0 > ATTEMPT_TIMEOUT_MS {
+            return Err("timeout".into());
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+}
+
+/// Before a software restart: deauthenticate, so the AP drops this
+/// station's (PMF-protected) association and the next boot's first attempt
+/// is not rejected while the AP probes the old one.
+pub fn disconnect_before_restart() {
+    unsafe {
+        if sys::esp_wifi_disconnect() == sys::ESP_OK {
+            std::thread::sleep(Duration::from_millis(150));
+        }
+    }
+}
+
 fn run(modem: Modem<'static>, sysloop: EspSystemEventLoop, nvs: EspDefaultNvsPartition, cfg: Config, status: Arc<Status>) -> Result<(), String> {
     let e = |e: sys::EspError| e.to_string();
     let esp_wifi = EspWifi::new(modem, sysloop.clone(), Some(nvs)).map_err(e)?;
@@ -182,15 +230,32 @@ fn run(modem: Modem<'static>, sysloop: EspSystemEventLoop, nvs: EspDefaultNvsPar
         ClientConfiguration::default()
     };
     wifi.set_configuration(&Configuration::Client(client)).map_err(e)?;
+    if configured {
+        // WPA3: PMF capable (not required, so WPA2-only APs still work) and
+        // SAE with hash-to-element or hunting-and-pecking, whichever the AP
+        // offers (transition-mode APs often advertise H2E). Threshold stays
+        // WPA2-Personal, so WPA2 and WPA3 networks both connect.
+        unsafe {
+            let mut c: sys::wifi_config_t = std::mem::zeroed();
+            if sys::esp_wifi_get_config(sys::wifi_interface_t_WIFI_IF_STA, &mut c) == sys::ESP_OK {
+                c.sta.pmf_cfg.capable = true;
+                c.sta.pmf_cfg.required = false;
+                c.sta.sae_pwe_h2e = sys::wifi_sae_pwe_method_t_WPA3_SAE_PWE_BOTH;
+                sys::esp_wifi_set_config(sys::wifi_interface_t_WIFI_IF_STA, &mut c);
+            }
+        }
+    }
     wifi.start().map_err(e)?;
     status.net_ready.store(true, Ordering::SeqCst);
-    // No modem sleep: steady upload throughput and latency.
-    unsafe { sys::esp_wifi_set_ps(sys::wifi_ps_type_t_WIFI_PS_NONE) };
+    apply_power_save(cfg.wifips);
     if !configured {
         println!("PACAL Wi-Fi: no ssid set (scan; set ssid <name>, set pass <password>, reboot)");
     }
     let mut sntp: Option<EspSntp<'static>> = None;
     let mut ever_synced = false;
+    let mut first_connect = true;
+    let mut down_since: Option<u64> = Some(crate::now_ms());
+    let mut attempt = 0u32;
     loop {
         report();
         if status.scan_requested.swap(false, Ordering::SeqCst) {
@@ -200,28 +265,44 @@ fn run(modem: Modem<'static>, sysloop: EspSystemEventLoop, nvs: EspDefaultNvsPar
             std::thread::sleep(Duration::from_millis(200));
             continue;
         }
-        if !wifi.is_connected().unwrap_or(false) {
+        if !wifi.is_up().unwrap_or(false) {
             status.wifi_up.store(false, Ordering::SeqCst);
-            let r = wifi.connect().and_then(|_| wifi.wait_netif_up());
-            report();
-            match r {
+            if down_since.is_none() {
+                down_since = Some(crate::now_ms());
+                attempt = 0;
+            }
+            attempt += 1;
+            match connect_once(&mut wifi, &status) {
                 Ok(()) => {
+                    report();
+                    let secs = (crate::now_ms() - down_since.take().unwrap_or(0)) as f64 / 1000.0;
                     let ip = wifi.wifi().sta_netif().get_ip_info().map(|i| i.ip.to_string()).unwrap_or_default();
                     let mut ap: sys::wifi_ap_record_t = Default::default();
                     let ok = unsafe { sys::esp_wifi_sta_get_ap_info(&mut ap) } == 0;
                     let (rssi, ch, auth) = if ok { (ap.rssi as i32, ap.primary, authmode_name(ap.authmode)) } else { (0, 0, "?") };
                     println!("PACAL Wi-Fi network '{}'", cfg.ssid);
-                    log_info!("Wi-Fi connected, IP {ip}, channel {ch}, RSSI {rssi} dBm, {auth}");
+                    let what = if first_connect { "after boot" } else { "after the link went down" };
+                    log_info!("Wi-Fi connected in {secs:.1} s {what} (attempt {attempt}), IP {ip}, channel {ch}, RSSI {rssi} dBm, {auth}");
+                    first_connect = false;
+                    // Re-apply after every (re)connect.
+                    apply_power_save(cfg.wifips);
                     status.wifi_up.store(true, Ordering::SeqCst);
                 }
-                Err(err) => {
-                    log_warn!("Wi-Fi connect failed: {err}; retrying in 5 s");
-                    let _ = wifi.disconnect();
-                    for _ in 0..25 {
+                Err(why) => {
+                    report();
+                    // Quick first retries: an AP that still holds this
+                    // station's previous PMF association (reboot without
+                    // deauth) rejects or drops the first attempt for ~1..3 s
+                    // (SA Query), then accepts.
+                    let delay_ms = RETRY_MS[(attempt as usize - 1).min(RETRY_MS.len() - 1)];
+                    log_warn!("Wi-Fi connect attempt {attempt} failed ({why}); retrying in {:.1} s", delay_ms as f64 / 1000.0);
+                    let _ = wifi.wifi_mut().disconnect();
+                    let t0 = crate::now_ms();
+                    while crate::now_ms() - t0 < delay_ms {
                         if status.scan_requested.swap(false, Ordering::SeqCst) {
                             scan(&mut wifi);
                         }
-                        std::thread::sleep(Duration::from_millis(200));
+                        std::thread::sleep(Duration::from_millis(100));
                     }
                     continue;
                 }

@@ -86,13 +86,25 @@ pub fn record_cc(status: &Status, phase: u32, r: &Result<CcStats, String>) {
 }
 
 /// The JSON body of `POST {base}/api/ingest/status`.
-pub fn body(s: &Status, ring: &Ring, boot_id: u32, sent_bytes: u64) -> String {
+pub fn body(s: &Status, ring: &Ring, boot_id: u32, sent_bytes: u64, remote: &pacal_fw_logic::remote::Remote) -> String {
     let r = Ordering::Relaxed;
     let now = now_ms();
     let mut j = Json::new();
     j.str("fw", fw()).num("boot_id", boot_id).num("uptime_ms", now);
     j.bool("run", s.run.load(r)).bool("capturing", s.capturing.load(r));
     j.str("stop_reason", StopCause::name(s.last_stop.load(r)));
+    // Uplink transport and latency.
+    j.str("uplink_transport", if s.uplink_ws.load(r) { "ws" } else { "post" })
+        .num("ws_connects", s.ws_connects.load(r))
+        .num("ws_failures", s.ws_failures.load(r))
+        .num("ws_rtt_ms", s.ws_rtt_ms.load(r))
+        .num("ring_age_ms", ring.age_ms())
+        .num("pkt_ms", s.pkt_ms.load(r));
+    // Remote start/stop: the last command id run this boot (0: none).
+    j.num("cmd_ack", remote.ack());
+    if let Some(res) = remote.result() {
+        j.str("cmd_result", res);
+    }
     j.num("epoch", s.epoch.load(r))
         .num("dma_overflows", s.dma_overflows.load(r))
         .num("queue_overflows", s.queue_overflows.load(r))
@@ -136,6 +148,20 @@ pub fn body(s: &Status, ring: &Ring, boot_id: u32, sent_bytes: u64) -> String {
     j.str("supply_mode", supply.name());
     j.num("cc_outliers", s.cc_outliers.load(r));
     j.nums("cc_window_mv", &[wmin as i64, wmax as i64]);
+    // BMP388: board temperature (above room air once warm; the server holds
+    // the offset), pressure, age; the boot reading before Wi-Fi.
+    match crate::env::current(s) {
+        Some((t, p, age)) => {
+            j.obj(Some("env")).float("temp_c", t as f64, 2).float("pressure_pa", p as f64, 1).num("age_ms", age);
+            if let Some((b, at)) = crate::env::boot(s) {
+                j.float("temp_boot_c", b as f64, 2).num("boot_at_ms", at);
+            }
+            j.end_obj();
+        }
+        None => {
+            j.null("env");
+        }
+    }
     j.bool("fault_ok", crate::power::fault_ok());
     use sys::{heap_caps_get_free_size, heap_caps_get_minimum_free_size, MALLOC_CAP_INTERNAL, MALLOC_CAP_SPIRAM};
     unsafe {

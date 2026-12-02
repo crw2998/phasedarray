@@ -11,6 +11,8 @@ pub enum Key {
     Decim,
     Autostart,
     Supply,
+    Pktms,
+    Wifips,
 }
 
 impl Key {
@@ -24,6 +26,8 @@ impl Key {
             Key::Decim => "decim",
             Key::Autostart => "autostart",
             Key::Supply => "supply",
+            Key::Pktms => "pktms",
+            Key::Wifips => "wifips",
         }
     }
     fn parse(s: &str) -> Result<Self, String> {
@@ -36,7 +40,9 @@ impl Key {
             "decim" => Key::Decim,
             "autostart" => Key::Autostart,
             "supply" => Key::Supply,
-            _ => return Err(format!("unknown key {} (ssid, pass, token, url, portmap, decim, autostart, supply)", echo(s))),
+            "pktms" => Key::Pktms,
+            "wifips" => Key::Wifips,
+            _ => return Err(format!("unknown key {} (ssid, pass, token, url, portmap, decim, autostart, supply, pktms, wifips)", echo(s))),
         })
     }
 }
@@ -48,6 +54,9 @@ pub enum Value {
     Decim(u8),
     Bool(bool),
     Supply(Supply),
+    Pktms(u8),
+    /// Wi-Fi power save: 0 = none (default), 1 = min modem sleep.
+    Wifips(u8),
 }
 
 /// Which USB sources the CC supply gate accepts. The sense pin reads about
@@ -111,6 +120,8 @@ pub enum Command {
     Scan,
     /// Stop capture, then reboot into the ROM serial download mode (esptool).
     Bootloader,
+    /// Print the BMP388 temperature and pressure.
+    Env,
     Set(Key, Value),
     Clear(Key),
 }
@@ -125,6 +136,8 @@ pub const HELP: &str = "commands:
   set portmap 0,1,...,7     DMA slot of ports 1A,1B,2A,2B,3A,3B,4A,4B (measured; default identity)
   set decim 2|1             2 = 24 kHz stream (default), 1 = 48 kHz
   set autostart 0|1         start streaming at boot (default 0)
+  set pktms 20|50|100        packet length in ms (default 20; shorter = lower latency); reboot to apply
+  set wifips none|min        Wi-Fi modem sleep: none (default, lowest latency) or min; reboot to apply
   set supply usbc|usb-default  CC supply gate: usbc = USB-C 1.5/3 A sources, 380..1000 mV (default);
                             usb-default = also USB-A/default-USB ports, 150..1000 mV (applies at the next start)
   clear <key>               remove a setting
@@ -132,6 +145,7 @@ pub const HELP: &str = "commands:
   start | stop              microphone power + streaming (also: short BOOT press)
   scan                      list Wi-Fi networks in range (SSID, channel, RSSI, security)
   bootloader                stop, mic power off, reboot into ROM download mode (esptool over UART0 or USB)
+  env                       onboard BMP388: temperature (board, reads above room air), pressure
   reboot                    restart (needed after changing ssid/pass)";
 
 /// Parse a DMA permutation "a,b,c,d,e,f,g,h" (must be a permutation of 0..7).
@@ -170,6 +184,7 @@ pub fn parse(line: &str) -> Result<Command, String> {
         "erase" => Ok(Command::Erase),
         "scan" => Ok(Command::Scan),
         "bootloader" => Ok(Command::Bootloader),
+        "env" => Ok(Command::Env),
         "clear" => Ok(Command::Clear(Key::parse(rest.trim())?)),
         "set" => {
             let rest = rest.trim_start();
@@ -217,6 +232,17 @@ pub fn parse(line: &str) -> Result<Command, String> {
                     _ => return Err("autostart must be 0 or 1".into()),
                 },
                 Key::Supply => Value::Supply(Supply::parse(v)?),
+                Key::Wifips => match v.trim() {
+                    "none" | "off" => Value::Wifips(0),
+                    "min" => Value::Wifips(1),
+                    _ => return Err("wifips must be none or min".into()),
+                },
+                Key::Pktms => match v.trim() {
+                    "20" => Value::Pktms(20),
+                    "50" => Value::Pktms(50),
+                    "100" => Value::Pktms(100),
+                    _ => return Err("pktms must be 20, 50 or 100".into()),
+                },
             };
             Ok(Command::Set(key, value))
         }
@@ -298,9 +324,19 @@ mod tests {
         assert_eq!(parse("scan").unwrap(), Command::Scan);
         assert!(HELP.contains("scan"));
         assert_eq!(parse("bootloader").unwrap(), Command::Bootloader);
+        assert_eq!(parse("env").unwrap(), Command::Env);
+        assert!(HELP.contains("env "));
         assert_eq!(parse("set supply usb-default").unwrap(), Command::Set(Key::Supply, Value::Supply(Supply::UsbDefault)));
         assert_eq!(parse("set supply usbc").unwrap(), Command::Set(Key::Supply, Value::Supply(Supply::UsbC)));
         assert!(parse("set supply 5V").is_err());
+        assert_eq!(parse("set pktms 20").unwrap(), Command::Set(Key::Pktms, Value::Pktms(20)));
+        assert_eq!(parse("set pktms 100").unwrap(), Command::Set(Key::Pktms, Value::Pktms(100)));
+        assert!(parse("set pktms 30").is_err());
+        assert_eq!(parse("set wifips none").unwrap(), Command::Set(Key::Wifips, Value::Wifips(0)));
+        assert_eq!(parse("set wifips min").unwrap(), Command::Set(Key::Wifips, Value::Wifips(1)));
+        assert!(parse("set wifips max").is_err());
+        assert!(HELP.contains("set wifips"));
+        assert!(HELP.contains("set pktms"));
         assert!(HELP.contains("set supply"));
         assert_eq!(Supply::default(), Supply::UsbC);
         assert_eq!(Supply::UsbC.cc_window_mv(), (380, 1000));
