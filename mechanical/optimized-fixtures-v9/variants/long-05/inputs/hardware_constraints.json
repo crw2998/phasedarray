@@ -1,171 +1,292 @@
 {
-  "units": "mm",
-  "purpose": "Conservative fixture geometry for current controller E7, module D2, and 150mm patch leads; dimensions checked against both boards.",
-  "operating_axes": "X = PCB drawing X, Y = minus PCB drawing Y, Z upward toward listening hemisphere. PCB bottom/acoustic face is the position reference; components extend downward.",
-  "controller": {
-    "size_xy": [
-      90,
-      94
-    ],
-    "pcb_thickness": 1.6,
-    "bottom_face_xyz_default": [
-      -0.9685,
-      2.1056,
-      -38.3155
-    ],
-    "mouth_z_below_bottom_face": 7,
-    "antenna_expanded_box_relative_bottom": {
-      "x": [
-        -24,
-        24
-      ],
-      "y": [
-        30.75,
-        66.75
-      ],
-      "z": [
-        -20.6,
-        13.4
-      ]
-    },
-    "reference": "Current E7 interface geometry verified against the reviewed controller snapshot; PCB centered at (45,47), Y reversed. Antenna envelope retains the conservative expanded exclusion.",
-    "port_mouths_xy": {
-      "1A": [
-        -44.5,
-        26.56
-      ],
-      "1B": [
-        -44.5,
-        6.56
-      ],
-      "2A": [
-        -44.5,
-        -13.44
-      ],
-      "2B": [
-        -44.5,
-        -33.44
-      ],
-      "3A": [
-        44.5,
-        26.44
-      ],
-      "3B": [
-        44.5,
-        6.44
-      ],
-      "4A": [
-        44.5,
-        -13.56
-      ],
-      "4B": [
-        44.5,
-        -33.56
-      ]
-    },
-    "port_departure_directions_xy": {
-      "1A": [
-        -1,
-        0
-      ],
-      "1B": [
-        -1,
-        0
-      ],
-      "2A": [
-        -1,
-        0
-      ],
-      "2B": [
-        -1,
-        0
-      ],
-      "3A": [
-        1,
-        0
-      ],
-      "3B": [
-        1,
-        0
-      ],
-      "4A": [
-        1,
-        0
-      ],
-      "4B": [
-        1,
-        0
-      ]
-    },
-    "conservative_component_height_below_component_face": 14.0,
-    "component_envelope_qualification": "Conservative whole-board envelope down14mm from component face, rather than exact component STEP models. May reject feasible placements; not detailed CAD qualification."
+ "units": "mm",
+ "purpose": "Conservative fixture geometry for current controller E7, module D2, and 150mm patch leads; dimensions checked against both boards.",
+ "operating_axes": "Global X right, Y rear, Z up toward the listening hemisphere. Both boards sit component side down, so their KiCad drawings (seen from the component side) appear mirrored from above: controller (45 - kx, 47 - ky) about its centre, mic board (30 - kx, ky) in the seat frame. The PCB back (acoustic) face is the position reference; components extend downward. Before 2026-12-01: X = PCB drawing X, Y = minus PCB drawing Y, which mirrored both boards.",
+ "controller": {
+  "size_xy": [
+   90,
+   94
+  ],
+  "pcb_thickness": 1.6,
+  "bottom_face_xyz_default": [
+   -0.9685,
+   2.1056,
+   -38.3155
+  ],
+  "mouth_z_below_bottom_face": 7,
+  "antenna_expanded_box_relative_bottom": {
+   "x": [
+    -24,
+    24
+   ],
+   "y": [
+    30.75,
+    66.75
+   ],
+   "z": [
+    -20.6,
+    13.4
+   ]
   },
-  "module": {
-    "pcb_local_xy_bounds": [
-      [
-        0,
-        30
-      ],
-      [
-        0,
-        34
-      ]
-    ],
-    "pcb_thickness": 1.6,
-    "acoustic_port_local_xy": [
-      14.68,
-      23
-    ],
-    "rj45_body_local_xy_bounds": [
-      [
-        4.305,
-        20.815
-      ],
-      [
-        0.5,
-        16.25
-      ]
-    ],
-    "rj45_height_below_component_face": 14,
-    "rj45_mouth_local_xy": [
-      12.56,
-      0.5
-    ],
-    "mouth_z_below_bottom_face": 7,
-    "rj45_departure_local_xy": [
-      0,
-      -1
-    ],
-    "mems_local_xy_bounds": [
-      [
-        12,
-        16
-      ],
-      [
-        21.5,
-        24.5
-      ]
-    ],
-    "mems_height_below_component_face": 1.5,
-    "maximum_other_component_height_below_component_face": 2.5,
-    "pose_convention": "For yaw beta, local +X maps to (cos beta,sin beta,0); local +Y maps to (sin beta,-cos beta,0); local +Z maps to (0,0,-1). Translate so local acoustic port lands at candidate XYZ.",
-    "acoustic_vertical_clearance_radius": 1.5,
-    "reference": "Current D2 geometry matches reviewed module snapshot; jack height and connector mouth height remain conservative estimates. Exact package/boot fit and PCB tolerances need physical qualification."
+  "reference": "Real E7 board, component side down, antenna edge toward +Y (rear). Local x right, y rear, origin at the board centre; KiCad (kx, ky) is at (45 - kx, 47 - ky). Until 2026-12-01 this file used (kx - 45, 47 - ky), the component-side view, which mirrored the board: the port mouths were labelled 1A-2B on the left and 3A-4B on the right, and the screws sat at the mirrored holes. Physical jack positions are unchanged; the labels swap 1A<->3A, 1B<->3B, 2A<->4A, 2B<->4B. Antenna envelope (centred in x) unchanged and retains the conservative expanded exclusion.",
+  "port_mouths_xy": {
+   "1A": [
+    44.5,
+    26.56
+   ],
+   "1B": [
+    44.5,
+    6.56
+   ],
+   "2A": [
+    44.5,
+    -13.44
+   ],
+   "2B": [
+    44.5,
+    -33.44
+   ],
+   "3A": [
+    -44.5,
+    26.44
+   ],
+   "3B": [
+    -44.5,
+    6.44
+   ],
+   "4A": [
+    -44.5,
+    -13.56
+   ],
+   "4B": [
+    -44.5,
+    -33.56
+   ]
   },
-  "cables": {
-    "nominal_length": 150,
-    "target_max_route_screen": 145,
-    "controller_straight_departure": 20,
-    "module_straight_departure": 20,
-    "extra_slack_and_bend_allowance": 20,
-    "formula": "20+20+20+norm((module_mouth+20*module_outward_unit)-(controller_mouth+20*controller_outward_unit))",
-    "qualification": "CAD screen <=145mm including20mm straight departures at both ends and20mm slack. Verify actual boot geometry, usable lead length, smooth bends, stiffness and mating access.",
-    "strict_screen_cable_radius_mm": 3.0,
-    "strict_screen_connector_departure_radius_mm": 6.0,
-    "strict_screen_acoustic_clearance": "All cable and connector departure segments must avoid upward 1.5mm-radius acoustic clearance columns; code uses conservative square prism columns expanded by the relevant cable/connector radius."
+  "port_departure_directions_xy": {
+   "1A": [
+    1,
+    0
+   ],
+   "1B": [
+    1,
+    0
+   ],
+   "2A": [
+    1,
+    0
+   ],
+   "2B": [
+    1,
+    0
+   ],
+   "3A": [
+    -1,
+    0
+   ],
+   "3B": [
+    -1,
+    0
+   ],
+   "4A": [
+    -1,
+    0
+   ],
+   "4B": [
+    -1,
+    0
+   ]
   },
-  "source_board_sha256": {
-    "controller": "364307e33fc007aa36418acc8b6bf958a1db51c36a82d9edc0e1bad65df0c681",
-    "module": "ded1b596aab767d13a2dfcb709a50b6cf72007a70df2baf36b0dca63fd5db723"
+  "conservative_component_height_below_component_face": 14.0,
+  "component_envelope_qualification": "Conservative whole-board envelope down14mm from component face, rather than exact component STEP models. May reject feasible placements; not detailed CAD qualification.",
+  "port_jacks": {
+   "1A": "J14",
+   "1B": "J15",
+   "2A": "J16",
+   "2B": "J17",
+   "3A": "J18",
+   "3B": "J19",
+   "4A": "J20",
+   "4B": "J21"
+  },
+  "port_jacks_source": "cad/native/controller-E7/ports.kicad_sch symbol Values (MIC 1A..4B) and the pad nets in mic-controller.kicad_pcb (pin 1 CLK_<port>, pin 7 LR: GND for A, +1V8_MIC for B). J14-J17 at KiCad x 8.5, J18-J21 at x 81.5.",
+  "mounting_holes_kicad": {
+   "H1": [
+    4,
+    5
+   ],
+   "H2": [
+    85.5,
+    5
+   ],
+   "H3": [
+    25,
+    89
+   ],
+   "H4": [
+    60.5,
+    89
+   ]
+  },
+  "mounting_holes_xy": {
+   "H1": [
+    41,
+    42
+   ],
+   "H2": [
+    -40.5,
+    42
+   ],
+   "H3": [
+    20,
+    -42
+   ],
+   "H4": [
+    -15.5,
+    -42
+   ]
+  },
+  "usb_c_kicad": [
+   13,
+   3.19
+  ],
+  "usb_c_xy": [
+   32,
+   43.81
+  ],
+  "usb_c_receptacle": {
+   "part": "HRO TYPE-C-31-M-12 (top mount, on the component face)",
+   "width_mm": 8.94,
+   "depth_mm": 7.35,
+   "height_mm": 3.26,
+   "mating_face": "rear board edge (KiCad y 0), plug enters from +Y"
+  },
+  "kicad_to_local": "(45 - kx, 47 - ky): the real board component side down with the antenna edge (KiCad y 0) toward +Y, i.e. the back face seen from above"
+ },
+ "module": {
+  "pcb_local_xy_bounds": [
+   [
+    0,
+    30
+   ],
+   [
+    0,
+    34
+   ]
+  ],
+  "pcb_thickness": 1.6,
+  "acoustic_port_local_xy": [
+   14.68,
+   23
+  ],
+  "rj45_body_local_xy_bounds": [
+   [
+    4.305,
+    20.815
+   ],
+   [
+    0.5,
+    16.25
+   ]
+  ],
+  "rj45_height_below_component_face": 14,
+  "rj45_mouth_local_xy": [
+   12.56,
+   0.5
+  ],
+  "mouth_z_below_bottom_face": 7,
+  "rj45_departure_local_xy": [
+   0,
+   -1
+  ],
+  "mems_local_xy_bounds": [
+   [
+    12,
+    16
+   ],
+   [
+    21.5,
+    24.5
+   ]
+  ],
+  "mems_height_below_component_face": 1.5,
+  "maximum_other_component_height_below_component_face": 2.5,
+  "pose_convention": "Seat frame (the board seen from its acoustic face): KiCad (kx, ky) -> (30 - kx, ky), z = depth below the acoustic face. For yaw beta, seat-frame +X maps to (cos beta, sin beta, 0), +Y to (sin beta, -cos beta, 0), +Z to (0, 0, -1). Translate so the seat-frame point module_seat_frame_port_xy_mm lands on the candidate XYZ. Until 2026-12-01 KiCad coordinates went into the seat frame unmirrored (a mirror-image board).",
+  "acoustic_vertical_clearance_radius": 1.5,
+  "reference": "Current D2 geometry matches reviewed module snapshot; jack height and connector mouth height remain conservative estimates. Exact package/boot fit and PCB tolerances need physical qualification.",
+  "coordinates": "KiCad drawing coordinates of the D2 board (x right, y down, seen from the component side). The real board sits component side down, so the seat frame (seen from the acoustic face) is (30 - kx, ky).",
+  "real_acoustic_port_seat_frame_xy": [
+   15.32,
+   23
+  ],
+  "acoustic_port_source": "MK1 (Infineon IM73D122) footprint NPTH, 0.8 mm, at KiCad (14.68, 23.0) in mic-module.kicad_pcb",
+  "holes_kicad": {
+   "H1": {
+    "xy": [
+     4,
+     25
+    ],
+    "shape": "round 2.0"
+   },
+   "H2": {
+    "xy": [
+     26,
+     25
+    ],
+    "shape": "slot 3 x 2 (oval NPTH)"
+   },
+   "H3": {
+    "xy": [
+     4,
+     30
+    ],
+    "shape": "round 2.4"
+   },
+   "H4": {
+    "xy": [
+     26,
+     30
+    ],
+    "shape": "round 2.4"
+   }
+  },
+  "test_pads_kicad": {
+   "TP1_CLOCK": [
+    10.95,
+    23.85
+   ],
+   "TP2_DATA": [
+    10.95,
+    22.15
+   ],
+   "TP5_GND": [
+    10.95,
+    23.0
+   ],
+   "TP3_1V8": [
+    12.048,
+    18.15
+   ],
+   "TP6_GND": [
+    10.8,
+    18.15
+   ]
   }
+ },
+ "cables": {
+  "nominal_length": 150,
+  "target_max_route_screen": 145,
+  "controller_straight_departure": 20,
+  "module_straight_departure": 20,
+  "extra_slack_and_bend_allowance": 20,
+  "formula": "20+20+20+norm((module_mouth+20*module_outward_unit)-(controller_mouth+20*controller_outward_unit))",
+  "qualification": "CAD screen <=145mm including20mm straight departures at both ends and20mm slack. Verify actual boot geometry, usable lead length, smooth bends, stiffness and mating access.",
+  "strict_screen_cable_radius_mm": 3.0,
+  "strict_screen_connector_departure_radius_mm": 6.0,
+  "strict_screen_acoustic_clearance": "All cable and connector departure segments must avoid upward 1.5mm-radius acoustic clearance columns; code uses conservative square prism columns expanded by the relevant cable/connector radius."
+ },
+ "source_board_sha256": {
+  "controller": "364307e33fc007aa36418acc8b6bf958a1db51c36a82d9edc0e1bad65df0c681",
+  "module": "ded1b596aab767d13a2dfcb709a50b6cf72007a70df2baf36b0dca63fd5db723"
+ }
 }

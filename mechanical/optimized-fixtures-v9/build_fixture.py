@@ -11,8 +11,12 @@ import Part,Mesh
 from fixture_config import ROOT,OUT,P,G,SOURCE,LAYOUT
 import frame_layout as FL
 CABLES=json.loads((ROOT/P['cables_file']).read_text())
-ENDPOINTS=json.loads((ROOT/'inputs/connector-endpoints.json').read_text())
 H=json.loads((ROOT/P['hardware_file']).read_text())
+# Cable ends from the real boards and the station -> port plan (route_harness.py writes the same
+# data to inputs/connector-endpoints.json; the builder checks that file is current).
+ENDPOINTS={'cables':FL.connector_endpoints()}
+MOD=H['module']
+SEAT_ORIGIN=FL.SEAT_ORIGIN;REAL_PORT=FL.REAL_PORT;seat=FL.seat
 V=App.Vector;Z=P['frame_bottom_z_mm'];T=P['frame_thickness_mm'];END=P['crossbar_y_mm']
 OX=P['brace_outer_x_mm']
 W=P['frame_member_width_mm'];D=P['frame_member_depth_mm']
@@ -20,8 +24,20 @@ W=P['frame_member_width_mm'];D=P['frame_member_depth_mm']
 # top + tower base) for the low towers; the member top for the towers listed in
 # tower_feet_full_depth_stations (the tall ones), so members run through them at full depth.
 STAND=FL.rods()
-# Controller M3×20 screw axes, offset from the controller bottom-face origin.
-CONTROLLER_SCREWS=((-41,42),(40.5,42),(-20,-42))
+# Controller M3x20 screw axes, offset from the controller bottom-face origin (board centre),
+# x right, y rear, for the REAL board: component side down, antenna edge (KiCad y 0) at the rear.
+# Seen from above, that is the back face, so KiCad (kx, ky) maps to (45 - kx, 47 - ky).
+# H1 (4,5), H2 (85.5,5), H3 (25,89), H4 (60.5,89). Until 2026-12-01 the CAD used (kx - 45, 47 - ky),
+# the component-side view, which mirrored the board: (-41,42), (40.5,42), (-20,-42).
+CONTROLLER_HOLES_KICAD={k:tuple(v) for k,v in H['controller']['mounting_holes_kicad'].items()}
+CONTROLLER_SCREWS=tuple((45-kx,47-ky) for kx,ky in CONTROLLER_HOLES_KICAD.values())
+# Back-face (carrier-side) through-hole fields of the real board: the solder tails, shield and
+# peg holes of the RJ45s, the USB-C shell legs and the 2x4 header, as (x0,x1,y0,y1) in the same
+# axes, from the E7 pads (pad outline, NPTH drill) in mic-controller.kicad_pcb. The carrier keeps
+# out of these in plan, so no plastic sits over a pin or solder joint.
+CONTROLLER_THT_FIELDS={'RJ45 J14-J17 (ports 1A-2B)':(33.97,40.66,-42.72,35.84),
+    'RJ45 J18-J21 (ports 3A-4B)':(-40.67,-33.97,-42.84,35.72),
+    'USB-C J1 shell legs':(27.23,36.78,39.71,45.74),'2x4 header J3':(-26.89,-22.65,0.53,9.85)}
 PRINTS={};MODELS={};COLORS={};AUDIT={'revision':P['revision'],'checks':[],'parts':{}}
 def check(name, ok, detail=None):
     AUDIT['checks'].append({'check':name,'passed':bool(ok),'detail':detail})
@@ -58,10 +74,12 @@ def copy_placed(shape, placement):
     result=shape.copy();result.Placement=placement.multiply(result.Placement)
     return result
 
-def module_placement(i, z):
-    beta=G['module_yaw_deg'][i]
+def module_placement(i, z, origin=None):
+    """Seat frame of station i -> global. Seat-frame `origin` (default module_seat_frame_port_xy_mm,
+    the real port) lands on the assessed coordinate; origin=FL.AS_BUILT_ORIGIN gives Cole's da116f5 print."""
+    beta=G['module_yaw_deg'][i];ox,oy=origin or SEAT_ORIGIN
     rotation=App.Rotation(V(0,0,1),beta).multiply(App.Rotation(V(1,0,0),180))
-    port=rotation.multVec(V(14.68,23,0))
+    port=rotation.multVec(V(ox,oy,0))
     point=G['positions_mm'][i]
     return App.Placement(V(point[0]-port.x,point[1]-port.y,z),rotation)
 
@@ -73,23 +91,44 @@ def board_prism(i,x0,x1,y0,y1,z,h):
     """Plan rectangle in board-local coordinates of station i, extruded in global z."""
     return prism([xy(i,p) for p in ((x0,y0),(x1,y0),(x1,y1),(x0,y1))],z,h)
 
+def carrier_layout():
+    """Plan of the controller carrier in its local print axes: operating (x, -y) about the board
+    centre, z up from the carrier top face (z = 0 is the face on the bed, at the rods' nut stack).
+
+    2026-12-01 (real-board handedness): four seats on the real H1-H4 holes. The plate stays
+    controller_carrier_thickness_mm thick and clears the board's back face by the rest of the
+    old stack height; only the four annular seats touch the board, on the hole pads. In plan the
+    plate keeps out of every through-hole field (CONTROLLER_THT_FIELDS): the side bars run
+    outboard of the RJ45 pin/peg columns, the front bar along the front edge below them, and
+    the rear arms outboard of the USB-C plug.
+    """
+    cx,cy,cz=G['controller_bottom_face_xyz_mm']
+    sx=P['controller_carrier_side_bar_x_mm'];fy=P['controller_carrier_front_bar_y_mm']
+    mount=[(x,-y) for x,y in CONTROLLER_SCREWS]
+    rear=-(END-cy);back=(0-cx,rear)
+    front_rods=[(-OX-cx,END+cy),(OX-cx,END+cy)]
+    corners={'front_left':(-sx,fy),'front_right':(sx,fy),'rear_left':(-sx,rear),'rear_right':(sx,rear)}
+    narrow=P['controller_carrier_board_bar_width_mm'];wide=P['controller_carrier_arm_width_mm']
+    segments=[(corners['rear_left'],corners['front_left'],narrow),(corners['rear_right'],corners['front_right'],narrow),
+              (corners['front_left'],corners['front_right'],narrow),(corners['rear_left'],corners['rear_right'],wide),
+              (corners['front_left'],front_rods[0],wide),(corners['front_right'],front_rods[1],wide)]
+    # Short spurs from the front-edge holes (H3, H4) to the front bar.
+    segments += [((x,y),(x,fy),wide) for x,y in mount if y>0]
+    return dict(mount=mount,back=back,front_rods=front_rods,corners=corners,segments=segments)
+
+
 def carrier():
     cx,cy,cz=G['controller_bottom_face_xyz_mm']
-    # Local print coordinates are operating (X,-Y), inverted in assembly.
-    mount=[(-41,-42),(40.5,-42),(-20,42)]
+    L=carrier_layout();mount=L['mount']
     base=P['controller_carrier_thickness_mm']
-    seat=P['controller_carrier_top_z_mm']-cz
-    left=(-41,-42);right=(40.5,-42);lower_left=(-41,42);lower_right=(40.5,42)
-    back_left=(-39,-(END-cy));back_right=(39,-(END-cy));back=(0-cx,-(END-cy))
-    front_rods=[(-OX-cx,END+cy),(OX-cx,END+cy)]
-    segments=[(left,lower_left),(right,lower_right),(lower_left,lower_right),
-              (lower_left,front_rods[0]),(lower_right,front_rods[1]),
-              (left,back_left),(right,back_right),(back_left,back_right)]
-    pieces=[bar(a,b,6,0,base) for a,b in segments]
-    pieces += [cylinder(x,y,0,3,base) for x,y in sorted({p for s in segments for p in s})]
-    pieces += [cylinder(x,y,base,3,seat-base) for x,y in mount]
-    pieces += [cylinder(x,y,0,7,base) for x,y in front_rods+[back]]
-    cuts=[hole(x,y,P['m3_clearance_mm']) for x,y in mount+front_rods+[back]]
+    seat=P['controller_carrier_top_z_mm']-cz   # carrier top face to the board's back face
+    pieces=[bar(a,b,w,0,base) for a,b,w in L['segments']]
+    pieces += [cylinder(x,y,0,w/2,base) for a,b,w in L['segments'] for x,y in (a,b)]
+    # Plate boss under each washer (OD 7) and an annular seat, the only contact with the board.
+    pieces += [cylinder(x,y,0,P['controller_carrier_hole_boss_radius_mm'],base) for x,y in mount]
+    pieces += [cylinder(x,y,base,P['controller_seat_diameter_mm']/2,seat-base) for x,y in mount]
+    pieces += [cylinder(x,y,0,7,base) for x,y in L['front_rods']+[L['back']]]
+    cuts=[hole(x,y,P['m3_clearance_mm']) for x,y in mount+L['front_rods']+[L['back']]]
     return fuse(pieces).cut(fuse(cuts)).removeSplitter()
 
 def foot():
@@ -97,27 +136,60 @@ def foot():
     return Part.makeCone(12,7,height).cut(fuse([hole(0,0,3.6,2,height),hexagon(0,0,height-2.7,5.8,2.8)])).removeSplitter()
 
 
-def module_board(i):
-    shape=box(0,0,0,30,34,1.6)
-    holes=[hole(4,25,2),slot(26,25,-1,2,1,4),hole(4,30,2.4),hole(26,30,2.4),hole(14.68,23,.8)]
-    return copy_placed(shape.cut(fuse(holes)).removeSplitter(),module_placement(i,G['positions_mm'][i][2]))
+def seat_box(kx0,kx1,ky0,ky1,z,h):
+    """Box over a KiCad (component-side view) rectangle of the D2 board, in the real board's seat frame."""
+    x0,x1=FL.seat_x_bounds(kx0,kx1)
+    return box(x0,ky0,z,x1-x0,ky1-ky0,h)
 
-def electronics():
+
+def module_holes_local():
+    """Cutters for the real D2 board's holes in the seat frame (KiCad holes mirrored, and the 0.8 mm port)."""
+    holes=[]
+    for name,d in MOD['holes_kicad'].items():
+        x,y=seat(*d['xy'])
+        holes.append(slot(x,y,-1,2,1,4) if d['shape'].startswith('slot') else hole(x,y,float(d['shape'].split()[-1])))
+    holes.append(hole(*REAL_PORT,.8))
+    return holes
+
+
+def module_board_local():
+    """The real D2 board in the seat frame (z 0 = acoustic face, 1.6 = component face)."""
+    return box(0,0,0,30,34,1.6).cut(fuse(module_holes_local())).removeSplitter()
+
+
+def module_board(i,origin=None):
+    return copy_placed(module_board_local(),module_placement(i,G['positions_mm'][i][2],origin))
+
+
+def module_parts_local():
+    """Real D2 component bodies in the seat frame (KiCad bounds mirrored): RJ45 J1 and MEMS MK1."""
+    (jx0,jx1),(jy0,jy1)=MOD['rj45_body_local_xy_bounds'];(mx0,mx1),(my0,my1)=MOD['mems_local_xy_bounds']
+    return {'Module_RJ45':seat_box(jx0,jx1,jy0,jy1,1.6,MOD['rj45_height_below_component_face']),
+            'MEMS_body':seat_box(mx0,mx1,my0,my1,1.6,MOD['mems_height_below_component_face'])}
+
+
+def electronics(origin=None):
     result={}
     for i,point in enumerate(G['positions_mm']):
-        place=module_placement(i,point[2])
-        result['Microphone_board_'+str(i+1)]=module_board(i)
-        result['Module_RJ45_'+str(i+1)]=copy_placed(box(4.305,.5,1.6,16.51,15.75,14),place)
-        result['MEMS_body_'+str(i+1)]=copy_placed(box(12,21.5,1.6,4,3,1.5),place)
-        # Verified component-free NPTH neighborhoods: R3's courtyard ends at y21.47; H1 begins at y21.9.
+        place=module_placement(i,point[2],origin)
+        result['Microphone_board_'+str(i+1)]=module_board(i,origin)
+        for name,shape in module_parts_local().items():result[name+'_'+str(i+1)]=copy_placed(shape,place)
+        # Verified component-free NPTH neighborhoods (the four holes are symmetric about x = 15,
+        # so this proxy is the same for the mirrored real board).
         proxy=box(0,0,1.6,30,34,2.5)
         proxy=proxy.cut(fuse([cylinder(px,py,1.5,3.1,2.7) for px,py in [(4,25),(26,25),(4,30),(26,30)]]))
         result['Module_other_components_'+str(i+1)]=copy_placed(proxy,place)
     x,y,z=G['controller_bottom_face_xyz_mm']
     ctrl=box(x-45,y-47,z-1.6,90,94,1.6)
-    cuts=[hole(x+px,y-py,3.2,z-2,3) for px,py in [(-41,-42),(40.5,-42),(-20,42),(15.5,42)]]
+    cuts=[hole(x+px,y+py,3.2,z-2,3) for px,py in CONTROLLER_SCREWS]
     result['Controller_board']=ctrl.cut(fuse(cuts)).removeSplitter()
     result['Controller_components']=box(x-45,y-47,z-15.6,90,94,14)
+    # Real USB-C receptacle (rear edge, x +32) and the RJ45 jack bodies with their real labels.
+    U=H['controller']['usb_c_receptacle'];ux,uy=H['controller']['usb_c_xy']
+    result['Controller_USB_C']=box(x+ux-U['width_mm']/2,y+47-U['depth_mm']+.3,z-1.6-U['height_mm'],U['width_mm'],U['depth_mm'],U['height_mm'])
+    for port,(px,py) in H['controller']['port_mouths_xy'].items():
+        side=1 if px>0 else -1
+        result['Controller_RJ45_'+port]=box(x+px-side*21 if side>0 else x+px,y+py-8,z-1.6-13.6,21,16,13.6)
     return result
 
 def add(name,shape,color=(.18,.43,.67)):
@@ -191,7 +263,7 @@ def save_native():
     refs=doc.addObject('App::DocumentObjectGroup','Reference_electronics_and_hardware')
     for name,shape in MODELS.items():
         obj=doc.addObject('Part::Feature',name);obj.Label=name.replace('_',' ');obj.Shape=shape
-        reference=name.startswith(('Microphone_','Module_','MEMS_','Metal_','Fastener_')) or name in ('Controller_board','Controller_components')
+        reference=name.startswith(('Microphone_','Module_','MEMS_','Metal_','Fastener_')) or (name.startswith('Controller_') and name!='Controller_carrier')
         (refs if reference else group).addObject(obj)
         obj.addProperty('App::PropertyString','Purpose');obj.Purpose='Reference: do not print' if reference else 'Assembled operating pose; print separate STL'
         if App.GuiUp:obj.ViewObject.ShapeColor=COLORS[name]
@@ -296,8 +368,10 @@ def frame_keepouts():
     m=P['jack_keepout_margin_mm']
     for i,q in enumerate(G['positions_mm']):
         if q[2]>P['probe_access_max_mic_z_mm']:continue
-        # Low boards: the RJ45 body ends 0.4 mm above the v8 frame top.
-        keep.append(board_prism(i,2.78-m,22.34+m,-m,16.75+m,Z+T,200))
+        # Low boards: the RJ45 body ends 0.4 mm above the v8 frame top. Real jack: J1's courtyard
+        # mirrored into the seat frame (x 7.66-27.22; the mirrored CAD had 2.78-22.34).
+        (jx0,jx1),(jy0,jy1)=FL.jack_bounds_local()
+        keep.append(board_prism(i,jx0-m,jx1+m,jy0-m,jy1+m,Z+T,200))
     r=P['cable_departure_keepout_radius_mm']
     for c in ENDPOINTS['cables']:
         a,b=c['module_departure_end_xyz_mm'],c['module_mouth_xyz_mm']
@@ -330,8 +404,8 @@ def array_frame():
         cuts += [cylinder(cx+dx,cy+dy,Z-1,rr,rz-Z+1),Part.makeCone(rr,0,rr,V(cx+dx,cy+dy,rz))]
     for i,point in enumerate(G['positions_mm']):
         if point[2]>P['probe_access_max_mic_z_mm']:continue
-        for local in ((10.95,23.85),(10.95,22.15),(10.95,23),(12.048,18.15),(10.8,18.15)):
-            px,py=xy(i,local);cuts.append(hole(px,py,P['probe_access_bore_diameter_mm'],Z-1,point[2]-4.2-(Z-1)))
+        for kxy in MOD['test_pads_kicad'].values():
+            px,py=xy(i,seat(*kxy));cuts.append(hole(px,py,P['probe_access_bore_diameter_mm'],Z-1,point[2]-4.2-(Z-1)))
     for i in range(8):
         port=G['positions_mm'][i][2];bed=Z-port;top=FL.foot_top(i)-port
         local=[station_mark(i,top-.6)]
@@ -363,16 +437,20 @@ def check_assembly():
         # Bare acoustic face is entirely free of printed fixture material.
         plane=copy_placed(box(0,0,-.001,30,34,.002),module_placement(i,p[2]))
         for name,a in fixtures.items():no_overlap(name+' no acoustic face contact '+str(i+1),a,plane)
-        contact_local=box(0,0,1.599,30,34,.002)
-        contact_local=contact_local.cut(fuse([cylinder(4,25,1.598,1,.004),slot(26,25,1.598,2,1,.004),cylinder(4,30,1.598,1.2,.004),cylinder(26,30,1.598,1.2,.004),cylinder(14.68,23,1.598,.4,.004)]))
-        contact=copy_placed(contact_local,module_placement(i,p[2]))
+        # The real board's component face (its holes mirrored into the seat frame: the H2 slot
+        # lies on the (4, 25) seat).
+        contact=copy_placed(box(0,0,1.599,30,34,.002).cut(fuse(module_holes_local())),module_placement(i,p[2]))
         patches=[]
         for xx,yy,r,inner in [(4,25,1.9,1.0),(4,30,2.,1.2),(26,30,2.,1.2)]:
             patches.append(cylinder(xx,yy,1.59,r+.001,.02).cut(cylinder(xx,yy,1.58,inner-.001,.04)))
         allowed=copy_placed(fuse(patches),module_placement(i,p[2]))
+        touching=0
         for name,a in fixtures.items():
             actual=a.common(contact)
-            if actual.Volume>1e-8:check(name+' only three component-face contacts '+str(i+1),actual.cut(allowed).Volume<1e-5)
+            if actual.Volume>1e-8:
+                check(name+' only three component-face contacts '+str(i+1),actual.cut(allowed).Volume<1e-5)
+                touching+=len(actual.Solids)
+        check('station '+str(i+1)+': all three seats touch the real component face',touching==3,touching)
     for i,route in enumerate(CABLES['cables']):
         vs=route['polyline_xyz_mm']
         for seg in range(len(vs)-1):
@@ -391,6 +469,44 @@ def check_assembly():
         if name.startswith('Module_other_components_'):continue
         add(name,a,(.15,.5,.26) if 'board' in name else (.5,.52,.55))
     print('Assembly checks passed',len(AUDIT['checks']),flush=True)
+
+
+def check_module_plugs():
+    """Real D2 jacks (2026-12-01): each board's RJ45 plug body, 12 wide and 8 tall about the jack
+    mouth and 25 mm out along the departure, clears the printed frame. On Cole's da116f5 frame the
+    station 2 plug hit the right diagonal and the station 7 jack the left rail (both trimmed by hand);
+    here the jack and departure keep-outs are the real ones, so both clear by design."""
+    frame=MODELS['Array_frame'];AUDIT['module_plug_clearance_mm']={}
+    for e in ENDPOINTS['cables']:
+        a,b=V(*e['module_mouth_xyz_mm']),V(*e['module_departure_end_xyz_mm']);u=b-a;u.normalize();n=V(-u.y,u.x,0)
+        plug=prism([(a.x+6*n.x,a.y+6*n.y),(a.x-6*n.x,a.y-6*n.y),(a.x-6*n.x+25*u.x,a.y-6*n.y+25*u.y),(a.x+6*n.x+25*u.x,a.y+6*n.y+25*u.y)],a.z-4,8)
+        d=plug.distToShape(frame)[0];AUDIT['module_plug_clearance_mm'][e['station']]=d
+        check('station '+str(e['station'])+' real RJ45 plug body (12 x 8 x 25 mm) clear of the frame',plug.common(frame).Volume<1e-6 and d>0.4,round(d,3))
+        jack=MODELS['Module_RJ45_'+str(e['station'])]
+        check('station '+str(e['station'])+' real RJ45 jack body clear of the frame',jack.common(frame).Volume<1e-6,round(jack.distToShape(frame)[0],3))
+
+
+def check_carrier_fit():
+    """Controller carrier against the real E7 board (2026-12-01): seats only on the hole pads,
+    plate off the back face, no plastic over a through-hole field, plugs and USB-C clear."""
+    cx,cy,cz=G['controller_bottom_face_xyz_mm'];CT=P['controller_carrier_top_z_mm'];CD=P['controller_carrier_thickness_mm']
+    asm=MODELS['Controller_carrier'];holes=[(cx+dx,cy+dy) for dx,dy in CONTROLLER_SCREWS]
+    touch=asm.common(box(cx-60,cy-100,cz,120,200,.01))
+    pads=fuse([cylinder(x,y,cz-1,3.2,2).cut(cylinder(x,y,cz-2,1.6,4)) for x,y in holes])
+    check('carrier touches the controller only on the four Ø6.4 hole pads',touch.cut(pads).Volume<1e-7 and len(touch.Solids)==len(holes),[len(touch.Solids),touch.cut(pads).Volume])
+    gap=CT-CD-cz
+    check('carrier plate clears the controller back face by >=1.5 mm off the seats',gap>=1.5,gap)
+    AUDIT['controller_carrier']={'plate_gap_to_back_face_mm':gap,'seat_diameter_mm':P['controller_seat_diameter_mm'],'screws':len(holes),'tht_field_plan_clearance_mm':{}}
+    for name,(x0,x1,y0,y1) in CONTROLLER_THT_FIELDS.items():
+        d=asm.distToShape(box(cx+x0,cy+y0,cz,x1-x0,y1-y0,CT-cz))[0];AUDIT['controller_carrier']['tht_field_plan_clearance_mm'][name]=d
+        check('carrier: no plastic over the '+name+' through-hole field',d>=.2,d)
+    ux,uy=H['controller']['usb_c_xy'];comp=cz-1.6
+    check('carrier clear of a 13 x 8 USB-C plug envelope behind the rear edge',asm.distToShape(box(cx+ux-6.5,cy+46,comp-1.63-4,13,40,8))[0]>.5)
+    check('USB-C grip zone (18 wide, 30 deep from the rear edge) free of carrier',asm.common(box(cx+ux-9,cy+47,comp-6,18,30,CT-comp+7)).Volume<1e-6)
+    for port,(px,py) in H['controller']['port_mouths_xy'].items():
+        side=1 if px>0 else -1;mz=cz-H['controller']['mouth_z_below_bottom_face']
+        plug=box(cx+px if side>0 else cx+px-25,cy+py-6,mz-4,25,12,11.5)
+        check('carrier clear of the RJ45 plug envelope at port '+port,asm.distToShape(plug)[0]>.5)
 
 
 def add_hardware():
@@ -446,6 +562,20 @@ def main():
         check('station '+str(i+1)+' pilot bottom >=5 mm above the bed (no elephant-foot layers in the thread)',tip-Z>=5,tip-Z)
     for i,k,p,q in FL.stubs():
         check('station '+str(i+1)+' '+k+' stub short and inside frame',math.dist(p,q)<=25 and abs(q[0])<=OX+1e-6 and abs(q[1])<=END+1e-6,[p,q])
+    # Real-board handedness (2026-12-01).
+    check('real acoustic port is the MK1 NPTH mirrored into the seat frame (15.32, 23)',max(abs(a-b) for a,b in zip(REAL_PORT,(30-14.68,23)))<1e-9,REAL_PORT)
+    check('the real port is the seat-frame point placed on the assessed coordinate',max(abs(a-b) for a,b in zip(SEAT_ORIGIN,REAL_PORT))<1e-9,[SEAT_ORIGIN,REAL_PORT])
+    ports=FL.station_ports()
+    check('station -> controller port plan uses each real port once',sorted(ports)==sorted(H['controller']['port_mouths_xy']),ports)
+    check('cable routes use the station -> port plan',[c['controller_port'] for c in CABLES['cables']]==ports,[c['controller_port'] for c in CABLES['cables']])
+    filed=json.loads((ROOT/'inputs/connector-endpoints.json').read_text())['cables']
+    worst=max(math.dist(a[k],b[k]) for a,b in zip(filed,ENDPOINTS['cables']) for k in ('controller_mouth_xyz_mm','controller_departure_end_xyz_mm','module_mouth_xyz_mm','module_departure_end_xyz_mm'))
+    check('inputs/connector-endpoints.json is current (rerun route_harness.py if not)',worst<1e-9 and [c['controller_port'] for c in filed]==ports,worst)
+    worst=max(math.dist(c['polyline_xyz_mm'][k],e[key]) for c,e in zip(CABLES['cables'],ENDPOINTS['cables']) for k,key in ((0,'controller_mouth_xyz_mm'),(1,'controller_departure_end_xyz_mm'),(-2,'module_departure_end_xyz_mm'),(-1,'module_mouth_xyz_mm')))
+    check('cable routes end at the real connector mouths',worst<1e-9,worst)
+    for j,(name,(dx,dy)) in enumerate(zip(CONTROLLER_HOLES_KICAD,CONTROLLER_SCREWS)):
+        kx,ky=CONTROLLER_HOLES_KICAD[name]
+        check('controller '+name+' screw on the real hole (KiCad '+str((kx,ky))+')',(dx,dy)==tuple(H['controller']['mounting_holes_xy'][name]),(dx,dy))
     print('Building one-piece frame',flush=True)
     frame=array_frame()
     export_operating('array-frame-one-piece',frame)
@@ -453,7 +583,7 @@ def main():
     mapping=[]
     depth,engagement=pilot_depth()
     for i,p in enumerate(G['positions_mm']):
-        mapping.append({'station':i+1,'controller_port':CABLES['cables'][i]['controller_port'],'port_x_mm':p[0],'port_y_mm':p[1],'port_z_mm':p[2],'module_yaw_deg':G['module_yaw_deg'][i],'tower_height_mm':p[2]-1.6-(Z+T),'m2_pilot_diameter_mm':P['m2_pilot_diameter_mm'],'m2_thread_engagement_mm':engagement,'cable_screen_mm':CABLES['cables'][i]['route_screen_mm']})
+        mapping.append({'station':i+1,'controller_port':ports[i],'port_x_mm':p[0],'port_y_mm':p[1],'port_z_mm':p[2],'module_yaw_deg':G['module_yaw_deg'][i],'tower_height_mm':p[2]-1.6-(Z+T),'m2_pilot_diameter_mm':P['m2_pilot_diameter_mm'],'m2_thread_engagement_mm':engagement,'cable_screen_mm':CABLES['cables'][i]['route_screen_mm']})
     a=carrier();export_operating('controller-carrier',a)
     cx,cy,cz=G['controller_bottom_face_xyz_mm'];add('Controller_carrier',copy_placed(a,App.Placement(V(cx,cy,P['controller_carrier_top_z_mm']),App.Rotation(V(1,0,0),180))))
     a=foot();export_operating('bench-foot-print-three',a,3)
@@ -462,9 +592,21 @@ def main():
         add('Metal_M3_stand_rod_'+str(j+1),cylinder(x,y,P['ground_z_mm']+5,1.5,P['m3_rod_length_mm']),(.7,.7,.72))
     for s in P['trial_tower_stations']:
         export_operating('station-'+str(s)+'-trial-tower-test-only',trial_piece(frame,s-1),test=True)
-    check_assembly();add_hardware();save_native()
+    check_assembly();check_carrier_fit();check_module_plugs();add_hardware();save_native()
     with (OUT/'nominal-microphone-coordinates.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(mapping[0]),lineterminator='\n');w.writeheader();w.writerows(mapping)
+    # As built: Cole's printed frame (towers placed with the mirrored port, da116f5) carrying real boards.
+    as_built=[]
+    for i,p in enumerate(G['positions_mm']):
+        a=module_placement(i,p[2],FL.AS_BUILT_ORIGIN).multVec(V(*REAL_PORT,0))
+        future=module_placement(i,p[2]).multVec(V(*REAL_PORT,0))
+        check('station '+str(i+1)+' real port on the assessed position (this build)',(future-V(*p)).Length<1e-9,(future-V(*p)).Length)
+        off=a-V(*p)
+        as_built.append({'station':i+1,'controller_port':ports[i],'port_x_mm':a.x,'port_y_mm':a.y,'port_z_mm':p[2],   # the shift is in plan only'module_yaw_deg':G['module_yaw_deg'][i],
+            'assessed_x_mm':p[0],'assessed_y_mm':p[1],'assessed_z_mm':p[2],'offset_x_mm':off.x,'offset_y_mm':off.y,'offset_mm':off.Length,'frame':P['as_built_frame_commit']})
+        check('station '+str(i+1)+' as-built port offset is the 0.64 mm mirror shift along the board',abs(off.Length-abs(FL.AS_BUILT_ORIGIN[0]-REAL_PORT[0]))<1e-9 and abs(off.z)<1e-12,off.Length)
+    with (OUT/'as-built-microphone-coordinates.csv').open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(as_built[0]),lineterminator='\n');w.writeheader();w.writerows(as_built)
     with (OUT/'calibration-registration-template.csv').open('w',newline='') as f:
         fields=['station','controller_port','module_serial','assembly_id','calibration_profile_id','temperature_C','notes']
         w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows({'station':r['station'],'controller_port':r['controller_port']} for r in mapping)

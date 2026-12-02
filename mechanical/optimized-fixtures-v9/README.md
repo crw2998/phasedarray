@@ -2,9 +2,70 @@
 
 V9 prints the frame and all eight mic towers as **one part**. There are no tower screws, crossbar screws, printed keys or M2 nuts any more. The two board-clamp screws of each mic board thread straight into vertical Ø1.9 mm pilots in the tower seats. The frame itself was redesigned for stiffness per gram: deep members on direct load paths to the three stand rods, with no joint left at the centre line. Microphone positions, board poses and yaws are exactly v8's, and the verifier checks this against v8's own exported geometry.
 
-This is a prototype print package. **It has not been printed.** Slicing, the G-code review and all CAD checks are done (numbers below); the printed fit, real stiffness and acoustic response still need a physical check. Previous revisions are preserved; v8 is untouched.
+**Status (1 Dec, late).** Cole printed the frame from commit da116f5 on 1 Dec and is assembling it. Both PCBs turned out to be mirrored in the CAD (v8 included). This package is now the **corrected design for future prints**: real board handedness, real controller port labels, a new controller carrier, and the real mic ports on the assessed positions. The printed da116f5 frame, with two hand trims, is described under *As built*. Its coordinates are in `output/as-built-microphone-coordinates.csv`. The printed fit, real stiffness and acoustic response still need a physical check. Previous revisions are preserved; v8 is untouched.
 
 Use `optimized-fixture-v9-long-05-print-package.zip`, or the Bambu Studio plate files in `variants/long-05/output/bambu-studio/`. Print STLs at 100 % scale in millimetres. Do not print the assembled STEP or FCStd.
+
+## Handedness fix (1 Dec): real boards, new carrier, real port labels
+
+**Both PCBs were mirror images in the CAD, in v8 and in v9 up to da116f5.** KiCad draws a board from its front (component) side, with x to the right and y down. The CAD put those coordinates straight into a frame that it then turned component side down, without mirroring. Seen from above, a board mounted component side down shows its back, so its drawing appears mirrored. It was found on 1 Dec, as Cole's printed frame (da116f5) was being assembled, and confirmed from the KiCad files.
+
+- **Controller E7** (90 × 94 mm). Relative to the board centre (x right, y rear, antenna edge at the rear), KiCad (kx, ky) is at (45 − kx, 47 − ky). The CAD had used (kx − 45, 47 − ky).
+  - Holes: H1 (41, 42), H2 (−40.5, 42), H3 (20, −42), H4 (−15.5, −42). The CAD had (−41, 42), (40.5, 42), (−20, −42), and H4 at (15.5, −42), which it left unused.
+  - The ports swap sides: J14–J17 = **1A, 1B, 2A, 2B on the right**, J18–J21 = **3A, 3B, 4A, 4B on the left**. The labels come from the schematic (`cad/native/controller-E7/ports.kicad_sch`, symbol values MIC 1A…4B) and agree with the PCB nets (pin 1 CLK_<port>; pin 7 LR: GND on A ports, +1V8 on B). The jacks are physically where the CAD had them (within 0.12 mm); only the labels move: 1A↔3A, 1B↔3B, 2A↔4A, 2B↔4B.
+  - USB-C (J1) is at the rear edge, x +32 (the CAD implied −32). The antenna is centred, so its keep-out is unchanged.
+- **Mic board D2** (30 × 34 mm). In the *seat frame* (the board seen from its acoustic face, the frame the towers are built in), KiCad (kx, ky) is at (30 − kx, ky).
+  - The holes are symmetric about x = 15, so a real board drops onto the printed seats with H1↔H2 and H3↔H4 swapped. The seats (4, 25), (4, 30) and (26, 30) carry the real **H2 slot, H4 and H3**. The two M2 screws go through H4 and H3; **H1 is unused** (the CAD said H2).
+  - The acoustic port, MK1's 0.8 mm NPTH at KiCad (14.68, 23.0), is at seat (15.32, 23): 0.64 mm from where the CAD put it.
+  - The RJ45 body sits 4.88 mm further along the board's seat-frame x (KiCad 4.3–20.8 becomes 9.2–25.7). The cable's module end moves with it.
+  - The probe pads TP1–TP6 move the same way (5.9–8.4 mm).
+
+### Station → controller port (plug table)
+
+| Station | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| **Plug into (real label)** | **2B** | **2A** | **1B** | **1A** | **4B** | **4A** | **3B** | **3A** |
+| Old (mirrored) label, same jack | 4B | 4A | 3B | 3A | 2B | 2A | 1B | 1A |
+
+Each station uses the same physical jack it always had, so every cable route is the same within 0.12 mm at the controller. `station_controller_ports` in `parameters.json` holds the plan; the builder, the routes, both coordinate CSVs and the calibration app use it. The routes were rerun from the real cable ends. Each station's screened length changed by 1.5 mm or less, because the module end moves with the real jack; the longest is station 1 at 142.0 mm (was 141.5), within the 145 mm limit.
+
+### As built and for future prints
+
+**As built** is Cole's frame, printed from da116f5, with the real boards on it. `output/as-built-microphone-coordinates.csv` lists these positions; `check_as_built.py` (`output/as-built-check.json`) re-checks the da116f5 frame from git against the real boards.
+- Every acoustic port sits **0.64 mm** from its assessed position, along its own board (seat-frame +x). z is unchanged, and pairwise distances change by up to 1.16 mm. The CSV gives the offset per station. **This file is the calibration app's nominal prior** (`calibration/data/nominal-microphone-coordinates-long-05.csv` is a copy).
+- **Two hand trims on the printed frame:**
+  - **Station 7:** the real jack's lower corner overlapped the outer 1.8 mm of the left-rail top (x −70 to −68.2, y 19.7–22.2; 6.4–14 mm below the component face; 31 mm³). Cole cut that corner off.
+  - **Station 2:** the real plug (12 × 8 mm about the mouth) ran into the right diagonal between towers 3 and 1, 10–22 mm out from the jack, over a 4.4 mm strip (112 mm³). The departure notch there had been cut for the mirrored jack, and the real one is 4.9 mm further toward tower 1. Cole widened the notch on that side.
+  - Every other station's real jack and plug clears the printed frame (closest: station 7's plug, 14 mm).
+- Seats: all three touch the real board at every station. The (4, 25) seat now lands on the H2 slot (6.2 mm² of contact against 8.2 for the round H1 the CAD assumed); H3 and H4 get 8.05 mm² each. Nothing on the real component face lies under any seat. The nearest items, from the KiCad file, are:
+  - H3 seat: TP4 pad 3.8 mm outside the contact patch, R1 5.0 mm;
+  - H2-slot seat: fiducial FID2 5.6 mm, the J1 courtyard 7.1 mm;
+  - H4 seat: FID3 7.0 mm.
+- The probe bores under the low boards (2, 3, 7) sit under the mirrored pad positions, 5.9–8.4 mm from the real test pads. They don't line up for probing from below.
+- Controller: use the **new carrier**. Its four seats are on the real holes, and every M3×20 axis clears the printed frame. The nearest frame material is 9.0, 2.6, 12.7 and 6.6 mm from the H1–H4 axes, with each tip at z −19.9.
+
+**For future prints (this build):** the CAD now models both boards with their real handedness and places each real port **exactly on its assessed position**. The towers move 0.64 mm along their boards, and the seats, pilots and stops move with them.
+- The low boards' jack keep-outs, cable-departure notches and probe bores are cut from the real jack and pads. The station 2 and 7 trims are built in, and the builder checks every station's real jack body and a 12 × 8 × 25 mm plug body against the frame.
+- The controller relief pockets sit on the real H1–H4 axes.
+- Why move the seats rather than keep the as-built offsets:
+  - the assessed coordinates are what the acoustic optimisation evaluated;
+  - the move costs nothing in hardware;
+  - it keeps "ports identical to v8 and the assessed layout" true for the design.
+- The cost: a reprinted frame has different nominal coordinates from Cole's frame. Calibrate with `nominal-microphone-coordinates.csv` for a new frame and with `as-built-microphone-coordinates.csv` for the da116f5 one.
+
+### Controller carrier (new, print it)
+
+`controller-carrier.stl`. The v8/v9 carrier had mirrored holes, and its third seat landed on bare board 4.5 mm from H4.
+- **Heights unchanged:** carrier top z −33.5, board back face −38.3155, and the same rod nut stacks. The gap between the carrier's upper rod nut and the frame's lower nut is 3.7 mm.
+- **Contact:** only four **Ø6 annular seats** touch the board, on the Ø6.4 copper hole pads (about 19 mm² each). The 3.0 mm plate stays **1.82 mm** off the back face everywhere else.
+- **Plan:** no plastic lies over any through-hole field. The clearances are:
+  - RJ45 pin, shield and peg columns 0.83 mm, with the side bars at x ±44 outboard of them;
+  - USB-C shell legs 0.22 mm;
+  - the J3 header 14.6 mm.
+  The front bar runs along the front edge at y −46.5. The rear arms run at x ±44, outboard of the USB-C plug. An 18 × 30 mm grip zone behind the USB-C is empty.
+- **Screws:** all four holes take M3×20 SHCS, head on the component face. The stack is board 1.6 + seat and plate 4.8155 + washer 0.5 + nylon locknut 4, which leaves 9.08 mm of thread past the nut. The tip is at z −19.92, as before.
+- **Printing:** it prints flat with the carrier top on the bed and the seats up, with no supports and no roofs. P2S, PETG, 3 walls, 15 %: 29 min, 9.5 g, 24 layers. The G-code is in `/mnt/agent/scratch/phasedarray-v9-2026-11-30/carrier-fix/`; `check_overhang_air.py` finds 0 mm over air.
+- `check_carrier.py` re-runs the carrier checks against the exported frame (49 checks).
 
 ## What changed in v9
 
@@ -33,10 +94,13 @@ Use `optimized-fixture-v9-long-05-print-package.zip`, or the Bambu Studio plate 
   - The pilot opens upward and has no roof. The v8 nut side-passages, whose roofs printed as mid-air overhang walls and blocked the nuts, no longer exist.
   - A 45° lead-in from Ø1.9 to Ø2.4 at the seat keeps any tapping burr below the board.
 - **No support material, and no roofs over narrow voids.** The only downward-facing surfaces on the frame are the four v8 tower features that printed well on v8 (the low towers' 16 mm rear bridge and the 2.4 mm edge-stop arms; the tall towers' X-braces are steeper than 45°). The controller-screw reliefs open onto the bed and end in 45° cones. The tie slots, probe bores and rod holes go straight through. See *Printability* for the G-code review.
-- **Cables re-routed.** `route_harness.py` was rerun against the new frame (same 20 mm departures, 3.4 mm clearance and 20 mm slack). The longest screened route is still 141.54 mm (station 1). Station 2's lead now rises straight through the open bay next to tower 1 (100.05 mm, was 125.18). Station 5's lead got shorter (137.66, was 140.70). After the rear corners were removed it was rerun again: station 4's lead dropped to 132.4 mm (was 135.8); the others are unchanged. Rerun on 1 Dec after the tower 7–8 tie and the right-rail removal: no route changed.
-- **Carrier and feet unchanged.** `controller-carrier.stl` and `bench-foot-print-three.stl` are byte-identical to v8's, so the printed v8 carrier and feet can be reused. All three rods now clamp the frame the same way: a washer and nut under and over a 16 mm boss.
-- **Hardware: 55 pieces instead of 167, all from the 2026-11-25 order.** Nothing new to buy (see *Hardware*). The M2 nuts are no longer used.
-- **Mic geometry unchanged, and tested.** The verifier opens v8's FCStd and compares every exported board: the acoustic port bore centre, the H3/H4 clamp-hole centres, every board vertex, the yaw, and all 28 pairwise port distances. The largest difference is 0.0 mm. It also keeps v8's checks: exact assessed nominal coordinates, the exported bore centre, and "microphone geometry unchanged from assessed layout".
+- **Cables re-routed** (1 Dec, late: again from the real jack mouths and the real port labels; longest 142.0 mm, station 1, see *Handedness fix*). `route_harness.py` was rerun against the new frame (same 20 mm departures, 3.4 mm clearance and 20 mm slack). Before the handedness fix the longest screened route was 141.54 mm (station 1). Station 2's lead now rises straight through the open bay next to tower 1 (100.05 mm, was 125.18). Station 5's lead got shorter (137.66, was 140.70). After the rear corners were removed it was rerun again: station 4's lead dropped to 132.4 mm (was 135.8); the others are unchanged. Rerun on 1 Dec after the tower 7–8 tie and the right-rail removal: no route changed.
+- **New controller carrier, feet unchanged.** The carrier is new (1 Dec, late) for the real controller: four seats on H1–H4, see *Handedness fix*. `bench-foot-print-three.stl` is byte-identical to v8's, so the printed feet can be reused. All three rods clamp the frame the same way: a washer and nut under and over a 16 mm boss.
+- **Hardware: 58 pieces instead of 167, all from the 2026-11-25 order** (55 until 1 Dec; the real controller takes a fourth M3×20, locknut and washer). Nothing new to buy (see *Hardware*). The M2 nuts are no longer used.
+- **Mic geometry tested against v8** (changed 1 Dec, see *Verification*). The verifier opens v8's FCStd and compares every exported board.
+  - The acoustic port bore centres, the yaws and all 28 pairwise port distances are identical to v8 and to the assessed layout (largest difference 0.0 mm).
+  - Every board vertex and clamp-hole centre is v8's moved by exactly the 0.64 mm seat shift along the board.
+  - It also checks the as-built CSV against v8: each port is v8's plus 0.64 mm along its board, and the board outline is identical.
 - **Two optional trial pieces.** `station-1-trial-tower-test-only` (tall) and `station-3-trial-tower-test-only` (low) are cuts of the real frame around one tower. Use them to check seats, stops, pilots and bridges with real boards before the long print.
 
 ## One piece versus split
@@ -50,7 +114,7 @@ v9 is one piece. The frame with its towers measures 148 × 184 × 55.75 mm. On t
 | Stiffness | No joints anywhere | The joint is exactly where v8 was weakest (see below); screws clamp plastic, which slips and opens |
 | Central flex | Gone: there is no interface to open | Needs extra screws along the seam to fight it, and they bring back the slip plane |
 | Warping | PETG on textured PEI at 70 °C. The part is an open grid of 8 mm wide members over a 148 × 184 footprint, with rounded corners and ends and no large flat areas | Shorter parts warp less, but the joint then has to pull them flat |
-| Hardware | 55 pieces | More M3 screws, locknuts and washers (still within the packs) |
+| Hardware | 58 pieces | More M3 screws, locknuts and washers (still within the packs) |
 
 The split option only reduces the cost of a failed print. It gives up the stiffness and the central-flex fix that were the point of the change, so v9 is one piece. Print the trial plate first if you want to check the tower geometry and pilots before the long job.
 
@@ -182,7 +246,7 @@ Times and grams are from real slices (Bambu Studio 02.09.01.70 CLI, via the bamb
 |---|---|---|---|---|---|
 | 1 (optional, first) | trial towers: station 1 (tall) and station 3 (low), each on its frame base | frame bottom on the bed | 1 h 20 min | 16.1 g | 279 |
 | 2 | **one-piece frame with towers 1–8** | frame bottom on the bed, towers up | **5 h 20 min** | **125.0 g** | 279 |
-| 3 (only if needed) | controller carrier + 3 feet: identical to v8, so reuse the printed ones | as exported | 55 min | 19.8 g | 100 |
+| 3 | **new controller carrier** (1 Dec, real board) + 3 feet (feet identical to v8; reuse the printed ones). Carrier alone: 29 min, 9.5 g, 24 layers (`carrier-fix/` G-code) | as exported (carrier top face down) | | | |
 
 For comparison, plate 2 in Generic ABS slices to 5 h 2 min and 102.3 g. The 30 Nov slices are kept in `pre-t7t8-2026-12-01/` and `pre-corner-trim/` in the G-code folder.
 
@@ -209,26 +273,26 @@ Everything comes from the McMaster order of 2026-11-25: one pack of 100 of each 
 |---|---|---|---|---|
 | M2×10 SHCS, 18-8 | 91292A833 | 16 (board clamps, into the pilots) | 16 | 100 |
 | M2 hex nut | 91828A111 | **0** (not used) | 16 | 100 |
-| M3×20 SHCS, 18-8 | 91292A123 | 3 (controller) | 27 | 100 |
-| M3 nylon locknut | 93625A100 | 3 (controller) | 27 | 100 |
-| M3 washer, DIN 125 | 93475A210 | 15 (3 controller + 4 per rod) | 63 | 100 |
+| M3×20 SHCS, 18-8 | 91292A123 | 4 (controller H1–H4; 3 until 1 Dec) | 27 | 100 |
+| M3 nylon locknut | 93625A100 | 4 (controller) | 27 | 100 |
+| M3 washer, DIN 125 | 93475A210 | 16 (4 controller + 4 per rod) | 63 | 100 |
 | M3 hex nut | 91828A211 | 15 (5 per rod) | 15 | 100 |
 | M3 rod, 300 mm, 316 | 94185A578 | 3 × 90 mm from one rod (27 mm left over) | 3 × 90 | 1 rod |
 
-That is 55 rigid pieces (v8: 167), plus the existing zip ties and eight 150 mm Ethernet leads. `audit_bom.py` counts every fastener in the assembled FCStd and checks it against `hardware-shopping-list.csv` and the ordered pack sizes.
+That is 58 rigid pieces (v8: 167; v9 until 1 Dec: 55), plus the existing zip ties and eight 150 mm Ethernet leads. `audit_bom.py` counts every fastener in the assembled FCStd and checks it against `hardware-shopping-list.csv` and the ordered pack sizes.
 
 ## Assembly
 
 The step-by-step exploded view is in Thin ("Phased array chassis v9: exploded assembly").
 1. **Frame.** Nothing to bolt. Trim stringing and check the 16 pilots are open. Optional: pre-tap each pilot by driving an M2×10 fully in and back out. When refitting, turn the screw backwards until it drops into the thread.
-2. **Boards.** Place each board on its H1/H3/H4 seats, acoustic port up. Bias its rear edge (opposite the RJ45 mouth) against both rear stops, then its left edge beside H1/H3 against the side stop. Keep the bias and drive the two M2×10 into the pilots alternately. There are no washers and no nuts. Stop when the heads seat: the thread is in PETG and strips if forced. H2 is unused.
+2. **Boards.** Place each board on its three seats, acoustic port up: they sit under its H2 slot, H3 and H4. Bias its rear edge (opposite the RJ45 mouth) against both rear stops, then the edge beside H2 and H4 against the side stop. Keep the bias and drive the two M2×10 through H3 and H4 into the pilots, alternately. There are no washers and no nuts. Stop when the heads seat: the thread is in PETG and strips if forced. H1 is unused.
 3. **Stand.**
    - Cut three 90 mm rods (85–95 mm works).
    - Put a nut in each foot pocket and thread a rod into each foot.
-   - Clamp the controller carrier between nut + washer pairs, unchanged from v8.
-   - Fit the controller with 3 × M3×20, heads on the board, with a washer and locknut on the carrier. The tips clear the frame; where a member passes over one, it rises into a Ø5 mm relief pocket.
+   - Clamp the **new** controller carrier between nut + washer pairs, at the same heights as before.
+   - Fit the controller, components down and antenna edge at the rear, with 4 × M3×20 through H1–H4. The heads go on the board, with a washer and locknut on the carrier. Only the four Ø6 seats touch the board. The tips clear the frame; where a member passes over one, it rises into a Ø5 mm relief pocket.
 4. **Frame onto the stand.** All three rods pass through 16 mm bosses in the frame. Clamp each boss with a washer and M3 nut below and above, and tighten gently.
-5. **Cables.** Route along the cable plan; the longest screened route is 141.5 mm. Use zip ties only for gentle retention, through the two slots in each tower foot. Support each RJ45 jack when plugging. Never connect mic ports to Ethernet or PoE.
+5. **Cables.** Plug station 1→2B, 2→2A, 3→1B, 4→1A, 5→4B, 6→4A, 7→3B, 8→3A (real labels: 1A–2B on the controller's right edge, 3A–4B on its left). Route along the cable plan; the longest screened route is 142.0 mm. Use zip ties only for gentle retention, through the two slots in each tower foot. Support each RJ45 jack when plugging. Never connect mic ports to Ethernet or PoE.
 
 Check for rocking after the cables are in, record module serials and ports in `calibration-registration-template.csv`, and calibrate acoustically. Recalibrate after disassembly or impact.
 
@@ -241,18 +305,37 @@ export ARRAY_LAYOUT=long-05 FREECAD_PYTHON_LIB=/usr/lib/freecad-python3/lib
 for s in build_fixture make_guides verify_fixture audit_bom stiffness_study make_previews make_bambu_project package_fixture; do ./run-freecad.sh $s.py || break; done
 ```
 
-- `route_harness.py` regenerates `inputs/underboard-cables.json`. Rerun it, then the steps above, whenever the frame changes.
+- `route_harness.py` writes `inputs/connector-endpoints.json` (cable ends of the real boards, from `station_controller_ports`) and regenerates `inputs/underboard-cables.json`. Rerun it, then the steps above, whenever the frame, the boards or the plug plan change. The builder stops if either file is stale.
+- `check_carrier.py [OUTDIR]` builds the carrier alone and checks it against the real controller and the exported frame. `check_as_built.py` checks Cole's printed da116f5 frame (read from git) against the real boards and writes `output/as-built-check.json`.
 - `check_gcode.py PLATE.gcode.3mf STL_STEM CENTRE_X CENTRE_Y OUT.json` reviews a slice; `python3 -I check_overhang_air.py PLATE.gcode.3mf OUT.json` finds bridge and overhang extrusion over air.
 
 Results at this revision:
-- **Builder:** 123 checks pass (124 before 1 Dec; tower 7's H4 stub became part of the tower 7–8 tie). These cover:
+- **Builder:** 190 checks pass (123 before the handedness fix). The 67 new ones are:
+  - real port and seat-shift algebra, the plug plan, and current cable-end files;
+  - four controller screws on the real holes;
+  - carrier contact only on the hole pads, the plate gap, through-hole fields, USB-C and RJ45 plug envelopes;
+  - every station's real jack body and 12 × 8 × 25 mm plug body clear of the frame;
+  - every real port on its assessed position;
+  - the as-built offsets;
+  - all three seats touching the real component face.
+
+  Together with the older ones they cover:
   - solid, manifold print parts that fit the bed;
   - clearance from electronics, the antenna, the acoustic columns and the cables;
   - only the three seat contacts per board;
   - the M2 pilot not below 1.9 mm, and pilots at least 5 mm above the bed;
   - the station-number orientation;
   - short stubs.
-- **Independent verifier (`verify_fixture.py`):** 992 checks pass (1021 on 30 Nov: fewer member-core samples with the right rail and tower 8's diagonal tie gone, plus 8 new foot-level checks). It re-reads the STL, STEP and FCStd and adds:
+- **Independent verifier (`verify_fixture.py`):** 1240 checks pass (992 before the handedness fix). It restates the real-board algebra independently:
+  - D2 seat frame (30 − kx, ky);
+  - E7 (45 − kx, 47 − ky);
+  - the controller port sides;
+  - the four controller holes;
+  - carrier contact only on the hole pads;
+  - each seat clear of every real component courtyard (192 checks);
+  - courtyards, jack keep-outs, probe pads and the module cable mouths, all mirrored.
+
+  It re-reads the STL, STEP and FCStd and adds:
   - per pilot: 8.18 mm thread engagement, a solid Ø6 column from the tip to 1 mm below the seat, the pilot open 1.5 mm or more below the tip, and solid material from the pilot down to the bed;
   - a continuous seat column to the bed under every seat;
   - 255 member-core samples along every frame path (215 at the full 16 mm), with each tower's foot level (16 mm for the tall towers, 12 mm for the low ones) checked under its station number;
@@ -260,7 +343,15 @@ Results at this revision:
   - the fastener envelopes;
   - the cables (all at most 145 mm);
   - the probe access;
-  - **the v9-versus-v8 microphone test** (8 ports, 16 clamp holes, every board vertex, 8 yaws and 28 pairwise distances, all identical to 1e-6 mm; the largest difference found is 0.0 mm).
+  - **the v9-versus-v8 microphone test, changed 1 Dec.** v8 and v9 to da116f5 modelled each board mirrored, with the mirrored port (seat 14.68, 23) on the assessed position. This build models the real board and puts its real port (seat 15.32, 23) there. So the test now checks:
+    - the 8 acoustic ports, 8 yaws and 28 pairwise distances are identical to v8 and to the assessed layout (largest difference 0.0 mm);
+    - every board outline vertex and both clamp holes equal v8's plus exactly the seat shift, 0.64 mm along the board's −x. The outline is symmetric, so the mirrored board maps onto itself; the clamp holes swap identity (H3↔H4);
+    - **as built**, each port in `as-built-microphone-coordinates.csv` equals v8's plus 0.64 mm along the board's +x (the same z), and the as-built board outline equals v8's exactly (same seats). The largest as-built change of a pairwise distance is 1.16 mm.
+  - **the channel mapping, deliberately changed.** Until 1 Dec the verifier required each station's controller port to equal the label in the evaluated coordinate CSV (`analysis/noisy-surface-long-refine/results/long-05-coordinates.csv`, still hash-checked). Those labels came from the mirrored controller. The check now requires:
+    - each station to use the same physical jack the evaluation routed to, i.e. the evaluated label relabelled 1A↔3A, 1B↔3B, 2A↔4A, 2B↔4B;
+    - each mirrored-CAD mouth and its real counterpart to be within 0.12 mm.
+
+    The evaluated coordinates and yaws are still required exactly.
 - **Checks removed from v8 because they no longer apply** (listed in `independent-readback-checks.json`, `removed_v8_checks`):
   - the tower and crossbar key/receiver checks;
   - the tower and crossbar M3 screw, washer and locknut envelopes and locking engagement;
@@ -269,6 +360,8 @@ Results at this revision:
   - "tower starts on frame" and "seat wall bears on bank" (replaced by the seat-column-to-bed check);
   - the v8 slat checks: brace joined to rail, beam core, support between brace ends (replaced by the member-core samples);
   - the 16-STL count.
-- **`audit_bom.py`:** 55 pieces, within the ordered packs.
+- **`audit_bom.py`:** 58 pieces, within the ordered packs.
+- **Stiffness after the handedness fix** (`stiffness_study.py`, PETG printed basis). The towers moved 0.64 mm, and the station 2 cable notch on the right diagonal moved toward tower 1. Tower 1 is 38.1 N/mm (was 40.2, −5 %) and the centre 69.6 N/mm (was 71.0, −2 %). Every other tower, the weakest (19.9, was 19.8), the mean (45.4, was 45.7) and twist (0.690, was 0.688) are within 1 %.
+- **Slice of the future-print frame** (plate 2, P2S, PETG, same settings): 5 h 20 min, 124.8 g, 279 layers (da116f5: 125.0 g). The config is identical to the da116f5 slice (612 keys). `check_overhang_air.py`: 0.5 mm of 9.4 m of bridge over air and 1734.8 mm of overhang wall, on the same features as before (da116f5: 2.3 and 1734.5). G-code: `/mnt/agent/scratch/phasedarray-v9-2026-11-30/future-print-2026-12-01/` (not for the current build; Cole's frame is printed).
 
 Requires FreeCAD 1.0+ Python modules (`FreeCAD`, `Part`, `Mesh`), NumPy, SciPy (stiffness study) and Pillow. `run-freecad.sh` accepts `FREECAD_PYTHON_LIB`, `FREECAD_SHARED_LIBS` and `FREECAD_PYTHON_BIN`. The acoustic geometry optimisation is not rerun.

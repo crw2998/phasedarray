@@ -20,12 +20,12 @@ assert M['generator_sha256']==sha(SOURCE/'make_bambu_project.py'),'Stale Bambu g
 for plate in M['plates']:
  assert sha(BS/plate['file'])==plate['sha256'],'Stale Bambu plate '+plate['file']
  for o in plate['objects']:assert sha(O/o['stl'])==o['stl_sha256'],'Bambu plate built from stale STL '+o['stl']
-required=['assembly-bom-check.json','preview.html','print-plan.csv','fastener-bom.csv','assembly-guide.svg','optional-check-datums.csv','nominal-microphone-coordinates.csv','calibration-registration-template.csv','printability-screen.json','stiffness-study.json']
+required=['assembly-bom-check.json','as-built-microphone-coordinates.csv','as-built-check.json','preview.html','print-plan.csv','fastener-bom.csv','assembly-guide.svg','optional-check-datums.csv','nominal-microphone-coordinates.csv','calibration-registration-template.csv','printability-screen.json','stiffness-study.json']
 S=json.loads((O/'stiffness-study.json').read_text())
 assert S['cad_full_solid_volumes']['v9_one_piece_cm3']==A['parts']['array-frame-one-piece']['volume_cm3_each'],'Stale stiffness study'
 for n in required:assert (O/n).is_file(),n
 files=sorted([p for p in SOURCE.iterdir() if p.suffix in {'.py','.md','.json','.FCMacro','.csv','.tsv','.sh'}]+[R/'parameters.json']+list(R.glob('*.FCMacro'))+list((R/'inputs').glob('*.json'))+[p for p in O.iterdir() if p.suffix in {'.stl','.step','.FCStd','.csv','.json','.png','.html','.svg'}]+sorted(BS.glob('*.3mf'))+[BS/'bambu-plates.json']+sorted((O/'slices').glob('*.png') if (O/'slices').is_dir() else []))
-manifest={'revision':P['revision'],'layout':LAYOUT,'created_utc':datetime.now(timezone.utc).isoformat(),'units':'mm','status':'Prototype print package; not yet printed. Physical fit, real cable bends and acoustic calibration pending','files':{str(p.relative_to(SOURCE)):sha(p) for p in files}}
+manifest={'revision':P['revision'],'layout':LAYOUT,'created_utc':datetime.now(timezone.utc).isoformat(),'units':'mm','status':'Corrected design for future prints: real board handedness (2026-12-01), new controller carrier, real ports on the assessed positions. The da116f5 frame is printed (two hand trims; see README, As built, and output/as-built-microphone-coordinates.csv). Physical fit, real cable bends and acoustic calibration pending','files':{str(p.relative_to(SOURCE)):sha(p) for p in files}}
 path=SOURCE/('optimized-fixture-v9-'+LAYOUT+'-print-package.zip')
 with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
  for p in files:z.write(p,SOURCE.name+'/'+str(p.relative_to(SOURCE)))

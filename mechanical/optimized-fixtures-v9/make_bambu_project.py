@@ -17,6 +17,7 @@ import hashlib, json, zipfile
 from xml.sax.saxutils import quoteattr, escape
 import numpy as np
 from fixture_config import OUT, P, LAYOUT
+import frame_layout as FL
 
 DEST = OUT / 'bambu-studio'
 BED = 256.0          # mm, P2S printable area 0..256 in X and Y
@@ -39,7 +40,7 @@ PLATES = [
         ('station-3-trial-tower-test-only', 151, 128, 0, TOWER)]),
     ('plate-2-array-frame-one-piece', 'One-piece frame with all eight towers', [
         ('array-frame-one-piece', 128, 128, 0, FRAME)]),
-    ('plate-3-controller-carrier-feet', 'Controller carrier + 3 feet (unchanged from v8; reuse the printed v8 parts)', [
+    ('plate-3-controller-carrier-feet', 'Controller carrier for the real E7 board (new 2026-12-01, four seats) + 3 feet (unchanged from v8; reuse the printed feet)', [
         ('controller-carrier', 93, 128, 0, FRAME),
         ('bench-foot-print-three', 207, 80, 0, FRAME),
         ('bench-foot-print-three', 207, 128, 0, FRAME),
@@ -85,8 +86,8 @@ def tower_modifiers(name, verts_centre):
     (x0, y0), (x1, y1) = TOWER_MODIFIER_LOCAL; out = []
     for i, q in enumerate(G['positions_mm']):
         b = math.radians(G['module_yaw_deg'][i]); co, si = math.cos(b), math.sin(b)
-        pts = [(q[0] + co*(x-14.68) + si*(y-23) + ox - verts_centre[0], q[1] + si*(x-14.68) - co*(y-23) + oy - verts_centre[1])
-               for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+        pts = [(bx + ox - verts_centre[0], by + oy - verts_centre[1])
+               for bx, by in (FL.board_xy(i, x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))]
         area = sum(a[0]*b_[1]-b_[0]*a[1] for a, b_ in zip(pts, pts[1:]+pts[:1]))
         if area < 0: pts = pts[::-1]
         v = np.array([(x, y, 0.) for x, y in pts] + [(x, y, top) for x, y in pts])

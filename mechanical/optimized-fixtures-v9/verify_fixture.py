@@ -35,14 +35,21 @@ def hexnut(x,y,z,af,h,bore):
 def clear(n,a,b):
  if not a.BoundBox.intersect(b.BoundBox):return
  volume=a.common(b).Volume;check(n,volume<1e-5,round(volume,7))
-def point(i,x,y,z):
- q=G['positions_mm'][i];b=math.radians(G['module_yaw_deg'][i]);co,si=math.cos(b),math.sin(b)
- return V(q[0]+co*(x-14.68)+si*(y-23),q[1]+si*(x-14.68)-co*(y-23),z)
-def placed(i,s):
- # Matrix columns are local +X,+Y,+Z, with +Z toward the component face.
+# Real-board algebra, restated here (2026-12-01). The D2 board sits component side down, so seen
+# from its acoustic face (the seat frame) KiCad (kx, ky) is at (30 - kx, ky); the E7 controller,
+# seen from above, has KiCad (kx, ky) at (45 - kx, 47 - ky) from its centre.
+HW=json.loads((R/P['hardware_file']).read_text())
+def kseat(kx,ky):return (30-kx,ky)
+REALPORT=kseat(*HW['module']['acoustic_port_local_xy'])
+ORIGIN=tuple(P['module_seat_frame_port_xy_mm']);ASBUILT=tuple(P['as_built_seat_frame_origin_xy_mm'])
+def point(i,x,y,z,origin=None):
+ q=G['positions_mm'][i];b=math.radians(G['module_yaw_deg'][i]);co,si=math.cos(b),math.sin(b);ox,oy=origin or ORIGIN
+ return V(q[0]+co*(x-ox)+si*(y-oy),q[1]+si*(x-ox)-co*(y-oy),z)
+def placed(i,s,origin=None):
+ # Matrix columns are seat-frame +X,+Y,+Z, with +Z toward the component face.
  b=math.radians(G['module_yaw_deg'][i]);co,si=math.cos(b),math.sin(b);m=App.Matrix()
  m.A11=co;m.A12=si;m.A21=si;m.A22=-co;m.A33=-1
- p=point(i,0,0,G['positions_mm'][i][2]);m.A14=p.x;m.A24=p.y;m.A34=p.z
+ p=point(i,0,0,G['positions_mm'][i][2],origin);m.A14=p.x;m.A24=p.y;m.A34=p.z
  result=s.copy();result.Placement=App.Placement(m).multiply(result.Placement)
  return result
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -79,7 +86,7 @@ with zipfile.ZipFile(native) as f:
 assembly=Part.read(str(O/'assembly-reference.step'))
 check('assembly STEP matches native solids',assembly.isValid() and len(assembly.Solids)==len(objects),len(assembly.Solids))
 fixtures={n:s for n,s in objects.items() if n.startswith(('Array_frame','Bench_')) or n=='Controller_carrier'}
-electronics={n:s for n,s in objects.items() if n.startswith(('Microphone_board_','Module_RJ45_','MEMS_')) or n=='Controller_board'}
+electronics={n:s for n,s in objects.items() if n.startswith(('Microphone_board_','Module_RJ45_','MEMS_','Controller_RJ45_')) or n in ('Controller_board','Controller_USB_C')}
 metal={n:s for n,s in objects.items() if n.startswith('Metal_')}
 frame=objects['Array_frame']
 check('array frame is one printed solid',frame.isValid() and len(frame.Solids)==1)
@@ -102,7 +109,21 @@ F=P['frame_bottom_z_mm'];T=P['frame_thickness_mm'];E=P['crossbar_y_mm'];OX=P['br
 FOOTS=[F+DEPTH if i+1 in P.get('tower_feet_full_depth_stations',[]) else F+T+P['tower_base_thickness_mm'] for i in range(8)]
 STAND=[(-OX,-E),(OX,-E),(0.,E)]
 cx,cy,cz=G['controller_bottom_face_xyz_mm']
-CSCREWS=[(cx+dx,cy+dy) for dx,dy in [(-41,42),(40.5,42),(-20,-42)]]
+CHOLES=HW['controller']['mounting_holes_kicad']
+CSCREWS=[(cx+45-kx,cy+47-ky) for kx,ky in CHOLES.values()]
+check('controller: four M3 screws on the real H1-H4 holes',len(CSCREWS)==4 and all(abs(HW['controller']['mounting_holes_xy'][k][0]-(45-v[0]))<1e-9 and abs(HW['controller']['mounting_holes_xy'][k][1]-(47-v[1]))<1e-9 for k,v in CHOLES.items()))
+check('real acoustic port (MK1 NPTH, KiCad 14.68, 23) mirrored to seat frame (15.32, 23) is the placement origin',max(abs(a-b) for a,b in zip(ORIGIN,REALPORT))<1e-9 and abs(REALPORT[0]-15.32)<1e-9,[ORIGIN,REALPORT])
+# The real board's controller labels, independently: J14-J17 (1A-2B) at KiCad x 8.5 are on the real right (+x) edge.
+for port,(px,py) in HW['controller']['port_mouths_xy'].items():
+ check('controller port '+port+' on the real side ('+('right' if port[0] in '12' else 'left')+')',(px>40) if port[0] in '12' else (px<-40),px)
+# The carrier touches the controller only on annular seats around the four holes.
+touch=objects['Controller_carrier'].common(rect(cx-60,cy-100,cz,120,200,.01))
+pads=cyl(*CSCREWS[0],cz-1,3.2,2).cut(cyl(*CSCREWS[0],cz-2,1.6,4))
+for x,y in CSCREWS[1:]:pads=pads.fuse(cyl(x,y,cz-1,3.2,2).cut(cyl(x,y,cz-2,1.6,4)))
+check('carrier contacts the controller only on the four hole pads',len(touch.Solids)==4 and touch.cut(pads).Volume<1e-7,len(touch.Solids))
+seatcut=cyl(*CSCREWS[0],cz-1,3.001,10)
+for x,y in CSCREWS[1:]:seatcut=seatcut.fuse(cyl(x,y,cz-1,3.001,10))
+check('carrier plate >=1.5 mm off the controller back face away from the seats',objects['Controller_carrier'].cut(seatcut).BoundBox.ZMin-cz>=1.5,round(objects['Controller_carrier'].cut(seatcut).BoundBox.ZMin-cz,4))
 minimum=min(p[2] for p in G['positions_mm'])
 for n,s in fixtures.items():
  if n!='Array_frame':check(n+' below all acoustic planes',s.BoundBox.ZMax<minimum)
@@ -113,8 +134,8 @@ voids=[cyl(x,y,F-1,1.701,DEPTH+2) for x,y in STAND]
 voids += [cyl(x,y,F-1,P['controller_screw_relief_diameter_mm']/2+.001,P['controller_screw_relief_top_z_mm']-F+1+P['controller_screw_relief_diameter_mm']/2) for x,y in CSCREWS]
 for i,q in enumerate(G['positions_mm']):
  if q[2]<=P['probe_access_max_mic_z_mm']:
-  for xx,yy in ((10.95,23.85),(10.95,22.15),(10.95,23),(12.048,18.15),(10.8,18.15)):
-   pp=point(i,xx,yy,0);voids.append(cyl(pp.x,pp.y,F-1,P['probe_access_bore_diameter_mm']/2+.001,q[2]-F))
+  for kx,ky in HW['module']['test_pads_kicad'].values():
+   pp=point(i,*kseat(kx,ky),0);voids.append(cyl(pp.x,pp.y,F-1,P['probe_access_bore_diameter_mm']/2+.001,q[2]-F))
  for xx in (10,20):voids.append(placed(i,rect(xx-1.3,28.55,q[2]-FOOTS[i]-.2,2.6,2.9,FOOTS[i]-F+1.3)))
 def in_void(p):return any(v.isInside(p,1e-6,True) for v in voids if v.BoundBox.isInside(p))
 pilot_r=P['m2_pilot_diameter_mm']/2;screw_len=P['m2_screw_length_mm']
@@ -122,7 +143,7 @@ for i,q in enumerate(G['positions_mm']):
  print('Verifying station',i+1,flush=True)
  row=rows[i];j=i+1;z=q[2]
  check(str(j)+' exact assessed nominal coordinates',all(abs(float(row[k])-q[a])<1e-9 for a,k in enumerate(['port_x_mm','port_y_mm','port_z_mm'])))
- check(str(j)+' channel preserved',row['controller_port']==C['cables'][i]['controller_port'])
+ check(str(j)+' channel: station -> port plan',row['controller_port']==C['cables'][i]['controller_port']==P['station_controller_ports'][i],row['controller_port'])
  board=objects['Microphone_board_'+str(j)];bores=[f for f in board.Faces if isinstance(f.Surface,Part.Cylinder) and abs(f.Surface.Radius-.4)<1e-6]
  check(str(j)+' exported bore exists',len(bores)==1)
  bb=bores[0].BoundBox;center=V((bb.XMin+bb.XMax)/2,(bb.YMin+bb.YMax)/2,bb.ZMax)
@@ -134,13 +155,19 @@ for i,q in enumerate(G['positions_mm']):
  check(str(j)+' printed edge stops below acoustic face',frame.common(cover).Volume<1e-6)
  for c in snapshot['components']:
   (x0,x1),(y0,y1)=c['bounds_xy_mm']
-  envelope=placed(i,rect(x0,y0,1.6,x1-x0,y1-y0,c['height_mm']))
+  envelope=placed(i,rect(30-x1,y0,1.6,x1-x0,y1-y0,c['height_mm']))   # KiCad bounds mirrored into the seat frame
   for n,s in fixtures.items():clear(n+' clear courtyard '+str(j)+' '+c['reference'],s,envelope)
  for x,y,r,inner in [(4,25,1.9,1.),(4,30,2.,1.2),(26,30,2.,1.2)]:
   patch=cyl(x,y,1.599,r,.002).cut(cyl(x,y,1.598,inner,.004))
   contact=frame.common(placed(i,patch)).Volume;expected=math.pi*(r*r-inner*inner)*.001
   check(str(j)+' three component-face seats '+str((x,y)),abs(contact-expected)<.00005,contact)
- check(str(j)+' H2 has no fourth Z seating contact',frame.common(placed(i,cyl(26,25,1.599,2,.002))).Volume<1e-8)
+ check(str(j)+' no fourth seat under the real H1 (seat frame 26, 25)',frame.common(placed(i,cyl(26,25,1.599,2,.002))).Volume<1e-8)
+ # Seats (4,25), (4,30), (26,30) carry the real H2 slot, H4 and H3: nothing on the real component face there.
+ for name,(kx,ky) in (('H2',(26,25)),('H4',(26,30)),('H3',(4,30))):
+  sx,sy=kseat(kx,ky)
+  for c in snapshot['components']:
+   (x0,x1),(y0,y1)=c['bounds_xy_mm'];dx=max(30-x1-sx,0,sx-(30-x0));dy=max(y0-sy,0,sy-y1)
+   check(str(j)+' seat at real '+name+' clear of '+c['reference']+' courtyard',math.hypot(dx,dy)>2.0,round(math.hypot(dx,dy),3))
  # M2x10 from the acoustic face threads into a vertical pilot: no nut.
  for x in (4,26):
   p=point(i,x,30,z);head=z;tip=head-screw_len;seat=z-1.6
@@ -187,9 +214,10 @@ def poly_dist(p,pts):
  return -d if inside else d
 caps=[]
 mg=P['jack_keepout_margin_mm']
+JX0,JX1=[30-v for v in next(c for c in snapshot['components'] if c['reference']=='J1')['bounds_xy_mm'][0]][::-1]
 for i,q in enumerate(G['positions_mm']):
  if q[2]<=P['probe_access_max_mic_z_mm']:
-  caps.append(([(point(i,x,y,0).x,point(i,x,y,0).y) for x,y in ((2.78-mg,-mg),(22.34+mg,-mg),(22.34+mg,16.75+mg),(2.78-mg,16.75+mg))],F+T))
+  caps.append(([(point(i,x,y,0).x,point(i,x,y,0).y) for x,y in ((JX0-mg,-mg),(JX1+mg,-mg),(JX1+mg,16.75+mg),(JX0-mg,16.75+mg))],F+T))
 (fx0,fy0),(fx1,fy1)=P['tower_footprint_local_xy_mm']
 for i in range(8):
  if FOOTS[i]<F+DEPTH-1e-9:caps.append(([(point(i,x,y,0).x,point(i,x,y,0).y) for x,y in ((fx0,fy0),(fx1,fy0),(fx1,fy1),(fx0,fy1))],FOOTS[i]))
@@ -221,8 +249,8 @@ for x,y in STAND:
  check('rod hole clear '+str((x,y)),frame.common(cyl(x,y,F-1,1.69,DEPTH+2)).Volume<1e-6)
 # Fine-tip access to the clock/data, ground and rail probe contacts from below.
 for i,q in enumerate(G['positions_mm']):
- for ref,x,y in [('TP1_CLOCK',10.95,23.85),('TP2_DATA',10.95,22.15),('TP5_GND',10.95,23.),('TP3_1V8',12.048,18.15),('TP6_GND',10.8,18.15)]:
-  p=point(i,x,y,q[2]-1.601)
+ for ref,(kx,ky) in HW['module']['test_pads_kicad'].items():
+  p=point(i,*kseat(kx,ky),q[2]-1.601)
   probe=cyl(p.x,p.y,p.z-20,.3,20)
   for n,s in fixtures.items():clear(str(i+1)+' '+ref+' 20mm fine-tip approach clear '+n,probe,s)
 CT=P['controller_carrier_top_z_mm'];CD=P['controller_carrier_thickness_mm']
@@ -254,7 +282,7 @@ H=json.loads((R/P['hardware_file']).read_text())
 for i,r in enumerate(C['cables']):
  port=r['controller_port'];px,py=H['controller']['port_mouths_xy'][port]
  ctrl=V(cx+px,cy+py,cz-H['controller']['mouth_z_below_bottom_face'])
- mod=point(i,12.56,.5,G['positions_mm'][i][2]-7)
+ mod=point(i,*kseat(12.56,.5),G['positions_mm'][i][2]-7)   # the real D2 jack mouth
  beta=math.radians(G['module_yaw_deg'][i]);dx,dy=H['controller']['port_departure_directions_xy'][port]
  ends=[ctrl,ctrl+V(dx*20,dy*20,0),mod+V(-math.sin(beta)*20,math.cos(beta)*20,0),mod]
  actual=r['polyline_xyz_mm']
@@ -289,45 +317,76 @@ for i,q in enumerate(G['positions_mm']):
    start,end=V(*v[k]),V(*v[k+1]);r=6 if k in (0,len(v)-2) else 3;d=end-start
    tube=Part.makeCylinder(r,d.Length,start,d).fuse(Part.makeSphere(r,start)).fuse(Part.makeSphere(r,end))
    clear('cable '+str((ci,k))+' upward acoustic clearance '+str(i+1),tube,opening)
+# Label correction (2026-12-01): the evaluated layout, v8 and v9 to da116f5 named the controller jacks
+# from the mirrored board. Same physical jack (within 0.12 mm), real label: 1A<->3A, 1B<->3B, 2A<->4A, 2B<->4B.
+RELABEL={'1A':'3A','1B':'3B','2A':'4A','2B':'4B','3A':'1A','3B':'1B','4A':'2A','4B':'2B'}
 source_csv=SOURCE.parents[1]/original['source_coordinates_csv']
 if source_csv.exists():
  check('evaluated coordinate CSV hash unchanged',sha(source_csv)==original['source_coordinates_sha256'])
  source_rows=list(csv.DictReader(source_csv.open()))
- check('evaluated coordinates and channel mapping exact',len(source_rows)==8 and all([float(r[k]) for k in ('x_mm','y_mm','z_mm')]==G['positions_mm'][i] and float(r['board_yaw_deg'])==G['module_yaw_deg'][i] and r['controller_port']==rows[i]['controller_port'] for i,r in enumerate(source_rows)))
-# ---- v9 vs v8: the exported microphone geometry is identical, pairwise included ----
+ check('evaluated coordinates exact',len(source_rows)==8 and all([float(r[k]) for k in ('x_mm','y_mm','z_mm')]==G['positions_mm'][i] and float(r['board_yaw_deg'])==G['module_yaw_deg'][i] for i,r in enumerate(source_rows)))
+ # Deliberately no longer "the same label": the evaluated CSV's labels came from the mirrored
+ # controller. Each station must plug into the SAME physical jack the evaluation routed to, i.e.
+ # the evaluated label relabelled; and that jack's real mouth must be where the evaluated one was.
+ for i,r in enumerate(source_rows):
+  real=RELABEL[r['controller_port']];old=HW['controller']['port_mouths_xy'][real]
+  check(str(i+1)+' channel: evaluated port '+r['controller_port']+' is the physical jack now labelled '+real,rows[i]['controller_port']==real,rows[i]['controller_port'])
+ old_mouths={'1A':(-44.5,26.56),'1B':(-44.5,6.56),'2A':(-44.5,-13.44),'2B':(-44.5,-33.44),'3A':(44.5,26.44),'3B':(44.5,6.44),'4A':(44.5,-13.56),'4B':(44.5,-33.56)}
+ for lab,(x,y) in old_mouths.items():
+  nx,ny=HW['controller']['port_mouths_xy'][RELABEL[lab]]
+  check('mirrored-CAD mouth '+lab+' and real '+RELABEL[lab]+' are the same jack (<=0.12 mm)',math.hypot(nx-x,ny-y)<=0.1201,round(math.hypot(nx-x,ny-y),4))
+# ---- v9 vs v8 (2026-12-01): ports kept, boards made real ----
+# v8 and v9 to da116f5 modelled each board mirrored, with the mirrored port (14.68, 23) on the assessed
+# position. This build models the real board and puts its real port, seat frame (15.32, 23), there:
+#  * acoustic ports, yaws and all 28 pairwise distances are still identical to v8 and to the assessed layout;
+#  * every board vertex and clamp-hole centre is v8's moved by exactly the seat shift, 0.64 mm along the
+#    board's seat-frame -x (the towers moved with them); the board outline is symmetric, so it maps onto itself.
+# As built (Cole's da116f5 frame, towers where v8 has them): the boards and clamp holes are exactly v8's and
+# each real port is 0.64 mm along seat-frame +x from the assessed position (as-built-microphone-coordinates.csv).
 V8=SOURCE.parent/'optimized-fixtures-v8'/'variants'/LAYOUT/'output'
 v8doc=App.openDocument(str(V8/'optimized-fixture-v8-long-05.FCStd'))
 v8obj={o.Label.replace(' ','_'):o.Shape for o in v8doc.Objects if o.TypeId=='Part::Feature' and o.Label.startswith('Microphone board')}
 with (V8/'nominal-microphone-coordinates.csv').open() as f:v8rows=list(csv.DictReader(f))
+with (O/'as-built-microphone-coordinates.csv').open() as f:asbuilt=list(csv.DictReader(f))
 def board_frame(shape):
- """Port bore centre (acoustic face), H3/H4 hole centres, outline corners and face normal of one exported board."""
+ """Port bore centre (acoustic face), H3/H4 hole centres, outline corners of one exported board."""
  def centre(radius):
   out=[]
   for f in shape.Faces:
    if isinstance(f.Surface,Part.Cylinder) and abs(f.Surface.Radius-radius)<1e-6:
     b=f.BoundBox;out.append(V((b.XMin+b.XMax)/2,(b.YMin+b.YMax)/2,b.ZMax))
   return sorted(out,key=lambda v:(round(v.x,6),round(v.y,6)))
- corners=sorted((round(v.X,6),round(v.Y,6),round(v.Z,6)) for v in shape.Vertexes)
- top=[f for f in shape.Faces if isinstance(f.Surface,Part.Plane) and f.Area>900]
- return {'port':centre(.4),'h34':centre(1.2),'verts':corners,'normal':top[0].normalAt(0,0) if top else None,'volume':shape.Volume}
-v9ports=[];v8ports=[]
+ corners=[V(*c) for c in sorted({(round(v.X,6),round(v.Y,6),round(v.Z,6)) for v in shape.Vertexes if isinstance(v,Part.Vertex)})]
+ outline=sorted([V(v.X,v.Y,v.Z) for v in shape.Vertexes if not any(isinstance(e.Curve,Part.Circle) for e in shape.ancestorsOfType(v,Part.Edge))],key=lambda v:(round(v.x,6),round(v.y,6),round(v.z,6)))
+ return {'port':centre(.4),'h34':centre(1.2),'outline':outline}
+v9ports=[];v8ports=[];shifts=[]
 for i in range(8):
  a=board_frame(objects['Microphone_board_'+str(i+1)]);b=board_frame(v8obj['Microphone_board_'+str(i+1)])
+ beta=math.radians(G['module_yaw_deg'][i]);dx=ASBUILT[0]-ORIGIN[0];shift=V(math.cos(beta)*dx,math.sin(beta)*dx,0)   # seat-frame x -> global
  check('v9 vs v8 station '+str(i+1)+' acoustic port identical',len(a['port'])==len(b['port'])==1 and (a['port'][0]-b['port'][0]).Length<1e-6,[tuple(round(c,6) for c in a['port'][0]),tuple(round(c,6) for c in b['port'][0])])
- check('v9 vs v8 station '+str(i+1)+' H3/H4 clamp holes identical',len(a['h34'])==len(b['h34'])==2 and all((p-q).Length<1e-6 for p,q in zip(a['h34'],b['h34'])))
- check('v9 vs v8 station '+str(i+1)+' board pose identical (every vertex)',len(a['verts'])==len(b['verts']) and all(math.dist(p,q)<1e-6 for p,q in zip(a['verts'],b['verts'])),len(a['verts']))
+ check('v9 vs v8 station '+str(i+1)+' clamp holes = v8 + seat shift '+str(round(dx,3))+' mm',len(a['h34'])==len(b['h34'])==2 and max(min((p-(q+shift)).Length for q in b['h34']) for p in a['h34'])<1e-6)
+ check('v9 vs v8 station '+str(i+1)+' board outline = v8 + seat shift (every outline vertex)',len(a['outline'])==len(b['outline'])==8 and max(min((p-(q+shift)).Length for q in b['outline']) for p in a['outline'])<1e-6,len(a['outline']))
  ya=math.degrees(math.atan2(a['h34'][1].y-a['h34'][0].y,a['h34'][1].x-a['h34'][0].x));yb=math.degrees(math.atan2(b['h34'][1].y-b['h34'][0].y,b['h34'][1].x-b['h34'][0].x))
  check('v9 vs v8 station '+str(i+1)+' board yaw identical',abs(ya-yb)<1e-6,[ya,yb])
  r9,r8=rows[i],v8rows[i]
- check('v9 vs v8 station '+str(i+1)+' CSV port, yaw and channel identical',all(float(r9[k])==float(r8[k]) for k in ('port_x_mm','port_y_mm','port_z_mm','module_yaw_deg')) and r9['controller_port']==r8['controller_port'])
- v9ports.append(a['port'][0]);v8ports.append(b['port'][0])
+ check('v9 vs v8 station '+str(i+1)+' CSV port and yaw identical; channel = v8 label relabelled',all(float(r9[k])==float(r8[k]) for k in ('port_x_mm','port_y_mm','port_z_mm','module_yaw_deg')) and r9['controller_port']==RELABEL[r8['controller_port']],[r9['controller_port'],r8['controller_port']])
+ # As built: v8's (= da116f5's) tower pose with the real port.
+ ab=asbuilt[i];pa=V(float(ab['port_x_mm']),float(ab['port_y_mm']),float(ab['port_z_mm']))
+ expect=point(i,*REALPORT,G['positions_mm'][i][2],ASBUILT)
+ check('as built station '+str(i+1)+': port = assessed + 0.64 mm along seat-frame +x',(pa-expect).Length<1e-9 and pa.z==G['positions_mm'][i][2] and abs((pa-b['port'][0]).Length-abs(dx))<1e-6 and ((pa-b['port'][0])-shift*-1).Length<1e-6 and ab['controller_port']==rows[i]['controller_port'],round((pa-b['port'][0]).Length,6))
+ asb_outline=[point(i,x,y,G['positions_mm'][i][2]-zz,ASBUILT) for x,y in ((0,0),(30,0),(30,34),(0,34)) for zz in (0,1.6)]
+ check('as built station '+str(i+1)+': board outline identical to v8 (same seats)',max(min((p-q).Length for q in b['outline']) for p in asb_outline)<1e-6)
+ v9ports.append(a['port'][0]);v8ports.append(b['port'][0]);shifts.append({'station':i+1,'tower_shift_from_da116f5_xy_mm':[round(shift.x,6),round(shift.y,6)],'as_built_port_offset_mm':round((pa-b['port'][0]).Length,6)})
 pairs=[]
+asb=[V(float(r['port_x_mm']),float(r['port_y_mm']),float(r['port_z_mm'])) for r in asbuilt]
 for (i,p9),(j,q9) in itertools.combinations(enumerate(v9ports),2):
- d9=(p9-q9).Length;d8=(v8ports[i]-v8ports[j]).Length;da=math.dist(original['positions_mm'][i],original['positions_mm'][j])
- pairs.append({'stations':[i+1,j+1],'v9_mm':d9,'v8_mm':d8,'assessed_mm':da})
+ d9=(p9-q9).Length;d8=(v8ports[i]-v8ports[j]).Length;da=math.dist(original['positions_mm'][i],original['positions_mm'][j]);dab=(asb[i]-asb[j]).Length
+ pairs.append({'stations':[i+1,j+1],'v9_mm':d9,'v8_mm':d8,'assessed_mm':da,'as_built_mm':dab})
  check('pairwise port distance '+str((i+1,j+1))+' identical to v8 and assessed layout',abs(d9-d8)<1e-6 and abs(d9-da)<1e-6,[round(d9,6),round(d8,6),round(da,6)])
 REPORT['mic_geometry_vs_v8']={'v8_reference':str((V8/'optimized-fixture-v8-long-05.FCStd').relative_to(SOURCE.parent)),'v8_reference_sha256':sha(V8/'optimized-fixture-v8-long-05.FCStd'),
- 'max_port_difference_mm':max((a-b).Length for a,b in zip(v9ports,v8ports)),'max_pairwise_difference_mm':max(abs(p['v9_mm']-p['v8_mm']) for p in pairs),'pairs':pairs}
+ 'max_port_difference_mm':max((a-b).Length for a,b in zip(v9ports,v8ports)),'max_pairwise_difference_mm':max(abs(p['v9_mm']-p['v8_mm']) for p in pairs),
+ 'seat_shift_mm':ASBUILT[0]-ORIGIN[0],'stations':shifts,
+ 'as_built_max_pairwise_change_mm':max(abs(p['as_built_mm']-p['assessed_mm']) for p in pairs),'pairs':pairs}
 App.closeDocument(v8doc.Name)
 REPORT['verification_script_sha256']=sha(Path(__file__))
 REPORT['artifact_sha256']={p.name:sha(p) for p in sorted(O.iterdir()) if p.suffix in {'.stl','.step','.FCStd','.csv'}}

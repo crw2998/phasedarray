@@ -90,11 +90,11 @@ groups = collections.defaultdict(list)
 for c, ids in cells.items(): groups[find(c)] += ids
 # ---- label each cluster with the design feature it sits on (assembly coordinates)
 cxs, cys, czb = G['controller_bottom_face_xyz_mm']
-reliefs = [(cxs+dx, cys+dy) for dx, dy in ((-41, 42), (40.5, 42), (-20, -42))]
+reliefs = [(cxs+dx, cys+dy) for dx, dy in FL.H['controller']['mounting_holes_xy'].values()]   # real E7 holes (2026-12-01)
 def local_of(i, px, py):
     q = G['positions_mm'][i]; b = math.radians(G['module_yaw_deg'][i]); co, si = math.cos(b), math.sin(b)
-    dx, dy = px-q[0], py-q[1]
-    return 14.68+co*dx+si*dy, 23+si*dx-co*dy
+    dx, dy = px-q[0], py-q[1]; ox, oy = FL.SEAT_ORIGIN
+    return ox+co*dx+si*dy, oy+si*dx-co*dy
 def label(ax, ay, az):
     for i, q in enumerate(G['positions_mm']):
         lx, ly = local_of(i, ax, ay)

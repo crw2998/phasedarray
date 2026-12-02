@@ -1,4 +1,5 @@
 """Find short polygonal free-cable paths around the v9 one-piece frame and towers; actual bends need fit testing.
+Writes inputs/connector-endpoints.json (real-board cable ends, station -> port plan) and inputs/underboard-cables.json.
 Uses reviewed 20mm connector departures, 3.4mm free-line clearance, and <=145mm
 screened length including 20mm slack. Rebuild and verify after regenerating routes.
 """
@@ -8,7 +9,10 @@ from pathlib import Path
 import FreeCAD as App,Part
 import build_fixture as b
 R=b.ROOT
-source=json.loads((R/'inputs/connector-endpoints.json').read_text())
+# Cable ends from the real boards and the station -> port plan (frame_layout.connector_endpoints);
+# written out so the builder and verifier can check the routes were made from the current ends.
+source={'cables':b.ENDPOINTS['cables'],'source':'frame_layout.connector_endpoints(): real E7 port mouths (hardware_constraints.json), real D2 jack mouth (KiCad rj45_mouth_local_xy mirrored into the seat frame), station_controller_ports in parameters.json'}
+(R/'inputs/connector-endpoints.json').write_text(json.dumps(source,indent=2)+'\n')
 import frame_layout as FL
 objects={}
 for i in range(8):objects['Tower_'+str(i+1)]=b.cradle(i)

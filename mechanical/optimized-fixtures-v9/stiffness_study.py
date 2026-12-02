@@ -208,11 +208,12 @@ def v9_caps():
     Z = P['frame_bottom_z_mm']; T = P['frame_thickness_mm']; caps = []; mg = P['jack_keepout_margin_mm']
     def rect(i, x0, x1, y0, y1): return [FL.board_xy(i, x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
     for i, q in enumerate(G['positions_mm']):
-        if q[2] <= P['probe_access_max_mic_z_mm']: caps.append((rect(i, 2.78-mg, 22.34+mg, -mg, 16.75+mg), Z+T))
+        (jx0, jx1), (jy0, jy1) = FL.jack_bounds_local()   # the real D2 jack, mirrored into the seat frame
+        if q[2] <= P['probe_access_max_mic_z_mm']: caps.append((rect(i, jx0-mg, jx1+mg, jy0-mg, jy1+mg), Z+T))
     for i in range(8):
         if FL.foot_top(i) < Z+P['frame_member_depth_mm']: caps.append((FL.footprint(i), FL.foot_top(i)))
     r = P['cable_departure_keepout_radius_mm']
-    for c in json.loads((ROOT/'inputs/connector-endpoints.json').read_text())['cables']:
+    for c in FL.connector_endpoints():
         a, b = c['module_departure_end_xyz_mm'], c['module_mouth_xyz_mm']
         if b[2]-r > Z+P['frame_member_depth_mm']: continue
         L = math.hypot(b[0]-a[0], b[1]-a[1]); ux, uy = (b[0]-a[0])/L, (b[1]-a[1])/L

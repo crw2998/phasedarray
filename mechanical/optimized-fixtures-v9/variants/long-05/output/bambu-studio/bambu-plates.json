@@ -16,7 +16,7 @@
       37.0
     ]
   ],
-  "generator_sha256": "75e812f7f04ce402a1a8aa08fd541e7ef4e8e128b36007cd370fb11f7a3d4d33",
+  "generator_sha256": "3e14da6b513df0fb12a695fd0dbb93934a7e42672bd32cfdee27c6393824e5d6",
   "presets_to_select": {
     "printer": "Bambu Lab P2S 0.4 nozzle",
     "filament": "Generic PETG @BBL P2S (the PETG on the printer); Textured PEI plate",
@@ -37,12 +37,12 @@
       "plate": 1,
       "file": "bambu-p2s-plate-1-trial-towers.3mf",
       "name": "Optional trial: station 1 (tall) and station 3 (low) towers on their frame base",
-      "sha256": "df47a547c6923bab4b2aca718f4383de4b6b2eac9c3a351e9be588fbd56706be",
+      "sha256": "fad684539d62e8956b0f6f209da91aa51e456e02f4e8e96cc478eb1d7a30f3c0",
       "objects": [
         {
           "name": "station-1-trial-tower-test-only",
           "stl": "station-1-trial-tower-test-only.stl",
-          "stl_sha256": "49e1dfa0500233ad0ac153e96a1f062e4a68742489cd784e051b68b8e189772e",
+          "stl_sha256": "bdf7922b405d0429f46280d19b41034a423f5414c12de9f6dfd29fd8fdd3a99f",
           "rotation_z_deg": 0,
           "bed_center_xy_mm": [
             105.0,
@@ -58,7 +58,7 @@
         {
           "name": "station-3-trial-tower-test-only",
           "stl": "station-3-trial-tower-test-only.stl",
-          "stl_sha256": "376da402d6be6adc7012c5939a839c40dc157da825d378d1296b6884098a9106",
+          "stl_sha256": "75fd1bebcaa0f7d8e0f4bede4217b1b00a54f0970680bd16d90ce5b2ddcf9c6d",
           "rotation_z_deg": 0,
           "bed_center_xy_mm": [
             151.0,
@@ -77,12 +77,12 @@
       "plate": 2,
       "file": "bambu-p2s-plate-2-array-frame-one-piece.3mf",
       "name": "One-piece frame with all eight towers",
-      "sha256": "5cd61b5ecf2bf6d52a13db64c6b9e7f744f7005a3e94eb4dd28e29adbf074108",
+      "sha256": "789770ca742bc982c4e34ae89bf155e5c3ad93b4255a62ef9921a3fc7e10fe7b",
       "objects": [
         {
           "name": "array-frame-one-piece",
           "stl": "array-frame-one-piece.stl",
-          "stl_sha256": "3a67ef5e00649909f86e07f2ecf59e3006d89aafa5efe7970ab3257da7bb46aa",
+          "stl_sha256": "d577093de5e0e15e3bad876af48760aaa905279308e709d5cf34cc5b37523602",
           "rotation_z_deg": 0,
           "bed_center_xy_mm": [
             128.0,
@@ -92,7 +92,7 @@
             "wall_loops": "3",
             "sparse_infill_density": "15%"
           },
-          "triangles": 50324,
+          "triangles": 50276,
           "modifiers": [
             {
               "name": "tower-1-modifier",
@@ -157,13 +157,13 @@
     {
       "plate": 3,
       "file": "bambu-p2s-plate-3-controller-carrier-feet.3mf",
-      "name": "Controller carrier + 3 feet (unchanged from v8; reuse the printed v8 parts)",
-      "sha256": "c18536c32789506f23fefaef7f83fc7d37f4ee10da36be89be5fa23faba1342c",
+      "name": "Controller carrier for the real E7 board (new 2026-12-01, four seats) + 3 feet (unchanged from v8; reuse the printed feet)",
+      "sha256": "561c4167bf9bf5d39526b55eedd6d2544b044de33878665a9f96fedfe3d271ae",
       "objects": [
         {
           "name": "controller-carrier",
           "stl": "controller-carrier.stl",
-          "stl_sha256": "635def7a6fcf6f3d57090aaeedcce5e32bcf1ab2ac6005bad4ed7ef87d095308",
+          "stl_sha256": "cbae3a88194b017be5b58409a0ef9c2a14befc1f2f2d9f02962dce75a6a3b57a",
           "rotation_z_deg": 0,
           "bed_center_xy_mm": [
             93.0,
@@ -173,7 +173,7 @@
             "wall_loops": "3",
             "sparse_infill_density": "15%"
           },
-          "triangles": 6142,
+          "triangles": 8724,
           "modifiers": []
         },
         {

@@ -2,8 +2,11 @@
 //! <-> controller port <-> fixture station mapping, sound speed, and the gauge
 //! (array frame) used by the solver.
 //!
-//! Frame: the fixture CAD frame of `nominal-microphone-coordinates.csv`
-//! (long-05, identical in v8 and v9), millimetres. +Z is up (ports face up;
+//! Frame: the fixture CAD frame (long-05), millimetres. The bundled nominal is
+//! the v9 builder's `as-built-microphone-coordinates.csv`: Cole's printed frame
+//! (da116f5) carrying the real, unmirrored boards, so each port is 0.64 mm from
+//! the assessed position along its board, and each station is on the
+//! controller port it is really plugged into (1->2B ... 8->3A). +Z is up (ports face up;
 //! sources are expected in z > 0). Azimuth is measured from +X toward +Y
 //! (counter-clockwise seen from above), elevation above the XY plane, as in
 //! `analysis/narrowband-array`.
@@ -12,7 +15,8 @@ use crate::linalg::{orth_complement, Mat};
 use pacal_proto::{CHANNELS, PORT_LABELS};
 use serde::{Deserialize, Serialize};
 
-/// Nominal coordinates bundled with the build (copy of the v8/v9 long-05 CSV).
+/// Nominal coordinates bundled with the build: copy of the v9 long-05
+/// `as-built-microphone-coordinates.csv` (real board handedness, real port labels).
 pub const NOMINAL_CSV: &str = include_str!("../../data/nominal-microphone-coordinates-long-05.csv");
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
@@ -184,11 +188,14 @@ mod tests {
     fn nominal_geometry_matches_fixture() {
         let g = Geometry::nominal();
         assert_eq!(g.mics.len(), 8);
-        // Port 1A is station 8; 4B is station 1 (fixture CSV).
+        // Real controller labels (2026-12-01): port 1A is station 4, 4B is station 5,
+        // 2B is station 1 (it was "4B" on the mirrored controller CAD).
         assert_eq!(g.mics[0].port, "1A");
-        assert_eq!(g.mics[0].station, 8);
+        assert_eq!(g.mics[0].station, 4);
         assert_eq!(g.mics[7].port, "4B");
-        assert_eq!(g.mics[7].station, 1);
+        assert_eq!(g.mics[7].station, 5);
+        assert_eq!(g.mics[3].port, "2B");
+        assert_eq!(g.mics[3].station, 1);
         let ap = g.aperture_mm();
         assert!(ap > 120.0 && ap < 170.0, "aperture {ap}");
         let zs: Vec<f64> = g.mics.iter().map(|m| m.pos_mm[2]).collect();
@@ -197,15 +204,37 @@ mod tests {
 
     #[test]
     fn bundled_csv_matches_repo_fixtures() {
-        // The bundled copy must equal the v8 fixture output it was copied from.
+        // The bundled copy must equal the v9 builder's as-built output it was copied from.
         let here = env!("CARGO_MANIFEST_DIR");
+        let out = format!("{here}/../../mechanical/optimized-fixtures-v9/variants/long-05/output");
+        let nominal = Geometry::nominal();
+        if let Ok(text) = std::fs::read_to_string(format!("{out}/as-built-microphone-coordinates.csv")) {
+            assert_eq!(Geometry::from_csv(&text).unwrap(), nominal);
+        }
+        // The v9 design CSV (real ports on the assessed positions, for future prints) has the
+        // same station -> port plan, and every as-built port is the 0.64 mm mirror shift from it.
+        if let Ok(text) = std::fs::read_to_string(format!("{out}/nominal-microphone-coordinates.csv")) {
+            let design = Geometry::from_csv(&text).unwrap();
+            for (a, d) in nominal.mics.iter().zip(&design.mics) {
+                assert_eq!((a.port.as_str(), a.station), (d.port.as_str(), d.station));
+                let off = dist(a.pos_mm, d.pos_mm);
+                assert!((off - 0.64).abs() < 1e-6, "station {} offset {off}", a.station);
+                assert!((a.pos_mm[2] - d.pos_mm[2]).abs() < 1e-9);
+            }
+        }
+        // v8 used the mirrored labels: the same physical jack, relabelled 1A<->3A, 1B<->3B, 2A<->4A, 2B<->4B.
         let v8 = format!("{here}/../../mechanical/optimized-fixtures-v8/variants/long-05/output/nominal-microphone-coordinates.csv");
         if let Ok(text) = std::fs::read_to_string(&v8) {
-            assert_eq!(Geometry::from_csv(&text).unwrap(), Geometry::nominal());
-        }
-        let v9 = format!("{here}/../../mechanical/optimized-fixtures-v9/variants/long-05/output/nominal-microphone-coordinates.csv");
-        if let Ok(text) = std::fs::read_to_string(&v9) {
-            assert_eq!(Geometry::from_csv(&text).unwrap(), Geometry::nominal());
+            let old = Geometry::from_csv(&text).unwrap();
+            let swap = |p: &str| -> String {
+                let n = match &p[..1] { "1" => "3", "2" => "4", "3" => "1", _ => "2" };
+                format!("{n}{}", &p[1..])
+            };
+            for m in &old.mics {
+                let a = nominal.mics.iter().find(|a| a.station == m.station).unwrap();
+                assert_eq!(a.port, swap(&m.port), "station {}", m.station);
+                assert!((dist(a.pos_mm, m.pos_mm) - 0.64).abs() < 1e-6);
+            }
         }
     }
 

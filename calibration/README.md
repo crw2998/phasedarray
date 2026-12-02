@@ -19,7 +19,7 @@ calibration/
   server/   pacal-server  axum: ingest, live processing, sessions, auth, WebSocket, serves web/
   sim/      pacal-sim     acoustic simulator, device impersonator, offline evaluation
   web/      phone app (vanilla JS, Web Audio, canvas), embedded into the server binary
-  data/     nominal geometry (copy of v8/v9 long-05) and the registration template
+  data/     nominal geometry (copy of the v9 long-05 as-built CSV: real boards on the da116f5 frame) and the registration template
   deploy/   app.json, entrypoint, deploy.sh for /mnt/agent/apps/phasedarray-cal
 ```
 

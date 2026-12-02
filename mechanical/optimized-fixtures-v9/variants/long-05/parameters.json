@@ -9,6 +9,13 @@
   "m3_clearance_mm": 3.4,
   "controller_carrier_top_z_mm": -33.5,
   "controller_carrier_thickness_mm": 3.0,
+  "controller_seat_diameter_mm": 6.0,
+  "controller_carrier_hole_boss_radius_mm": 4.0,
+  "controller_carrier_side_bar_x_mm": 44.0,
+  "controller_carrier_front_bar_y_mm": 46.5,
+  "controller_carrier_board_bar_width_mm": 5.0,
+  "controller_carrier_arm_width_mm": 6.0,
+  "controller_carrier_note": "2026-12-01: carrier for the real (unmirrored) E7 board, four M3x20 on H1-H4. Heights unchanged: carrier top -33.5, board back face -38.3155, so the 3.0 mm plate clears the back face by 1.8155 mm and only the four \u00d86 annular seats touch the board, on the hole pads. In plan the plate keeps out of every through-hole field (RJ45 pins/pegs, USB-C legs, J3): side bars at x = \u00b144 (5 wide, outboard of the RJ45 columns), front bar at y = -46.5 (board front edge), rear arms behind the USB-C at x = \u00b144.",
   "ground_z_mm": -90.0,
   "foot_height_mm": 20.0,
   "m3_rod_length_mm": 90,
@@ -20,6 +27,27 @@
   "tower_base_thickness_mm": 4.0,
   "cable_screen_limit_mm": 145.0,
   "assessed_geometry_file": "inputs/optimized-pose.json",
+  "module_seat_frame_port_xy_mm": [
+    15.32,
+    23.0
+  ],
+  "as_built_seat_frame_origin_xy_mm": [
+    14.68,
+    23.0
+  ],
+  "as_built_frame_commit": "da116f5",
+  "station_controller_ports": [
+    "2B",
+    "2A",
+    "1B",
+    "1A",
+    "4B",
+    "4A",
+    "3B",
+    "3A"
+  ],
+  "module_handedness_note": "2026-12-01: the real mic board sits component side down, so its KiCad drawing is mirrored in the seat frame: (30 - kx, ky). The real acoustic port is at seat-frame (15.32, 23). module_seat_frame_port_xy_mm is placed on the assessed coordinate, so the real ports land exactly on the assessed positions (towers 0.64 mm from where da116f5 printed them). as_built_seat_frame_origin_xy_mm (14.68, 23) is what Cole's printed frame (da116f5) used: its real ports sit 0.64 mm off in seat-frame x (output/as-built-microphone-coordinates.csv).",
+  "station_controller_ports_note": "2026-12-01: real controller labels. The evaluated layout and v8/v9 until da116f5 said 4B, 4A, 3B, 3A, 2B, 2A, 1B, 1A, from the mirrored controller; the physical jacks are the same (within 0.12 mm), relabelled 1A<->3A, 1B<->3B, 2A<->4A, 2B<->4B.",
   "native_filename": "optimized-fixture-v9-long-05.FCStd",
   "source_board_paths": {
     "controller": "cad/kicad9-pcb/controller-E7/mic-controller.kicad_pcb",

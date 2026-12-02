@@ -22,7 +22,7 @@ for obj in doc.Objects:
  if part:counts[part]+=1
 expected={r['part_number']:int(r['installed_quantity']) for r in csv.DictReader((ROOT/'hardware-shopping-list.csv').open()) if r['part_number']}
 assert counts==expected,(counts,expected)
-assert sum(counts.values())==55
+assert sum(counts.values())==58   # 55 until 2026-12-01; the real E7 board uses all four controller holes
 # Ordered 2026-11-25: one pack of 100 of each fastener and one 300 mm rod (3 x 90 mm).
 ordered={'91292A833':100,'91828A111':100,'91292A123':100,'93625A100':100,'93475A210':100,'91828A211':100,'94185A578':3}
 assert set(counts)==set(ordered) and all(counts[k]<=ordered[k] for k in counts),('exceeds the ordered packs',counts)
