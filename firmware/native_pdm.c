@@ -71,7 +71,10 @@ esp_err_t native_pdm_start(uint8_t ports, const uint8_t order[8], bool qualified
     esp_err_t e = controls_init();
     if (e != ESP_OK) return e;
     i2s_chan_config_t channel = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_MASTER);
-    channel.dma_desc_num = 8;
+    /* 32 x 2048-byte descriptors = 1024 x 64 = 4096 frames, about 85 ms at 48 kHz
+     * (64 KB of internal DMA RAM). 8 (21 ms) overflowed on every epoch on the E7
+     * with Wi-Fi active (2026-12-01). */
+    channel.dma_desc_num = 32;
     /* IDF 5.5.1 sizes a PDM DMA descriptor using two 16-bit slots even when
      * four input lines are enabled. 512 gives 2048 bytes: 128 eight-slot
      * sample frames, rather than the 512-byte descriptors produced by 128. */

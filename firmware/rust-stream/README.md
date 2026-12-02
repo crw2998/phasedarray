@@ -21,18 +21,88 @@ Streams all eight microphone slots to the calibration server
   validation for no gain; everything else is Rust.
 - **USB-supply and mic-power gating are unchanged:** the mics are powered
   only by `native_pdm_start`, which the app calls only after 64 calibrated CC
-  readings all lie in the 380..1000 mV bench window and /FAULT is high (the
-  same check as `bringup/capture`). While capturing, CC is re-checked every
-  5 s (16 samples) and streaming stops if it leaves the window; /FAULT is
-  checked by the C driver on every read. Power defaults off at boot; streaming
+  readings all lie in the CC window (380..1000 mV by default; see the supply
+  mode below) and /FAULT is high (the
+  same check as `bringup/capture`). The pre-start gate is strict: all 64
+  samples, taken with the mics off, must be in the window.
+  - **In-capture re-check (0.2.4):** every 5 s, 16 samples judged by their
+    **median** against the same window. Wi-Fi TX bursts make single samples
+    dip: on a Pi USB-A port, 16-sample ranges such as 80..191 mV against a
+    steady 187..191 mV, so about a quarter of 0.2.3's min/max checks failed
+    their first attempt.
+  - A failed attempt (median outside the window, or an ADC error) is logged
+    with min/median/max and re-sampled up to 3 more times ~100 ms apart.
+    Streaming stops only if all four fail.
+  - A supply loss or unplug moves all samples, so the median and all four
+    attempts fail. Host tests show 1..3 outlier samples pass and a sustained
+    drop fails (`rust-logic/src/cc.rs`).
+  - Samples outside the window in an attempt whose median passes are only
+    counted (`cc_outliers`), not logged.
+  - Before 0.2.2 a single glitch stopped streaming (after ~30 s on the E7). /FAULT is checked by the C driver on every read. Power defaults off at boot; streaming
   starts only on `start`, a short BOOT press, or `set autostart 1`.
+- **What the CC window means:** the sense pin is the average of CC1 and CC2
+  through R62/R63 (100 k each). Only one CC pin is pulled up by the source,
+  so the pin reads about 0.51 x the voltage on the connected CC pin.
+  - ~440 mV sense is ~0.88 V on CC: a **1.5 A** Rp, e.g. Cole's Mac.
+  - A **3 A** Rp gives ~0.86 V sense and passes.
+  - **Default-USB** Rp (USB-A-to-C cables, 56 k) gives ~0.21 V sense and
+    fails the 380..1000 mV gate, as do USB-A sources in general.
+  The gate itself is unchanged.
+- **Supply mode (0.2.3, NVS `supply`, opt-in):**
+  - `set supply usbc` is the default and unchanged: CC sense window
+    380..1000 mV, USB-C sources advertising 1.5 A or 3 A.
+  - `set supply usb-default` widens the window to **150..1000 mV**, for
+    default-USB ports such as a USB-A port with an A-to-C cable. A default-USB
+    Rp gives V_CC ~0.25..0.61 V, so a sense of ~0.13..0.31 V; the Pi's USB-A
+    port measures 187..197 mV with two cables. 150 mV is still above an
+    unattached CC (sense under ~0.1 V).
+  - The window applies to the pre-capture gate and to the in-capture re-check
+    with its 3 re-samples. `/FAULT` high is always required.
+  - The mode is latched at each start, and `set supply` takes effect at the
+    next `start` without a reboot.
+  - A start in usb-default mode logs `PACAL NOTE supply mode usb-default:
+    accepting default-USB sources (CC sense >= 150 mV); host must supply
+    ~500 mA` once (not on overflow restarts).
+  - `show` (CONFIG line), STATUS (`supply_mode=`) and telemetry
+    (`supply_mode`, `cc_window_mv` = the window in force) show the mode.
+  - A default-USB port is only rated 500 mA (USB 2.0). Mics, Wi-Fi and the
+    ESP32-S3 must stay within it.
 - **Signal path:** `native_pdm_read` (128 frames per DMA descriptor) ->
-  shared `pacal-proto` halfband 48 -> 24 kHz -> 100 ms packets, lossless
-  Rice coding -> 4 MB PSRAM ring (100 slots, 10 s) -> uploader. All of that
-  logic is in `../rust-logic` (`pacal-fw-logic`) and `calibration/proto`, and
-  is host-tested; the simulator runs the same code.
-- **Tasks:** capture on core 1 (priority 20); uploader (priority 10), Wi-Fi +
-  SNTP (8) and the console/BOOT/CC loop on core 0.
+  internal-RAM block queue -> shared `pacal-proto` halfband 48 -> 24 kHz ->
+  100 ms packets, lossless Rice coding -> 4 MB PSRAM ring (100 slots, 10 s)
+  -> uploader. All of that logic is in `../rust-logic` (`pacal-fw-logic`)
+  and `calibration/proto`, and is host-tested; the simulator runs the same
+  code.
+- **Tasks:** two capture threads on core 1. The *reader* (priority 20) does
+  only the supply gate, `native_pdm_start/stop` and `native_pdm_read`
+  straight into a slot of a lock-free single-producer/single-consumer block
+  queue. The *processor* (priority 15) runs the halfband, packetizer and Rice
+  coder and copies packets into the PSRAM ring. Uploader (priority 10),
+  Wi-Fi + SNTP (8) and the console/BOOT/CC loop are on core 0.
+- **Overflow budget (0.2.1):**
+  - The I2S DMA ring is 32 x 2048-byte descriptors: 85 ms, 64 kB of internal
+    DMA RAM. With 8 descriptors (21 ms), the first E7 run overflowed on every
+    epoch.
+  - The block queue is 128 blocks in PSRAM (341 ms). The reader writes each
+    2 kB block sequentially, which is cheap even in PSRAM.
+  - The packetizer encodes a completed packet one channel per step. A block
+    gets one step after its decimation, and more steps run whenever the queue
+    is empty. A packet takes 9 steps: eight channels, then CRC, header and
+    ring copy. No step does a whole packet's work. In 0.2.0 that work was a
+    73 ms spike every 100 ms against a 74 ms internal queue, and every epoch
+    ended `queue_full`.
+  - The per-channel working set (2400 x i32) is in internal RAM. The
+    interleaved sample buffers (2 x 39 kB) and the packet buffer stay in PSRAM.
+    They are allocated once and reused.
+  - The halfband reads one contiguous 55-sample window: no modulo per tap. The
+    Rice coder costs predictors, partitions and k candidates in single passes
+    and computes residuals in place, with no allocation. Both are bit-exact
+    with the previous code (tests against the old implementations).
+  - `pacal-proto` and `pacal-fw-logic` are built with `opt-level = 3`.
+  - A full queue stops capture like a DMA overflow (new epoch).
+  - PSRAM stays at 40 MHz, the speed validated at bring-up.
+  - The boot log shows the layout: `PACAL capture queue 128 blocks (341 ms;
+    ...); packetizer scratch 9 kB in internal RAM`.
 - **Timing metadata:** per packet the frame counter (monotonic within a
   capture epoch), `esp_timer` us and SNTP unix us at the DMA read that
   completed it, a SYNCED flag, cumulative dropped frames (ring full, packet
@@ -44,8 +114,8 @@ Streams all eight microphone slots to the calibration server
 
 ## Provisioning (runtime, never in the repo)
 
-Open the USB serial console (`espflash monitor`, 115200 is nominal on USB
-Serial/JTAG) and type:
+Open either console (see "Consoles" below): USB-Serial-JTAG (`espflash
+monitor`, any terminal on the USB port) or UART0 on J3 at 115200 8N1. Type:
 
 ```
 set ssid <Wi-Fi name>          (spaces allowed)
@@ -55,9 +125,25 @@ set url https://phasedarray-cal.east.colewinstanley.com/api/ingest   (default; o
 set portmap 0,1,2,3,4,5,6,7    (DMA slot of ports 1A,1B,2A,2B,3A,3B,4A,4B once measured)
 set decim 2                    (2 = 24 kHz stream, default; 1 = 48 kHz)
 set autostart 0|1
+set supply usbc|usb-default    (CC gate 380..1000 mV, default; or 150..1000 mV for USB-A/default-USB ports)
 reboot
-show | status | start | stop | clear <key> | erase | help
+show | status | start | stop | scan | bootloader | clear <key> | erase | help
 ```
+
+Secrets are never printed. `show` and the `set` echo give only "(set, N
+chars)" for the password and token; firmware up to 0.2.1 also printed their
+last 4 characters on every boot. A console error does not echo a word that
+could be a pasted secret, and console errors stay out of telemetry.
+
+`scan` lists the networks in range (channel, RSSI, security, SSID); it works
+before an ssid is set. The Wi-Fi driver keeps its configuration in RAM
+(`WIFI_STORAGE_RAM`): the credentials come from the `pacal` namespace at
+every boot, and the driver no longer writes its own NVS copy (a flash write
+stalls both cores' caches) on every connect. Disconnects are logged with the
+reason code and name (e.g. `reason 15 (4WAY_HANDSHAKE_TIMEOUT)`, usually a
+wrong password; `201 (NO_AP_FOUND)`). The connect line shows the channel,
+RSSI and security. The auth threshold is WPA2-Personal as a minimum, so WPA2
+and WPA3-SAE (verified on the E7: WPA3-SAE, channel 1) both connect.
 
 Values are stored in NVS namespace `pacal`; `show` prints the password and
 token masked (length and last 4 characters). Lines starting `PACAL` are the
@@ -87,6 +173,74 @@ cargo build --release                         # first build clones ESP-IDF v5.5.
 `cargo build -j 2` and `CMAKE_BUILD_PARALLEL_LEVEL=2` keep memory under
 ~2 GB. The ELF is `target/xtensa-esp32s3-espidf/release/pacal-firmware`.
 
+## Consoles (0.2.2)
+
+- **Output:** every line (ROM and bootloader logs, ESP_LOG, `PACAL ...`)
+  goes to both ports.
+  - **UART0** is the primary ESP-IDF console: GPIO43 TX / GPIO44 RX,
+    115200 8N1, on J3.
+  - **USB-Serial-JTAG** gets everything as the secondary console
+    (`CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG`).
+- **Input:** commands are accepted from both, each port with its own line
+  buffer. ESP-IDF's secondary console is output-only, so
+  `src/console_io.rs` reads each port itself: UART0 through the UART driver
+  (2 kB RX / 4 kB TX ring buffers), USB through its VFS without a driver.
+- **No USB host** (USB-C charger only): USB output is dropped. ESP-IDF waits
+  at most 50 ms once, when the 64-byte FIFO first fills, then drops bytes
+  without waiting. That is the ESP-IDF v5.5.1 USB-Serial-JTAG VFS. Nothing
+  else depends on the USB port. The ROM and bootloader also print to both;
+  their USB behaviour with no host was not tested on the E7.
+
+**J3 probe wiring (Raspberry Pi, 3.3 V UART):**
+
+| E7 J3 | signal | Pi |
+|---|---|---|
+| GND | ground | any GND (e.g. pin 6) |
+| pin 7 | IO43 = U0TXD | RXD (GPIO15, pin 10) |
+| pin 8 | IO44 = U0RXD | TXD (GPIO14, pin 8) |
+
+**Never connect J3 pin 1 (+3V3) to the Pi.** The E7 is powered from its
+USB-C port. A USB-C charger is enough: no USB host is needed, and USB-A
+sources fail the CC gate. EN and IO0 are not wired; resets and download mode
+are done in software. On the Pi, `/dev/serial0` must have its login console
+disabled.
+
+**`bootloader` command:**
+1. It stops capture the same way as `stop`: the reader stops the PDM
+   driver, mic power and clocks go off, and the outputs are then forced safe
+   again.
+2. It prints `PACAL entering ROM download mode`.
+3. It sets `RTC_CNTL_OPTION1_REG.FORCE_DOWNLOAD_BOOT`, as ESP-IDF's own USB
+   console does for esptool, and restarts.
+
+The ROM loader then answers on UART0 and USB-Serial-JTAG.
+
+**Caveat, checked in esptool 4.14 and 5.1.0 (`targets/esp32s3.py`):** the
+force-download flag is in the RTC domain and survives every reset except
+power-on. The ROM does not clear it. Here is what each esptool `--after`
+option does on the S3:
+
+| `--after` | clears the flag | resets the chip |
+|---|---|---|
+| `hard-reset` | yes | no (it pulses RTS, and EN is not wired) |
+| `watchdog-reset` | no | yes (RTC watchdog) |
+
+So `--after watchdog-reset` alone brings the board back into download mode
+(the console shows the ROM's `waiting for download`). Clear the flag in the
+same session as the watchdog reset, from the Pi:
+
+```sh
+stty -F /dev/serial0 115200 raw -echo; printf 'bootloader\r' > /dev/serial0
+# wait for "PACAL entering ROM download mode"
+esptool --chip esp32s3 --port /dev/serial0 --baud 921600 --before no-reset --after no-reset write-flash 0x10000 pacal-firmware.bin
+esptool --chip esp32s3 --port /dev/serial0 --before no-reset --after watchdog-reset write-mem 0x6000812c 0 0x1
+```
+
+The second command clears FORCE_DOWNLOAD_BOOT (bit 0 of 0x6000812C), then
+resets with the RTC watchdog. The new app boots without a button. The same
+command recovers a board left in download mode. Verify this sequence once on
+the bench.
+
 ## Flash
 
 Connect the E7 by USB-C (native USB Serial/JTAG), then from
@@ -101,19 +255,276 @@ Or flash a prebuilt image: `espflash flash --partition-table partitions.csv
 pacal-firmware.elf` (espflash writes the bootloader, partition table and
 app), or with esptool the merged `pacal-firmware-merged.bin` at offset 0x0.
 If the monitor says "waiting for download", release BOOT and press RESET once.
+
+**Updating a provisioned board:** write only the app at 0x10000. The NVS
+partition (0x9000, ssid/pass/token/portmap) is untouched, so nothing needs
+re-entering:
+
+```sh
+esptool.py --chip esp32s3 --port <port> write_flash 0x10000 pacal-firmware.bin
+# 0.2.2 also changed the bootloader (UART console); this keeps NVS too:
+esptool.py --chip esp32s3 --port <port> write_flash 0x0 bootloader.bin 0x10000 pacal-firmware.bin
+```
+
+The merged image covers 0x0..end of app, including NVS (filled with 0xFF), so
+flashing it at 0x0 erases the settings. Only do that on a new board, or
+when the bootloader or partition table changed (compare their lines in
+`SHA256SUMS`).
 Expected boot output: `PACAL READY ... mic power and clocks off`, the PSRAM
 size, `CC ADC calibrated`, the configuration, then Wi-Fi/SNTP lines.
 
+## STATUS line
+
+Printed every 10 s while streaming (and by `status`). Fields after the `|`
+are maxima over the 10 s since the previous line (the console `status`
+command shows them without resetting).
+
+| field | meaning |
+|---|---|
+| `dma_overflows` | capture restarts because the I2S DMA ring overflowed (the reader was more than 85 ms late) |
+| `queue_overflows` | restarts because the block queue was full (processing more than the queue depth behind) |
+| `supply_mode` | `usbc` or `usb-default`: the supply mode whose CC window is in force (latched while capturing, else the configured one) |
+| `last_stop` | cause of the latest stop: `stop`, `dma_overflow`, `dma_overflow_at_start` (during the 100 ms mic settling), `queue_full`, `read_error`, `start_error`, `supply_gate` (pre-capture gate or in-capture CC check) |
+| `cc_mv` | latest CC range (mV) and where it was measured: `/gate` (pre-capture, 64 samples, all must be in the window), `/capture` (in-capture check, judged by the median), `/idle` (non-gating reading every ~2 s while stopped) |
+| `cc_med_mv` | median of that latest CC reading |
+| `cc_outliers` | samples outside the window in in-capture checks that passed on the median (Wi-Fi TX dips), since boot |
+| `rejected` | packets the server rejected as malformed (HTTP 400/413/422), isolated by halving the batch and dropped; the server's reason is printed |
+| `read_gap_max_us` | longest time between two consecutive `native_pdm_read` returns. Normally about 2700 (one 128-frame block at 48 kHz); a stall shows up here. Above ~85 000 the DMA ring overflows |
+| `proc_max_us` | longest single processing step: one block's halfband plus at most one encoding step, or one idle encoding step. It must stay well under the queue depth (341 ms) |
+| `pkt_decim_us` | per 100 ms packet, avg/max: halfband time for the packet's audio |
+| `pkt_encode_us` | per packet, avg/max: Rice coding, all 8 channel steps together |
+| `pkt_step_max_us` | longest single channel step |
+| `pkt_crc_us` | per packet, avg/max: padding, raw-fallback check, CRC-32, header |
+| `pkt_ring_us` | per packet, avg/max: copy into the PSRAM upload ring |
+| `proc_load` | processing thread busy time / wall time (core 1). Halfband + encode + CRC + ring per packet, over 100 ms, is the same figure |
+| `queue_max` | deepest block-queue fill / capacity (blocks of 2.67 ms) |
+| `int_free_kb`, `int_min_kb` | free internal RAM now / lowest since boot |
+
+The reader logs `capture started: epoch N` when the mics are running.
+Epochs are numbered by the reader: 0 for the first start since boot, +1 for
+every start. A stop that arrives during the restart's supply gate or queue
+drain now skips the start: the mics no longer power up briefly. Every stop
+also prints `PACAL capture stopped (cause=...) epoch N after T s, N
+blocks; this epoch: read_gap_max_us=... queue_max=.../...`, so the
+conditions that led to an overflow are on the same line.
+
 ## Not verified on hardware
 
-Everything here is built and host-tested, not run on an E7: Wi-Fi/TLS
-throughput while PDM DMA runs, absence of DMA overflows under network load,
-the CC re-check during capture, PSRAM ring behaviour, SNTP stamps, actual
-compression on real mic noise, current draw with Wi-Fi on the bench USB
-source (~440 mV CC = default USB power), and the DMA port mapping.
+First E7 run (2026-12-01, first build): Wi-Fi WPA3-SAE, TLS, the token,
+SNTP and the CC gate (435..450 mV) worked. Two problems showed up and are
+fixed in the second build:
+
+- a DMA overflow on every epoch: 8 descriptors, and the reader also ran the
+  packetizer;
+- HTTP 400 on every upload. The cause was a bit-reader bug in the
+  `pacal-proto` Rice decoder (server side). A unary run of 63 ones ending
+  exactly at the end of its 64-bit window was shifted by 64, which release
+  builds turn into a shift by 0. The halfband start-up step at every epoch
+  start produced such runs on real signals, but never in the simulator. The
+  server decoder is fixed. The encoder now never writes a run longer than 62
+  (same format), so this firmware's packets also parse on an unfixed server.
+  The old uplink retried a rejected batch forever, which wedged the ring.
+
+Still unverified: overflow-free capture with the second build, Wi-Fi/TLS
+throughput while PDM DMA runs, the CC re-check during capture, PSRAM ring
+behaviour, actual compression on real mic noise, current draw with Wi-Fi on
+the bench USB-C source (~440 mV CC sense = a 1.5 A Rp; see "What the CC
+window means"), and the DMA port mapping.
+
+## Telemetry
+
+Besides the audio, the uplink posts a JSON status object to
+`{base}/api/ingest/status` (base = the ingest URL without `/api/ingest`),
+with the same bearer token. It posts every 2 s whether or not streaming is
+running, and straight after an ERROR/WARN line or a capture stop (at most one
+per 250 ms). Posts go between audio posts on the same connection; a failed
+one is dropped, never queued behind audio. The console only prints changes
+(`PACAL telemetry: posting` / `HTTP 404; dropped`).
+
+Fields:
+- `fw` (`0.2.0+<git sha>[-dirty]`), `boot_id`, `uptime_ms`, `run`,
+  `capturing`, `stop_reason`;
+- the STATUS counters: `epoch`, `dma_overflows`, `queue_overflows`,
+  `dropped_frames`, `queued`, `sent`, `sent_bytes`, `rejected`, `ring_used`,
+  `ring_cap`, `http_last`, `failed_posts`, `sntp`;
+- `wifi {connected, rssi, channel, auth, disconnect_reason}`;
+- `cc {lo_mv, med_mv, hi_mv, ok, phase: gate|capture|idle, age_ms}`
+  (`ok`: all samples in the window at the gate, the median otherwise),
+  `cc_window_mv` (the window in force), `supply_mode` and `cc_outliers`;
+- `fault_ok`, `heap_free`, `heap_min` (internal), `psram_free`;
+- `timing`: `read_gap_max_us`, `proc_max_us`, `proc_busy_us`, `queue_max`,
+  `queue_cap`, `queue_internal`, `window_ms`, and `pkt_n` with
+  `pkt_{decim,encode,crc,ring}_us_{avg,max}` and `pkt_step_max_us`;
+- `log`: the last 16 ERROR/WARN, capture start/stop and Wi-Fi lines, as
+  `{seq, ms, level, msg}`. `seq` is per boot.
+
+It never contains the token, the Wi-Fi password or the SSID. While idle, the
+main loop takes a non-gating 16-sample CC reading every ~2 s so the supply
+voltage stays live. That reading never starts or stops anything.
 
 ## Build record
-Built on the agent VM, 2026-12-01: espup 0.19.0 (Xtensa Rust toolchain
+
+**Sixth build, 2026-12-02 (firmware 0.2.4, `0.2.4+a123f24-dirty`):**
+
+0.2.3 on the E7 on the Pi's USB-A port with `supply usb-default` streamed
+continuously:
+- epoch 0 for 95 s+, no DMA or queue overflows;
+- queue_max <= 26/128, proc_load 65..70 %, proc_max ~11..13 ms;
+- 10 packets/s at the server.
+
+About a quarter of the in-capture CC checks failed attempt 1 on a single dip.
+
+0.2.4 judges the in-capture check by the median of its 16 samples. It adds
+`cc_med_mv` / `med_mv` and the `cc_outliers` counter. The gate and `/FAULT`
+are unchanged (strict).
+
+Same build script, no warnings. Host tests pass: rust-logic 16 (3 new CC
+tests), proto 15, `firmware/tests/run.sh`. App image 1,370,992 bytes,
+image_info valid. Bootloader and partition table are byte-identical to
+0.2.2/0.2.3, so updating with the app alone is enough.
+
+| file | offset | sha256 |
+|---|---|---|
+| `pacal-firmware.bin` | 0x10000 | `e3a91091cc14…` |
+| `bootloader.bin` | 0x0 | `c9a10920370a…` (same as 0.2.2) |
+| `partitions.bin` | 0x8000 | `73c0b5c3e5fc…` (unchanged) |
+| `pacal-firmware-merged.bin` | 0x0 | `0bba058f2e33…` (erases NVS) |
+| `pacal-firmware.elf` | | `4d5a7cb6ea51…` |
+
+0.2.3 images: `/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/v0.2.3/`.
+
+**Fifth build, 2026-12-02 (firmware 0.2.3, `0.2.3+a123f24-dirty`):** adds
+the opt-in `supply` mode (usb-default: CC gate 150..1000 mV) for running on
+the Pi's USB-A port. Same build script, no warnings. Host tests pass:
+rust-logic 13, proto 15, `firmware/tests/run.sh`. image_info valid.
+Bootloader and partition table are byte-identical to 0.2.2, so updating with
+the app alone is enough.
+
+| file | offset | sha256 |
+|---|---|---|
+| `pacal-firmware.bin` | 0x10000 | `9e994ebb3f6e…` |
+| `bootloader.bin` | 0x0 | `c9a10920370a…` (same as 0.2.2) |
+| `partitions.bin` | 0x8000 | `73c0b5c3e5fc…` (unchanged) |
+| `pacal-firmware-merged.bin` | 0x0 | `7b79b1d63f2b…` (erases NVS) |
+| `pacal-firmware.elf` | | `92eb69d54de7…` |
+
+0.2.2 images: `/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/v0.2.2/`.
+
+**Fourth build, 2026-12-02 (firmware 0.2.2, `0.2.2+a123f24-dirty`):**
+- UART0 + USB-Serial-JTAG console, with input from both;
+- the `bootloader` command;
+- secrets masked as "(set, N chars)"; console errors don't echo possible
+  secrets and stay out of telemetry;
+- README corrections on the CC window.
+
+The generated sdkconfig has `CONFIG_ESP_CONSOLE_UART_DEFAULT`, UART0 at
+115200 and `CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG`. Built with
+`/root/scratch/build-fw.sh`, no warnings. Host tests pass: rust-logic 13,
+proto 15, and `firmware/tests/run.sh`. The app image is 1,365,392 bytes;
+image_info: checksum and hash valid.
+
+**The bootloader changed** (its console is now UART0 + USB). The partition
+table did not.
+- Writing the new `bootloader.bin` at 0x0 together with the app at 0x10000
+  keeps NVS. Both are outside 0x9000..0xEFFF.
+- With the app alone, the old bootloader keeps printing its own few lines to
+  USB only. Everything else works the same.
+
+| file | offset | sha256 |
+|---|---|---|
+| `pacal-firmware-merged.bin` | 0x0 | `4389a8b76400…` (erases NVS) |
+| `bootloader.bin` | 0x0 | `c9a10920370a…` (new: UART console) |
+| `partitions.bin` | 0x8000 | `73c0b5c3e5fc…` (unchanged) |
+| `pacal-firmware.bin` | 0x10000 | `d20d29569521…` |
+| `pacal-firmware.elf` | | `bb45cd9d3c3b…` |
+
+0.2.1 images: `/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/v0.2.1/`.
+
+**Third build, 2026-12-01 (firmware 0.2.1, `0.2.1+a123f24-dirty`):**
+
+0.2.0 on the E7: the reader was fixed (read_gap_max_us ~2900, no DMA
+overflows), but every epoch ended `queue_full`: proc_max_us 72.6 ms against
+a 74 ms queue of 28 internal blocks, proc_load 55%.
+
+0.2.1 changes:
+- the queue is 128 PSRAM blocks;
+- pipelined per-channel encoding;
+- internal per-channel scratch;
+- modulo-free halfband and a single-pass Rice coder (both bit-exact);
+- the per-packet timing breakdown;
+- the reader numbers and logs epochs, and re-checks `run` before starting.
+
+Host benchmark (x86, 30 s of MEMS-like audio, per 100 ms packet):
+
+| | halfband | coding | max single call |
+|---|---|---|---|
+| 0.2.0 | 326 us | 332 us (whole-packet build) | 296 us at p99.9 (the build block) |
+| 0.2.1 | 194 us | 214 us encode + 37 us CRC/ring | 70 us at p99.9, 96 us max |
+
+A 5-minute virtual-time soak used the 0.2.0 device spike for calibration:
+72.6 ms on the E7 = x195 the host cost. It replays per-block costs against
+blocks arriving every 2.67 ms. 0.2.0 overflows its 28-block queue, as on the
+device. At x195, 0.2.1 peaks at 27/128 blocks with no overflow, max block
+19 ms, load 79%; at x137, 14/128 and 55%. It overflows only at x293
+(load 118%). The device load figure is the open question; `pkt_*_us` in
+STATUS will show it.
+
+Same toolchain and build command, no warnings. The calibration workspace
+(server, sim) still compiles against the changed proto. Decoder and
+packet format are unchanged; encoder and halfband output are bit-identical,
+so the server needs no redeploy.
+
+| file | offset | sha256 |
+|---|---|---|
+| `pacal-firmware-merged.bin` | 0x0 | `d2435e0b9281…` |
+| `bootloader.bin` | 0x0 | `13cdc18f5910…` (unchanged) |
+| `partitions.bin` | 0x8000 | `73c0b5c3e5fc…` (unchanged) |
+| `pacal-firmware.bin` | 0x10000 | `8dc41c201093…` |
+| `pacal-firmware.elf` | | `4b69b494f399…` |
+
+0.2.0 images: `/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/v0.2.0/`.
+
+**Second build, 2026-12-01 (firmware 0.2.0, `0.2.0+a123f24-dirty`):**
+- capture split into reader and processor threads with the internal-RAM
+  block queue;
+- 32 DMA descriptors;
+- STATUS timing fields;
+- CC re-check with retries;
+- uplink: 400 isolation and response-body logging;
+- telemetry posts;
+- Wi-Fi RAM storage, disconnect reasons and `scan`;
+- the Rice encoder quotient cap (`calibration/proto`).
+
+Built with the same toolchain as the first build (`ESP_IDF_TOOLS_INSTALL_DIR=custom:` pointing at the
+existing ESP-IDF v5.5.1 install), `cargo build --release -j 2`: no
+warnings. Peak VM memory use ~2.3 GB of 3.9.
+
+Checks:
+- `native_pdm_start` stores `dma_desc_num = 32` and `dma_frame_num = 512`
+  (disassembly).
+- `firmware/tests/run.sh` passes.
+- Host tests pass:
+  - `rust-logic`: 12 tests, including the device framing test (epochs cut
+    short after 0..12 000 frames, batched as the uplink does, through
+    `parse_all`), the 400-isolation, block-queue and telemetry-JSON tests;
+  - `calibration/proto`: 13 tests, including the decoder regression.
+- App image 1,336,368 bytes. esptool `image_info`: checksum and validation
+  hash valid.
+- Bootloader and partition table are byte-identical to the first build, so
+  updating with the app alone is enough.
+
+| file | offset | sha256 |
+|---|---|---|
+| `pacal-firmware-merged.bin` (bootloader + partitions + app) | 0x0 | `6c059e26d76d…` |
+| `bootloader.bin` | 0x0 | `13cdc18f5910…` (unchanged) |
+| `partitions.bin` (from `partitions.csv`) | 0x8000 | `73c0b5c3e5fc…` (unchanged) |
+| `pacal-firmware.bin` | 0x10000 | `a302c06b98d2…` |
+| `pacal-firmware.elf` | | `2c1b60cfdf2b…` |
+
+The first build's images are kept in
+`/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/v0.1.0-build1/`.
+
+**First build:** built on the agent VM, 2026-12-01: espup 0.19.0 (Xtensa Rust toolchain
 `esp`, rustc fork of 1.100), esp-idf-svc 0.54.2 / esp-idf-hal 0.48.0 /
 esp-idf-sys 0.39.0, ESP-IDF v5.5.1 (xtensa-esp-elf GCC from IDF's own tool
 install), `cargo build --release -j 2`. No warnings. Checked in the output:
@@ -135,9 +546,10 @@ Images (not in the repo; also served by the app):
 | `partitions.bin` (from `partitions.csv`) | 0x8000 | `73c0b5c3e5fc…` |
 | `pacal-firmware.bin` | 0x10000 | `ff4a3f40d7e4…` |
 
-Download from `https://phasedarray-cal.east.colewinstanley.com/firmware/<file>`
+Download the current images from `https://phasedarray-cal.east.colewinstanley.com/firmware/<file>`
 (full sums in `/firmware/SHA256SUMS`) or `/mnt/agent/scratch/phasedarray-calibration-2026-12-01/firmware-images/`,
-then e.g. `esptool.py --chip esp32s3 write_flash 0x0 pacal-firmware-merged.bin`.
+then e.g. `esptool.py --chip esp32s3 write_flash 0x10000 pacal-firmware.bin` (keeps
+the settings) or `write_flash 0x0 pacal-firmware-merged.bin` (new board; erases them).
 
 Gotcha found while building: embuild derives the cargo "workspace" from the
 target dir, so with `CARGO_TARGET_DIR` outside the crate it silently ignored

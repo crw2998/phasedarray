@@ -108,6 +108,8 @@ pub struct Session {
 pub struct Device {
     pub label: String,
     pub stream: Option<Stream>,
+    /// Uplink counters, device telemetry and the diagnostics log.
+    pub diag: crate::diag::Diag,
 }
 
 pub struct State {
@@ -139,7 +141,7 @@ impl State {
     pub fn new(data_dir: PathBuf) -> (Self, broadcast::Receiver<String>) {
         let (tx, rx) = broadcast::channel(512);
         let _ = std::fs::create_dir_all(data_dir.join("sessions"));
-        (Self { data_dir, geom: Geometry::nominal(), device: Device { label: String::new(), stream: None }, session: None, tx, emit_log: Vec::new(), emit_seq: 0, writer: crate::writer::Writer::spawn() }, rx)
+        (Self { data_dir, geom: Geometry::nominal(), device: Device { label: String::new(), stream: None, diag: Default::default() }, session: None, tx, emit_log: Vec::new(), emit_seq: 0, writer: crate::writer::Writer::spawn() }, rx)
     }
 
     pub fn broadcast(&self, s: String) {
@@ -168,6 +170,7 @@ impl State {
                 if let Some(s) = &self.device.stream {
                     eprintln!("stream: new boot/epoch {:08x}/{} (was {:08x}/{})", h.boot_id, h.epoch, s.boot_id, s.epoch);
                 }
+                self.device.diag.epoch_started(rx, h.boot_id, h.epoch);
                 self.device.stream = Some(Stream::new(h.boot_id, h.epoch, h.sample_rate, h.first_frame));
             }
             let s = self.device.stream.as_mut().unwrap();
@@ -278,10 +281,12 @@ impl State {
 
     pub fn device_status(&self) -> String {
         let now = now_us();
-        match &self.device.stream {
-            Some(s) => msg("device", s.status(&self.device.label, now)),
-            None => msg("device", serde_json::json!({"online": false, "label": self.device.label})),
-        }
+        let mut v = match &self.device.stream {
+            Some(s) => serde_json::to_value(s.status(&self.device.label, now)).unwrap_or_default(),
+            None => serde_json::json!({"online": false, "label": self.device.label}),
+        };
+        v["diag"] = self.device.diag.view(now);
+        msg("device", v)
     }
 
     /// Everything a (re)connecting phone needs.
@@ -467,6 +472,9 @@ pub async fn processing_loop(shared: Shared) {
         let jobs = {
             let mut st = shared.lock().unwrap();
             if n % 5 == 0 {
+                let now = now_us();
+                let online = st.device.stream.as_ref().is_some_and(|s| now - s.last_rx_us < 5e6);
+                st.device.diag.note_audio(now, online);
                 let s = st.device_status();
                 st.broadcast(s);
             }
@@ -700,7 +708,7 @@ async fn maybe_solve(shared: &Shared) {
                     created_utc: format_utc((now_us() / 1e6) as u64),
                     temperature_c: s.meta.temp_c,
                     sound_speed_m_s: sound_speed_mm_per_us(s.meta.temp_c) * 1000.0,
-                    geometry_source: "mechanical/optimized-fixtures-v9 (= v8) variants/long-05 nominal-microphone-coordinates.csv".into(),
+                    geometry_source: "mechanical/optimized-fixtures-v9 variants/long-05 as-built-microphone-coordinates.csv (da116f5 frame, real boards)".into(),
                     frame: "fixture CAD frame, mm; +Z up; azimuth from +X toward +Y".into(),
                     gauge: "sum of corrections = 0, net linearised rotation about nominal centroid = 0, mean delay = 0".into(),
                     n_calls_detected: s.detections.iter().filter(|d| d.ok).count(),

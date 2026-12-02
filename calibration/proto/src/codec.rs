@@ -12,6 +12,12 @@
 //!
 //! Typical MEMS room noise compresses 2-4x; a loud call less. The firmware
 //! falls back to raw packets when encoding would not be smaller.
+//!
+//! The encoder never writes a unary quotient above [`MAX_ENCODED_QUOTIENT`]
+//! (it picks a larger `k` or the escape instead). Decoders before 2026-12-01
+//! lost sync when a run of 63 ones ended exactly at the end of their 64-bit
+//! window, so this keeps new firmware readable by them. The format is
+//! unchanged and the current decoder accepts any run length up to its bound.
 
 use crate::CHANNELS;
 
@@ -20,6 +26,8 @@ const ESCAPE: u32 = 31;
 /// Decoder bound on a unary run; a valid stream never exceeds it because the
 /// encoder would choose the escape (cost check) long before.
 const MAX_QUOTIENT: u32 = 1 << 20;
+/// Longest unary run the encoder emits (see the module docs).
+pub const MAX_ENCODED_QUOTIENT: u32 = 62;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum CodecError {
@@ -44,6 +52,7 @@ struct BitWriter<'a> {
 }
 
 impl<'a> BitWriter<'a> {
+    #[cfg(test)]
     fn new(out: &'a mut Vec<u8>) -> Self {
         Self { out, acc: 0, nbits: 0 }
     }
@@ -130,8 +139,10 @@ impl<'a> BitReader<'a> {
                 return Err(CodecError::RunTooLong);
             }
             if lead < self.nbits {
-                // Consume the ones and the terminating zero.
-                self.acc <<= lead + 1;
+                // Consume the ones and the terminating zero. With a full
+                // window (63 ones then the zero) this is a shift by 64, which
+                // `<<` would mask to 0 in release builds and leave stale bits.
+                self.acc = self.acc.checked_shl(lead + 1).unwrap_or(0);
                 self.nbits -= lead + 1;
                 return Ok(q);
             }
@@ -160,47 +171,141 @@ fn predict(order: usize, x: &[i32], n: usize) -> i32 {
     }
 }
 
-fn bits_signed(v: i32) -> u32 {
-    // Two's-complement width able to hold v.
-    if v >= 0 {
-        33 - (v as u32).leading_zeros().min(32)
-    } else {
-        33 - (!(v as u32)).leading_zeros().min(32)
-    }
-}
-
 fn encode_partition(w: &mut BitWriter, res: &[i32]) {
     let n = res.len() as u64;
-    let sum: u64 = res.iter().map(|&r| zigzag(r) as u64).sum();
+    // One pass for the zig-zag sum and maximum. The escape width (largest
+    // two's-complement width of the residuals) follows from the maximum:
+    // bits(zigzag(r)) is exactly that width, and bits() is monotonic.
+    let (mut sum, mut max_u) = (0u64, 0u32);
+    for &r in res {
+        let u = zigzag(r);
+        sum += u as u64;
+        max_u = max_u.max(u);
+    }
+    let width = (32 - max_u.leading_zeros()).max(1);
     // Estimate k from the mean, then check neighbours exactly.
     let mean = (sum / n.max(1)).max(1);
     let k_est = 63 - mean.leading_zeros() as i32; // floor(log2(mean))
+    // Smallest k whose largest quotient stays within MAX_ENCODED_QUOTIENT.
+    let mut k_min = 0i32;
+    while k_min < 30 && (max_u >> k_min) > MAX_ENCODED_QUOTIENT {
+        k_min += 1;
+    }
     let mut best_k = ESCAPE;
-    let mut best_cost = {
-        let width = res.iter().map(|&r| bits_signed(r)).max().unwrap_or(1).max(1);
-        5 + n * width as u64
-    };
-    for k in (k_est - 1).max(0)..=(k_est + 1).min(30) {
-        let k = k as u32;
-        let cost: u64 = res.iter().map(|&r| ((zigzag(r) >> k) as u64) + 1 + k as u64).sum();
-        if cost < best_cost {
-            best_cost = cost;
-            best_k = k;
+    let mut best_cost = 5 + n * width as u64;
+    // Up to three candidate k (lo..=hi), costed in one pass.
+    let lo = (k_est - 1).max(k_min);
+    let hi = (k_est + 1).max(lo).min(30);
+    if lo <= hi {
+        let (k0, m) = (lo as u32, (hi - lo + 1) as usize);
+        let mut q = [0u64; 3];
+        for &r in res {
+            let u = zigzag(r);
+            q[0] += (u >> k0) as u64;
+            if m > 1 {
+                q[1] += (u >> (k0 + 1)) as u64;
+            }
+            if m > 2 {
+                q[2] += (u >> (k0 + 2)) as u64;
+            }
+        }
+        for (j, &qs) in q.iter().enumerate().take(m) {
+            let k = k0 + j as u32;
+            let cost = qs + n * (1 + k as u64);
+            if cost < best_cost {
+                best_cost = cost;
+                best_k = k;
+            }
         }
     }
     w.put(best_k, 5);
     if best_k == ESCAPE {
-        let width = res.iter().map(|&r| bits_signed(r)).max().unwrap_or(1).max(1);
         w.put(width, 5);
         for &r in res {
             w.put(r as u32, width);
         }
     } else {
+        let k = best_k;
+        let low_mask = if k == 0 { 0 } else { u32::MAX >> (32 - k) };
         for &r in res {
             let u = zigzag(r);
-            w.put_unary(u >> best_k);
-            w.put(u, best_k);
+            let q = u >> k;
+            if q + 1 + k <= 32 {
+                // q ones, a zero, then the k low bits, in one write.
+                let code = (((1u64 << q) - 1) << (k + 1)) as u32 | (u & low_mask);
+                w.put(code, q + 1 + k);
+            } else {
+                w.put_unary(q);
+                w.put(u, k);
+            }
         }
+    }
+}
+
+/// Incremental form of [`encode`]: one channel at a time, so a packet's
+/// encoding can be spread over several steps (the firmware encodes one
+/// channel per processing step). The output is identical to `encode`.
+#[derive(Default)]
+pub struct Encoder {
+    acc: u64,
+    nbits: u32,
+}
+
+impl Encoder {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Encode the next channel. `x` holds its samples (as i32) and is used as
+    /// working space: it is left holding the prediction residuals.
+    pub fn channel(&mut self, x: &mut [i32], out: &mut Vec<u8>) {
+        let frames = x.len();
+        // Absolute residual sums of the four fixed predictors in one pass;
+        // predictor `o` covers samples o..frames.
+        let mut s = [0u64; 4];
+        for n in 0..frames.min(3) {
+            s[0] += x[n].unsigned_abs() as u64;
+            if n >= 1 {
+                s[1] += (x[n] - predict(1, x, n)).unsigned_abs() as u64;
+            }
+            if n >= 2 {
+                s[2] += (x[n] - predict(2, x, n)).unsigned_abs() as u64;
+            }
+        }
+        for n in 3..frames {
+            let (x0, x1, x2, x3) = (x[n], x[n - 1], x[n - 2], x[n - 3]);
+            s[0] += x0.unsigned_abs() as u64;
+            s[1] += (x0 - x1).unsigned_abs() as u64;
+            s[2] += (x0 - (2 * x1 - x2)).unsigned_abs() as u64;
+            s[3] += (x0 - (3 * x1 - 3 * x2 + x3)).unsigned_abs() as u64;
+        }
+        // Smallest sum, lowest order on ties (as `encode` always did).
+        let mut order = 0usize;
+        for o in 1..=3usize.min(frames) {
+            if s[o] < s[order] {
+                order = o;
+            }
+        }
+        let mut w = BitWriter { out, acc: self.acc, nbits: self.nbits };
+        w.put(order as u32, 2);
+        for &v in &x[..order] {
+            w.put(v as u32, 16);
+        }
+        // Residuals in place, last first (each prediction reads only
+        // earlier, still unmodified samples).
+        for n in (order..frames).rev() {
+            x[n] -= predict(order, x, n);
+        }
+        for part in x[order..].chunks(PARTITION) {
+            encode_partition(&mut w, part);
+        }
+        self.acc = w.acc;
+        self.nbits = w.nbits;
+    }
+
+    /// Pad the last byte.
+    pub fn finish(self, out: &mut Vec<u8>) {
+        BitWriter { out, acc: self.acc, nbits: self.nbits }.finish();
     }
 }
 
@@ -208,34 +313,22 @@ fn encode_partition(w: &mut BitWriter, res: &[i32]) {
 /// `scratch` is reused between calls to avoid allocation on the device.
 pub fn encode(samples: &[i16], out: &mut Vec<u8>, scratch: &mut Vec<i32>) {
     let frames = samples.len() / CHANNELS;
-    let mut w = BitWriter::new(out);
+    let mut e = Encoder::new();
     for c in 0..CHANNELS {
         scratch.clear();
         scratch.extend((0..frames).map(|f| samples[f * CHANNELS + c] as i32));
-        let x = &scratch[..];
-        // Choose the fixed predictor with the smallest absolute residual sum.
-        let mut best = (0usize, u64::MAX);
-        for order in 0..=3usize.min(frames) {
-            let s: u64 = (order..frames).map(|n| (x[n] - predict(order, x, n)).unsigned_abs() as u64).sum();
-            if s < best.1 {
-                best = (order, s);
-            }
-        }
-        let order = best.0;
-        w.put(order as u32, 2);
-        for &v in &x[..order] {
-            w.put(v as u32, 16);
-        }
-        let residuals: Vec<i32> = (order..frames).map(|n| x[n] - predict(order, x, n)).collect();
-        for part in residuals.chunks(PARTITION) {
-            encode_partition(&mut w, part);
-        }
+        e.channel(scratch, out);
     }
-    w.finish();
+    e.finish(out);
 }
 
 /// Decode `frames` interleaved frames from `data` (exactly as produced by [`encode`]).
 pub fn decode(data: &[u8], frames: usize, out: &mut Vec<i16>) -> Result<(), CodecError> {
+    decode_inner(data, frames, out, &mut 0)
+}
+
+/// [`decode`], also reporting the longest unary quotient read.
+fn decode_inner(data: &[u8], frames: usize, out: &mut Vec<i16>, max_q: &mut u32) -> Result<(), CodecError> {
     let base = out.len();
     out.resize(base + frames * CHANNELS, 0);
     let mut r = BitReader::new(data);
@@ -272,6 +365,7 @@ pub fn decode(data: &[u8], frames: usize, out: &mut Vec<i16>) -> Result<(), Code
             } else {
                 for _ in 0..n {
                     let q = r.get_unary()?;
+                    *max_q = (*max_q).max(q);
                     let low = r.get(k)?;
                     let u = q.checked_shl(k).ok_or(CodecError::Overflow)? | low;
                     if k > 0 && (q >> (32 - k)) != 0 {
@@ -378,6 +472,179 @@ mod tests {
         }
         let bytes = roundtrip(&s);
         assert!(bytes < frames * CHANNELS * 2);
+    }
+
+    /// The encoder as of 2026-12-01 (with the quotient cap), before the
+    /// single-pass rewrite: the byte-exact reference.
+    fn bits_signed(v: i32) -> u32 {
+        if v >= 0 {
+            33 - (v as u32).leading_zeros().min(32)
+        } else {
+            33 - (!(v as u32)).leading_zeros().min(32)
+        }
+    }
+    fn ref_partition(w: &mut BitWriter, res: &[i32]) {
+        let n = res.len() as u64;
+        let sum: u64 = res.iter().map(|&r| zigzag(r) as u64).sum();
+        let mean = (sum / n.max(1)).max(1);
+        let k_est = 63 - mean.leading_zeros() as i32;
+        let max_u = res.iter().map(|&r| zigzag(r)).max().unwrap_or(0);
+        let mut k_min = 0i32;
+        while k_min < 30 && (max_u >> k_min) > MAX_ENCODED_QUOTIENT {
+            k_min += 1;
+        }
+        let mut best_k = ESCAPE;
+        let mut best_cost = {
+            let width = res.iter().map(|&r| bits_signed(r)).max().unwrap_or(1).max(1);
+            5 + n * width as u64
+        };
+        let lo = (k_est - 1).max(k_min);
+        for k in lo..=(k_est + 1).max(lo).min(30) {
+            let k = k as u32;
+            let cost: u64 = res.iter().map(|&r| ((zigzag(r) >> k) as u64) + 1 + k as u64).sum();
+            if cost < best_cost {
+                best_cost = cost;
+                best_k = k;
+            }
+        }
+        w.put(best_k, 5);
+        if best_k == ESCAPE {
+            let width = res.iter().map(|&r| bits_signed(r)).max().unwrap_or(1).max(1);
+            w.put(width, 5);
+            for &r in res {
+                w.put(r as u32, width);
+            }
+        } else {
+            for &r in res {
+                let u = zigzag(r);
+                w.put_unary(u >> best_k);
+                w.put(u, best_k);
+            }
+        }
+    }
+    fn ref_encode(samples: &[i16], out: &mut Vec<u8>) {
+        let frames = samples.len() / CHANNELS;
+        let mut w = BitWriter::new(out);
+        for c in 0..CHANNELS {
+            let x: Vec<i32> = (0..frames).map(|f| samples[f * CHANNELS + c] as i32).collect();
+            let mut best = (0usize, u64::MAX);
+            for order in 0..=3usize.min(frames) {
+                let s: u64 = (order..frames).map(|n| (x[n] - predict(order, &x, n)).unsigned_abs() as u64).sum();
+                if s < best.1 {
+                    best = (order, s);
+                }
+            }
+            let order = best.0;
+            w.put(order as u32, 2);
+            for &v in &x[..order] {
+                w.put(v as u32, 16);
+            }
+            let residuals: Vec<i32> = (order..frames).map(|n| x[n] - predict(order, &x, n)).collect();
+            for part in residuals.chunks(PARTITION) {
+                ref_partition(&mut w, part);
+            }
+        }
+        w.finish();
+    }
+
+    #[test]
+    fn byte_exact_with_reference_encoder() {
+        let mut rng = Rng(0xfeed_beef);
+        let mut cases: Vec<Vec<i16>> = Vec::new();
+        for frames in [0usize, 1, 2, 3, 4, 5, 255, 256, 257, 259, 2400, 4800] {
+            for kind in 0..6 {
+                let mut d = crate::halfband::Decimator::new();
+                let raw: Vec<i16> = (0..frames * 2 * CHANNELS)
+                    .map(|i| match kind {
+                        0 => (rng.gauss() * 3.0) as i16,
+                        1 => (rng.gauss() * 900.0) as i16,
+                        2 => rng.next() as i16,
+                        3 => if (i / CHANNELS / 5) % 2 == 0 { i16::MAX } else { i16::MIN },
+                        4 => if i % 997 == 0 { i16::MIN } else { (rng.gauss() * 2.0) as i16 },
+                        _ => -20_000 + (rng.gauss() * 4.0) as i16,
+                    })
+                    .collect();
+                let mut s = Vec::new();
+                d.process(&raw, &mut s); // includes the start-up step
+                s.truncate(frames * CHANNELS);
+                s.resize(frames * CHANNELS, 0);
+                cases.push(s);
+            }
+        }
+        for s in &cases {
+            let (mut a, mut b) = (Vec::new(), Vec::new());
+            ref_encode(s, &mut a);
+            encode(s, &mut b, &mut Vec::new());
+            assert_eq!(a, b, "{} frames", s.len() / CHANNELS);
+        }
+    }
+
+    /// A unary run of 63 ones ending on the last bit of a full 64-bit reader
+    /// window (the stream the E7 produced at every epoch start, 2026-12-01).
+    #[test]
+    fn unary_run_filling_the_reader_window() {
+        let frames = 4;
+        let mut enc = Vec::new();
+        let mut w = BitWriter::new(&mut enc);
+        // Channel 0: order 0, k = 0, then quotients 56 (ends at bit 64 of the
+        // first window: 2 + 5 + 57) and 63 (exactly fills the next window).
+        w.put(0, 2);
+        w.put(0, 5);
+        for q in [56, 63, 0, 0] {
+            w.put_unary(q);
+        }
+        for _ in 1..CHANNELS {
+            w.put(0, 2);
+            w.put(0, 5);
+            for _ in 0..frames {
+                w.put_unary(0);
+            }
+        }
+        w.finish();
+        let mut dec = Vec::new();
+        decode(&enc, frames, &mut dec).expect("decode");
+        let ch0: Vec<i16> = dec.iter().step_by(CHANNELS).cloned().collect();
+        assert_eq!(ch0, vec![unzigzag(56) as i16, unzigzag(63) as i16, 0, 0]);
+        assert!(dec.iter().enumerate().all(|(i, &v)| i % CHANNELS == 0 || v == 0));
+    }
+
+    /// Step transients (halfband start-up from zero history to a DC level, as
+    /// at every capture epoch start) round-trip, and the encoder keeps every
+    /// unary run within MAX_ENCODED_QUOTIENT.
+    #[test]
+    fn step_transients_roundtrip_with_bounded_runs() {
+        let mut rng = Rng(5);
+        for dc in [i16::MIN, -20_000, -3000, -300, 0, 450, 12_000, i16::MAX] {
+            let mut d = crate::halfband::Decimator::new();
+            let input: Vec<i16> = (0..4800 * CHANNELS)
+                .map(|i| (dc as f64 + if i % CHANNELS == 3 { 0.0 } else { rng.gauss() * 8.0 }).round().clamp(-32768.0, 32767.0) as i16)
+                .collect();
+            let mut s = Vec::new();
+            d.process(&input, &mut s);
+            for frames in [1usize, 2, 3, 4, 63, 64, 255, 256, 257, 2400] {
+                let s = &s[..frames * CHANNELS];
+                let mut enc = Vec::new();
+                encode(s, &mut enc, &mut Vec::new());
+                let (mut dec, mut max_q) = (Vec::new(), 0);
+                decode_inner(&enc, frames, &mut dec, &mut max_q).unwrap_or_else(|e| panic!("dc {dc} frames {frames}: {e}"));
+                assert_eq!(dec, s, "dc {dc} frames {frames}");
+                assert!(max_q <= MAX_ENCODED_QUOTIENT, "dc {dc} frames {frames}: run {max_q}");
+            }
+        }
+        // Isolated clicks in near-silence: large outliers in a small-k partition.
+        let mut s = vec![0i16; 2400 * CHANNELS];
+        for (i, v) in s.iter_mut().enumerate() {
+            *v = (rng.gauss() * 2.0).round() as i16;
+            if i % 997 == 0 {
+                *v = if i % 2 == 0 { 9000 } else { -32768 };
+            }
+        }
+        let mut enc = Vec::new();
+        encode(&s, &mut enc, &mut Vec::new());
+        let (mut dec, mut max_q) = (Vec::new(), 0);
+        decode_inner(&enc, 2400, &mut dec, &mut max_q).expect("decode");
+        assert_eq!(dec, s);
+        assert!(max_q <= MAX_ENCODED_QUOTIENT);
     }
 
     #[test]

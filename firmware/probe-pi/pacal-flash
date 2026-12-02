@@ -1,0 +1,47 @@
+#!/bin/bash
+# Flash an app image at 0x10000 (keeps NVS settings), then hand the port back to the logger.
+# Usage: pacal-flash app.bin [expected-sha256]   (PACAL_BOOTLOADER=bootloader.bin also writes 0x0)
+#  USB path  (E7 USB on this Pi): esptool resets into download mode via DTR/RTS.
+#  UART path (J3 jumpers, /dev/serial0): sends the firmware's `bootloader` command
+#            (>= 0.2.2), flashes at 921600, then watchdog-resets into the new app.
+#            If the board is already in ROM download mode (hold BOOT, tap RESET),
+#            the command is skipped (auto-detected from the log; or PACAL_MANUAL_BOOT=1).
+set -euo pipefail
+f=$1
+if [ -n "${2:-}" ]; then echo "$2  $f" | sha256sum -c -; fi
+L=~/pacal/console.log
+ET=(~/.local/bin/uvx esptool --chip esp32s3 --port /dev/serial0 --before no-reset)
+# UART: write (app, or PACAL_BOOTLOADER=bootloader.bin too) without reset, then clear
+# the S3 force-download flag (RTC_CNTL_OPTION1_REG bit 0; set by `bootloader`, survives
+# watchdog resets) and watchdog-reset into the app. EN is not wired on J3.
+uart_flash() {
+  local args=(0x10000 "$f")
+  [ -n "${PACAL_BOOTLOADER:-}" ] && args=(0x0 "$PACAL_BOOTLOADER" "${args[@]}")
+  "${ET[@]}" --baud 921600 --after no-reset write-flash "${args[@]}"
+  "${ET[@]}" --after watchdog-reset write-mem 0x6000812c 0 0x1
+}
+USB=$(ls /dev/serial/by-id/usb-Espressif* 2>/dev/null | head -1 || true)
+if [ -n "$USB" ]; then
+  touch ~/pacal/pause; trap 'rm -f ~/pacal/pause' EXIT; sleep 1
+  ~/.local/bin/uvx esptool --chip esp32s3 --port "$USB" write-flash 0x10000 "$f"
+  exit
+fi
+# Already in ROM download mode (BOOT held while tapping RESET)? The ROM prints
+# "waiting for download" on UART0; skip the command if that is the latest boot.
+last_rom=$(grep -n "waiting for download" "$L" | tail -1 | cut -d: -f1); last_rom=${last_rom:-0}
+last_app=$(grep -n "PACAL READY\|rst:0x" "$L" | grep -v "DOWNLOAD" | tail -1 | cut -d: -f1); last_app=${last_app:-0}
+if [ "${PACAL_MANUAL_BOOT:-0}" = 1 ] || [ "$last_rom" -gt "$last_app" ]; then
+  echo "pacal-flash: device already in ROM download mode"
+  touch ~/pacal/pause; trap 'rm -f ~/pacal/pause' EXIT; sleep 1
+  uart_flash "$@"; exit
+fi
+n=$(wc -l < "$L")
+printf 'bootloader\n' > ~/pacal/cmd
+for i in $(seq 1 30); do tail -n +$((n + 1)) "$L" | grep -q "entering ROM download mode\|waiting for download" && break; sleep 0.2; done
+if ! tail -n +$((n + 1)) "$L" | grep -q "entering ROM download mode\|waiting for download"; then
+  echo "pacal-flash: device did not acknowledge 'bootloader' (firmware < 0.2.2, or no UART link). Last lines:" >&2
+  tail -n +$((n + 1)) "$L" | tail -5 >&2; exit 1
+fi
+sleep 0.5
+touch ~/pacal/pause; trap 'rm -f ~/pacal/pause' EXIT; sleep 1
+uart_flash "$@"

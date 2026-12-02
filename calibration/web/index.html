@@ -36,6 +36,12 @@
       </div>
       <div id="meters" class="meters" aria-label="Channel levels"></div>
       <p id="devwarn" class="warn small hidden"></p>
+      <details id="diag" class="diag" open>
+        <summary><span class="small strong">Diagnostics</span> <span id="diagsum" class="small muted"></span></summary>
+        <div id="diaggrid" class="kv"></div>
+        <div class="small muted loghead">Recent log (newest first)</div>
+        <ul id="diaglog" class="loglist"></ul>
+      </details>
     </section>
 
     <section class="card" id="setupcard">

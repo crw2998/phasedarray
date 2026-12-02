@@ -27,8 +27,11 @@ pub const GROUP_DELAY_OUT_SAMPLES: f64 = 13.5;
 
 /// Stateful 8-channel decimator. Input frames are interleaved `[ch0..ch7]`.
 pub struct Decimator {
-    /// Per-channel history ring of the last TAPS input samples.
-    hist: [[i16; TAPS]; CHANNELS],
+    /// Per channel, the last TAPS input samples, each stored twice (at `i`
+    /// and `i + TAPS`), so the window is always the contiguous slice
+    /// `hist[c][pos..pos + TAPS]`, oldest first: no modulo per tap.
+    hist: [[i16; 2 * TAPS]; CHANNELS],
+    /// Ring index of the oldest sample (where the next one is written).
     pos: usize,
     /// Parity of the next input frame (output on every second frame).
     phase: bool,
@@ -42,7 +45,12 @@ impl Default for Decimator {
 
 impl Decimator {
     pub fn new() -> Self {
-        Self { hist: [[0; TAPS]; CHANNELS], pos: 0, phase: false }
+        Self { hist: [[0; 2 * TAPS]; CHANNELS], pos: 0, phase: false }
+    }
+
+    /// Upper bound on the output frames `process` produces for `frames` input frames.
+    pub fn max_output_frames(frames: usize) -> usize {
+        frames / 2 + 1
     }
 
     /// Feed interleaved 48 kHz frames; append interleaved 24 kHz frames to `out`.
@@ -50,31 +58,42 @@ impl Decimator {
     /// from construction) corresponds to input frame `2j + 1` passed through the
     /// filter, i.e. it is centred on input frame `2j + 1 - 27`.
     pub fn process(&mut self, input: &[i16], out: &mut Vec<i16>) -> usize {
+        let base = out.len();
+        out.resize(base + Self::max_output_frames(input.len() / CHANNELS) * CHANNELS, 0);
+        let n = self.process_into(input, &mut out[base..]);
+        out.truncate(base + n * CHANNELS);
+        n
+    }
+
+    /// As [`process`](Self::process), writing the output frames to the start
+    /// of `out` (at least `max_output_frames` frames long).
+    pub fn process_into(&mut self, input: &[i16], out: &mut [i16]) -> usize {
         let frames = input.len() / CHANNELS;
         let mut produced = 0;
-        for f in 0..frames {
-            let frame = &input[f * CHANNELS..(f + 1) * CHANNELS];
-            for c in 0..CHANNELS {
-                self.hist[c][self.pos] = frame[c];
+        for frame in input[..frames * CHANNELS].chunks_exact(CHANNELS) {
+            let p = self.pos;
+            for (h, &x) in self.hist.iter_mut().zip(frame) {
+                h[p] = x;
+                h[p + TAPS] = x;
             }
-            self.pos = (self.pos + 1) % TAPS;
+            self.pos = if p + 1 == TAPS { 0 } else { p + 1 };
             self.phase = !self.phase;
             if self.phase {
                 continue;
             }
-            // Newest sample is at pos-1; sample k steps back is at pos-1-k.
-            for c in 0..CHANNELS {
-                let h = &self.hist[c];
-                let at = |k: usize| -> i32 { h[(self.pos + TAPS - 1 - k) % TAPS] as i32 };
-                // Taps relative to centre (k = 27): odd offsets 27 +- (2i+1).
-                let mut acc: i32 = CENTER_TAP * at(GROUP_DELAY_IN);
+            let o = &mut out[produced * CHANNELS..(produced + 1) * CHANNELS];
+            for (h, y) in self.hist.iter().zip(o.iter_mut()) {
+                // Oldest first: the sample k steps back from the newest is
+                // w[TAPS - 1 - k]; the centre (k = 27) is w[27].
+                let w: &[i16; TAPS] = h[self.pos..self.pos + TAPS].try_into().unwrap();
+                let mut acc: i32 = CENTER_TAP * w[GROUP_DELAY_IN] as i32;
                 for (i, &t) in ODD_TAPS.iter().enumerate() {
-                    // ODD_TAPS[i] is for n = -(27 - 2i) .. ; offset d = 27 - 2i.
+                    // ODD_TAPS[i] is for offsets +-d, d = 27 - 2i.
                     let d = GROUP_DELAY_IN - 2 * i;
-                    acc += t * (at(GROUP_DELAY_IN - d) + at(GROUP_DELAY_IN + d));
+                    acc += t * (w[GROUP_DELAY_IN + d] as i32 + w[GROUP_DELAY_IN - d] as i32);
                 }
-                let y = (acc + (1 << 14)) >> 15;
-                out.push(y.clamp(i16::MIN as i32, i16::MAX as i32) as i16);
+                let v = (acc + (1 << 14)) >> 15;
+                *y = v.clamp(i16::MIN as i32, i16::MAX as i32) as i16;
             }
             produced += 1;
         }
@@ -148,6 +167,94 @@ mod tests {
         }
         d.process(&x[(i * CHANNELS).min(x.len())..], &mut b);
         assert_eq!(a, b);
+    }
+
+    /// The decimator before 2026-12-01 (history ring with `% TAPS` per tap),
+    /// kept as the bit-exact reference.
+    struct Reference {
+        hist: [[i16; TAPS]; CHANNELS],
+        pos: usize,
+        phase: bool,
+    }
+    impl Reference {
+        fn new() -> Self {
+            Self { hist: [[0; TAPS]; CHANNELS], pos: 0, phase: false }
+        }
+        fn process(&mut self, input: &[i16], out: &mut Vec<i16>) -> usize {
+            let frames = input.len() / CHANNELS;
+            let mut produced = 0;
+            for f in 0..frames {
+                let frame = &input[f * CHANNELS..(f + 1) * CHANNELS];
+                for c in 0..CHANNELS {
+                    self.hist[c][self.pos] = frame[c];
+                }
+                self.pos = (self.pos + 1) % TAPS;
+                self.phase = !self.phase;
+                if self.phase {
+                    continue;
+                }
+                for c in 0..CHANNELS {
+                    let h = &self.hist[c];
+                    let at = |k: usize| -> i32 { h[(self.pos + TAPS - 1 - k) % TAPS] as i32 };
+                    let mut acc: i32 = CENTER_TAP * at(GROUP_DELAY_IN);
+                    for (i, &t) in ODD_TAPS.iter().enumerate() {
+                        let d = GROUP_DELAY_IN - 2 * i;
+                        acc += t * (at(GROUP_DELAY_IN - d) + at(GROUP_DELAY_IN + d));
+                    }
+                    let y = (acc + (1 << 14)) >> 15;
+                    out.push(y.clamp(i16::MIN as i32, i16::MAX as i32) as i16);
+                }
+                produced += 1;
+            }
+            produced
+        }
+    }
+
+    #[test]
+    fn bit_exact_with_reference() {
+        let mut seed = 0x9e37_79b9_7f4a_7c15u64;
+        let mut rnd = move || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        // Random full-scale, extremes, steps and a tone; many process() calls
+        // of odd and even lengths (including 0 and 1 frame).
+        let frames = 20_011usize;
+        let mut x = Vec::with_capacity(frames * CHANNELS);
+        for f in 0..frames {
+            for c in 0..CHANNELS {
+                let v = match (f / 2000 + c) % 5 {
+                    0 => rnd() as i16,
+                    1 => if rnd() & 1 == 0 { i16::MAX } else { i16::MIN },
+                    2 => if (f / 37) % 2 == 0 { i16::MIN } else { 12_345 },
+                    3 => ((f as f64 * 0.37 + c as f64).sin() * 32767.0) as i16,
+                    _ => (rnd() % 64) as i16 - 32,
+                };
+                x.push(v);
+            }
+        }
+        let (mut a, mut b) = (Vec::new(), Vec::new());
+        let (mut r, mut d) = (Reference::new(), Decimator::new());
+        let mut i = 0;
+        let mut k = 0usize;
+        while i < frames {
+            let n = [0usize, 1, 2, 3, 127, 128, 129, 55, 54, 56, 1000][k % 11].min(frames - i);
+            k += 1;
+            let chunk = &x[i * CHANNELS..(i + n) * CHANNELS];
+            let na = r.process(chunk, &mut a);
+            let nb = d.process(chunk, &mut b);
+            assert_eq!(na, nb);
+            i += n;
+        }
+        assert_eq!(a.len(), (frames / 2) * CHANNELS);
+        assert_eq!(a, b);
+        // process_into writes the same frames.
+        let mut d2 = Decimator::new();
+        let mut c = vec![0i16; Decimator::max_output_frames(frames) * CHANNELS];
+        let n = d2.process_into(&x, &mut c);
+        assert_eq!(&c[..n * CHANNELS], &a[..]);
     }
 
     #[test]

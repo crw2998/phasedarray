@@ -8,6 +8,8 @@
 //! * `POST /api/ingest/events`     device token; JSON session_start / emit / session_stop
 //!                                 (simulator, or a future calibration speaker)
 //! * `GET  /api/ingest/events`     device token; recent phone emits (simulator follow mode)
+//! * `POST /api/ingest/status`     device token; JSON telemetry report (supply, capture,
+//!                                 uplink, Wi-Fi, memory, recent log lines); shown on the phone
 //! * `GET  /`                      phone web app (static; data needs sign-in)
 //! * `GET  /ws`                    phone WebSocket (session cookie + same Origin)
 //! * `GET  /api/me`, `/api/sessions`, `/api/sessions/{id}/{file}`, `/api/tokens`
@@ -20,6 +22,7 @@
 //! * `GET  /healthz`
 
 mod auth;
+mod diag;
 mod state;
 mod stream;
 mod writer;
@@ -126,6 +129,7 @@ async fn main() {
         .route("/firmware/{file}", get(firmware_file))
         .route("/api/ingest", post(ingest).layer(DefaultBodyLimit::max(16 << 20)))
         .route("/api/ingest/events", post(device_events).get(device_event_log))
+        .route("/api/ingest/status", post(device_telemetry).layer(DefaultBodyLimit::max(diag::TELEMETRY_MAX_BYTES)))
         .route("/api/me", get(me))
         .route("/api/sessions", get(sessions))
         .route("/api/sessions/{id}/{file}", get(session_file))
@@ -179,6 +183,7 @@ async fn firmware_file(Path(file): Path<String>) -> Response {
 
 async fn ingest(AxState(app): AxState<App>, h: HeaderMap, body: Bytes) -> Response {
     let Some(label) = app.auth.device(hdr(&h, header::AUTHORIZATION)) else { return err(StatusCode::UNAUTHORIZED, "device token required") };
+    let body_len = body.len();
     let parsed = tokio::task::spawn_blocking(move || {
         let mut out = Vec::new();
         let mut b: &[u8] = &body;
@@ -190,7 +195,22 @@ async fn ingest(AxState(app): AxState<App>, h: HeaderMap, body: Bytes) -> Respon
                     b = &b[used..];
                     off += used;
                 }
-                Err(e) => return Err(format!("packet at byte {off}: {e}")),
+                Err(e) => {
+                    // Diagnostics for device bring-up: what came before, the failing
+                    // header if it decodes, and the raw bytes at the failure point.
+                    let hexed: String = b.iter().take(64).map(|x| format!("{x:02x}")).collect();
+                    let hdr_txt = match pacal_proto::packet::PacketHeader::parse(b) {
+                        Ok(hd) => format!("{hd:?}"),
+                        Err(he) => format!("header unreadable: {he}"),
+                    };
+                    let detail = format!(
+                        "packet at byte {off}: {e} (body {} bytes, {} packet(s) parsed before it, {} bytes left; header {hdr_txt}; first bytes {hexed})",
+                        body.len(),
+                        out.len(),
+                        b.len()
+                    );
+                    return Err(detail);
+                }
             }
         }
         Ok((out, body))
@@ -198,19 +218,62 @@ async fn ingest(AxState(app): AxState<App>, h: HeaderMap, body: Bytes) -> Respon
     .await;
     let (packets, body) = match parsed {
         Ok(Ok(x)) => x,
-        Ok(Err(e)) => return err(StatusCode::BAD_REQUEST, &e),
+        Ok(Err(e)) => {
+            eprintln!("ingest: 400 from device '{label}': {e}");
+            app.st.lock().unwrap().device.diag.post_rejected(now_us(), &e);
+            return err(StatusCode::BAD_REQUEST, &e);
+        }
         Err(_) => return err(StatusCode::INTERNAL_SERVER_ERROR, "decode task failed"),
     };
+    {
+        // Rate-limited success log (at most one line per device every 30 s).
+        static LAST: std::sync::Mutex<Option<(String, std::time::Instant, u64, u64)>> = std::sync::Mutex::new(None);
+        let mut g = LAST.lock().unwrap();
+        let now = std::time::Instant::now();
+        let (posts, pk) = match g.as_ref() {
+            Some((l, _, p, k)) if *l == label => (p + 1, k + packets.len() as u64),
+            _ => (1, packets.len() as u64),
+        };
+        let due = match g.as_ref() {
+            Some((l, t, _, _)) if *l == label => now.duration_since(*t).as_secs() >= 30,
+            _ => true,
+        };
+        if due {
+            let p0 = packets.first().map(|(p, _, _)| format!("epoch {} frames {} rate {} flags {:#x} codec {}", p.header.epoch, p.header.frames, p.header.sample_rate, p.header.flags, p.header.codec)).unwrap_or_default();
+            eprintln!("ingest: ok from device '{label}': {posts} post(s), {pk} packet(s) since last log; this post {body_len} bytes, {} packet(s), first: {p0}", packets.len());
+            *g = Some((label.clone(), now, 0, 0));
+        } else {
+            *g = Some((label.clone(), g.as_ref().unwrap().1, posts, pk));
+        }
+    }
     let with_raw: Vec<_> = packets.iter().map(|(p, off, used)| (p.clone(), &body[*off..*off + *used])).collect();
     let t0 = std::time::Instant::now();
     let mut st = app.st.lock().unwrap();
     let waited = t0.elapsed();
     let (accepted, end) = st.ingest(&label, &with_raw);
+    st.device.diag.post_ok(now_us(), packets.len());
     drop(st);
     if t0.elapsed().as_millis() > 200 {
         eprintln!("ingest: slow: lock wait {} ms, total {} ms for {} packets", waited.as_millis(), t0.elapsed().as_millis(), packets.len());
     }
     Json(serde_json::json!({"ok": true, "packets": packets.len(), "accepted": accepted, "end_frame": end, "server_us": now_us() as i64})).into_response()
+}
+
+/// Device telemetry (see diag.rs): free-form JSON object, shown on the phone.
+async fn device_telemetry(AxState(app): AxState<App>, h: HeaderMap, body: Bytes) -> Response {
+    let Some(label) = app.auth.device(hdr(&h, header::AUTHORIZATION)) else { return err(StatusCode::UNAUTHORIZED, "device token required") };
+    let v: serde_json::Value = match serde_json::from_slice(&body) {
+        Ok(v) => v,
+        Err(e) => return err(StatusCode::BAD_REQUEST, &format!("telemetry JSON: {e}")),
+    };
+    let mut st = app.st.lock().unwrap();
+    if st.device.label.is_empty() {
+        st.device.label = label;
+    }
+    match st.device.diag.telemetry(now_us(), v) {
+        Ok(()) => Json(serde_json::json!({"ok": true, "server_us": now_us() as i64})).into_response(),
+        Err(e) => err(StatusCode::BAD_REQUEST, &e),
+    }
 }
 
 #[derive(Deserialize)]

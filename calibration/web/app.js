@@ -167,9 +167,11 @@ function handle(m) {
 // ---------------------------------------------------------------- device panel
 function renderDevice() {
   const d = S.device || {};
+  const tel = d.diag && d.diag.telemetry;
+  const reporting = !!(tel && tel.fresh);
   const pill = $('devpill');
-  pill.className = 'pill ' + (d.online ? 'on' : 'off');
-  pill.textContent = d.online ? 'device streaming' : 'device offline';
+  pill.className = 'pill ' + (d.online ? 'on' : reporting ? 'idle' : 'off');
+  pill.textContent = d.online ? 'device streaming' : reporting ? 'device idle' : 'device offline';
   if (!$('meters').children.length) {
     for (let c = 0; c < CH; c++) {
       const el = document.createElement('div'); el.className = 'meter';
@@ -193,9 +195,160 @@ function renderDevice() {
   if (d.dropped_frames) w.push(`${d.dropped_frames} frames dropped on the device (uplink too slow)`);
   if (d.dma_overflows) w.push(`${d.dma_overflows} capture restarts (DMA overflow)`);
   if (d.online && !d.synced) w.push('device has no SNTP time: using arrival times (less precise call matching)');
+  if (!d.online && reporting && stopText(tel.data.stop_reason)) w.push('capture stopped: ' + stopText(tel.data.stop_reason));
   $('devwarn').textContent = w.join('; ');
   $('devwarn').classList.toggle('hidden', !w.length);
+  renderDiag(d);
 }
+
+// ---------------------------------------------------------------- diagnostics
+const CC_HIST = { seen: -1, pts: [] };
+function ago(ms) {
+  if (ms === null || ms === undefined || !isFinite(ms)) return '–';
+  if (ms < 1500) return 'now';
+  if (ms < 90000) return (ms / 1000).toFixed(0) + ' s ago';
+  if (ms < 5400000) return (ms / 60000).toFixed(0) + ' min ago';
+  return (ms / 3600000).toFixed(1) + ' h ago';
+}
+function num(v, d = 0) { return (typeof v === 'number' && isFinite(v)) ? v.toFixed(d) : '–'; }
+function kb(v) { return typeof v === 'number' ? (v >= 1e6 ? (v / 1e6).toFixed(1) + ' MB' : (v / 1e3).toFixed(0) + ' kB') : '–'; }
+function dur(ms) {
+  if (typeof ms !== 'number') return '–';
+  const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+  return h ? `${h} h ${m} min` : m ? `${m} min ${s % 60} s` : `${s} s`;
+}
+const STOP_TEXT = {
+  none: '', stop: 'stop requested', dma_overflow: 'DMA receive overflow', dma_overflow_at_start: 'DMA overflow at start',
+  queue_full: 'processing queue full', read_error: 'PDM read error', start_error: 'capture start error', supply_gate: 'USB supply check failed',
+};
+function stopText(r) { return r === undefined || r === null ? '' : (r in STOP_TEXT ? STOP_TEXT[r] : String(r)); }
+function timingText(tm) {
+  const out = [], rest = { ...tm }, take = (k) => { const v = rest[k]; delete rest[k]; return v; };
+  const ms = (us) => (typeof us === 'number' ? (us / 1000).toFixed(us < 10000 ? 1 : 0) + ' ms' : '–');
+  const gap = take('read_gap_max_us'), pmax = take('proc_max_us'), busy = take('proc_busy_us'), win = take('window_ms');
+  const qmax = take('queue_max'), qcap = take('queue_cap'), qint = take('queue_internal');
+  if (typeof gap === 'number') out.push('longest read gap ' + ms(gap));
+  if (typeof pmax === 'number') out.push('longest processing step ' + ms(pmax));
+  if (typeof busy === 'number' && win > 0) out.push(`processor load ${Math.round(busy / (win * 10))}%`);
+  if (typeof qmax === 'number') out.push(`queue peak ${qmax}/${qcap ?? '?'} blocks${typeof qint === 'number' ? ` (${qint} internal)` : ''}`);
+  const n = take('pkt_n');
+  const pk = [];
+  for (const [name, label] of [['decim', 'filter'], ['encode', 'encode'], ['crc', 'CRC'], ['ring', 'ring']]) {
+    const a = take(`pkt_${name}_us_avg`), m = take(`pkt_${name}_us_max`);
+    if (typeof a === 'number' || typeof m === 'number') pk.push(`${label} ${ms(a)}/${ms(m)}`);
+  }
+  const step = take('pkt_step_max_us');
+  if (typeof step === 'number') pk.push('longest encode step ' + ms(step));
+  if (pk.length) out.push(`per packet${typeof n === 'number' ? ` (${n} pkts)` : ''}, avg/max: ` + pk.join(', '));
+  if (typeof win === 'number') out.push(`window ${(win / 1000).toFixed(0)} s`);
+  for (const [k, v] of Object.entries(rest)) out.push(`${k} ${typeof v === 'number' ? +v.toFixed(2) : v}`);
+  return out.join(' · ');
+}
+function ccWindow(t) { return Array.isArray(t.cc_window_mv) && t.cc_window_mv.length === 2 ? t.cc_window_mv : [380, 1000]; }
+function ccGauge(cc, win) {
+  const span = 1200, pct = (v) => Math.max(0, Math.min(100, v / span * 100));
+  const lo = cc.lo_mv, hi = cc.hi_mv ?? lo;
+  const bad = cc.ok === false || lo < win[0] || hi > win[1];
+  return `<div class="gauge" title="0–${span} mV; shaded = allowed window ${win[0]}–${win[1]} mV">`
+    + `<div class="win" style="left:${pct(win[0])}%;width:${pct(win[1]) - pct(win[0])}%"></div>`
+    + `<div class="rng${bad ? ' bad' : ''}" style="left:${pct(lo)}%;width:${pct(hi) - pct(lo)}%"></div></div>`;
+}
+function ccSpark(win) {
+  const pts = CC_HIST.pts;
+  if (pts.length < 2) return '';
+  const W = 300, H = 44;
+  let y0 = Math.min(win[0] - 30, ...pts.map((p) => p.lo - 15)), y1 = Math.max(win[0] + 120, ...pts.map((p) => p.hi + 15));
+  const x = (i) => (i / (pts.length - 1) * (W - 2) + 1).toFixed(1);
+  const y = (v) => (H - (v - y0) / (y1 - y0) * H).toFixed(1);
+  const band = pts.map((p, i) => `${x(i)},${y(p.hi)}`).join(' ') + ' ' + pts.map((p, i) => `${x(i)},${y(p.lo)}`).reverse().join(' ');
+  const mid = pts.map((p, i) => `${x(i)},${y(typeof p.med === 'number' ? p.med : (p.lo + p.hi) / 2)}`).join(' ');
+  let lim = '';
+  for (const v of win) if (v > y0 && v < y1) lim += `<line class="lim" x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="2" y="${Math.max(9, +y(v) - 2)}">${v} mV</text>`;
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="USB CC voltage history">${lim}<polygon class="band" points="${band}"/><polyline class="line" points="${mid}"/></svg>`;
+}
+function renderDiag(d) {
+  const g = d.diag || {}, sv = g.server || {}, tel = g.telemetry, t = (tel && tel.data) || {};
+  const reporting = !!(tel && tel.fresh);
+  // CC history (one point per telemetry report, ~2 s each; last ~5 min).
+  if (t.cc && typeof t.cc.lo_mv === 'number' && sv.telemetry_posts !== CC_HIST.seen) {
+    CC_HIST.seen = sv.telemetry_posts;
+    CC_HIST.pts.push({ lo: t.cc.lo_mv, hi: t.cc.hi_mv ?? t.cc.lo_mv, med: t.cc.med_mv });
+    if (CC_HIST.pts.length > 150) CC_HIST.pts.shift();
+  }
+  let sum;
+  if (d.online) sum = '· streaming';
+  else if (reporting) sum = t.run ? '· capture requested, not running' : '· stopped' + (stopText(t.stop_reason) ? ': ' + stopText(t.stop_reason) : '');
+  else if (tel) sum = '· device last reported ' + ago(tel.age_ms);
+  else sum = '· no device reports yet (firmware without telemetry)';
+  if (sv.posts_rejected && sv.last_reject && sv.last_reject.age_ms < 60000) sum += ' · uploads being rejected';
+  $('diagsum').textContent = sum;
+  if (!$('diag').open) return;
+
+  const rows = [];
+  const sec = (name) => rows.push(`<div class="sec">${escapeHtml(name)}</div>`);
+  const row = (k, v, cls = '', raw = false) => rows.push(`<div class="k">${escapeHtml(k)}</div><div class="v ${cls}">${raw ? v : escapeHtml(v)}</div>`);
+  const known = new Set(['fw', 'boot_id', 'uptime_ms', 'run', 'capturing', 'stop_reason', 'epoch', 'dma_overflows', 'dropped_frames', 'queued', 'sent', 'sent_bytes', 'ring_used', 'ring_cap', 'http_last', 'failed_posts', 'sntp', 'wifi', 'cc', 'cc_window_mv', 'fault_ok', 'heap_free', 'heap_min', 'psram_free', 'timing', 'queue_overflows', 'rejected', 'cc_outliers', 'supply_mode']);
+
+  if (tel) {
+    sec(`Device report (${ago(tel.age_ms)})`);
+    const win = ccWindow(t);
+    if (t.cc) {
+      // Firmware >= 0.2.4 judges in-capture checks by the median (cc.ok); older ones by every sample.
+      const cc = t.cc, hasMed = typeof cc.med_mv === 'number';
+      const bad = cc.ok === false || (cc.ok === undefined && (cc.lo_mv < win[0] || cc.hi_mv > win[1]));
+      const range = `${num(cc.lo_mv)}–${num(cc.hi_mv ?? cc.lo_mv)} mV`;
+      const txt = `${hasMed ? `median ${num(cc.med_mv)} mV (range ${range})` : range}${cc.phase ? ' · ' + cc.phase : ''}${typeof cc.age_ms === 'number' ? ' · ' + ago(cc.age_ms) : ''} (allowed ${win[0]}–${win[1]}${t.supply_mode ? ', ' + t.supply_mode : ''})`;
+      row('USB CC', escapeHtml(txt) + ccGauge(cc, win) + ccSpark(win), bad ? 'bad' : 'ok', true);
+    }
+    if ('cc_outliers' in t) row('CC outliers', `${t.cc_outliers} single-sample dips since boot (ignored by the median check)`);
+    if ('fault_ok' in t) row('Power /FAULT', t.fault_ok ? 'ok' : 'FAULT asserted', t.fault_ok ? 'ok' : 'bad');
+    const state = t.capturing ? 'capturing' : t.run ? 'requested, not capturing' : 'stopped';
+    row('Capture', state, t.capturing ? 'ok' : t.run ? 'warn' : '');
+    if (stopText(t.stop_reason)) row('Last stop', stopText(t.stop_reason), t.capturing || t.stop_reason === 'stop' ? '' : 'warn');
+    if ('epoch' in t) row('Epoch', String(t.epoch));
+    if ('dma_overflows' in t) row('DMA overflows', `${t.dma_overflows} since boot`, t.dma_overflows ? 'warn' : '');
+    if ('queue_overflows' in t) row('Queue overflows', `${t.queue_overflows} since boot`, t.queue_overflows ? 'warn' : '');
+    if ('dropped_frames' in t) row('Dropped frames', String(t.dropped_frames), t.dropped_frames ? 'warn' : '');
+    if ('ring_used' in t) row('Upload ring', `${t.ring_used} / ${t.ring_cap ?? '?'} packets`, t.ring_cap && t.ring_used > t.ring_cap * 0.5 ? 'warn' : '');
+    if ('sent' in t || 'queued' in t) row('Packets', `${t.queued ?? '–'} queued · ${t.sent ?? '–'} sent · ${kb(t.sent_bytes)}`);
+    if ('http_last' in t || 'failed_posts' in t) row('Uplink', `last HTTP ${t.http_last ?? '–'} · ${t.failed_posts ?? 0} failed posts${'rejected' in t ? ` · ${t.rejected} packets rejected by server` : ''}`, (t.http_last && t.http_last !== 200) || t.failed_posts || t.rejected ? 'warn' : '');
+    if (t.wifi) {
+      const w = t.wifi;
+      const parts = [w.connected === false ? 'disconnected' : 'connected'];
+      if (typeof w.rssi === 'number') parts.push(`RSSI ${w.rssi} dBm`);
+      if (w.channel) parts.push(`ch ${w.channel}`);
+      if (w.auth) parts.push(String(w.auth));
+      row('Wi-Fi', parts.join(' · '), w.connected === false ? 'bad' : typeof w.rssi === 'number' && w.rssi < -75 ? 'warn' : '');
+      if (w.disconnect_reason !== undefined && w.disconnect_reason !== null && w.disconnect_reason !== '') row('Last disconnect', String(w.disconnect_reason));
+    }
+    if ('sntp' in t) row('SNTP time', t.sntp ? 'synced' : 'not synced', t.sntp ? '' : 'warn');
+    if ('heap_free' in t || 'psram_free' in t) row('Memory', `internal ${kb(t.heap_free)} free (min ${kb(t.heap_min)}) · PSRAM ${kb(t.psram_free)} free`);
+    if (t.timing && typeof t.timing === 'object') row('Timing', timingText(t.timing), (t.timing.read_gap_max_us > 60000 || (t.timing.queue_cap && t.timing.queue_max > t.timing.queue_cap * 0.5)) ? 'warn' : '');
+    if (t.fw || t.boot_id !== undefined || t.uptime_ms !== undefined) row('Firmware', [t.fw, t.boot_id !== undefined ? 'boot ' + Number(t.boot_id).toString(16).padStart(8, '0') : null, t.uptime_ms !== undefined ? 'up ' + dur(t.uptime_ms) : null].filter(Boolean).join(' · '));
+    for (const [k, v] of Object.entries(t)) if (!known.has(k)) row(k, typeof v === 'object' ? JSON.stringify(v) : String(v));
+  }
+  sec('Server view');
+  row('Audio', d.online ? `streaming · last packet ${ago(d.age_ms)}` : (d.age_ms ? `no audio · last packet ${ago(d.age_ms)}` : 'no audio yet'), d.online ? 'ok' : 'warn');
+  row('Uploads', `${sv.posts_ok ?? 0} accepted (${sv.packets_ok ?? 0} packets) · ${sv.posts_rejected ?? 0} rejected · last ${ago(sv.last_post_age_ms)}`, sv.posts_rejected ? 'warn' : '');
+  if (sv.last_reject) row('Last rejection', `${ago(sv.last_reject.age_ms)}: ${sv.last_reject.error}`, sv.last_reject.age_ms < 60000 ? 'bad' : 'warn');
+  row('Capture restarts', `${sv.epochs_last_min ?? 0} in the last minute · ${sv.epochs_total ?? 0} since server start`, sv.epochs_last_min > 1 ? 'warn' : '');
+  if (d.boot_id !== undefined) row('Stream', `boot ${Number(d.boot_id).toString(16).padStart(8, '0')} · epoch ${d.epoch} · ${num(d.seconds, 1)} s buffered`);
+  $('diaggrid').innerHTML = rows.join('');
+
+  const now = Date.now();
+  const log = (g.log || []).slice().reverse();
+  const box = $('diaglog'), keep = box.scrollTop;
+  box.innerHTML = log.map((l) => {
+    const at = new Date(now - (l.age_ms || 0)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    return `<li class="lv-${escapeHtml(l.level)}"><span class="src">${at} ${l.src === 'server' ? 'srv' : 'dev'}</span> ${escapeHtml(l.msg)}</li>`;
+  }).join('') || '<li class="muted">Nothing yet.</li>';
+  box.scrollTop = keep;
+}
+try { if (localStorage.getItem('pacal.diagClosed') === '1') $('diag').open = false; } catch (e) { /* storage unavailable */ }
+$('diag').addEventListener('toggle', () => {
+  try { localStorage.setItem('pacal.diagClosed', $('diag').open ? '0' : '1'); } catch (e) { /* storage unavailable */ }
+  renderDiag(S.device || {});
+});
 
 // ---------------------------------------------------------------- run control
 async function ensureAudio() {

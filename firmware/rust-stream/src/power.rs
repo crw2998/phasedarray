@@ -5,6 +5,7 @@
 //! refuses to start unless the caller passes `usb_supply_qualified`.
 
 use esp_idf_svc::sys::*;
+use pacal_fw_logic::cc::{judge_capture, CcStats, Verdict};
 use std::sync::Arc;
 
 pub const BOOT: gpio_num_t = gpio_num_t_GPIO_NUM_0;
@@ -12,10 +13,11 @@ pub const MIC_POWER: gpio_num_t = gpio_num_t_GPIO_NUM_21;
 pub const CLOCK_DISABLE: gpio_num_t = gpio_num_t_GPIO_NUM_12;
 pub const FAULT: gpio_num_t = gpio_num_t_GPIO_NUM_47;
 const CC_CHANNEL: adc_channel_t = adc_channel_t_ADC_CHANNEL_8; // GPIO9
-/// Bench interlock used with the stage-1 source (~440 mV both orientations).
-/// Not a complete USB-C current policy; it can reject valid sources.
-pub const CC_MIN_MV: i32 = 380;
-pub const CC_MAX_MV: i32 = 1000;
+// The CC sense window depends on the `supply` setting
+// (pacal_fw_logic::console::Supply::cc_window_mv): usbc 380..1000 mV
+// (the bench interlock used with the stage-1 source, ~440 mV both
+// orientations), usb-default 150..1000 mV. Not a complete USB-C current
+// policy; it can reject valid sources.
 
 /// Mic power off, clocks disabled (latches preloaded before enabling outputs).
 pub fn safe_init() {
@@ -81,30 +83,79 @@ impl Adc {
         !a.unit.is_null() && !a.cali.is_null()
     }
 
-    /// Every one of `samples` calibrated CC readings must lie in the bench
-    /// window (as `source_allows_capture` in the C bring-up). Returns the range.
-    pub fn cc_range_mv(&self, samples: usize) -> Result<(i32, i32), String> {
+    /// `samples` calibrated CC readings (mV), 1 ms apart.
+    pub fn cc_samples_mv(&self, samples: usize) -> Result<Vec<i32>, String> {
         let a = self.0.lock().unwrap();
         if a.unit.is_null() || a.cali.is_null() {
             return Err("CC ADC calibration unavailable".into());
         }
-        let (mut lo, mut hi) = (i32::MAX, i32::MIN);
+        let mut v = Vec::with_capacity(samples);
         for _ in 0..samples {
             let (mut raw, mut mv) = (0i32, 0i32);
-            unsafe {
-                if adc_oneshot_read(a.unit, CC_CHANNEL, &mut raw) != ESP_OK || adc_cali_raw_to_voltage(a.cali, raw, &mut mv) != ESP_OK {
-                    return Err("CC ADC read failed".into());
-                }
+            let name = |e: esp_err_t| unsafe { std::ffi::CStr::from_ptr(esp_err_to_name(e)) }.to_string_lossy().into_owned();
+            let e = unsafe { adc_oneshot_read(a.unit, CC_CHANNEL, &mut raw) };
+            if e != ESP_OK {
+                return Err(format!("CC ADC read failed: adc_oneshot_read {}", name(e)));
             }
-            lo = lo.min(mv);
-            hi = hi.max(mv);
+            let e = unsafe { adc_cali_raw_to_voltage(a.cali, raw, &mut mv) };
+            if e != ESP_OK {
+                return Err(format!("CC ADC read failed: adc_cali_raw_to_voltage {} (raw {raw})", name(e)));
+            }
+            v.push(mv);
             std::thread::sleep(std::time::Duration::from_millis(1));
         }
-        Ok((lo, hi))
+        Ok(v)
     }
 
-    pub fn cc_window_ok(&self, samples: usize) -> Result<bool, String> {
-        let (lo, hi) = self.cc_range_mv(samples)?;
-        Ok(lo >= CC_MIN_MV && hi <= CC_MAX_MV)
+    /// Min / median / max of `samples` readings. The pre-start gate requires
+    /// every one in the window (`CcStats::all_in`, as `source_allows_capture`
+    /// in the C bring-up).
+    pub fn cc_stats_mv(&self, samples: usize) -> Result<CcStats, String> {
+        let mut v = self.cc_samples_mv(samples)?;
+        CcStats::of(&mut v).ok_or_else(|| "no CC samples".into())
+    }
+
+    /// The in-capture supply re-check: 16 samples, judged by their
+    /// **median** against the window (pacal_fw_logic::cc): Wi-Fi TX bursts
+    /// make single samples dip, a supply loss moves all of them. On a
+    /// failure (median outside, or the ADC fails) re-sample up to 3 more
+    /// times ~100 ms apart and report failure only if every attempt fails.
+    /// Failed attempts are logged with min/median/max or the ADC error;
+    /// outlier samples of a passing attempt are only counted.
+    /// Returns (ok, the last attempt's stats, outlier samples).
+    pub fn cc_capture_check(&self, window: (i32, i32)) -> (bool, Result<CcStats, String>, u32) {
+        let (min_mv, max_mv) = window;
+        let mut last = Err(String::new());
+        for attempt in 1..=4 {
+            match self.cc_samples_mv(16) {
+                Ok(mut v) => {
+                    let (st, verdict) = judge_capture(&mut v, window);
+                    last = st.ok_or_else(|| "no CC samples".to_string());
+                    match (verdict, st) {
+                        (Verdict::Pass { outliers }, Some(st)) => {
+                            if attempt > 1 {
+                                log_info!("CC re-check {attempt}/4 passed: median {} mV (min {}, max {}); capture continues", st.med_mv, st.min_mv, st.max_mv);
+                            }
+                            return (true, last, outliers);
+                        }
+                        (_, Some(st)) => log_warn!(
+                            "in-capture CC check {attempt}/4: median {} mV outside the {min_mv}..{max_mv} mV window (min {}, max {})",
+                            st.med_mv,
+                            st.min_mv,
+                            st.max_mv
+                        ),
+                        (_, None) => log_warn!("in-capture CC check {attempt}/4: no samples"),
+                    }
+                }
+                Err(e) => {
+                    log_warn!("in-capture CC check {attempt}/4: {e}");
+                    last = Err(e);
+                }
+            }
+            if attempt < 4 {
+                std::thread::sleep(std::time::Duration::from_millis(100));
+            }
+        }
+        (false, last, 0)
     }
 }

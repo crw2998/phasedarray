@@ -7,9 +7,15 @@ minutes once the device streams.
 
 ## What you need
 
-- The assembled array (controller E7, eight D2 mics on 1A..4B), on USB power
-  from the source that passes the bench CC check (about 440 mV in both plug
-  orientations).
+- The assembled array (controller E7, eight D2 mics on 1A..4B), on USB power.
+  A USB-C source advertising 1.5 A or more (a Mac port reads about 440 mV CC sense)
+  passes the default `supply usbc` check. A USB-A port (e.g. the probe Pi,
+  about 190 mV) needs `set supply usb-default` once (firmware ≥ 0.2.3; see
+  `firmware/rust-stream/README.md` and `firmware/probe-pi/`). Cable it by the real port labels (1 Dec handedness fix):
+  station 1→2B, 2→2A, 3→1B, 4→1A, 5→4B, 6→4A, 7→3B, 8→3A (ports 1A–2B on
+  the controller's right edge, 3A–4B on its left). The app's nominal geometry
+  is the as-built one for the da116f5 frame with the real boards
+  (`mechanical/optimized-fixtures-v9/.../as-built-microphone-coordinates.csv`).
 - Wi-Fi the controller can join, and the device provisioned (below).
 - A phone with a loudspeaker and a browser (iPhone: iOS 17+ plays through the
   silent switch; otherwise turn the ringer on).
@@ -52,8 +58,11 @@ minutes once the device streams.
    The token and password stay in the device's NVS; `show` masks them.
 4. After the reboot the monitor shows `Wi-Fi connected` and `SNTP synced`.
    Type `start` (or press BOOT briefly). The firmware checks the USB CC
-   voltage (380–1000 mV window) and /FAULT before it powers the mics, exactly
-   like the bring-up app; `stop` or another BOOT press turns them off.
+   voltage (380–1000 mV window, or 150–1000 mV with `supply usb-default`) and
+   /FAULT before it powers the mics, exactly like the bring-up app; `stop` or
+   another BOOT press turns them off. The app's **Device → Diagnostics**
+   section shows the supply reading, capture state, uplink counters and the
+   device's recent log lines.
 5. In the web app the **Device** card turns green ("device streaming") and the
    eight level bars move when you talk. A bar that stays flat is a dead or
    unplugged mic; the calibration still runs with 6–7 channels but that mic

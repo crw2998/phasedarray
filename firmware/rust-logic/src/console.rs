@@ -10,6 +10,7 @@ pub enum Key {
     Portmap,
     Decim,
     Autostart,
+    Supply,
 }
 
 impl Key {
@@ -22,6 +23,7 @@ impl Key {
             Key::Portmap => "portmap",
             Key::Decim => "decim",
             Key::Autostart => "autostart",
+            Key::Supply => "supply",
         }
     }
     fn parse(s: &str) -> Result<Self, String> {
@@ -33,7 +35,8 @@ impl Key {
             "portmap" => Key::Portmap,
             "decim" => Key::Decim,
             "autostart" => Key::Autostart,
-            _ => return Err(format!("unknown key '{s}' (ssid, pass, token, url, portmap, decim, autostart)")),
+            "supply" => Key::Supply,
+            _ => return Err(format!("unknown key {} (ssid, pass, token, url, portmap, decim, autostart, supply)", echo(s))),
         })
     }
 }
@@ -44,6 +47,56 @@ pub enum Value {
     Portmap([u8; 8]),
     Decim(u8),
     Bool(bool),
+    Supply(Supply),
+}
+
+/// Which USB sources the CC supply gate accepts. The sense pin reads about
+/// 0.51 x the voltage on the connected CC pin (CC1/CC2 averaged through
+/// 100 k each).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Supply {
+    /// USB-C sources advertising 1.5 A or 3 A (sense ~0.44..0.86 V). Default.
+    #[default]
+    UsbC,
+    /// Also default-USB sources such as a USB-A port with an A-to-C cable
+    /// (Rp 56 k: V_CC ~0.25..0.61 V, sense ~0.13..0.31 V; a Pi port reads
+    /// ~0.19 V). 150 mV stays above an unattached CC (sense under ~0.1 V).
+    UsbDefault,
+}
+
+impl Supply {
+    pub fn name(self) -> &'static str {
+        match self {
+            Supply::UsbC => "usbc",
+            Supply::UsbDefault => "usb-default",
+        }
+    }
+    /// CC sense window (mV, inclusive) for the supply gate and the
+    /// in-capture re-check.
+    pub fn cc_window_mv(self) -> (i32, i32) {
+        match self {
+            Supply::UsbC => (380, 1000),
+            Supply::UsbDefault => (150, 1000),
+        }
+    }
+    /// NVS encoding (u8).
+    pub fn to_u8(self) -> u8 {
+        self as u8
+    }
+    pub fn from_u8(v: u8) -> Self {
+        if v == 1 {
+            Supply::UsbDefault
+        } else {
+            Supply::UsbC
+        }
+    }
+    pub fn parse(s: &str) -> Result<Self, String> {
+        match s.trim() {
+            "usbc" | "usb-c" => Ok(Supply::UsbC),
+            "usb-default" | "usbdefault" => Ok(Supply::UsbDefault),
+            _ => Err("supply must be usbc or usb-default".into()),
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -55,6 +108,9 @@ pub enum Command {
     Stop,
     Reboot,
     Erase,
+    Scan,
+    /// Stop capture, then reboot into the ROM serial download mode (esptool).
+    Bootloader,
     Set(Key, Value),
     Clear(Key),
 }
@@ -69,9 +125,13 @@ pub const HELP: &str = "commands:
   set portmap 0,1,...,7     DMA slot of ports 1A,1B,2A,2B,3A,3B,4A,4B (measured; default identity)
   set decim 2|1             2 = 24 kHz stream (default), 1 = 48 kHz
   set autostart 0|1         start streaming at boot (default 0)
+  set supply usbc|usb-default  CC supply gate: usbc = USB-C 1.5/3 A sources, 380..1000 mV (default);
+                            usb-default = also USB-A/default-USB ports, 150..1000 mV (applies at the next start)
   clear <key>               remove a setting
   erase                     remove all settings
   start | stop              microphone power + streaming (also: short BOOT press)
+  scan                      list Wi-Fi networks in range (SSID, channel, RSSI, security)
+  bootloader                stop, mic power off, reboot into ROM download mode (esptool over UART0 or USB)
   reboot                    restart (needed after changing ssid/pass)";
 
 /// Parse a DMA permutation "a,b,c,d,e,f,g,h" (must be a permutation of 0..7).
@@ -108,6 +168,8 @@ pub fn parse(line: &str) -> Result<Command, String> {
         "stop" => Ok(Command::Stop),
         "reboot" => Ok(Command::Reboot),
         "erase" => Ok(Command::Erase),
+        "scan" => Ok(Command::Scan),
+        "bootloader" => Ok(Command::Bootloader),
         "clear" => Ok(Command::Clear(Key::parse(rest.trim())?)),
         "set" => {
             let rest = rest.trim_start();
@@ -154,21 +216,33 @@ pub fn parse(line: &str) -> Result<Command, String> {
                     "1" | "on" | "yes" => Value::Bool(true),
                     _ => return Err("autostart must be 0 or 1".into()),
                 },
+                Key::Supply => Value::Supply(Supply::parse(v)?),
             };
             Ok(Command::Set(key, value))
         }
         "" => Err(String::new()),
-        _ => Err(format!("unknown command '{word}' (try help)")),
+        _ => Err(format!("unknown command {} (try help)", echo(word))),
     }
 }
 
-/// Mask a secret for display: length and last 4 characters only.
+/// Quote an unrecognised word in an error message only if it looks like a
+/// mistyped command; anything else (e.g. a pasted password or token) is not
+/// echoed, since console output is logged on probe hosts.
+fn echo(word: &str) -> String {
+    if !word.is_empty() && word.len() <= 12 && word.chars().all(|c| c.is_ascii_lowercase()) {
+        format!("'{word}'")
+    } else {
+        "(not echoed)".into()
+    }
+}
+
+/// Mask a secret for display: whether it is set and its length, nothing of
+/// its content (console output ends up in logs on probe hosts).
 pub fn mask(s: &str) -> String {
     if s.is_empty() {
         return "(not set)".into();
     }
-    let tail: String = s.chars().rev().take(4).collect::<Vec<_>>().into_iter().rev().collect();
-    format!("({} chars, ...{tail})", s.chars().count())
+    format!("(set, {} chars)", s.chars().count())
 }
 
 /// Accumulates console bytes into lines (max 255 chars; longer lines are
@@ -221,11 +295,36 @@ mod tests {
         assert_eq!(parse("set decim 1").unwrap(), Command::Set(Key::Decim, Value::Decim(1)));
         assert_eq!(parse("clear token").unwrap(), Command::Clear(Key::Token));
         assert_eq!(parse("start\r").unwrap(), Command::Start);
+        assert_eq!(parse("scan").unwrap(), Command::Scan);
+        assert!(HELP.contains("scan"));
+        assert_eq!(parse("bootloader").unwrap(), Command::Bootloader);
+        assert_eq!(parse("set supply usb-default").unwrap(), Command::Set(Key::Supply, Value::Supply(Supply::UsbDefault)));
+        assert_eq!(parse("set supply usbc").unwrap(), Command::Set(Key::Supply, Value::Supply(Supply::UsbC)));
+        assert!(parse("set supply 5V").is_err());
+        assert!(HELP.contains("set supply"));
+        assert_eq!(Supply::default(), Supply::UsbC);
+        assert_eq!(Supply::UsbC.cc_window_mv(), (380, 1000));
+        assert_eq!(Supply::UsbDefault.cc_window_mv(), (150, 1000));
+        for m in [Supply::UsbC, Supply::UsbDefault] {
+            assert_eq!(Supply::from_u8(m.to_u8()), m);
+        }
+        // Unknown stored values fall back to the strict default.
+        assert_eq!(Supply::from_u8(7), Supply::UsbC);
+        assert!(HELP.contains("bootloader"));
+        // Typos are echoed; anything that could be a pasted secret is not.
+        assert!(parse("stat").unwrap_err().contains("'stat'"));
+        let e = parse("pacal_Xk3secretTOKENvalue99").unwrap_err();
+        assert!(!e.contains("Xk3secret"), "{e}");
+        let e = parse("set hunter2hunter2 x").unwrap_err();
+        assert!(!e.contains("hunter2"), "{e}");
+        let e = parse("set pass short").unwrap_err();
+        assert!(!e.contains("short"), "{e}");
         assert!(parse("frobnicate").is_err());
     }
     #[test]
     fn masks_and_lines() {
-        assert_eq!(mask("pacal_secretvalue1234"), "(21 chars, ...1234)");
+        assert_eq!(mask("pacal_secretvalue1234"), "(set, 21 chars)");
+        assert!(!mask("pacal_secretvalue1234").contains("1234"));
         assert_eq!(mask(""), "(not set)");
         let mut lb = LineBuffer::default();
         let mut v = lb.feed(b"sho");

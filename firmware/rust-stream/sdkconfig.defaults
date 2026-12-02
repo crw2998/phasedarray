@@ -1,6 +1,11 @@
 # Controller E7: ESP32-S3-WROOM-1-N16R8 (as bringup/capture/sdkconfig.defaults)
 CONFIG_IDF_TARGET="esp32s3"
-CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Console: UART0 (GPIO43 TX / GPIO44 RX = J3 pins 7/8, 115200 8N1) is primary
+# (the Pi probe); USB-Serial-JTAG (Cole's Mac) gets all output as secondary.
+# Input from both: src/console_io.rs.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y
 CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
 # The image is flashed with partitions.csv by espflash; the built-in table
 # here only needs to be large enough for the app at build time.

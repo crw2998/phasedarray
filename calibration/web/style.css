@@ -70,3 +70,28 @@ td .pm { display: block; color: var(--muted); font-size: 11px; }
 .newtok { margin-top: 10px; padding: 10px; border: 1px dashed var(--warn); border-radius: 8px; word-break: break-all; font: 13px ui-monospace, Menlo, monospace; }
 code { font: 12px ui-monospace, Menlo, monospace; }
 #latest { margin-top: 6px; min-height: 1.4em; }
+.pill.idle { color: var(--warn); border-color: var(--warn); }
+.strong { font-weight: 650; }
+.diag { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; font-size: 13px; margin-top: 6px; }
+.kv .sec { grid-column: 1 / -1; font-weight: 650; margin-top: 8px; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.kv .k { color: var(--muted); }
+.kv .v { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; min-width: 0; }
+.kv .v.bad { color: var(--bad); font-weight: 600; }
+.kv .v.warn { color: var(--warn); }
+.kv .v.ok { color: var(--ok); }
+.gauge { position: relative; height: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; margin: 4px 0 2px; }
+.gauge .win { position: absolute; top: 0; bottom: 0; background: var(--cellok); }
+.gauge .rng { position: absolute; top: 2px; bottom: 2px; background: var(--ok); border-radius: 2px; min-width: 3px; }
+.gauge .rng.bad { background: var(--bad); }
+.spark { width: 100%; height: 44px; display: block; margin-top: 2px; }
+.spark .lim { stroke: var(--bad); stroke-dasharray: 3 3; stroke-width: 1; }
+.spark .band { fill: var(--cone); stroke: none; opacity: 0.5; }
+.spark .line { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.spark text { fill: var(--muted); font-size: 9px; }
+.loghead { margin-top: 10px; }
+.loglist { list-style: none; padding: 0; margin: 4px 0 0; font: 11.5px/1.4 ui-monospace, Menlo, monospace; max-height: 280px; overflow-y: auto; }
+.loglist li { padding: 3px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.loglist .lv-error { color: var(--bad); }
+.loglist .lv-warn { color: var(--warn); }
+.loglist .src { color: var(--muted); }

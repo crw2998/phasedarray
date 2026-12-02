@@ -1,0 +1,8 @@
+#!/bin/bash
+# Send one console command to the E7 and print the console lines that follow.
+# Usage: pacal-cmd "status" [seconds to wait, default 2]
+set -e
+L=~/pacal/console.log; n=$(wc -l < "$L")
+printf '%s\n' "$1" > ~/pacal/cmd
+sleep "${2:-2}"
+tail -n +$((n + 1)) "$L"

@@ -6,7 +6,17 @@
 //!   them only after the server acknowledged).
 //! * [`packetizer`]: 48 kHz DMA frames -> halfband -> 100 ms packets with
 //!   frame counter, timer/SNTP stamps and gap flags.
+//! * [`blockq`]: index logic of the lock-free queue between the capture
+//!   reader and the processing thread.
+//! * [`uplink`]: isolating packets the server rejects; the device framing
+//!   test (short epochs, batched bodies, `parse_all`).
+//! * [`telemetry`]: recent-events ring and JSON writer for the status posts.
+//! * [`cc`]: CC supply-sense statistics; the median-based in-capture check.
 
+pub mod blockq;
+pub mod cc;
 pub mod console;
 pub mod packetizer;
 pub mod ring;
+pub mod telemetry;
+pub mod uplink;

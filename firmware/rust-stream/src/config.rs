@@ -2,7 +2,7 @@
 //! never compiled in. `print` masks the password and token.
 
 use esp_idf_svc::nvs::{EspDefaultNvsPartition, EspNvs, NvsDefault};
-use pacal_fw_logic::console::{mask, Key, Value};
+use pacal_fw_logic::console::{mask, Key, Supply, Value};
 use std::sync::Mutex;
 
 pub const DEFAULT_URL: &str = "https://phasedarray-cal.east.colewinstanley.com/api/ingest";
@@ -20,6 +20,7 @@ pub struct Config {
     pub portmap_measured: bool,
     pub decim: u8,
     pub autostart: bool,
+    pub supply: Supply,
 }
 
 pub struct Store {
@@ -43,6 +44,7 @@ impl Store {
         let portmap = nvs.get_blob("portmap", &mut pm).ok().flatten().and_then(|r| <[u8; 8]>::try_from(r).ok());
         let decim = nvs.get_u8("decim").ok().flatten().filter(|d| *d == 1 || *d == 2).unwrap_or(2);
         let autostart = nvs.get_u8("autostart").ok().flatten().unwrap_or(0) == 1;
+        let supply = Supply::from_u8(nvs.get_u8("supply").ok().flatten().unwrap_or(0));
         Config {
             ssid,
             pass,
@@ -52,6 +54,7 @@ impl Store {
             portmap_measured: portmap.is_some(),
             decim,
             autostart,
+            supply,
         }
     }
 
@@ -62,6 +65,7 @@ impl Store {
             Value::Portmap(m) => nvs.set_blob(k.nvs(), m),
             Value::Decim(d) => nvs.set_u8(k.nvs(), *d),
             Value::Bool(b) => nvs.set_u8(k.nvs(), *b as u8),
+            Value::Supply(m) => nvs.set_u8(k.nvs(), m.to_u8()),
         };
         r.map_err(|e| format!("NVS write failed: {e}"))
     }
@@ -71,7 +75,7 @@ impl Store {
     }
 
     pub fn erase(&self) -> Result<(), String> {
-        for k in [Key::Ssid, Key::Pass, Key::Token, Key::Url, Key::Portmap, Key::Decim, Key::Autostart] {
+        for k in [Key::Ssid, Key::Pass, Key::Token, Key::Url, Key::Portmap, Key::Decim, Key::Autostart, Key::Supply] {
             self.clear(k)?;
         }
         Ok(())
@@ -81,11 +85,14 @@ impl Store {
 pub fn print(c: &Config) {
     println!("PACAL CONFIG ssid={} pass={} token={}", if c.ssid.is_empty() { "(not set)" } else { &c.ssid }, mask(&c.pass), mask(&c.token));
     println!(
-        "PACAL CONFIG url={} portmap={:?}{} rate={} Hz autostart={}",
+        "PACAL CONFIG url={} portmap={:?}{} rate={} Hz autostart={} supply={} (CC gate {}..{} mV)",
         c.url,
         c.portmap,
         if c.portmap_measured { "" } else { " (identity, UNMEASURED)" },
         48_000 / c.decim as u32,
-        c.autostart as u8
+        c.autostart as u8,
+        c.supply.name(),
+        c.supply.cc_window_mv().0,
+        c.supply.cc_window_mv().1
     );
 }

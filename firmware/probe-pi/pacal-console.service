@@ -1,0 +1,12 @@
+[Unit]
+Description=PACAL serial console logger (E7 array probe)
+After=network.target
+
+[Service]
+User=pi
+ExecStart=/home/pi/.local/bin/uv run --script /home/pi/pacal/console.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

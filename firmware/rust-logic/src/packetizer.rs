@@ -8,16 +8,81 @@
 //! `FLAG_GAP_BEFORE` on the next stored packet and the cumulative
 //! `dropped_frames`; a capture restart after a DMA overflow starts a new
 //! epoch with `FLAG_EPOCH_START`.
+//!
+//! **Pipelined encoding.** When a packet's frames are complete they move to a
+//! second buffer and are Rice-coded one channel per step: `feed` decimates
+//! its input and then does one step, and `step` does one when the caller is
+//! otherwise idle. A packet takes `CHANNELS + 1` steps (eight channels, then
+//! CRC, header and `emit`), so no single call does a whole packet's work (on
+//! the E7 that was a 73 ms spike every 100 ms). A completed packet is emitted
+//! at the latest when the next one completes (or on `flush`). The bytes are
+//! identical to `pacal_proto::packet::build` of the same frames. Only `emit`
+//! timing moves: up to `CHANNELS + 1` calls after the frames are complete.
 
+use pacal_proto::codec::Encoder;
+use pacal_proto::crc32::crc32;
 use pacal_proto::halfband::Decimator;
-use pacal_proto::packet::{self, PacketHeader, FLAG_CLIPPED, FLAG_EPOCH_START, FLAG_GAP_BEFORE, FLAG_SYNCED};
+use pacal_proto::packet::{PacketHeader, CODEC_RAW, CODEC_RICE, FLAG_CLIPPED, FLAG_EPOCH_START, FLAG_GAP_BEFORE, FLAG_SYNCED, HEADER_LEN};
 use pacal_proto::{CAPTURE_RATE_HZ, CHANNELS};
 
 pub const PACKET_MS: u32 = 100;
+/// Input frames decimated per chunk (one DMA read).
+const CHUNK_FRAMES: usize = 128;
+
+/// Where the time of one packet went (microseconds, from the clock given to
+/// [`Packetizer::set_clock`]; zero without one).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct PacketTiming {
+    /// Halfband over the input that filled the packet (100 ms of audio).
+    pub decim_us: u32,
+    /// Rice coding, all eight channel steps together.
+    pub encode_us: u32,
+    /// Longest single channel step.
+    pub encode_step_max_us: u32,
+    /// Padding, raw fallback check, CRC and header.
+    pub finish_us: u32,
+    /// The `emit` call (the firmware's ring copy).
+    pub ring_us: u32,
+}
+
+/// Per-channel working space: owned, or supplied by the caller (the
+/// firmware passes internal RAM).
+enum Scratch {
+    Owned(Vec<i32>),
+    Borrowed(&'static mut [i32]),
+}
+
+impl Scratch {
+    fn get(&mut self) -> &mut [i32] {
+        match self {
+            Scratch::Owned(v) => v,
+            Scratch::Borrowed(s) => s,
+        }
+    }
+}
+
+struct Job {
+    header: PacketHeader,
+    /// Epoch generation at completion (a later epoch must not see this
+    /// packet's ring result in its flags).
+    generation: u32,
+    next_channel: usize,
+    enc: Encoder,
+    clipped: bool,
+    timing: PacketTiming,
+}
 
 pub struct Packetizer {
     decim: Option<Decimator>,
-    pending: Vec<i16>,
+    /// Interleaved samples of the packet being filled.
+    fill: Vec<i16>,
+    /// Interleaved samples of the packet being encoded (`job`).
+    ready: Vec<i16>,
+    /// The packet being built (header placeholder + payload), reused.
+    out: Vec<u8>,
+    scratch: Scratch,
+    job: Option<Job>,
+    generation: u32,
     pub rate: u32,
     pub boot_id: u32,
     pub epoch: u32,
@@ -26,8 +91,11 @@ pub struct Packetizer {
     pub dropped_frames: u32,
     pub dma_overflows: u32,
     frames_per_packet: usize,
-    payload: Vec<u8>,
-    scratch: Vec<i32>,
+    clock: Option<fn() -> u64>,
+    decim_acc_us: u64,
+    /// Timing of the latest emitted packet; `packets_emitted` counts them.
+    pub timing: PacketTiming,
+    pub packets_emitted: u32,
 }
 
 /// Stamps taken right after the DMA read that delivered the latest frames.
@@ -40,11 +108,38 @@ pub struct Stamp {
 impl Packetizer {
     /// `decim`: 2 for 24 kHz output, 1 for 48 kHz.
     pub fn new(boot_id: u32, decim: u8) -> Self {
+        let fpp = Self::fpp(decim);
+        Self::build(boot_id, decim, Scratch::Owned(vec![0; fpp]))
+    }
+
+    /// As [`new`](Self::new), with caller-supplied per-channel working space
+    /// of at least [`frames_per_packet_for`](Self::frames_per_packet_for) elements.
+    pub fn with_scratch(boot_id: u32, decim: u8, scratch: &'static mut [i32]) -> Self {
+        assert!(scratch.len() >= Self::fpp(decim), "scratch too small");
+        Self::build(boot_id, decim, Scratch::Borrowed(scratch))
+    }
+
+    /// Frames per packet at the output rate for `decim`.
+    pub fn frames_per_packet_for(decim: u8) -> usize {
+        Self::fpp(decim)
+    }
+
+    fn fpp(decim: u8) -> usize {
+        (CAPTURE_RATE_HZ / decim.max(1) as u32 * PACKET_MS / 1000) as usize
+    }
+
+    fn build(boot_id: u32, decim: u8, scratch: Scratch) -> Self {
         let rate = CAPTURE_RATE_HZ / decim.max(1) as u32;
-        let fpp = (rate * PACKET_MS / 1000) as usize;
+        let fpp = Self::fpp(decim);
+        let cap = (fpp + CHUNK_FRAMES) * CHANNELS;
         Self {
             decim: if decim == 2 { Some(Decimator::new()) } else { None },
-            pending: Vec::with_capacity(fpp * CHANNELS * 2),
+            fill: Vec::with_capacity(cap),
+            ready: Vec::with_capacity(cap),
+            out: Vec::with_capacity(HEADER_LEN + fpp * CHANNELS * 2),
+            scratch,
+            job: None,
+            generation: 0,
             rate,
             boot_id,
             epoch: 0,
@@ -53,8 +148,10 @@ impl Packetizer {
             dropped_frames: 0,
             dma_overflows: 0,
             frames_per_packet: fpp,
-            payload: Vec::with_capacity(fpp * CHANNELS * 2 + 64),
-            scratch: Vec::with_capacity(fpp),
+            clock: None,
+            decim_acc_us: 0,
+            timing: PacketTiming::default(),
+            packets_emitted: 0,
         }
     }
 
@@ -62,66 +159,195 @@ impl Packetizer {
         self.frames_per_packet
     }
 
-    /// Start a new capture epoch (after (re)starting the PDM driver).
+    /// Microsecond clock for [`PacketTiming`].
+    pub fn set_clock(&mut self, clock: fn() -> u64) {
+        self.clock = Some(clock);
+    }
+
+    fn now(&self) -> u64 {
+        self.clock.map_or(0, |c| c())
+    }
+
+    /// Start a new capture epoch (after (re)starting the PDM driver); the
+    /// epoch number advances if the previous one produced packets or ended
+    /// in an overflow.
     pub fn new_epoch(&mut self, after_overflow: bool) {
-        if after_overflow {
-            self.dma_overflows += 1;
-        }
         if self.next_frame > 0 || after_overflow {
             self.epoch += 1;
         }
+        if after_overflow {
+            self.dma_overflows += 1;
+        }
+        self.reset();
+    }
+
+    /// Start capture epoch `epoch` (numbered by the caller).
+    pub fn start_epoch(&mut self, epoch: u32, after_overflow: bool) {
+        self.epoch = epoch;
+        if after_overflow {
+            self.dma_overflows += 1;
+        }
+        self.reset();
+    }
+
+    fn reset(&mut self) {
+        // A packet still being encoded keeps its own header and frames.
+        self.generation = self.generation.wrapping_add(1);
         self.next_frame = 0;
-        self.pending.clear();
+        self.fill.clear();
         self.dropped_frames = 0;
         self.flags_next = FLAG_EPOCH_START;
+        self.decim_acc_us = 0;
         if let Some(d) = self.decim.as_mut() {
             *d = Decimator::new();
         }
     }
 
-    /// Feed 48 kHz frames; `emit` is called with each finished packet's bytes
-    /// and must return false if it could not store it (ring full).
+    /// Feed 48 kHz frames, then do one encoding step. `emit` is called with
+    /// each finished packet's bytes and must return false if it could not
+    /// store it (ring full).
     pub fn feed(&mut self, frames48: &[i16], stamp: Stamp, mut emit: impl FnMut(&[u8]) -> bool) {
-        match self.decim.as_mut() {
-            Some(d) => {
-                d.process(frames48, &mut self.pending);
+        let n = self.frames_per_packet * CHANNELS;
+        let mut stage = [0i16; (CHUNK_FRAMES / 2 + 1) * CHANNELS];
+        for chunk in frames48.chunks(CHUNK_FRAMES * CHANNELS) {
+            let t0 = self.now();
+            match self.decim.as_mut() {
+                Some(d) => {
+                    let k = d.process_into(chunk, &mut stage);
+                    self.fill.extend_from_slice(&stage[..k * CHANNELS]);
+                }
+                None => self.fill.extend_from_slice(chunk),
             }
-            None => self.pending.extend_from_slice(frames48),
+            self.decim_acc_us += self.now() - t0;
+            if self.fill.len() >= n {
+                self.complete(stamp, &mut emit);
+            }
+        }
+        self.step(&mut emit);
+    }
+
+    /// Encoding work is pending (call [`step`](Self::step) when idle).
+    pub fn busy(&self) -> bool {
+        self.job.is_some()
+    }
+
+    /// One unit of pending work: one channel, or CRC + header + `emit`.
+    /// Returns whether work remains.
+    pub fn step(&mut self, mut emit: impl FnMut(&[u8]) -> bool) -> bool {
+        let Some(job) = self.job.as_ref() else { return false };
+        if job.next_channel < CHANNELS {
+            self.encode_next();
+            true
+        } else {
+            self.finish(&mut emit);
+            false
+        }
+    }
+
+    /// Finish and emit the packet being encoded, if any.
+    pub fn flush(&mut self, mut emit: impl FnMut(&[u8]) -> bool) {
+        if self.job.is_some() {
+            self.finish(&mut emit);
+        }
+    }
+
+    /// The packet in `fill` is complete: emit the previous one (so flags
+    /// and order are as if each were emitted at completion), then start
+    /// encoding this one.
+    fn complete(&mut self, stamp: Stamp, emit: &mut impl FnMut(&[u8]) -> bool) {
+        if self.job.is_some() {
+            self.finish(emit);
         }
         let n = self.frames_per_packet * CHANNELS;
-        while self.pending.len() >= n {
-            let mut out = Vec::with_capacity(n * 2 / 3 + 64);
-            let samples = &self.pending[..n];
-            let clipped = samples.iter().any(|&s| s == i16::MAX || s == i16::MIN);
-            let mut flags = self.flags_next;
-            if stamp.unix_us.is_some() {
-                flags |= FLAG_SYNCED;
+        std::mem::swap(&mut self.fill, &mut self.ready);
+        self.fill.clear();
+        self.fill.extend_from_slice(&self.ready[n..]);
+        self.ready.truncate(n);
+        let mut flags = self.flags_next;
+        if stamp.unix_us.is_some() {
+            flags |= FLAG_SYNCED;
+        }
+        let header = PacketHeader {
+            flags,
+            sample_rate: self.rate,
+            boot_id: self.boot_id,
+            epoch: self.epoch,
+            first_frame: self.next_frame,
+            timer_us: stamp.timer_us,
+            unix_us: stamp.unix_us.unwrap_or(0),
+            dropped_frames: self.dropped_frames,
+            dma_overflows: self.dma_overflows,
+            ..Default::default()
+        };
+        self.next_frame += self.frames_per_packet as u64;
+        self.out.clear();
+        self.out.resize(HEADER_LEN, 0);
+        let timing = PacketTiming { decim_us: self.decim_acc_us.min(u32::MAX as u64) as u32, ..Default::default() };
+        self.decim_acc_us = 0;
+        self.job = Some(Job { header, generation: self.generation, next_channel: 0, enc: Encoder::new(), clipped: false, timing });
+    }
+
+    fn encode_next(&mut self) {
+        let t0 = self.now();
+        let fpp = self.frames_per_packet;
+        let Self { job, ready, scratch, out, .. } = self;
+        let job = job.as_mut().expect("job");
+        let c = job.next_channel;
+        let x = &mut scratch.get()[..fpp];
+        for (v, frame) in x.iter_mut().zip(ready.chunks_exact(CHANNELS)) {
+            *v = frame[c] as i32;
+        }
+        job.clipped |= x.iter().any(|&v| v == i16::MAX as i32 || v == i16::MIN as i32);
+        job.enc.channel(x, out);
+        job.next_channel += 1;
+        let dt = (self.now() - t0).min(u32::MAX as u64) as u32;
+        let job = self.job.as_mut().expect("job");
+        job.timing.encode_us = job.timing.encode_us.saturating_add(dt);
+        job.timing.encode_step_max_us = job.timing.encode_step_max_us.max(dt);
+    }
+
+    fn finish(&mut self, emit: &mut impl FnMut(&[u8]) -> bool) {
+        while self.job.as_ref().is_some_and(|j| j.next_channel < CHANNELS) {
+            self.encode_next();
+        }
+        let t0 = self.now();
+        let mut job = self.job.take().expect("job");
+        std::mem::take(&mut job.enc).finish(&mut self.out);
+        let mut h = job.header;
+        h.channels = CHANNELS as u8;
+        h.frames = self.frames_per_packet as u32;
+        if job.clipped {
+            h.flags |= FLAG_CLIPPED;
+        }
+        // Raw if the code is not smaller (as packet::build).
+        if self.out.len() - HEADER_LEN >= self.ready.len() * 2 {
+            self.out.truncate(HEADER_LEN);
+            for s in &self.ready {
+                self.out.extend_from_slice(&s.to_le_bytes());
             }
-            if clipped {
-                flags |= FLAG_CLIPPED;
-            }
-            let h = PacketHeader {
-                flags,
-                sample_rate: self.rate,
-                boot_id: self.boot_id,
-                epoch: self.epoch,
-                first_frame: self.next_frame,
-                timer_us: stamp.timer_us,
-                unix_us: stamp.unix_us.unwrap_or(0),
-                dropped_frames: self.dropped_frames,
-                dma_overflows: self.dma_overflows,
-                ..Default::default()
-            };
-            packet::build(&h, samples, &mut out, &mut self.payload, &mut self.scratch);
-            self.pending.drain(..n);
-            self.next_frame += self.frames_per_packet as u64;
-            if emit(&out) {
+            h.codec = CODEC_RAW;
+        } else {
+            h.codec = CODEC_RICE;
+        }
+        h.payload_len = (self.out.len() - HEADER_LEN) as u32;
+        h.payload_crc = crc32(&self.out[HEADER_LEN..]);
+        let mut hb = Vec::with_capacity(HEADER_LEN);
+        h.write(&mut hb);
+        self.out[..HEADER_LEN].copy_from_slice(&hb);
+        let t1 = self.now();
+        job.timing.finish_us = (t1 - t0).min(u32::MAX as u64) as u32;
+        let ok = emit(&self.out);
+        job.timing.ring_us = (self.now() - t1).min(u32::MAX as u64) as u32;
+        if job.generation == self.generation {
+            if ok {
                 self.flags_next = 0;
             } else {
                 self.dropped_frames = self.dropped_frames.saturating_add(self.frames_per_packet as u32);
                 self.flags_next |= FLAG_GAP_BEFORE;
             }
         }
+        self.timing = job.timing;
+        self.packets_emitted = self.packets_emitted.wrapping_add(1);
     }
 }
 
@@ -149,10 +375,12 @@ mod tests {
         for k in 0..200usize {
             // 128-frame DMA reads, as native_pdm_read returns them.
             let st = Stamp { timer_us: 1000 + k as u64, unix_us: if k > 40 { Some(1_700_000_000_000_000 + k as i64) } else { None } };
+            // Packet 1 (frames 2400..4800) completes at read 74 and is
+            // emitted CHANNELS + 1 feeds later: refuse it.
             if k == 60 {
                 accept = false;
             }
-            if k == 80 {
+            if k == 90 {
                 accept = true;
             }
             p.feed(&frames(128, k * 128), st, |b| {
@@ -179,6 +407,10 @@ mod tests {
             out.push(b.to_vec());
             true
         });
+        p.flush(|b| {
+            out.push(b.to_vec());
+            true
+        });
         let last = pacal_proto::packet::parse(out.last().unwrap()).unwrap().0;
         assert_eq!(last.header.epoch, 1);
         assert_eq!(last.header.dma_overflows, 1);
@@ -188,13 +420,71 @@ mod tests {
     fn full_rate_mode() {
         let mut p = Packetizer::new(1, 1);
         let mut n = 0;
-        p.feed(&frames(4800, 0), Stamp::default(), |b| {
+        let mut check = |b: &[u8]| {
             let pk = pacal_proto::packet::parse(b).unwrap().0;
             assert_eq!(pk.header.sample_rate, 48_000);
             assert_eq!(pk.header.frames, 4800);
             n += 1;
             true
-        });
+        };
+        p.feed(&frames(4800, 0), Stamp::default(), &mut check);
+        assert!(p.busy());
+        p.flush(&mut check);
         assert_eq!(n, 1);
+    }
+
+    /// Pipelined packets are byte-identical to packet::build of the same
+    /// frames, every step does at most one channel, and each packet is
+    /// emitted within CHANNELS + 1 steps of its completion.
+    #[test]
+    fn pipelined_bytes_match_build_and_steps_are_bounded() {
+        let mut seed = 7u64;
+        let mut p = Packetizer::new(0x1234, 2);
+        let mut emitted: Vec<(usize, Vec<u8>)> = Vec::new();
+        let mut completions = Vec::new();
+        let mut call = 0usize;
+        for k in 0..600usize {
+            let mut x = frames(128, k * 128);
+            for v in x.iter_mut() {
+                seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+                *v = v.wrapping_add(((seed >> 50) as i16) - 8000);
+            }
+            if k == 300 {
+                p.new_epoch(true); // overflow restart while a packet is encoding
+            }
+            let before = p.next_frame;
+            p.feed(&x, Stamp { timer_us: k as u64, unix_us: None }, |b| {
+                emitted.push((call, b.to_vec()));
+                true
+            });
+            if p.next_frame != before && p.next_frame != 0 {
+                completions.push(call);
+            }
+            call += 1;
+            // Idle steps between some reads, as the firmware processor does.
+            if k % 3 == 0 {
+                p.step(|b| {
+                    emitted.push((call, b.to_vec()));
+                    true
+                });
+                call += 1;
+            }
+        }
+        p.flush(|b| {
+            emitted.push((call, b.to_vec()));
+            true
+        });
+        assert_eq!(emitted.len(), completions.len());
+        assert!(emitted.len() >= 14, "{} packets", emitted.len());
+        for (i, (at, bytes)) in emitted.iter().enumerate() {
+            let (pk, used) = pacal_proto::packet::parse(bytes).unwrap();
+            assert_eq!(used, bytes.len());
+            let mut rebuilt = Vec::new();
+            pacal_proto::packet::build(&pk.header, &pk.samples, &mut rebuilt, &mut Vec::new(), &mut Vec::new());
+            assert_eq!(&rebuilt, bytes, "packet {i}");
+            if let Some(&c) = completions.get(i) {
+                assert!(*at - c <= CHANNELS + 1, "packet {i} completed at call {c}, emitted at {at}");
+            }
+        }
     }
 }

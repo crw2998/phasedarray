@@ -1,7 +1,7 @@
 [package]
 name = "pacal-firmware"
 description = "ESP32-S3 (controller E7) firmware: 8-channel PDM capture via the validated native_pdm.c, 24 kHz lossless stream to the calibration server over HTTPS."
-version = "0.1.0"
+version = "0.2.4"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 rust-version = "1.82"
@@ -17,6 +17,13 @@ harness = false
 opt-level = "s"
 debug = true          # symbols stay in the ELF, not in the flashed image
 codegen-units = 1
+
+# The per-sample hot paths (halfband, Rice coder, packetizer) run on the
+# capture processing thread: optimise those for speed, the rest for size.
+[profile.release.package.pacal-proto]
+opt-level = 3
+[profile.release.package.pacal-fw-logic]
+opt-level = 3
 
 [profile.dev]
 debug = true
