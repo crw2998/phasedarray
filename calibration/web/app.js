@@ -128,9 +128,12 @@ const serverUs = (perfMs) => perfMs * 1000 + S.sync.offsetUs;
 
 // ---------------------------------------------------------------- messages
 function handle(m) {
+  // Returns mode (web/returns.js) owns the probe_* messages.
+  if (typeof m.t === 'string' && m.t.startsWith('probe')) { if (window.Returns) window.Returns.handle(m); return; }
   switch (m.t) {
     case 'pong': onPong(m); break;
     case 'device': S.device = m; renderDevice(); break;
+    case 'levels': S.levelsAt = performance.now(); setMeters(m.levels_dbfs, m.peak_dbfs); break;
     case 'snapshot':
       S.geometry = m.geometry || []; S.cells = m.cells || [];
       if (m.session) {
@@ -139,11 +142,24 @@ function handle(m) {
         if (m.session.result_ready) showExports(S.session.id);
       } else { S.session = null; S.detections = []; S.coverage = null; S.calibration = null; }
       renderAll(); break;
-    case 'detection':
+    case 'detection': {
+      // An early (provisional) result comes first; the final one may replace it (same id).
       S.detections = S.detections.filter((d) => d.id !== m.id); S.detections.push(m);
       if (m.direction) S.latest = m;
-      if (S.run) { S.run.detected++; if (m.ok) S.run.accepted++; }
+      if (S.run) {
+        const prev = S.run.seen.get(m.id);
+        if (prev === undefined) { S.run.detected++; if (m.ok) S.run.accepted++; } else if (prev !== m.ok) S.run.accepted += m.ok ? 1 : -1;
+        S.run.seen.set(m.id, m.ok);
+      }
       renderLatest(m); drawSky(); renderRun(); break;
+    }
+    case 'detection_final': {
+      // The final pass agreed with the early result; only its SNR (wide window) differs.
+      const d = S.detections.find((x) => x.id === m.id);
+      if (d) { d.snr_db = m.snr_db; d.provisional = false; }
+      if (S.latest && S.latest.id === m.id) { S.latest.snr_db = m.snr_db; renderLatest(S.latest); }
+      break;
+    }
     case 'no_audio': if (S.run) S.run.noAudio++; renderRun(); $('latest').textContent = 'Call ' + m.emit_id + ': ' + m.reason; break;
     case 'coverage': S.coverage = m; renderCoverage(); drawSky(); break;
     case 'directions': {
@@ -172,20 +188,8 @@ function renderDevice() {
   const pill = $('devpill');
   pill.className = 'pill ' + (d.online ? 'on' : reporting ? 'idle' : 'off');
   pill.textContent = d.online ? 'device streaming' : reporting ? 'device idle' : 'device offline';
-  if (!$('meters').children.length) {
-    for (let c = 0; c < CH; c++) {
-      const el = document.createElement('div'); el.className = 'meter';
-      el.innerHTML = `<div class="bar"><div class="fill" id="m${c}"></div></div><div>${PORTS[c]}</div>`;
-      $('meters').appendChild(el);
-    }
-  }
-  for (let c = 0; c < CH; c++) {
-    const lv = d.levels_dbfs ? d.levels_dbfs[c] : -120;
-    const pk = d.peak_dbfs ? d.peak_dbfs[c] : -120;
-    const f = $('m' + c);
-    f.style.height = Math.max(0, Math.min(100, (lv + 100) / 100 * 100)) + '%';
-    f.classList.toggle('hot', pk > -1);
-  }
+  // Meters: from the fast `levels` messages while they flow (up to 20 Hz), else from this 1 Hz status.
+  if (!(S.levelsAt && performance.now() - S.levelsAt < 1500)) setMeters(d.online ? d.levels_dbfs : null, d.online ? d.peak_dbfs : null);
   if (d.online) {
     $('devdetail').textContent = `${d.label || ''} · ${(d.rate / 1000).toFixed(0)} kHz · ${d.kbps.toFixed(0)} kbit/s · ×${d.compression.toFixed(1)} · ${d.synced ? 'SNTP ok' : 'no SNTP'}${d.synced ? ` · clock ${d.clock_ppm.toFixed(0)} ppm` : ''}`;
   } else {
@@ -199,7 +203,105 @@ function renderDevice() {
   $('devwarn').textContent = w.join('; ');
   $('devwarn').classList.toggle('hidden', !w.length);
   renderDiag(d);
+  renderCapture(d);
+  renderAirTemp(d);
 }
+
+// ---------------------------------------------------------------- room temperature from the device (BMP388)
+function deviceTempInUse() {
+  const a = S.device && S.device.air;
+  return $('tempdev').checked && !!a && typeof a.temp_c === 'number';
+}
+function renderAirTemp(d) {
+  const a = d.air || {}, box = $('temp'), src = $('tempsrc'), use = $('tempdev').checked;
+  const have = typeof a.temp_c === 'number';
+  const sign = (v) => (v >= 0 ? '+' : '') + v.toFixed(1);
+  if (use && have) {
+    if (document.activeElement !== box) box.value = a.temp_c.toFixed(1);
+    box.readOnly = true;
+    src.textContent = `device ${a.raw_c.toFixed(1)} °C ${sign(a.offset_c)} offset` + (a.calibrated ? '' : ' (offset not set yet: use a room thermometer below)');
+  } else {
+    box.readOnly = false;
+    src.textContent = have ? `(device reads ${a.raw_c.toFixed(1)} °C raw, ${a.temp_c.toFixed(1)} °C corrected)` : (use ? 'no device reading yet (firmware 0.3.1+ reports it); enter the temperature by hand' : '');
+  }
+}
+try { if (localStorage.getItem('pacal.tempDevice') === '0') $('tempdev').checked = false; } catch (e) { /* storage unavailable */ }
+$('tempdev').addEventListener('change', () => {
+  try { localStorage.setItem('pacal.tempDevice', $('tempdev').checked ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+  renderAirTemp(S.device || {});
+});
+$('roomtempbtn').addEventListener('click', async () => {
+  const v = parseFloat($('roomtemp').value);
+  if (!isFinite(v)) { $('tempsrc').textContent = 'enter the thermometer reading first'; return; }
+  const r = await fetch('/api/settings/room-temp', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ room_c: v }) });
+  const j = await r.json().catch(() => ({}));
+  $('tempsrc').textContent = r.ok ? `offset set to ${(j.temp_offset_c >= 0 ? '+' : '') + j.temp_offset_c.toFixed(2)} °C` : ('failed: ' + (j.error || r.status));
+});
+
+function setMeters(levels, peaks) {
+  if (!$('meters').children.length) {
+    for (let c = 0; c < CH; c++) {
+      const el = document.createElement('div'); el.className = 'meter';
+      el.innerHTML = `<div class="bar"><div class="fill" id="m${c}"></div></div><div>${PORTS[c]}</div>`;
+      $('meters').appendChild(el);
+    }
+  }
+  for (let c = 0; c < CH; c++) {
+    const lv = levels ? levels[c] : -120;
+    const pk = peaks ? peaks[c] : -120;
+    const f = $('m' + c);
+    f.style.height = Math.max(0, Math.min(100, (lv + 100) / 100 * 100)) + '%';
+    f.classList.toggle('hot', pk > -1);
+  }
+}
+
+// ---------------------------------------------------------------- remote start / stop
+// On the WebSocket uplink (firmware >= 0.3.0) the command is pushed at once; over POST it
+// rides on the device's next telemetry post (every ~2 s; firmware >= 0.2.5).
+function renderCapture(d) {
+  const g = d.diag || {}, tel = g.telemetry, t = (tel && tel.data) || {}, cmd = g.command || {};
+  const reporting = !!(tel && tel.fresh);
+  const running = d.online || !!t.run;
+  const btn = $('capbtn'), note = $('capnote');
+  btn.dataset.cmd = running ? 'stop' : 'start';
+  btn.className = 'btn ' + (running ? 'danger' : 'primary');
+  let label = running ? 'Stop capture' : 'Start capture', disabled = false, msg = '';
+  if (cmd.pending) {
+    label = cmd.pending.name === 'start' ? 'Starting…' : 'Stopping…';
+    disabled = true;
+    const ws = g.server && g.server.ws && g.server.ws.open > 0;
+    msg = `sent ${ago(cmd.pending.age_ms)}; waiting for the device${ws ? '' : ' (it checks in every ~2 s)'}`;
+  } else if (!reporting) {
+    disabled = true;
+    msg = tel ? 'device not reporting: power it and check Wi-Fi' : 'no device reports yet';
+  } else if (!cmd.supported) {
+    disabled = true;
+    msg = 'remote start needs firmware 0.2.5 or newer';
+  } else if (cmd.last && cmd.last.age_ms < 60000) {
+    msg = cmd.last.outcome === 'ok' ? `${cmd.last.name} done ${ago(cmd.last.age_ms)}` : `${cmd.last.name}: ${cmd.last.outcome}`;
+    if (cmd.last.outcome === 'ok' && cmd.last.name === 'start' && !t.run && t.stop_reason) msg += ` · stopped again: ${stopText(t.stop_reason)}`;
+  }
+  btn.textContent = label;
+  btn.disabled = disabled;
+  note.textContent = msg;
+}
+$('capbtn').addEventListener('click', async () => {
+  const btn = $('capbtn'), want = btn.dataset.cmd;
+  if (!want) return;
+  if (want === 'stop' && S.session && !S.session.stopped_us && !confirm('A calibration run is in progress. Stop capture anyway?')) return;
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/device/command', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cmd: want }) });
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      $('capnote').textContent = 'failed: ' + (j.error || r.status);
+      btn.disabled = false;
+    }
+  } catch (e) {
+    $('capnote').textContent = 'failed: ' + e.message;
+    btn.disabled = false;
+  }
+});
 
 // ---------------------------------------------------------------- diagnostics
 const CC_HIST = { seen: -1, pts: [] };
@@ -287,7 +389,8 @@ function renderDiag(d) {
   const rows = [];
   const sec = (name) => rows.push(`<div class="sec">${escapeHtml(name)}</div>`);
   const row = (k, v, cls = '', raw = false) => rows.push(`<div class="k">${escapeHtml(k)}</div><div class="v ${cls}">${raw ? v : escapeHtml(v)}</div>`);
-  const known = new Set(['fw', 'boot_id', 'uptime_ms', 'run', 'capturing', 'stop_reason', 'epoch', 'dma_overflows', 'dropped_frames', 'queued', 'sent', 'sent_bytes', 'ring_used', 'ring_cap', 'http_last', 'failed_posts', 'sntp', 'wifi', 'cc', 'cc_window_mv', 'fault_ok', 'heap_free', 'heap_min', 'psram_free', 'timing', 'queue_overflows', 'rejected', 'cc_outliers', 'supply_mode']);
+  const known = new Set(['fw', 'boot_id', 'uptime_ms', 'run', 'capturing', 'stop_reason', 'epoch', 'dma_overflows', 'dropped_frames', 'queued', 'sent', 'sent_bytes', 'ring_used', 'ring_cap', 'http_last', 'failed_posts', 'sntp', 'wifi', 'cc', 'cc_window_mv', 'fault_ok', 'heap_free', 'heap_min', 'psram_free', 'timing', 'queue_overflows', 'rejected', 'cc_outliers', 'supply_mode',
+    'uplink_transport', 'ws_connects', 'ws_failures', 'ws_rtt_ms', 'ring_age_ms', 'pkt_ms', 'cmd_ack', 'cmd_result']);
 
   if (tel) {
     sec(`Device report (${ago(tel.age_ms)})`);
@@ -300,6 +403,10 @@ function renderDiag(d) {
       const txt = `${hasMed ? `median ${num(cc.med_mv)} mV (range ${range})` : range}${cc.phase ? ' · ' + cc.phase : ''}${typeof cc.age_ms === 'number' ? ' · ' + ago(cc.age_ms) : ''} (allowed ${win[0]}–${win[1]}${t.supply_mode ? ', ' + t.supply_mode : ''})`;
       row('USB CC', escapeHtml(txt) + ccGauge(cc, win) + ccSpark(win), bad ? 'bad' : 'ok', true);
     }
+    if (t.env && typeof t.env.temp_c === 'number') {
+      const e = t.env, air = d.air || {};
+      row('Air (BMP388)', `${e.temp_c.toFixed(2)} °C raw · ${(e.pressure_pa / 100).toFixed(1)} hPa · at boot ${typeof e.temp_boot_c === 'number' ? e.temp_boot_c.toFixed(2) + ' °C' : '–'}` + (typeof air.temp_c === 'number' ? ` · room ${air.temp_c.toFixed(1)} °C (offset ${air.offset_c >= 0 ? '+' : ''}${air.offset_c.toFixed(2)}${air.calibrated ? '' : ', not set'})` : ''));
+    } else if ('env' in t) row('Air (BMP388)', 'no reading (sensor missing or failing)', 'warn');
     if ('cc_outliers' in t) row('CC outliers', `${t.cc_outliers} single-sample dips since boot (ignored by the median check)`);
     if ('fault_ok' in t) row('Power /FAULT', t.fault_ok ? 'ok' : 'FAULT asserted', t.fault_ok ? 'ok' : 'bad');
     const state = t.capturing ? 'capturing' : t.run ? 'requested, not capturing' : 'stopped';
@@ -309,7 +416,15 @@ function renderDiag(d) {
     if ('dma_overflows' in t) row('DMA overflows', `${t.dma_overflows} since boot`, t.dma_overflows ? 'warn' : '');
     if ('queue_overflows' in t) row('Queue overflows', `${t.queue_overflows} since boot`, t.queue_overflows ? 'warn' : '');
     if ('dropped_frames' in t) row('Dropped frames', String(t.dropped_frames), t.dropped_frames ? 'warn' : '');
-    if ('ring_used' in t) row('Upload ring', `${t.ring_used} / ${t.ring_cap ?? '?'} packets`, t.ring_cap && t.ring_used > t.ring_cap * 0.5 ? 'warn' : '');
+    if ('ring_used' in t) row('Upload ring', `${t.ring_used} / ${t.ring_cap ?? '?'} packets${typeof t.ring_age_ms === 'number' ? ` · oldest ${num(t.ring_age_ms)} ms` : ''}${typeof t.pkt_ms === 'number' ? ` · ${t.pkt_ms} ms packets` : ''}`, (t.ring_cap && t.ring_used > t.ring_cap * 0.5) || t.ring_age_ms > 1000 ? 'warn' : '');
+    if ('uplink_transport' in t || 'ws_rtt_ms' in t) {
+      // Firmware >= 0.3.0: WebSocket uplink with POST fallback.
+      const parts = [t.uplink_transport === 'ws' ? 'WebSocket' : t.uplink_transport === 'post' ? 'HTTPS POST (fallback)' : String(t.uplink_transport ?? '–')];
+      if (typeof t.ws_rtt_ms === 'number') parts.push(`round trip ${num(t.ws_rtt_ms)} ms`);
+      if ('ws_connects' in t) parts.push(`${t.ws_connects} connects`);
+      if (t.ws_failures) parts.push(`${t.ws_failures} failures`);
+      row('Transport', parts.join(' · '), t.uplink_transport === 'ws' ? '' : 'warn');
+    }
     if ('sent' in t || 'queued' in t) row('Packets', `${t.queued ?? '–'} queued · ${t.sent ?? '–'} sent · ${kb(t.sent_bytes)}`);
     if ('http_last' in t || 'failed_posts' in t) row('Uplink', `last HTTP ${t.http_last ?? '–'} · ${t.failed_posts ?? 0} failed posts${'rejected' in t ? ` · ${t.rejected} packets rejected by server` : ''}`, (t.http_last && t.http_last !== 200) || t.failed_posts || t.rejected ? 'warn' : '');
     if (t.wifi) {
@@ -329,7 +444,20 @@ function renderDiag(d) {
   }
   sec('Server view');
   row('Audio', d.online ? `streaming · last packet ${ago(d.age_ms)}` : (d.age_ms ? `no audio · last packet ${ago(d.age_ms)}` : 'no audio yet'), d.online ? 'ok' : 'warn');
-  row('Uploads', `${sv.posts_ok ?? 0} accepted (${sv.packets_ok ?? 0} packets) · ${sv.posts_rejected ?? 0} rejected · last ${ago(sv.last_post_age_ms)}`, sv.posts_rejected ? 'warn' : '');
+  const ws = sv.ws || {};
+  if (sv.transport || ws.connects) {
+    const tr = sv.transport === 'ws' ? 'WebSocket' : sv.transport === 'post' ? 'HTTPS POST' : 'none';
+    const wsTxt = ws.open ? `connected for ${dur(ws.connected_ms)}${ws.open > 1 ? ` (${ws.open} sockets)` : ''} · ${ws.packets ?? ws.frames} packets · ${ws.acks} acks${ws.rejected ? ` · ${ws.rejected} rejected` : ''}${ws.cmd_pushes ? ` · ${ws.cmd_pushes} commands pushed` : ''}`
+      : (ws.last_close ? `WebSocket closed ${ago(ws.last_close.age_ms)}: ${ws.last_close.reason}` : '');
+    row('Uplink', [tr, wsTxt, sv.dup_packets ? `${sv.dup_packets} duplicate packets ignored` : ''].filter(Boolean).join(' · '), sv.transport === 'ws' ? 'ok' : '');
+  }
+  const L = g.latency || {};
+  const pct = (x, unit = 'ms') => x ? `p50 ${num(x.p50)} · p90 ${num(x.p90)} · max ${num(x.max)} ${unit} (${x.n})` : '–';
+  if (L.packet_age_ms) row('Packet age', `${pct(L.packet_age_ms)}${L.packet_age_synced === false ? ' · relative (no SNTP)' : ''} · last 10 s`, L.packet_age_ms.p90 > 1000 ? 'warn' : '');
+  if (L.calls_ms) row('Call results', `${pct(L.calls_ms)} after the call · compute ${num(L.calls_ms.compute_p50)} ms${L.calls_wide ? ` · ${L.calls_wide} needed the wide window` : ''}${L.calls_early_changed ? ` · ${L.calls_early_changed} early results corrected` : ''}`);
+  if (L.probes_ms) row('Probe results', `${pct(L.probes_ms)} after the call · compute ${num(L.probes_ms.compute_p50)} ms`);
+  if (typeof L.levels_hz === 'number') row('Level updates', `${num(L.levels_hz, 1)} per second`);
+  if (sv.posts_ok || sv.posts_rejected || !ws.open) row(ws.connects ? 'POST uploads' : 'Uploads', `${sv.posts_ok ?? 0} accepted (${sv.packets_ok ?? 0} packets) · ${sv.posts_rejected ?? 0} rejected · last ${ago(sv.last_post_age_ms)}`, sv.posts_rejected ? 'warn' : '');
   if (sv.last_reject) row('Last rejection', `${ago(sv.last_reject.age_ms)}: ${sv.last_reject.error}`, sv.last_reject.age_ms < 60000 ? 'bad' : 'warn');
   row('Capture restarts', `${sv.epochs_last_min ?? 0} in the last minute · ${sv.epochs_total ?? 0} since server start`, sv.epochs_last_min > 1 ? 'warn' : '');
   if (d.boot_id !== undefined) row('Stream', `boot ${Number(d.boot_id).toString(16).padStart(8, '0')} · epoch ${d.epoch} · ${num(d.seconds, 1)} s buffered`);
@@ -389,14 +517,14 @@ $('startbtn').addEventListener('click', async () => {
   const kind = $('calltype').value;
   const resuming = S.session && !S.session.stopped_us;
   if (!resuming) {
-    send({ t: 'start', temp_c: parseFloat($('temp').value), call: makeCall(kind), surface_mm: surface ? parseFloat(surface) : null, label: 'phone ' + kind });
+    send({ t: 'start', temp_c: parseFloat($('temp').value), temp_source: deviceTempInUse() ? 'device' : 'manual', call: makeCall(kind), surface_mm: surface ? parseFloat(surface) : null, label: 'phone ' + kind });
     S.detections = []; S.latest = null; S.calibration = null; renderCalibration();
   }
   S.nextEmitId = Date.now() % 1000000000;
   // >= 1 s so one search window (-0.15..+0.5 s) never holds two calls.
   const interval = Math.max(1.0, parseFloat($('interval').value) || 1.5);
   const durMs = Math.max(0.5, parseFloat($('duration').value) || 4) * 60000;
-  S.run = { start: performance.now(), end: performance.now() + durMs, interval, kind, sent: 0, detected: 0, accepted: 0, noAudio: 0, timer: null };
+  S.run = { start: performance.now(), end: performance.now() + durMs, interval, kind, sent: 0, detected: 0, accepted: 0, noAudio: 0, timer: null, seen: new Map() };
   try { if (navigator.wakeLock) S.run.lock = await navigator.wakeLock.request('screen'); } catch (e) { /* optional */ }
   $('startbtn').classList.add('hidden'); $('stopbtn').classList.remove('hidden');
   $('exports').classList.add('hidden');

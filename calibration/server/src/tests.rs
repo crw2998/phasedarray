@@ -103,3 +103,31 @@ async fn session_end_to_end() {
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn device_air_temperature_and_offset() {
+    let dir = std::env::temp_dir().join(format!("pacal-air-test-{}", crate::auth::random_token(4)));
+    let (mut st, _rx) = State::new(dir.clone());
+    let now = crate::state::now_us();
+    // No telemetry yet: no device temperature, offset can't be set.
+    assert!(st.air_view(now)["temp_c"].is_null());
+    assert!(st.set_room_temp(22.0).is_err());
+    st.device.diag.telemetry(now, serde_json::json!({"env": {"temp_c": 25.5, "pressure_pa": 102290.0}})).unwrap();
+    let v = st.air_view(now);
+    assert_eq!(v["raw_c"], 25.5);
+    assert_eq!(v["temp_c"], 25.5);
+    assert_eq!(v["calibrated"], false);
+    let s = st.set_room_temp(22.0).unwrap();
+    assert!((s.temp_offset_c + 3.5).abs() < 1e-9);
+    assert_eq!(st.air_view(now)["temp_c"], 22.0);
+    // Implausible readings are refused.
+    assert!(st.set_room_temp(40.0).is_err());
+    // Sessions record the raw reading and the offset.
+    let id = st.start_session("t", 22.0, pacal_core::signals::CallSpec::default(), None, "test").unwrap();
+    st.set_session_temp_source("device");
+    let m = &st.session.as_ref().unwrap().meta;
+    assert_eq!(m.id, id);
+    assert_eq!(m.device_temp_raw_c, Some(25.5));
+    assert_eq!(m.temp_source.as_deref(), Some("device"));
+    let _ = std::fs::remove_dir_all(dir);
+}

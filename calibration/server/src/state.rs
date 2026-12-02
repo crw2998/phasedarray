@@ -2,11 +2,11 @@
 //! detections, solution, coverage), persistence and the processing loop.
 
 use crate::stream::Stream;
-use pacal_core::coverage::{self, Coverage, CoverageConfig};
+use pacal_core::coverage::{self, Coverage};
 use pacal_core::direction::{self, ArrayModel, DirectionEstimate};
 use pacal_core::geometry::{sound_speed_mm_per_us, Geometry};
-use pacal_core::pipeline;
 use pacal_core::report::{self, CalibrationResult};
+use pacal_core::session;
 use pacal_core::signals::CallSpec;
 use pacal_core::solver::{self, CallObs, Solution, SolverConfig};
 use pacal_core::tdoa::Arrivals;
@@ -15,24 +15,15 @@ use rustfft::FftPlanner;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
-use tokio::sync::broadcast;
+use tokio::sync::{broadcast, watch};
 
 pub fn now_us() -> f64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_micros() as f64).unwrap_or(0.0)
 }
 
-/// Search window around a reported emission time, seconds.
-pub const WINDOW_BEFORE_S: f64 = 0.15;
-pub const WINDOW_AFTER_S: f64 = 0.45;
 /// Give up on an emit if no audio covers it after this long, seconds.
 pub const EMIT_TIMEOUT_S: f64 = 30.0;
-/// Re-solve after this many new accepted calls.
-pub const SOLVE_EVERY: usize = 5;
-pub const MIN_SOLVE_CALLS: usize = 12;
-/// Model timing sigma before calibration (CAD tolerance), us.
-pub const UNCALIBRATED_MODEL_SIGMA_US: f64 = 4.0;
-/// Floor of the model sigma after calibration (unmodelled effects), us.
-pub const CALIBRATED_MODEL_SIGMA_FLOOR_US: f64 = 0.5;
+pub use session::{MIN_SOLVE_CALLS, SOLVE_EVERY};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SessionMeta {
@@ -46,6 +37,32 @@ pub struct SessionMeta {
     pub surface_mm: Option<f64>,
     pub source: String,
     pub stopped_us: Option<f64>,
+    /// Where temp_c came from: "device" (BMP388 reading + offset) or "manual".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub temp_source: Option<String>,
+    /// Raw BMP388 reading at the start and the self-heating offset in force.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub device_temp_raw_c: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub temp_offset_c: Option<f64>,
+}
+
+/// Server settings persisted in `data_dir/settings.json`.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Settings {
+    /// Added to the device's BMP388 temperature to get room air temperature
+    /// (negative: the board reads warm). Set from a room thermometer reading.
+    #[serde(default)]
+    pub temp_offset_c: f64,
+    /// True once the offset was set from a thermometer reading.
+    #[serde(default)]
+    pub temp_offset_calibrated: bool,
+}
+
+impl Settings {
+    pub fn load(data_dir: &std::path::Path) -> Self {
+        std::fs::read(data_dir.join("settings.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
@@ -64,6 +81,10 @@ pub struct Emit {
     pub call: CallSpec,
     pub received_us: f64,
     pub status: EmitStatus,
+    /// The first (short) search window found no complete call: search the
+    /// wide one (`session::needs_wide_window`).
+    #[serde(skip)]
+    pub wide: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -86,6 +107,9 @@ pub struct Detection {
     pub direction: Option<DirectionEstimate>,
     pub calibrated: bool,
     pub guard_weight: f64,
+    /// Early result (short search window), replaced by the final pass; never stored.
+    #[serde(skip)]
+    pub provisional: bool,
 }
 
 pub struct Session {
@@ -108,12 +132,21 @@ pub struct Session {
 pub struct Device {
     pub label: String,
     pub stream: Option<Stream>,
+    /// Capture epochs that were replaced by a newer one: (boot_id, epoch,
+    /// end_frame). Their packets, resent after a reconnect, are ignored.
+    pub retired: Vec<(u32, u32, u64)>,
     /// Uplink counters, device telemetry and the diagnostics log.
     pub diag: crate::diag::Diag,
 }
 
+/// Finished epochs remembered for de-duplication.
+const RETIRED_KEEP: usize = 16;
+/// Fastest `levels` push to the phones (20 Hz).
+pub const LEVELS_MIN_INTERVAL_MS: u64 = 50;
+
 pub struct State {
     pub data_dir: PathBuf,
+    pub settings: Settings,
     pub geom: Geometry,
     pub device: Device,
     pub session: Option<Session>,
@@ -122,6 +155,11 @@ pub struct State {
     pub emit_log: Vec<(u64, Emit)>,
     pub emit_seq: u64,
     pub writer: crate::writer::Writer,
+    /// Bumped whenever new audio or a new emit arrives: wakes the processing,
+    /// probe and level loops (event-driven instead of polling).
+    pub wake: watch::Sender<u64>,
+    /// Messages for the device's WebSocket(s) (`cmd`).
+    pub device_tx: broadcast::Sender<String>,
 }
 
 pub type Shared = Arc<Mutex<State>>;
@@ -141,14 +179,42 @@ impl State {
     pub fn new(data_dir: PathBuf) -> (Self, broadcast::Receiver<String>) {
         let (tx, rx) = broadcast::channel(512);
         let _ = std::fs::create_dir_all(data_dir.join("sessions"));
-        (Self { data_dir, geom: Geometry::nominal(), device: Device { label: String::new(), stream: None, diag: Default::default() }, session: None, tx, emit_log: Vec::new(), emit_seq: 0, writer: crate::writer::Writer::spawn() }, rx)
+        let (wake, _) = watch::channel(0u64);
+        let (device_tx, _) = broadcast::channel(16);
+        (
+            Self {
+                settings: Settings::load(&data_dir),
+                data_dir,
+                geom: Geometry::nominal(),
+                device: Device { label: String::new(), stream: None, retired: Vec::new(), diag: Default::default() },
+                session: None,
+                tx,
+                emit_log: Vec::new(),
+                emit_seq: 0,
+                writer: crate::writer::Writer::spawn(),
+                wake,
+                device_tx,
+            },
+            rx,
+        )
     }
 
     pub fn broadcast(&self, s: String) {
         let _ = self.tx.send(s);
     }
 
-    /// Ingest decoded packets from the device.
+    /// Wake the loops waiting for audio or emits.
+    pub fn wake(&self) {
+        self.wake.send_modify(|g| *g = g.wrapping_add(1));
+    }
+
+    /// Ingest decoded packets from the device (either transport).
+    ///
+    /// Idempotent: a packet the stream already holds, the overlapping part of
+    /// one, or a packet of an epoch that was already replaced by a newer one
+    /// (a resend after a reconnect) changes nothing and is counted in
+    /// `diag.dup_packets`; only new audio is recorded to the session.
+    /// Returns (packets with new audio, the stream's end frame).
     pub fn ingest(&mut self, label: &str, packets: &[(Packet, &[u8])]) -> (usize, u64) {
         let rx = now_us();
         let mut accepted = 0;
@@ -156,34 +222,72 @@ impl State {
         for (p, raw) in packets {
             let h = &p.header;
             let new_stream = match &self.device.stream {
-                // Same boot/epoch but the frame counter jumped back by more
-                // than 30 s: a restart reusing the ids, not a retried packet.
-                Some(s) => {
-                    s.boot_id != h.boot_id
-                        || s.epoch != h.epoch
-                        || s.rate != h.sample_rate
-                        || h.first_frame + 30 * (h.sample_rate as u64) < s.end_frame
+                Some(s) if s.boot_id == h.boot_id && s.epoch == h.epoch && s.rate == h.sample_rate => {
+                    // Same boot/epoch but the frame counter jumped back by more
+                    // than 30 s: a restart reusing the ids, not a retried packet.
+                    h.first_frame + 30 * (h.sample_rate as u64) < s.end_frame
                 }
-                None => true,
+                // An older epoch of the current boot, or one already replaced.
+                Some(s) if (s.boot_id == h.boot_id && h.epoch < s.epoch) || self.device.retired.iter().any(|r| (r.0, r.1) == (h.boot_id, h.epoch)) => {
+                    self.device.diag.dup_packets += 1;
+                    continue;
+                }
+                _ => true,
             };
             if new_stream {
-                if let Some(s) = &self.device.stream {
+                if let Some(s) = self.device.stream.take() {
                     eprintln!("stream: new boot/epoch {:08x}/{} (was {:08x}/{})", h.boot_id, h.epoch, s.boot_id, s.epoch);
+                    self.device.retired.retain(|r| (r.0, r.1) != (s.boot_id, s.epoch));
+                    self.device.retired.push((s.boot_id, s.epoch, s.end_frame));
+                    if self.device.retired.len() > RETIRED_KEEP {
+                        self.device.retired.remove(0);
+                    }
                 }
+                self.device.retired.retain(|r| (r.0, r.1) != (h.boot_id, h.epoch));
                 self.device.diag.epoch_started(rx, h.boot_id, h.epoch);
                 self.device.stream = Some(Stream::new(h.boot_id, h.epoch, h.sample_rate, h.first_frame));
             }
             let s = self.device.stream.as_mut().unwrap();
             if s.push(p, raw.len(), rx) {
                 accepted += 1;
+                if let Some((age, synced)) = s.last_age_ms {
+                    self.device.diag.packet_age(rx, age, synced);
+                }
                 if let Some(sess) = self.session.as_ref() {
                     if sess.recording && sess.meta.stopped_us.map_or(true, |t| rx < t + 3e6) {
                         self.writer.append(sess.dir.join("audio.pac"), raw.to_vec());
                     }
                 }
+            } else {
+                self.device.diag.dup_packets += 1;
             }
         }
+        if accepted > 0 {
+            self.wake();
+        }
         (accepted, self.device.stream.as_ref().map(|s| s.end_frame).unwrap_or(0))
+    }
+
+    /// Frames of (boot_id, epoch) the server holds or will never need: the
+    /// current stream's end frame, or a replaced epoch's last end frame.
+    pub fn ack_for(&self, boot_id: u32, epoch: u32) -> Option<u64> {
+        match &self.device.stream {
+            Some(s) if (s.boot_id, s.epoch) == (boot_id, epoch) => Some(s.end_frame),
+            _ => self.device.retired.iter().rev().find(|r| (r.0, r.1) == (boot_id, epoch)).map(|r| r.2),
+        }
+    }
+
+    /// The fast level message (`levels`) for the audio added since the last
+    /// one; None if there is none.
+    pub fn take_levels(&mut self) -> Option<String> {
+        let now = now_us();
+        let s = self.device.stream.as_mut()?;
+        let (lv, pk) = s.take_meter()?;
+        let r1 = |v: [f64; CHANNELS]| v.map(|x| (x * 10.0).round() / 10.0);
+        let age = s.audio_age_ms(now).or(s.last_age_ms.map(|a| a.0)).map(|a| a.round());
+        let m = msg("levels", serde_json::json!({"levels_dbfs": r1(lv), "peak_dbfs": r1(pk), "online": true, "age_ms": age}));
+        self.device.diag.levels_pushed(now);
+        Some(m)
     }
 
     pub fn start_session(&mut self, label: &str, temp_c: f64, call: CallSpec, surface_mm: Option<f64>, source: &str) -> Result<String, String> {
@@ -201,7 +305,20 @@ impl State {
         let id = format!("{}-{}", format_utc(t).replace([':', '-'], "").replace('T', "-").trim_end_matches('Z'), &crate::auth::random_token(3)[..4]);
         let dir = self.data_dir.join("sessions").join(&id);
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-        let meta = SessionMeta { id: id.clone(), created_us: now, label: label.chars().take(80).collect(), temp_c, call, surface_mm, source: source.into(), stopped_us: None };
+        let air = self.device.diag.air_temp_c(now).map(|(c, _)| c);
+        let meta = SessionMeta {
+            id: id.clone(),
+            created_us: now,
+            label: label.chars().take(80).collect(),
+            temp_c,
+            call,
+            surface_mm,
+            source: source.into(),
+            stopped_us: None,
+            temp_source: None,
+            device_temp_raw_c: air,
+            temp_offset_c: air.map(|_| self.settings.temp_offset_c),
+        };
         self.writer.replace(dir.join("meta.json"), serde_json::to_vec_pretty(&meta).unwrap());
         self.session = Some(Session {
             meta,
@@ -236,7 +353,7 @@ impl State {
         }
         let call = call.unwrap_or_else(|| s.meta.call.clone());
         call.validate()?;
-        let e = Emit { id, server_us, call, received_us: now, status: EmitStatus::Pending };
+        let e = Emit { id, server_us, call, received_us: now, status: EmitStatus::Pending, wide: false };
         self.writer.append(s.dir.join("events.jsonl"), format!("{}\n", serde_json::to_string(&e).unwrap()).into_bytes());
         self.emit_seq += 1;
         self.emit_log.push((self.emit_seq, e.clone()));
@@ -244,6 +361,8 @@ impl State {
             self.emit_log.drain(..100);
         }
         self.session.as_mut().unwrap().emits.push(e);
+        // Its audio may be here already.
+        self.wake();
         Ok(())
     }
 
@@ -260,23 +379,7 @@ impl State {
 
     pub fn model(&self) -> ArrayModel {
         let temp = self.session.as_ref().map(|s| s.meta.temp_c).unwrap_or(20.0);
-        let c = sound_speed_mm_per_us(temp);
-        if let Some(sol) = self.session.as_ref().and_then(|s| s.solution.as_ref()) {
-            if sol.n_calls_used >= MIN_SOLVE_CALLS {
-                return ArrayModel {
-                    pos_mm: std::array::from_fn(|i| sol.mics[i].position_mm),
-                    delay_us: std::array::from_fn(|i| sol.mics[i].delay_us),
-                    c_mm_per_us: c,
-                    model_sigma_us: sol.model_sigma_us.max(CALIBRATED_MODEL_SIGMA_FLOOR_US),
-                };
-            }
-        }
-        ArrayModel {
-            pos_mm: std::array::from_fn(|i| self.geom.mics[i].pos_mm),
-            delay_us: [0.0; CHANNELS],
-            c_mm_per_us: c,
-            model_sigma_us: UNCALIBRATED_MODEL_SIGMA_US,
-        }
+        session::array_model(&self.geom, sound_speed_mm_per_us(temp), self.session.as_ref().and_then(|s| s.solution.as_ref()))
     }
 
     pub fn device_status(&self) -> String {
@@ -286,7 +389,52 @@ impl State {
             None => serde_json::json!({"online": false, "label": self.device.label}),
         };
         v["diag"] = self.device.diag.view(now);
+        v["air"] = self.air_view(now);
         msg("device", v)
+    }
+
+    /// Room air temperature from the device's BMP388 plus the stored offset.
+    pub fn air_view(&self, now_us: f64) -> serde_json::Value {
+        let off = self.settings.temp_offset_c;
+        match self.device.diag.air_temp_c(now_us) {
+            Some((raw, age_ms)) => serde_json::json!({
+                "raw_c": (raw * 100.0).round() / 100.0,
+                "offset_c": off,
+                "calibrated": self.settings.temp_offset_calibrated,
+                "temp_c": ((raw + off) * 10.0).round() / 10.0,
+                "age_ms": age_ms.round(),
+            }),
+            None => serde_json::json!({"offset_c": off, "calibrated": self.settings.temp_offset_calibrated, "temp_c": null}),
+        }
+    }
+
+    /// Set the BMP388 self-heating offset from a room thermometer reading.
+    pub fn set_room_temp(&mut self, room_c: f64) -> Result<Settings, String> {
+        if !(-20.0..=50.0).contains(&room_c) {
+            return Err("room temperature must be -20..50 C".into());
+        }
+        let Some((raw, _)) = self.device.diag.air_temp_c(now_us()) else {
+            return Err("no fresh device temperature (firmware >= 0.3.1 with the BMP388)".into());
+        };
+        let off = ((room_c - raw) * 100.0).round() / 100.0;
+        if !(-20.0..=5.0).contains(&off) {
+            return Err(format!("offset {off:+.2} C looks wrong (device reads {raw:.2} C)"));
+        }
+        self.settings.temp_offset_c = off;
+        self.settings.temp_offset_calibrated = true;
+        self.writer.replace(self.data_dir.join("settings.json"), serde_json::to_vec_pretty(&self.settings).unwrap_or_default());
+        eprintln!("settings: BMP388 offset {off:+.2} C (device {raw:.2} C, room {room_c:.2} C)");
+        let s = self.device_status();
+        self.broadcast(s);
+        Ok(self.settings.clone())
+    }
+
+    /// Record where the running session's temperature came from.
+    pub fn set_session_temp_source(&mut self, source: &str) {
+        if let Some(sess) = &mut self.session {
+            sess.meta.temp_source = Some(source.chars().take(16).collect());
+            self.writer.replace(sess.dir.join("meta.json"), serde_json::to_vec_pretty(&sess.meta).unwrap_or_default());
+        }
     }
 
     /// Everything a (re)connecting phone needs.
@@ -352,61 +500,95 @@ pub fn format_utc(secs: u64) -> String {
 }
 
 // ------------------------------------------------------------- processing
+//
+// Every call is analysed twice:
+// * early, as soon as the stream covers its short search window
+//   (`session::search_window_us(.., false)`, ~0.3 s sooner than before): the
+//   result is pushed to the phones at once as a provisional `detection`;
+// * final, once the stream covers the wide window (-0.15 .. +0.45 s + call,
+//   the window every call used before): this is the detection that is
+//   stored (detections.jsonl), solved with and shown from then on. It is
+//   computed exactly as before, so stored results do not change.
+// The early pass gives the same decision, arrivals and direction on every
+// call of the recorded sessions; only its SNR differs (the short window's
+// median includes the room's reverberation). The final replaces it with a
+// small `detection_final` message, or with a full `detection` if anything
+// else differs (counted in the diagnostics). If the short window holds no
+// complete call (`session::needs_wide_window`) there is no early result.
 
 struct Job {
     emit: Emit,
+    /// The final (wide window) analysis; else the early one.
+    final_pass: bool,
     chans: Vec<Vec<f64>>,
     first_frame: u64,
     rate: f64,
     stream: (u32, u32),
     gap: bool,
     model: ArrayModel,
-    c: f64,
-    geom: Geometry,
     surface_mm: Option<f64>,
 }
 
-/// Collect emits whose audio has arrived; time out the rest.
+/// Frames [f0, f1) of the stream for a wall-clock window, once covered.
+fn cut(s: &Stream, (t0, t1): (f64, f64)) -> Option<(Vec<Vec<f64>>, bool, u64)> {
+    let (f0, f1) = (s.us_to_frame(t0)?, s.us_to_frame(t1)?);
+    let (f0, f1) = (f0.max(0.0) as u64, f1.max(0.0) as u64);
+    if f1 > s.end_frame {
+        return None;
+    }
+    let f0 = f0.max(s.base_frame);
+    let (chans, gap) = s.window(f0, f1)?;
+    Some((chans, gap, f0))
+}
+
+/// Collect the emits whose next window the stream covers; time out the rest.
 fn take_jobs(st: &mut State) -> Vec<Job> {
-    let model = st.model();
     let now = now_us();
-    let geom = st.geom.clone();
+    let Some(sess) = st.session.as_ref() else { return Vec::new() };
+    if !sess.emits.iter().any(|e| e.status == EmitStatus::Pending) {
+        return Vec::new();
+    }
+    let model = st.model();
+    let writer = st.writer.clone();
     let Some(sess) = st.session.as_mut() else { return Vec::new() };
-    let c = sound_speed_mm_per_us(sess.meta.temp_c);
     let surface = sess.meta.surface_mm;
     let mut jobs = Vec::new();
     let mut timed_out = Vec::new();
+    let mut finalize = Vec::new();
     for e in sess.emits.iter_mut().filter(|e| e.status == EmitStatus::Pending) {
         let mut ready = false;
         if let Some(s) = &st.device.stream {
-            let dur = e.call.duration();
-            let t0 = e.server_us - WINDOW_BEFORE_S * 1e6;
-            let t1 = e.server_us + (WINDOW_AFTER_S + dur) * 1e6;
-            if let (Some(f0), Some(f1)) = (s.us_to_frame(t0), s.us_to_frame(t1)) {
-                let (f0, f1) = (f0.max(0.0) as u64, f1.max(0.0) as u64);
-                if f1 <= s.end_frame {
-                    if let Some((chans, gap)) = s.window(f0.max(s.base_frame), f1) {
-                        jobs.push(Job {
-                            emit: e.clone(),
-                            chans,
-                            first_frame: f0.max(s.base_frame),
-                            rate: s.rate as f64,
-                            stream: (s.boot_id, s.epoch),
-                            gap,
-                            model: model.clone(),
-                            c,
-                            geom: geom.clone(),
-                            surface_mm: surface,
-                        });
-                        e.status = EmitStatus::Working;
-                        ready = true;
-                    }
-                }
+            // The final pass as soon as the wide window is covered (an emit
+            // reported late skips the early pass); else the early pass.
+            let job = match cut(s, session::search_window_us(e.server_us, &e.call, true)) {
+                Some(c) => Some((c, true)),
+                None if !e.wide => cut(s, session::search_window_us(e.server_us, &e.call, false)).map(|c| (c, false)),
+                None => None,
+            };
+            if let Some(((chans, gap, first_frame), final_pass)) = job {
+                jobs.push(Job { emit: e.clone(), final_pass, chans, first_frame, rate: s.rate as f64, stream: (s.boot_id, s.epoch), gap, model: model.clone(), surface_mm: surface });
+                e.status = EmitStatus::Working;
+                ready = true;
             }
         }
         if !ready && now - e.received_us > EMIT_TIMEOUT_S * 1e6 {
-            e.status = EmitStatus::NoAudio;
-            timed_out.push(e.id);
+            if e.wide {
+                // Early result shown, but the wide window never arrived: it stays.
+                e.status = EmitStatus::Done;
+                finalize.push(e.id);
+            } else {
+                e.status = EmitStatus::NoAudio;
+                timed_out.push(e.id);
+            }
+        }
+    }
+    for id in finalize {
+        if !finalize_provisional(sess, &writer, Some(id)) {
+            // No early result either (its short window held no complete call).
+            if let Some(e) = sess.emits.iter_mut().find(|e| e.id == id) {
+                e.status = EmitStatus::NoAudio;
+            }
+            timed_out.push(id);
         }
     }
     for id in timed_out {
@@ -415,63 +597,173 @@ fn take_jobs(st: &mut State) -> Vec<Job> {
     jobs
 }
 
-fn run_job(planner: &mut FftPlanner<f64>, j: &Job) -> Detection {
-    let an = pipeline::analyze(planner, &j.chans, j.first_frame as f64, j.rate, &j.emit.call, &j.geom, j.c, [false; CHANNELS]);
-    let mut d = Detection {
-        id: 0,
-        emit_id: j.emit.id,
-        emit_us: j.emit.server_us,
-        ok: false,
-        reject: None,
-        start_frame: 0.0,
-        stream: j.stream,
-        arrival_us: None,
-        latency_ms: None,
-        snr_db: 0.0,
-        level_dbfs: [f64::NEG_INFINITY; CHANNELS],
-        clipped: [false; CHANNELS],
-        arrivals: None,
-        direction: None,
-        calibrated: j.model.model_sigma_us < UNCALIBRATED_MODEL_SIGMA_US,
-        guard_weight: 1.0,
-    };
-    let Some(an) = an else {
-        d.reject = Some("window too short".into());
-        return d;
-    };
-    d.start_frame = an.start_frame;
-    d.snr_db = an.snr_db;
-    d.level_dbfs = an.level_dbfs;
-    d.clipped = an.clipped;
-    d.reject = an.reject.clone();
-    if j.gap {
-        d.reject.get_or_insert_with(|| "audio gap (device upload overflow) in this call".into());
+/// Store provisional detections as they are (all, or that emit's): their
+/// final pass cannot run (the stream stopped). Returns whether any was found.
+fn finalize_provisional(sess: &mut Session, writer: &crate::writer::Writer, emit_id: Option<u64>) -> bool {
+    let mut any = false;
+    for d in sess.detections.iter_mut().filter(|d| d.provisional && emit_id.map_or(true, |id| d.emit_id == id)) {
+        d.provisional = false;
+        any = true;
+        writer.append(sess.dir.join("detections.jsonl"), format!("{}\n", serde_json::to_string(&*d).unwrap()).into_bytes());
     }
-    if let Some(a) = an.arrivals {
-        let dir = direction::estimate(&j.model, &a);
-        if let Some(h) = j.surface_mm {
-            d.guard_weight = solver::reflection_guard_weight(h, dir.el_deg, j.emit.call.band(), j.c);
-        }
-        d.ok = d.reject.is_none() && !dir.ambiguous;
-        if dir.ambiguous && d.reject.is_none() {
-            d.reject = Some("ambiguous direction (strong reflection or noise?)".into());
-        }
-        d.direction = Some(dir);
-        d.arrivals = Some(a);
-    }
-    d
+    any
 }
 
-/// Background loop: detections, solves, device status.
+struct JobOut {
+    emit: Emit,
+    final_pass: bool,
+    /// None: the early pass found no complete call (wait for the final).
+    detection: Option<Detection>,
+    compute_ms: f64,
+}
+
+/// Process one call in the job's window.
+fn run_job(planner: &mut FftPlanner<f64>, j: Job) -> JobOut {
+    let t = std::time::Instant::now();
+    let out = session::process_call(planner, &j.chans, j.first_frame as f64, j.rate, &j.emit.call, &j.model, j.surface_mm, j.gap);
+    let frames = j.chans.first().map_or(0, Vec::len);
+    let skip = !j.final_pass && session::needs_wide_window(out.as_ref(), j.first_frame as f64, frames, j.rate, &j.emit.call, session::CALL_TAIL_S);
+    let detection = (!skip).then(|| {
+        let mut d = Detection {
+            id: 0,
+            emit_id: j.emit.id,
+            emit_us: j.emit.server_us,
+            ok: false,
+            reject: None,
+            start_frame: 0.0,
+            stream: j.stream,
+            arrival_us: None,
+            latency_ms: None,
+            snr_db: 0.0,
+            level_dbfs: [f64::NEG_INFINITY; CHANNELS],
+            clipped: [false; CHANNELS],
+            arrivals: None,
+            direction: None,
+            calibrated: j.model.calibrated,
+            guard_weight: 1.0,
+            provisional: !j.final_pass,
+        };
+        match out {
+            None => d.reject = Some("window too short".into()),
+            Some(o) => {
+                d.ok = o.ok;
+                d.reject = o.reject;
+                d.start_frame = o.start_frame;
+                d.snr_db = o.snr_db;
+                d.level_dbfs = o.level_dbfs;
+                d.clipped = o.clipped;
+                d.arrivals = o.arrivals;
+                d.direction = o.direction;
+                d.calibrated = o.calibrated;
+                d.guard_weight = o.guard_weight;
+            }
+        }
+        d
+    });
+    JobOut { emit: j.emit, final_pass: j.final_pass, detection, compute_ms: t.elapsed().as_secs_f64() * 1e3 }
+}
+
+/// The parts of a detection the phone shows and the solver uses, apart from
+/// the SNR: equal for an early and a final pass that agree.
+fn same_result(a: &Detection, b: &Detection) -> bool {
+    a.ok == b.ok && a.reject == b.reject && serde_json::to_value(&a.arrivals).ok() == serde_json::to_value(&b.arrivals).ok() && serde_json::to_value(&a.direction).ok() == serde_json::to_value(&b.direction).ok()
+}
+
+/// A detection message for the phones (provisional ones say so).
+fn detection_msg(d: &Detection) -> String {
+    let mut v = serde_json::to_value(d).unwrap_or_default();
+    if d.provisional {
+        v["provisional"] = true.into();
+    }
+    msg("detection", v)
+}
+
+/// Apply one job's result: push it, store it, update the emit.
+fn apply(st: &mut State, r: JobOut) {
+    let emit = r.emit;
+    let Some(mut d) = r.detection else {
+        // No complete call in the short window: only the final pass.
+        if let Some(e) = st.session.as_mut().and_then(|s| s.emits.iter_mut().find(|e| e.id == emit.id)) {
+            e.status = EmitStatus::Pending;
+            e.wide = true;
+        }
+        return;
+    };
+    let mapped = st.device.stream.as_ref().filter(|s| (s.boot_id, s.epoch) == d.stream).and_then(|s| s.frame_to_us(d.start_frame));
+    d.arrival_us = mapped;
+    d.latency_ms = mapped.map(|a| (a - d.emit_us) / 1000.0);
+    let tx = st.tx.clone();
+    let writer = st.writer.clone();
+    let Some(sess) = st.session.as_mut() else { return };
+    let early = sess.detections.iter().position(|o| o.emit_id == d.emit_id && o.provisional);
+    // Two emits matching the same sound (e.g. a retried event): keep one.
+    if d.ok && sess.detections.iter().enumerate().any(|(i, o)| Some(i) != early && o.ok && o.stream == d.stream && (o.start_frame - d.start_frame).abs() < 2400.0) {
+        d.ok = false;
+        d.reject = Some("duplicate of an earlier call".into());
+    }
+    let first_push = early.is_none();
+    if let Some(e) = sess.emits.iter_mut().find(|e| e.id == d.emit_id) {
+        e.status = if r.final_pass { EmitStatus::Done } else { EmitStatus::Pending };
+        e.wide = true;
+    }
+    let mut changed = false;
+    match early {
+        Some(i) => {
+            d.id = sess.detections[i].id;
+            changed = !same_result(&sess.detections[i], &d);
+            let _ = tx.send(if changed {
+                detection_msg(&d)
+            } else {
+                msg("detection_final", serde_json::json!({"id": d.id, "emit_id": d.emit_id, "snr_db": d.snr_db, "level_dbfs": d.level_dbfs}))
+            });
+            sess.detections[i] = d.clone();
+        }
+        None => {
+            d.id = sess.detections.len();
+            let _ = tx.send(detection_msg(&d));
+            sess.detections.push(d.clone());
+        }
+    }
+    if r.final_pass {
+        writer.append(sess.dir.join("detections.jsonl"), format!("{}\n", serde_json::to_string(&d).unwrap()).into_bytes());
+    }
+    // Detection latency: the call's end at the array (its mapped arrival +
+    // duration; else the reported emission + duration + 3 ms of flight) to
+    // the first push of its result.
+    let now = now_us();
+    if first_push {
+        let dur_us = emit.call.duration() * 1e6;
+        let call_end = mapped.map(|a| a + dur_us).unwrap_or(d.emit_us + dur_us + 3000.0);
+        st.device.diag.call_latency(now, (now - call_end) / 1000.0, r.compute_ms, r.final_pass);
+    } else if changed {
+        st.device.diag.early_changed += 1;
+        eprintln!("processing: call {} (emit {}): the final pass changed the early result", d.id, d.emit_id);
+    }
+}
+
+/// Background loop: detections, solves, device status. Event-driven: it runs
+/// whenever audio or an emit arrives (`State::wake`), so a call is processed
+/// as soon as the stream covers its window; a 200 ms tick remains for
+/// timeouts and the 1 s device status.
 pub async fn processing_loop(shared: Shared) {
+    let mut wake = shared.lock().unwrap().wake.subscribe();
     let mut tick = tokio::time::interval(std::time::Duration::from_millis(200));
-    let mut n = 0u64;
+    tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+    let mut last_status = std::time::Instant::now();
+    let mut planner_slot: Option<FftPlanner<f64>> = Some(FftPlanner::new());
     loop {
-        tick.tick().await;
-        n += 1;
+        tokio::select! {
+            _ = tick.tick() => {}
+            r = wake.changed() => {
+                if r.is_err() {
+                    tick.tick().await;
+                }
+            }
+        }
         let jobs = {
             let mut st = shared.lock().unwrap();
-            if n % 5 == 0 {
+            if last_status.elapsed() >= std::time::Duration::from_secs(1) {
+                last_status = std::time::Instant::now();
                 let now = now_us();
                 let online = st.device.stream.as_ref().is_some_and(|s| now - s.last_rx_us < 5e6);
                 st.device.diag.note_audio(now, online);
@@ -483,114 +775,98 @@ pub async fn processing_loop(shared: Shared) {
         if !jobs.is_empty() {
             let t_jobs = std::time::Instant::now();
             let n_jobs = jobs.len();
-            let results = tokio::task::spawn_blocking(move || {
-                let mut planner = FftPlanner::new();
-                jobs.iter().map(|j| run_job(&mut planner, j)).collect::<Vec<_>>()
-            })
-            .await
-            .unwrap_or_default();
+            // Early passes first (they are the ones a phone is waiting for).
+            let mut jobs = jobs;
+            jobs.sort_by_key(|j| j.final_pass);
+            // One job per blocking task, so each result is pushed as soon as it is ready.
+            for j in jobs {
+                // The FFT planner (and its cached plans) moves to the blocking thread and back.
+                let mut planner = planner_slot.take().unwrap_or_else(FftPlanner::new);
+                let Ok((r, p)) = tokio::task::spawn_blocking(move || {
+                    let r = run_job(&mut planner, j);
+                    (r, planner)
+                })
+                .await
+                else {
+                    continue;
+                };
+                planner_slot = Some(p);
+                let mut st = shared.lock().unwrap();
+                apply(&mut st, r);
+                update_coverage(&mut st);
+            }
             if t_jobs.elapsed().as_millis() > 1000 {
                 eprintln!("processing: {n_jobs} calls took {} ms", t_jobs.elapsed().as_millis());
             }
-            let mut st = shared.lock().unwrap();
-            for mut d in results {
-                let mapped = st.device.stream.as_ref().filter(|s| (s.boot_id, s.epoch) == d.stream).and_then(|s| s.frame_to_us(d.start_frame));
-                d.arrival_us = mapped;
-                d.latency_ms = mapped.map(|a| (a - d.emit_us) / 1000.0);
-                let tx = st.tx.clone();
-                let writer = st.writer.clone();
-                let Some(sess) = st.session.as_mut() else { continue };
-                // Two emits matching the same sound (e.g. a retried event): keep one.
-                if d.ok && sess.detections.iter().any(|o| o.ok && o.stream == d.stream && (o.start_frame - d.start_frame).abs() < 2400.0) {
-                    d.ok = false;
-                    d.reject = Some("duplicate of an earlier call".into());
-                }
-                d.id = sess.detections.len();
-                if let Some(e) = sess.emits.iter_mut().find(|e| e.id == d.emit_id) {
-                    e.status = EmitStatus::Done;
-                }
-                writer.append(sess.dir.join("detections.jsonl"), format!("{}\n", serde_json::to_string(&d).unwrap()).into_bytes());
-                let _ = tx.send(msg("detection", &d));
-                sess.detections.push(d);
-            }
-            update_coverage(&mut st);
         }
         maybe_solve(&shared).await;
     }
 }
 
-fn accepted_dirs(sess: &Session) -> Vec<(f64, f64)> {
-    sess.detections.iter().filter(|d| d.ok).filter_map(|d| d.direction.as_ref().map(|x| (x.az_deg, x.el_deg))).collect()
+/// Fast level meters: a `levels` message to the phones whenever new audio
+/// arrives, at most every `LEVELS_MIN_INTERVAL_MS` (20 Hz); audio arriving
+/// in between is folded into the next message (peaks are kept).
+pub async fn levels_loop(shared: Shared) {
+    let mut wake = shared.lock().unwrap().wake.subscribe();
+    let min = std::time::Duration::from_millis(LEVELS_MIN_INTERVAL_MS);
+    let mut last = tokio::time::Instant::now() - min;
+    loop {
+        if wake.changed().await.is_err() {
+            return;
+        }
+        let since = last.elapsed();
+        if since < min {
+            tokio::time::sleep(min - since).await;
+        }
+        let m = shared.lock().unwrap().take_levels();
+        if let Some(m) = m {
+            last = tokio::time::Instant::now();
+            shared.lock().unwrap().broadcast(m);
+        }
+    }
 }
 
 fn update_coverage(st: &mut State) {
     let geom = st.geom.clone();
     let tx = st.tx.clone();
     let Some(sess) = st.session.as_mut() else { return };
-    let dirs = accepted_dirs(sess);
-    let sources: Vec<[f64; 3]> = sess.detections.iter().filter(|d| d.ok).filter_map(|d| d.direction.as_ref().map(|x| x.source_mm)).collect();
-    let c = sound_speed_mm_per_us(sess.meta.temp_c);
-    let sigma = sess
-        .solution
-        .as_ref()
-        .map(|s| s.sigma_us)
-        .unwrap_or_else(|| {
-            let v: Vec<f64> = sess.detections.iter().filter(|d| d.ok).filter_map(|d| d.arrivals.as_ref().map(|a| a.pair_sigma_us)).collect();
-            pacal_core::dsp::median(&v)
-        })
-        .max(0.5);
-    let pred = if sources.len() >= 8 {
-        solver::predicted_precision(&geom, &sources, sigma, &SolverConfig { c_mm_per_us: c, ..Default::default() }).map(|p| (p.0, p.1))
-    } else {
-        None
-    };
-    let ok_arr: Vec<&pacal_core::tdoa::Arrivals> = sess.detections.iter().filter(|d| d.ok).filter_map(|d| d.arrivals.as_ref()).collect();
-    let reflection = (ok_arr.len() >= 8).then(|| {
-        let shift: Vec<f64> = ok_arr.iter().map(|a| a.gating_shift_us).collect();
-        let ps: Vec<f64> = ok_arr.iter().map(|a| a.pair_sigma_us).collect();
-        (pacal_core::dsp::median(&shift), pacal_core::dsp::median(&ps))
-    });
-    let cov = coverage::assess(&dirs, dirs.last().copied(), pred, sess.solution.as_ref().map(|s| s.outlier_fraction), reflection, &CoverageConfig::default());
+    let calls: Vec<(&Arrivals, &DirectionEstimate)> = sess.detections.iter().filter(|d| d.ok).filter_map(|d| Some((d.arrivals.as_ref()?, d.direction.as_ref()?))).collect();
+    let all: Vec<&Arrivals> = sess.detections.iter().filter_map(|d| d.arrivals.as_ref()).collect();
+    let cov = session::assess_coverage(&geom, sound_speed_mm_per_us(sess.meta.temp_c), &calls, &all, sess.solution.as_ref());
     let _ = tx.send(msg("coverage", &cov));
     sess.coverage = Some(cov);
 }
 
 fn observations(sess: &Session) -> (Vec<CallObs>, Vec<usize>) {
-    let ok: Vec<&Detection> = sess.detections.iter().filter(|d| d.ok && d.arrivals.is_some() && d.direction.is_some()).collect();
-    let sig: Vec<f64> = ok.iter().map(|d| d.arrivals.as_ref().unwrap().pair_sigma_us).collect();
-    let med = pacal_core::dsp::median(&sig).max(0.05);
-    let obs = ok
-        .iter()
-        .map(|d| {
-            let a = d.arrivals.as_ref().unwrap();
-            CallObs {
-                a_us: a.a_us,
-                valid: a.valid,
-                weight: (med / a.pair_sigma_us).powi(2).clamp(0.25, 4.0) * d.guard_weight,
-                init_source_mm: d.direction.as_ref().unwrap().source_mm,
-            }
-        })
-        .collect();
-    (obs, ok.iter().map(|d| d.id).collect())
+    let ok: Vec<&Detection> = sess.detections.iter().filter(|d| d.ok && !d.provisional && d.arrivals.is_some() && d.direction.is_some()).collect();
+    let calls: Vec<(&Arrivals, &DirectionEstimate, f64)> = ok.iter().map(|d| (d.arrivals.as_ref().unwrap(), d.direction.as_ref().unwrap(), d.guard_weight)).collect();
+    (session::observations(&calls), ok.iter().map(|d| d.id).collect())
 }
 
 async fn maybe_solve(shared: &Shared) {
     let (obs, ids, geom, cfg, finalizing, meta, pending) = {
-        let st = shared.lock().unwrap();
-        let Some(sess) = st.session.as_ref() else { return };
+        let mut st = shared.lock().unwrap();
+        let writer = st.writer.clone();
+        let geom = st.geom.clone();
+        let Some(sess) = st.session.as_mut() else { return };
         if sess.solving {
             return;
         }
-        let n_ok = sess.detections.iter().filter(|d| d.ok).count();
+        // Solves use final detections only (as stored), so they match an offline replay.
+        let n_ok = sess.detections.iter().filter(|d| d.ok && !d.provisional).count();
         let pending = sess.emits.iter().any(|e| matches!(e.status, EmitStatus::Pending | EmitStatus::Working));
         let finalizing = sess.finalizing && (!pending || now_us() - sess.meta.stopped_us.unwrap_or(0.0) > 8e6);
         let due = n_ok >= MIN_SOLVE_CALLS && n_ok >= sess.last_solve_n + SOLVE_EVERY;
         if !(due || finalizing) {
             return;
         }
+        if finalizing {
+            // Calls whose wide window never arrived keep their early result.
+            finalize_provisional(sess, &writer, None);
+        }
         let (obs, ids) = observations(sess);
-        let cfg = SolverConfig { c_mm_per_us: sound_speed_mm_per_us(sess.meta.temp_c), ..Default::default() };
-        (obs, ids, st.geom.clone(), cfg, finalizing, sess.meta.clone(), pending)
+        let cfg: SolverConfig = session::solver_config(sound_speed_mm_per_us(sess.meta.temp_c));
+        (obs, ids, geom, cfg, finalizing, sess.meta.clone(), pending)
     };
     let _ = pending;
     {
@@ -604,29 +880,8 @@ async fn maybe_solve(shared: &Shared) {
     let n_obs = obs.len();
     let out = tokio::task::spawn_blocking(move || {
         let t = std::time::Instant::now();
-        let sol = if obs.len() >= cfg.min_calls { solver::solve(&geom, &obs, &cfg) } else { Err(solver::SolveError::TooFewCalls(obs.len())) };
         // Split-half consistency on the final solve.
-        let split = if finalizing && obs.len() >= 2 * cfg.min_calls + 4 {
-            let a: Vec<CallObs> = obs.iter().step_by(2).cloned().collect();
-            let b: Vec<CallObs> = obs.iter().skip(1).step_by(2).cloned().collect();
-            match (solver::solve(&geom, &a, &cfg), solver::solve(&geom, &b, &cfg)) {
-                (Ok(sa), Ok(sb)) => {
-                    let mut dp = 0.0;
-                    let mut dd = 0.0;
-                    for i in 0..CHANNELS {
-                        for k in 0..3 {
-                            dp += (sa.mics[i].delta_mm[k] - sb.mics[i].delta_mm[k]).powi(2);
-                        }
-                        dd += (sa.mics[i].delay_us - sb.mics[i].delay_us).powi(2);
-                    }
-                    // Each half has ~sqrt(2) the full-set error; the difference sqrt(2) more.
-                    Some(((dp / 24.0).sqrt() / 2.0, (dd / 8.0).sqrt() / 2.0))
-                }
-                _ => None,
-            }
-        } else {
-            None
-        };
+        let (sol, split) = session::solve(&geom, &obs, &cfg, finalizing);
         eprintln!("solve: {} calls in {:.2} s: {}", obs.len(), t.elapsed().as_secs_f64(), match &sol {
             Ok(s) => format!("sigma {:.2} us, max pos sigma {:.3} mm", s.sigma_us, s.max_sigma_pos_mm),
             Err(e) => e.to_string(),
@@ -693,29 +948,8 @@ async fn maybe_solve(shared: &Shared) {
         }
         match (&s.solution, &s.coverage) {
             (Some(sol), Some(cov)) => {
-                let mut notes = vec![
-                    "Positions are acoustic port centres in the fixture CAD frame (mm); corrections have no net translation or rotation relative to the CAD nominal (gauge).".to_string(),
-                    "Delays are per stream channel, zero mean across channels (us); a common delay is unobservable.".to_string(),
-                    "Uncertainties are 1-sigma statistical (robust Gauss-Newton); see split_half for an empirical check.".to_string(),
-                ];
-                if let Some((p, d)) = split {
-                    notes.push(format!("split-half consistency: positions {p:.3} mm RMS, delays {d:.2} us RMS (estimated error of the full solution)"));
-                }
-                notes.extend(sol.warnings.iter().cloned());
-                let result = CalibrationResult {
-                    format: "pacal-calibration-v1".into(),
-                    session_id: s.meta.id.clone(),
-                    created_utc: format_utc((now_us() / 1e6) as u64),
-                    temperature_c: s.meta.temp_c,
-                    sound_speed_m_s: sound_speed_mm_per_us(s.meta.temp_c) * 1000.0,
-                    geometry_source: "mechanical/optimized-fixtures-v9 variants/long-05 as-built-microphone-coordinates.csv (da116f5 frame, real boards)".into(),
-                    frame: "fixture CAD frame, mm; +Z up; azimuth from +X toward +Y".into(),
-                    gauge: "sum of corrections = 0, net linearised rotation about nominal centroid = 0, mean delay = 0".into(),
-                    n_calls_detected: s.detections.iter().filter(|d| d.ok).count(),
-                    solution: sol.clone(),
-                    coverage: cov.clone(),
-                    notes,
-                };
+                let result: CalibrationResult =
+                    session::calibration_result(&s.meta.id, format_utc((now_us() / 1e6) as u64), s.meta.temp_c, s.detections.iter().filter(|d| d.ok).count(), sol, cov, split);
                 let mut v = serde_json::to_value(&result).unwrap();
                 if let Some((p, d)) = split {
                     v["split_half"] = serde_json::json!({"pos_rms_mm": p, "delay_rms_us": d});

@@ -1,5 +1,6 @@
 //! Device emulator: the firmware's signal path after the PDM driver
-//! (halfband 48 -> 24 kHz decimation, 100 ms packets, Rice coding, the
+//! (halfband 48 -> 24 kHz decimation, 100 ms packets by default or any length
+//! with `with_packet_frames` (firmware 0.3.0: 20 ms), Rice coding, the
 //! packet header with frame counter, timer and SNTP stamps), using the same
 //! `pacal-proto` code the firmware links.
 
@@ -9,6 +10,7 @@ use pacal_proto::CHANNELS;
 
 use crate::synth::Rng;
 
+/// Default packet length (100 ms at 24 kHz).
 pub const PACKET_FRAMES: usize = 2400;
 
 pub struct DeviceEmu {
@@ -25,6 +27,8 @@ pub struct DeviceEmu {
     /// True input sample rate (48 kHz * (1 + ppm)).
     pub true_rate_in: f64,
     pub synced: bool,
+    /// Output frames per packet.
+    pub packet_frames: usize,
     rng: Rng,
     scratch: (Vec<u8>, Vec<i32>),
 }
@@ -41,9 +45,16 @@ impl DeviceEmu {
             t0_unix_us,
             true_rate_in: 48_000.0 * (1.0 + clock_ppm * 1e-6),
             synced: true,
+            packet_frames: PACKET_FRAMES,
             rng: Rng(seed | 1),
             scratch: (Vec::new(), Vec::new()),
         }
+    }
+
+    /// Packets of `n` output frames (480 = 20 ms at 24 kHz).
+    pub fn with_packet_frames(mut self, n: usize) -> Self {
+        self.packet_frames = n.max(1);
+        self
     }
 
     /// True time (unix us) of input frame `n`.
@@ -60,10 +71,10 @@ impl DeviceEmu {
         self.frames_in += (frames48.len() / CHANNELS) as u64;
         self.decim.process(frames48, &mut self.pending);
         let mut out = Vec::new();
-        while self.pending.len() >= PACKET_FRAMES * CHANNELS {
-            let samples: Vec<i16> = self.pending.drain(..PACKET_FRAMES * CHANNELS).collect();
+        while self.pending.len() >= self.packet_frames * CHANNELS {
+            let samples: Vec<i16> = self.pending.drain(..self.packet_frames * CHANNELS).collect();
             let first = self.frames_out;
-            self.frames_out += PACKET_FRAMES as u64;
+            self.frames_out += self.packet_frames as u64;
             // The DMA read holding the last frame returns 0.3..3 ms after it was sampled.
             let last_in = (self.frames_out * 2) as f64;
             let latency = 300.0 + 2700.0 * self.rng.u();

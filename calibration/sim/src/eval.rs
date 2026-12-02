@@ -2,11 +2,11 @@
 //! positions, pass them through the firmware decimator and the server's
 //! detection / TDOA / direction / solver code, and compare with the truth.
 
-use crate::synth::{mix, render_call, Rng, Room, Scene, Truth, FS48};
-use pacal_core::coverage::{self, CoverageConfig, Verdict};
-use pacal_core::direction::{self, ArrayModel};
+use crate::synth::{mix, render_call, Rng, Room, Scene, Shadow, Truth, FS48};
+use pacal_core::coverage::Verdict;
+use pacal_core::direction;
 use pacal_core::geometry::{angle_between_deg, az_el_of, sound_speed_mm_per_us, Gauge};
-use pacal_core::pipeline;
+use pacal_core::session;
 use pacal_core::signals::CallSpec;
 use pacal_core::solver::{self, CallObs, SolverConfig};
 use pacal_proto::halfband::Decimator;
@@ -63,6 +63,19 @@ pub struct EvalConfig {
     pub guard_height_mm: Option<f64>,
     /// Unmodelled per-arrival timing error, us (see Scene::jitter_us).
     pub jitter_us: f64,
+    /// Direct-sound shadowing with a strong local echo on a few channels.
+    pub shadow: Option<Shadow>,
+    /// Skip the calibration solve (pick-quality studies only).
+    pub no_solve: bool,
+    /// Fraction of calls from below the array plane (elevation -60..0 deg,
+    /// uniform in solid angle): the array tilted on its support for part of
+    /// the run.
+    pub below_frac: f64,
+    /// Solver delay prior, us (None = solver default).
+    pub delay_prior_us: Option<f64>,
+    /// Append per-channel pick features (PACAL_PICK_DIAG=1) with truth
+    /// labels to this CSV file.
+    pub dump_features: Option<String>,
 }
 
 impl Default for EvalConfig {
@@ -81,6 +94,11 @@ impl Default for EvalConfig {
             event_error_s: 0.08,
             guard_height_mm: None,
             jitter_us: 0.0,
+            shadow: None,
+            no_solve: false,
+            below_frac: 0.0,
+            delay_prior_us: None,
+            dump_features: None,
         }
     }
 }
@@ -115,6 +133,50 @@ pub struct EvalResult {
     /// Median over calls of the largest arrival shift caused by reflection gating, us.
     pub median_gating_shift_us: f64,
     pub checks_failed: Vec<String>,
+    /// Calls rejected by the per-call processing, with reasons.
+    pub rejected: usize,
+    pub reject_reasons: Vec<String>,
+    /// Valid arrivals of accepted calls (against the truth, common offset
+    /// removed): total, and how many are off by more than 20 us (wrong
+    /// peaks that survived).
+    pub arrivals_checked: usize,
+    pub wrong_picks: usize,
+    /// Median |arrival error| of valid arrivals in accepted calls, us.
+    pub arrival_err_median_us: f64,
+    /// Shadowed channels (echo beats the direct sound) in accepted calls:
+    /// re-picked or still valid and right (< 20 us), dropped, wrong.
+    pub shadowed_right: usize,
+    pub shadowed_dropped: usize,
+    pub shadowed_wrong: usize,
+    /// Calls with shadowed channels that were rejected.
+    pub shadowed_calls_rejected: usize,
+    /// Fraction of accepted calls whose live direction (nominal model, as
+    /// before the first solve) lies within its stated 95% cone.
+    pub cone95_coverage_live: f64,
+    pub cone95_median_live_deg: f64,
+    /// Accepted calls with a live direction error above 10 deg.
+    pub live_dir_err_over_10deg: usize,
+    /// Accepted calls whose truth lies outside the live 95% cone:
+    /// (error deg, cone95 deg, valid channels, re-picked, dropped, fit chi2/dof, wrong picks).
+    pub uncovered: Vec<(f64, f64, usize, usize, usize, f64, usize)>,
+    /// Mean per-call processing time (detection, arrivals, direction), ms.
+    pub ms_per_call: f64,
+    /// Median over accepted calls of |low-port minus high-port gating shift|, us.
+    pub median_layer_shift_us: f64,
+    /// Position error RMS split into horizontal (per axis) and z, mm.
+    pub xy_rms_err_mm: f64,
+    pub z_rms_err_mm: f64,
+    /// Largest stated z sigma, mm, and the mean |posterior correlation| of
+    /// each mic's z with its delay.
+    pub max_sigma_z_mm: f64,
+    pub mean_abs_corr_z_delay: f64,
+    /// Accepted calls from below the array plane.
+    pub below_used: usize,
+    /// Surface-echo detector over accepted calls that could see it: count,
+    /// median relative amplitude, median height (mm).
+    pub surface_echo_calls: usize,
+    pub surface_echo_median: f64,
+    pub surface_echo_h_mm: f64,
 }
 
 fn median(mut v: Vec<f64>) -> f64 {
@@ -139,23 +201,28 @@ pub fn run_trial(cfg: &EvalConfig) -> EvalResult {
     scene.level_lsb_at_1m = cfg.level_lsb_at_1m;
     scene.room = cfg.room.clone();
     scene.jitter_us = cfg.jitter_us;
+    scene.shadow = cfg.shadow.clone();
     let c = sound_speed_mm_per_us(scene.temp_c);
     let geom = scene.geom.clone();
     let mut planner = FftPlanner::new();
-    let nominal = ArrayModel {
-        pos_mm: std::array::from_fn(|i| geom.mics[i].pos_mm),
-        delay_us: [0.0; CHANNELS],
-        c_mm_per_us: c,
-        model_sigma_us: 4.0,
-    };
+    let nominal = session::array_model(&geom, c, None);
     let mut res = EvalResult { calls: cfg.calls, ..Default::default() };
     let mut obs = Vec::new();
     let mut truth_dirs = Vec::new();
     let mut arrivals = Vec::new();
     let mut nominal_err = Vec::new();
     let mut est_dirs = Vec::new();
+    let mut dirs_live = Vec::new();
+    let mut all_arrivals = Vec::new();
+    let mut arr_errs = Vec::new();
+    let mut live_cover = 0usize;
+    let mut cones = Vec::new();
+    let mut ms = 0.0;
     for _k in 0..cfg.calls {
-        let (az, el) = cfg.dist.sample(&mut rng);
+        let (az, mut el) = cfg.dist.sample(&mut rng);
+        if cfg.below_frac > 0.0 && rng.u() < cfg.below_frac {
+            el = ((-60f64).to_radians().sin() * rng.u()).asin().to_degrees();
+        }
         let range = cfg.range_mm.0 + (cfg.range_mm.1 - cfg.range_mm.0) * rng.u();
         let src = scene.source_at(az, el, range);
         // Window as the server would cut it around a reported emission time.
@@ -172,20 +239,115 @@ pub fn run_trial(cfg: &EvalConfig) -> EvalResult {
         let skip = 150;
         let frames = out.len() / CHANNELS - skip;
         let chans: Vec<Vec<f64>> = (0..CHANNELS).map(|ch| (0..frames).map(|f| out[(f + skip) * CHANNELS + ch] as f64).collect()).collect();
-        let Some(an) = pipeline::analyze(&mut planner, &chans, 0.0, 24_000.0, &cfg.call, &geom, c, [false; CHANNELS]) else { continue };
-        let Some(arr) = an.arrivals else { continue };
+        let t = std::time::Instant::now();
+        let outcome = session::process_call(&mut planner, &chans, 0.0, 24_000.0, &cfg.call, &nominal, None, false);
+        ms += t.elapsed().as_secs_f64() * 1e3;
+        let Some(o) = outcome else { continue };
+        let any_shadow = rendered.shadowed.iter().any(|&b| b);
+        if let (Some(path), Some(g)) = (&cfg.dump_features, o.arrivals.as_ref().and_then(|a| a.diag.as_ref())) {
+            let ta = scene.true_arrivals(src);
+            let diffs: Vec<f64> = (0..CHANNELS).filter(|&c| g.pre_valid[c]).map(|c| g.pre_a_us[c] - ta[c]).collect();
+            let off = median(diffs);
+            let mut rows = String::new();
+            for c in 0..CHANNELS {
+                if !g.pre_valid[c] {
+                    continue;
+                }
+                let e = g.pre_a_us[c] - ta[c] - off;
+                rows.push_str(&format!(
+                    "{},{},{},{:.2},{},{:.2},{},{:.2},{:.2},{:.2},{:.2},{:.2},{:.3},{},{:.2}\n",
+                    cfg.seed,
+                    c,
+                    rendered.shadowed[c] as u8,
+                    e,
+                    if e.abs() > 20.0 { "1" } else if e.abs() < 6.0 { "0" } else { "amb" },
+                    g.geo_resid_us[c],
+                    g.geo_inlier[c] as u8,
+                    g.height_db[c],
+                    g.local_max_ratio_db[c],
+                    g.earlier_ratio_db[c],
+                    g.band_level_db[c],
+                    g.subband_spread_us[c],
+                    g.coherence[c],
+                    el.round(),
+                    g.ms
+                ));
+            }
+            use std::io::Write;
+            let new = !std::path::Path::new(path).exists();
+            if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
+                if new {
+                    let _ = f.write_all(b"seed,ch,shadowed,err_us,label,live_geo_resid_us,live_geo_inlier,height_db,local_max_ratio_db,earlier_ratio_db,band_level_db,subband_spread_us,coherence,el_deg,diag_ms\n");
+                }
+                let _ = f.write_all(rows.as_bytes());
+            }
+        }
+        if let Some(a) = &o.arrivals {
+            all_arrivals.push(a.clone());
+        }
+        if !o.ok {
+            res.rejected += 1;
+            res.reject_reasons.push(o.reject.clone().unwrap_or_default());
+            if any_shadow {
+                res.shadowed_calls_rejected += 1;
+            }
+            continue;
+        }
+        let (Some(arr), Some(est)) = (o.arrivals, o.direction) else { continue };
         res.detected += 1;
-        let est = direction::estimate(&nominal, &arr);
+        // Arrival errors against the truth (common offset removed).
+        let ta = scene.true_arrivals(src);
+        let diffs: Vec<f64> = (0..CHANNELS).filter(|&c| arr.valid[c]).map(|c| arr.a_us[c] - ta[c]).collect();
+        let off = median(diffs.clone());
+        for c in 0..CHANNELS {
+            let e = (arr.a_us[c] - ta[c] - off).abs();
+            if arr.valid[c] {
+                res.arrivals_checked += 1;
+                arr_errs.push(e);
+                if e > 20.0 {
+                    res.wrong_picks += 1;
+                }
+            }
+            if rendered.shadowed[c] {
+                if !arr.valid[c] {
+                    res.shadowed_dropped += 1;
+                } else if e > 20.0 {
+                    res.shadowed_wrong += 1;
+                } else {
+                    res.shadowed_right += 1;
+                }
+            }
+        }
         let u_true = {
             let cen = geom.centroid();
             [src[0] - cen[0], src[1] - cen[1], src[2] - cen[2]]
         };
-        nominal_err.push(angle_between_deg(pacal_core::geometry::unit_from_az_el(est.az_deg, est.el_deg), u_true));
+        let err = angle_between_deg(pacal_core::geometry::unit_from_az_el(est.az_deg, est.el_deg), u_true);
+        if err <= est.cone95_deg {
+            live_cover += 1;
+        } else {
+            let wrong = (0..CHANNELS).filter(|&c| arr.valid[c] && (arr.a_us[c] - ta[c] - off).abs() > 20.0).count();
+            let n = |v: &[bool; CHANNELS]| v.iter().filter(|&&b| b).count();
+            res.uncovered.push((err, est.cone95_deg, n(&arr.valid), n(&arr.repicked), n(&arr.dropped), est.fit_chi2_dof, wrong));
+        }
+        if err > 10.0 {
+            res.live_dir_err_over_10deg += 1;
+        }
+        cones.push(est.cone95_deg);
+        if el < 0.0 {
+            res.below_used += 1;
+        }
+        nominal_err.push(err);
         est_dirs.push((est.az_deg, est.el_deg));
+        dirs_live.push(est.clone());
         truth_dirs.push(u_true);
         obs.push(CallObs { a_us: arr.a_us, valid: arr.valid, weight: 1.0, init_source_mm: est.source_mm });
         arrivals.push(arr);
     }
+    res.ms_per_call = ms / cfg.calls.max(1) as f64;
+    res.arrival_err_median_us = median(arr_errs);
+    res.cone95_coverage_live = live_cover as f64 / res.detected.max(1) as f64;
+    res.cone95_median_live_deg = median(cones);
     // Relative weights from each call's pair-closure sigma.
     let med_sig = median(arrivals.iter().map(|a| a.pair_sigma_us).collect());
     for (o, a) in obs.iter_mut().zip(&arrivals) {
@@ -198,10 +360,21 @@ pub fn run_trial(cfg: &EvalConfig) -> EvalResult {
     }
     res.dir_err_median_nominal_deg = median(nominal_err);
     res.median_gating_shift_us = median(arrivals.iter().map(|a| a.gating_shift_us).collect());
+    res.median_layer_shift_us = median(arrivals.iter().map(|a| a.layer_shift_us.abs()).collect());
+    let echoes: Vec<(f64, f64)> = arrivals.iter().filter_map(|a| a.surface_echo).collect();
+    res.surface_echo_calls = echoes.len();
+    res.surface_echo_median = median(echoes.iter().map(|e| e.1).collect());
+    res.surface_echo_h_mm = median(echoes.iter().map(|e| e.0).collect());
+    if cfg.no_solve {
+        return res;
+    }
     let n = CHANNELS as f64;
     res.uncalibrated_pos_rms_mm = (truth.delta_mm.iter().flat_map(|d| d.iter()).map(|v| v * v).sum::<f64>() / (3.0 * n)).sqrt();
     res.uncalibrated_delay_rms_us = (true_delays_gauge.iter().map(|v| v * v).sum::<f64>() / n).sqrt();
-    let scfg = SolverConfig { c_mm_per_us: c, ..Default::default() };
+    let mut scfg = SolverConfig { c_mm_per_us: c, ..Default::default() };
+    if let Some(p) = cfg.delay_prior_us {
+        scfg.sigma_delay_prior_us = p.max(1e-3);
+    }
     let sol = match solver::solve(&geom, &obs, &scfg) {
         Ok(s) => s,
         Err(e) => {
@@ -226,6 +399,15 @@ pub fn run_trial(cfg: &EvalConfig) -> EvalResult {
         }
     }
     res.pos_rms_err_mm = (sq / (3.0 * n)).sqrt();
+    let (mut sxy, mut sz) = (0.0, 0.0);
+    for (i, m) in sol.mics.iter().enumerate() {
+        sxy += (m.delta_mm[0] - truth.delta_mm[i][0]).powi(2) + (m.delta_mm[1] - truth.delta_mm[i][1]).powi(2);
+        sz += (m.delta_mm[2] - truth.delta_mm[i][2]).powi(2);
+    }
+    res.xy_rms_err_mm = (sxy / (2.0 * n)).sqrt();
+    res.z_rms_err_mm = (sz / n).sqrt();
+    res.max_sigma_z_mm = sol.mics.iter().map(|m| m.sigma_mm[2]).fold(0.0, f64::max);
+    res.mean_abs_corr_z_delay = sol.mics.iter().map(|m| m.corr_z_delay.abs()).sum::<f64>() / n;
     res.pos_max_err_mm = mx;
     let mut sq = 0.0;
     let mut mx: f64 = 0.0;
@@ -243,12 +425,7 @@ pub fn run_trial(cfg: &EvalConfig) -> EvalResult {
     res.reported_max_sigma_pos_mm = sol.max_sigma_pos_mm;
     res.reported_max_sigma_delay_us = sol.max_sigma_delay_us;
     // Directions with the calibrated model.
-    let cal = ArrayModel {
-        pos_mm: std::array::from_fn(|i| sol.mics[i].position_mm),
-        delay_us: std::array::from_fn(|i| sol.mics[i].delay_us),
-        c_mm_per_us: c,
-        model_sigma_us: sol.model_sigma_us,
-    };
+    let cal = session::array_model(&geom, c, Some(&sol));
     let mut errs = Vec::new();
     let mut inside = 0;
     for (a, u) in arrivals.iter().zip(&truth_dirs) {
@@ -263,7 +440,9 @@ pub fn run_trial(cfg: &EvalConfig) -> EvalResult {
     res.dir_err_median_calibrated_deg = median(errs);
     let pred = solver::predicted_precision(&geom, &sol.sources_mm, sol.sigma_us.max(0.5), &scfg).map(|p| (p.0, p.1));
     let reflection = Some((res.median_gating_shift_us, median(arrivals.iter().map(|a| a.pair_sigma_us).collect())));
-    let cov = coverage::assess(&est_dirs, est_dirs.last().copied(), pred, Some(sol.outlier_fraction), reflection, &CoverageConfig::default());
+    let _ = (pred, reflection);
+    let all: Vec<&pacal_core::tdoa::Arrivals> = all_arrivals.iter().collect();
+    let cov = session::assess_coverage(&geom, c, &arrivals.iter().zip(&dirs_live).collect::<Vec<_>>(), &all, Some(&sol));
     res.verdict = match cov.verdict {
         Verdict::Good => "good",
         Verdict::Almost => "almost",

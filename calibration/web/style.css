@@ -47,7 +47,8 @@ input[type=range] { padding: 0; }
 .meters { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; align-items: end; height: 70px; }
 .meter { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); }
 .meter .bar { width: 100%; height: 48px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; position: relative; overflow: hidden; }
-.meter .fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); }
+.meter .fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); transition: height 90ms linear, background-color 150ms; will-change: height; }
+@media (prefers-reduced-motion: reduce) { .meter .fill { transition: none; } }
 .meter .fill.hot { background: var(--bad); }
 .skywrap { position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 1; }
 #sky { width: 100%; height: 100%; display: block; touch-action: manipulation; }
@@ -95,3 +96,35 @@ code { font: 12px ui-monospace, Menlo, monospace; }
 .loglist .lv-error { color: var(--bad); }
 .loglist .lv-warn { color: var(--warn); }
 .loglist .src { color: var(--muted); }
+.capctl { margin-top: 8px; align-items: center; }
+
+/* Returns mode (web/returns.js) */
+.badge.bad { color: #fff; background: var(--bad); border-color: var(--bad); }
+.retpos { min-width: 3.5em; text-align: center; }
+#retstate { margin-top: 8px; min-height: 1.4em; overflow-wrap: anywhere; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 0; border-right: 1px solid var(--line); padding: 7px 10px; min-height: 36px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.seg.views { display: flex; margin-top: 10px; }
+.seg.views button { flex: 1; min-height: 40px; }
+.seg.mics button { padding: 7px 8px; }
+.seg.mics button.fl-warn:not(.on) { color: var(--warn); font-weight: 650; }
+.seg.mics button.fl-bad:not(.on) { color: var(--bad); font-weight: 650; }
+.retopts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+.retopts .slider { flex-direction: row; align-items: center; gap: 6px; flex: 1; min-width: 160px; }
+.retopts .slider input { flex: 1; }
+.retwrap { width: 100%; }
+#retcanvas { width: 100%; height: 120px; display: block; touch-action: manipulation; }
+.retinfo { margin-top: 6px; }
+.rettable td.fl-ok { color: var(--ok); }
+.rettable td.fl-warn { color: var(--warn); font-weight: 600; }
+.rettable td.fl-bad { color: var(--bad); font-weight: 650; }
+.rettable td.peaks { font-size: 11px; color: var(--muted); }
+.rettable tr.sel td { background: var(--bg); font-weight: 600; }
+label.inline { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; color: var(--ink); font-size: 13px; }
+label.inline input { min-height: 0; }
+.tempdev { margin-top: 10px; }
+.tempdev #tempsrc { margin-left: 4px; }
+.tempcal { margin-top: 6px; }
+.tempcal input { max-width: 160px; }

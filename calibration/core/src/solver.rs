@@ -89,6 +89,11 @@ pub struct MicResult {
     pub residual_rms_us: f64,
     /// Posterior sigma > 0.7 x prior sigma: the data hardly constrain this.
     pub prior_dominated: bool,
+    /// Posterior correlation of this mic's z correction with its channel
+    /// delay (a higher port and a later channel look alike when all sources
+    /// are above the array).
+    #[serde(default)]
+    pub corr_z_delay: f64,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -606,6 +611,13 @@ pub fn solve(geom: &Geometry, obs: &[CallObs], cfg: &SolverConfig) -> Result<Sol
         }
         let sig = [c3[0][0].max(0.0).sqrt(), c3[1][1].max(0.0).sqrt(), c3[2][2].max(0.0).sqrt()];
         let sd = vd.max(0.0).sqrt();
+        let mut czd = 0.0;
+        for j in 0..NP {
+            for l in 0..NQ {
+                czd += p.nrow[i][(2, j)] * cov[(j, NP + l)] * p.mrow[i][l];
+            }
+        }
+        let corr_z_delay = if sig[2] > 0.0 && sd > 0.0 { czd / (sig[2] * sd) } else { 0.0 };
         max_sp = max_sp.max(sig[0]).max(sig[1]).max(sig[2]);
         max_sd = max_sd.max(sd);
         model_var += ((c3[0][0] + c3[1][1] + c3[2][2]) / 3.0) / cfg.c_mm_per_us.powi(2) + vd;
@@ -638,6 +650,7 @@ pub fn solve(geom: &Geometry, obs: &[CallObs], cfg: &SolverConfig) -> Result<Sol
             sigma_delay_us: sd,
             residual_rms_us: rms,
             prior_dominated,
+            corr_z_delay,
         });
     }
     let n_used = used.iter().filter(|&&u| u).count();

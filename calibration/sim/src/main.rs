@@ -1,18 +1,33 @@
 //! pacal-sim: phased-array calibration simulator.
 //!
-//!   pacal-sim eval    [--calls N] [--dist D] [--trials T] [--seed S] [--table-z MM|none] [--guard MM] [--noise LSB] [--level LSB] [--jitter US] [--json]
+//!   pacal-sim eval    [--calls N] [--dist D] [--trials T] [--seed S] [--table-z MM|none] [--table-coef K] [--table-lowpass HZ]
+//!                     [--reverb] [--shadow P [--shadow-max N] [--shadow-direct G] [--shadow-echo G] [--shadow-delay LO,HI]]
+//!                     [--guard MM] [--noise LSB] [--level LSB] [--jitter US] [--no-solve] [--below FRAC] [--delay-prior US] [--dump-features CSV] [--json]
 //!   pacal-sim sweep   [--trials T] [--table-z MM|none] [--jitter US]  (study table: calls x direction spread)
 //!   pacal-sim stream  --url URL --token-file F [--calls N] [--interval S] [--fast] [--seed S] [--dist D] [--table-z MM|none] [--surface MM] [--truth-out F]
+//!                     [UPLINK]   (UPLINK: see below)
 //!   pacal-sim follow  --url URL --token-file F [--minutes M] [--seed S]   (renders calls for a real phone page)
 //!   pacal-sim compare --truth F --result F
+//!   pacal-sim probe-device --url URL --token-file F --schedule F [--calls N] [--every S] [--lag S] [--seed S]
+//!       (Returns mode check: streams like the device, renders a call every S s with a ceiling and a
+//!        wall reflector, and appends each call's emission time and source to F before it plays,
+//!        for tools/returns_e2e.mjs to send as a phone probe) [UPLINK]
 //!
 //! D: full | ring | high | low | oneside.
+//!
+//! UPLINK (stream, probe-device): `--packet-ms N` packet length (default 100;
+//! firmware 0.3.0 sends 20), and either `--ws` (WebSocket `/api/ingest/ws`
+//! like firmware 0.3.0: one packet per binary message, freed on `ack`, resent
+//! after a reconnect, telemetry text every 2 s, a ping every 10 s) or HTTPS
+//! POST batches of whatever is queued, up to `--batch N` packets (default
+//! 16), each followed by `--post-rtt-ms MS` of simulated round trip (0.2.x
+//! firmware over Wi-Fi: ~200). Both run on their own thread.
 
 use pacal_core::geometry::Gauge;
 use pacal_core::signals::CallSpec;
 use pacal_sim::device::DeviceEmu;
 use pacal_sim::eval::{run_trial, Dist, EvalConfig, EvalResult};
-use pacal_sim::synth::{mix, render_call, Rendered, Rng, Scene, Truth, FS48};
+use pacal_sim::synth::{mix, render_call, Rendered, Rng, Room, Scene, Shadow, Truth, FS48};
 use rustfft::FftPlanner;
 use std::collections::HashMap;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -60,9 +75,22 @@ fn eval_cfg(m: &HashMap<String, String>) -> EvalConfig {
         Some(z) => c.room.table_z_mm = z.parse().ok(),
         None => {}
     }
+    if m.contains_key("reverb") {
+        c.room = Room::reverberant(c.room.table_z_mm, c.room.table_coef);
+    }
     if m.get("no-wall").is_some() {
         c.room.wall_x_mm = None;
     }
+    c.room.table_coef = num(m, "table-coef", c.room.table_coef);
+    c.room.table_lowpass_hz = m.get("table-lowpass").and_then(|v| v.parse().ok());
+    if let Some(p) = m.get("shadow").and_then(|v| v.parse::<f64>().ok()) {
+        let delay = m.get("shadow-delay").and_then(|v| v.split_once(',')).and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?))).unwrap_or((60.0, 400.0));
+        c.shadow = Some(Shadow { prob: p, max_channels: num(m, "shadow-max", 3), direct_gain: num(m, "shadow-direct", 0.3), echo_gain: num(m, "shadow-echo", 1.0), delay_us: delay });
+    }
+    c.no_solve = m.contains_key("no-solve");
+    c.below_frac = num(m, "below", 0.0);
+    c.dump_features = m.get("dump-features").cloned();
+    c.delay_prior_us = m.get("delay-prior").and_then(|v| v.parse().ok());
     c.guard_height_mm = m.get("guard").and_then(|v| v.parse().ok());
     c.noise_lsb = num(m, "noise", c.noise_lsb);
     c.level_lsb_at_1m = num(m, "level", c.level_lsb_at_1m);
@@ -73,6 +101,42 @@ fn eval_cfg(m: &HashMap<String, String>) -> EvalConfig {
 }
 
 fn line(r: &EvalResult) -> String {
+    format!(
+        "{}\n  picks: {} rejected, {}/{} valid arrivals off > 20 us (median |err| {:.2} us); shadowed channels right/dropped/wrong {}/{}/{}, shadowed calls rejected {} | live cone95 covers {:.0}% (median {:.1} deg), {} calls > 10 deg off | {:.0} ms/call | gating shift {:.2} us, layer shift {:.2} us | surface echo {:.2} at {:.0} mm ({} calls)",
+        line_cal(r),
+        r.rejected,
+        r.wrong_picks,
+        r.arrivals_checked,
+        r.arrival_err_median_us,
+        r.shadowed_right,
+        r.shadowed_dropped,
+        r.shadowed_wrong,
+        r.shadowed_calls_rejected,
+        100.0 * r.cone95_coverage_live,
+        r.cone95_median_live_deg,
+        r.live_dir_err_over_10deg,
+        r.ms_per_call,
+        r.median_gating_shift_us,
+        r.median_layer_shift_us,
+        r.surface_echo_median,
+        r.surface_echo_h_mm,
+        r.surface_echo_calls
+    )
+}
+
+fn line_cal(r: &EvalResult) -> String {
+    format!(
+        "{}\n  xy err {:.3} mm, z err {:.3} mm, max sigma z {:.3} mm, mean |corr(z, delay)| {:.2}, calls from below {}",
+        line_cal0(r),
+        r.xy_rms_err_mm,
+        r.z_rms_err_mm,
+        r.max_sigma_z_mm,
+        r.mean_abs_corr_z_delay,
+        r.below_used
+    )
+}
+
+fn line_cal0(r: &EvalResult) -> String {
     format!(
         "calls {:3} used {:3} | pos err {:.3} mm (max {:.3}; uncal {:.3}) | delay err {:.2} us (max {:.2}; uncal {:.2}) | reported max sigma {:.3} mm {:.2} us | within 95%: {:.0}% | dir err {:.2} -> {:.2} deg | cone95 cover {:.0}% | {}{}",
         r.calls,
@@ -116,8 +180,9 @@ fn main() {
         "stream" => stream(&m),
         "follow" => follow(&m),
         "compare" => compare(&m),
+        "probe-device" => probe_device(&m),
         _ => {
-            eprintln!("usage: see the top of sim/src/main.rs (eval | sweep | stream | follow | compare)");
+            eprintln!("usage: see the top of sim/src/main.rs (eval | sweep | stream | follow | compare | probe-device)");
             std::process::exit(2);
         }
     }
@@ -208,6 +273,217 @@ impl Client {
     }
 }
 
+// ---------------------------------------------------------------- uplink
+
+/// Packet length from `--packet-ms` (output frames at 24 kHz).
+fn packet_frames(m: &HashMap<String, String>) -> usize {
+    (num::<f64>(m, "packet-ms", 100.0) * 24.0).round().max(24.0) as usize
+}
+
+/// The device uplink thread: packets go in, it sends them (WebSocket or POST).
+struct Uplink {
+    tx: Option<std::sync::mpsc::Sender<Vec<u8>>>,
+    thread: Option<std::thread::JoinHandle<()>>,
+}
+
+impl Uplink {
+    fn start(m: &HashMap<String, String>) -> Self {
+        let (tx, rx) = std::sync::mpsc::channel::<Vec<u8>>();
+        let thread = if m.contains_key("ws") {
+            let base = m.get("url").cloned().unwrap_or_else(|| "http://127.0.0.1:8000".into()).trim_end_matches('/').to_string();
+            let url = format!("{}/api/ingest/ws", base.replacen("https://", "wss://", 1).replacen("http://", "ws://", 1));
+            let token = std::fs::read_to_string(m.get("token-file").expect("--token-file required")).expect("read token file").trim().to_string();
+            let pkt_ms = num::<f64>(m, "packet-ms", 100.0);
+            std::thread::spawn(move || ws_uplink(&url, &token, pkt_ms, rx))
+        } else {
+            let client = Client::new(m);
+            let rtt = Duration::from_millis(num(m, "post-rtt-ms", 0));
+            let max_batch: usize = num(m, "batch", 16);
+            std::thread::spawn(move || {
+                let (mut posts, mut packets) = (0u64, 0u64);
+                while let Ok(first) = rx.recv() {
+                    let mut body = first;
+                    let mut n = 1;
+                    while n < max_batch {
+                        match rx.try_recv() {
+                            Ok(p) => {
+                                body.extend_from_slice(&p);
+                                n += 1;
+                            }
+                            Err(_) => break,
+                        }
+                    }
+                    if let Err(e) = client.upload(&body) {
+                        eprintln!("upload: {e}");
+                    }
+                    posts += 1;
+                    packets += n as u64;
+                    std::thread::sleep(rtt);
+                }
+                eprintln!("uplink (POST): {posts} posts, {packets} packets ({:.1} per post)", packets as f64 / posts.max(1) as f64);
+            })
+        };
+        Self { tx: Some(tx), thread: Some(thread) }
+    }
+    fn send(&self, packet: Vec<u8>) {
+        if let Some(tx) = &self.tx {
+            let _ = tx.send(packet);
+        }
+    }
+    /// Send what is queued, then stop.
+    fn finish(&mut self) {
+        self.tx = None;
+        if let Some(t) = self.thread.take() {
+            let _ = t.join();
+        }
+    }
+}
+
+type WsSocket = tungstenite::WebSocket<tungstenite::stream::MaybeTlsStream<std::net::TcpStream>>;
+
+fn ws_connect(url: &str, token: &str) -> Result<WsSocket, String> {
+    use tungstenite::client::IntoClientRequest;
+    let mut req = url.into_client_request().map_err(|e| e.to_string())?;
+    req.headers_mut().insert("Authorization", format!("Bearer {token}").parse().map_err(|_| "token".to_string())?);
+    let (ws, _) = tungstenite::connect(req).map_err(|e| e.to_string())?;
+    let t = Some(Duration::from_millis(2));
+    match ws.get_ref() {
+        tungstenite::stream::MaybeTlsStream::Plain(s) => s.set_read_timeout(t),
+        tungstenite::stream::MaybeTlsStream::Rustls(s) => s.get_ref().set_read_timeout(t),
+        _ => Ok(()),
+    }
+    .map_err(|e| e.to_string())?;
+    Ok(ws)
+}
+
+/// Firmware 0.3.0's uplink, simplified: packets in order, each kept until an
+/// `ack` covers it and resent after a reconnect; telemetry text every 2 s
+/// (`uplink_transport`, `ring_age_ms`, `ws_rtt_ms`, `pkt_ms`); a WebSocket
+/// ping every 10 s for the round trip; `cmd` messages printed and acked.
+fn ws_uplink(url: &str, token: &str, pkt_ms: f64, rx: std::sync::mpsc::Receiver<Vec<u8>>) {
+    use std::collections::VecDeque;
+    use tungstenite::Message;
+    // (boot, epoch, end frame, queued at, bytes); `sent` of them already sent on this connection.
+    let mut queue: VecDeque<(u32, u32, u64, Instant, Vec<u8>)> = VecDeque::new();
+    let mut sent = 0usize;
+    let (mut acks, mut connects, mut failures, mut cmd_ack) = (0u64, 0u64, 0u64, 0u64);
+    let mut rtt_ms: Option<f64> = None;
+    let mut ws: Option<WsSocket> = None;
+    let mut last_tel = Instant::now() - Duration::from_secs(10);
+    let mut last_ping = Instant::now();
+    let mut ping_at: Option<Instant> = None;
+    let mut closing = false;
+    let mut boot = 0u32;
+    loop {
+        // New packets (wait briefly when idle).
+        match rx.recv_timeout(Duration::from_millis(if queue.len() > sent { 0 } else { 2 })) {
+            Ok(p) => {
+                if let Ok(h) = pacal_proto::packet::PacketHeader::parse(&p) {
+                    boot = h.boot_id;
+                    queue.push_back((h.boot_id, h.epoch, h.first_frame + h.frames as u64, Instant::now(), p));
+                }
+                while let Ok(p) = rx.try_recv() {
+                    if let Ok(h) = pacal_proto::packet::PacketHeader::parse(&p) {
+                        queue.push_back((h.boot_id, h.epoch, h.first_frame + h.frames as u64, Instant::now(), p));
+                    }
+                }
+            }
+            Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {}
+            Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => closing = true,
+        }
+        if ws.is_none() {
+            match ws_connect(url, token) {
+                Ok(s) => {
+                    connects += 1;
+                    sent = 0; // resend everything not acknowledged
+                    ws = Some(s);
+                    eprintln!("uplink (ws): connected to {url}");
+                }
+                Err(e) => {
+                    failures += 1;
+                    eprintln!("uplink (ws): {e}");
+                    if closing {
+                        break;
+                    }
+                    std::thread::sleep(Duration::from_millis(500));
+                    continue;
+                }
+            }
+        }
+        let sock = ws.as_mut().unwrap();
+        let mut broken = false;
+        while sent < queue.len() {
+            if sock.send(Message::Binary(queue[sent].4.clone().into())).is_err() {
+                broken = true;
+                break;
+            }
+            sent += 1;
+        }
+        if !broken && boot != 0 && last_tel.elapsed() >= Duration::from_secs(2) {
+            last_tel = Instant::now();
+            let age = queue.front().map(|q| q.3.elapsed().as_secs_f64() * 1e3).unwrap_or(0.0);
+            let tel = serde_json::json!({"fw": "pacal-sim", "boot_id": boot, "run": true, "capturing": true, "cmd_ack": cmd_ack, "uplink_transport": "ws", "ws_connects": connects, "ws_failures": failures, "ws_rtt_ms": rtt_ms.map(|r| r.round()), "ring_used": queue.len(), "ring_age_ms": age.round(), "pkt_ms": pkt_ms});
+            broken |= sock.send(Message::Text(tel.to_string().into())).is_err();
+        }
+        if !broken && last_ping.elapsed() >= Duration::from_secs(10) {
+            last_ping = Instant::now();
+            ping_at = Some(Instant::now());
+            broken |= sock.send(Message::Ping(b"pacal-sim-rt".to_vec().into())).is_err();
+        }
+        // Everything that arrived.
+        while !broken {
+            match sock.read() {
+                Ok(Message::Text(t)) => {
+                    let v: serde_json::Value = serde_json::from_str(t.as_str()).unwrap_or_default();
+                    match v["t"].as_str() {
+                        Some("ack") => {
+                            acks += 1;
+                            let (b, e, f) = (v["boot_id"].as_u64().unwrap_or(0) as u32, v["epoch"].as_u64().unwrap_or(0) as u32, v["end_frame"].as_u64().unwrap_or(0));
+                            // Free the newest packet of that epoch ending at or before end_frame, and all before it.
+                            if let Some(i) = queue.iter().rposition(|q| (q.0, q.1) == (b, e) && q.2 <= f) {
+                                queue.drain(..=i);
+                                sent = sent.saturating_sub(i + 1);
+                            }
+                        }
+                        Some("cmd") => {
+                            eprintln!("uplink (ws): command {} (id {}) -- acknowledged, not acted on", v["name"], v["id"]);
+                            cmd_ack = v["id"].as_u64().unwrap_or(0);
+                            let _ = sock.send(Message::Text(serde_json::json!({"t": "cmd_ack", "id": cmd_ack, "result": "ok"}).to_string().into()));
+                        }
+                        Some("reject") => eprintln!("uplink (ws): packet rejected: {}", v["reason"]),
+                        _ => {}
+                    }
+                }
+                Ok(Message::Pong(_)) => {
+                    if let Some(t) = ping_at.take() {
+                        rtt_ms = Some(t.elapsed().as_secs_f64() * 1e3);
+                    }
+                }
+                Ok(_) => {}
+                Err(tungstenite::Error::Io(e)) if matches!(e.kind(), std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut) => break,
+                Err(e) => {
+                    eprintln!("uplink (ws): {e}");
+                    broken = true;
+                }
+            }
+        }
+        if broken {
+            ws = None;
+            continue;
+        }
+        if closing && queue.is_empty() {
+            let _ = sock.close(None);
+            let _ = sock.flush();
+            break;
+        }
+        if closing && last_tel.elapsed() > Duration::from_secs(5) {
+            eprintln!("uplink (ws): {} packets never acknowledged", queue.len());
+            break;
+        }
+    }
+    eprintln!("uplink (ws): {connects} connects, {acks} acks, round trip {}", rtt_ms.map(|r| format!("{r:.1} ms")).unwrap_or("-".into()));
+}
+
 fn scene_from(m: &HashMap<String, String>, rng: &mut Rng) -> (Scene, Truth) {
     let mut truth = Truth::random(rng, num(m, "pos-sigma", 1.0), num(m, "delay-sigma", 5.0), 1.0);
     let probe = Scene::new(Truth::zero());
@@ -247,7 +523,7 @@ fn stream(m: &HashMap<String, String>) {
     // Fast mode simulates the recent past so every timestamp is <= now.
     let t0 = if fast { now_us() - (total_s + 5.0) * 1e6 } else { now_us() };
     let boot_id = ((rng.next_u64() ^ now_us() as u64) & 0xffff_ffff) as u32;
-    let mut emu = DeviceEmu::new(boot_id, t0, num(m, "ppm", 35.0), seed);
+    let mut emu = DeviceEmu::new(boot_id, t0, num(m, "ppm", 35.0), seed).with_packet_frames(packet_frames(m));
     let surface = m.get("surface").and_then(|v| v.parse::<f64>().ok());
     let start = serde_json::json!({"t": "session_start", "temp_c": scene.temp_c, "call": call, "surface_mm": surface, "label": format!("simulator seed {seed}")});
     if let Err(e) = client.event(start.clone()) {
@@ -265,8 +541,10 @@ fn stream(m: &HashMap<String, String>) {
         t += interval * (0.75 + 0.5 * rng.u());
     }
     let mut planner = FftPlanner::new();
-    let chunk = 4800usize;
-    let mut body = Vec::new();
+    // Two input (48 kHz) frames per output frame: one packet per chunk.
+    let chunk = emu.packet_frames * 2;
+    let chunk_s = chunk as f64 / 48_000.0;
+    let mut uplink = Uplink::start(m);
     let wall = Instant::now();
     let mut n_chunks = 0u64;
     let mut sent_bytes = 0usize;
@@ -279,6 +557,12 @@ fn stream(m: &HashMap<String, String>) {
         if chunk_end_us > stop_at + 3e6 {
             break;
         }
+        // Like the device: a chunk's packets exist only once its last frame was captured.
+        let target = if fast { (chunk_end_us - t0) / 1e6 / 10.0 } else { (chunk_end_us - t0) / 1e6 };
+        let el = wall.elapsed().as_secs_f64();
+        if target > el {
+            std::thread::sleep(Duration::from_secs_f64(target - el));
+        }
         for p in plan.iter_mut() {
             let es = emu.input_at(p.emit_unix_us);
             if !p.done && p.rendered.is_none() && es < (c0 + 3 * chunk as i64) as f64 {
@@ -288,7 +572,8 @@ fn stream(m: &HashMap<String, String>) {
         let active: Vec<&Rendered> = plan.iter().filter_map(|p| p.rendered.as_ref()).filter(|r| r.end() > c0 && r.start < c0 + chunk as i64).collect();
         let frames = mix(c0, chunk, &active, scene.noise_lsb, &mut rng);
         for pk in emu.feed(&frames) {
-            body.extend_from_slice(&pk);
+            sent_bytes += pk.len();
+            uplink.send(pk);
         }
         raw_bytes += chunk / 2 * 16;
         n_chunks += 1;
@@ -302,22 +587,9 @@ fn stream(m: &HashMap<String, String>) {
                 p.reported = true;
             }
         }
-        if n_chunks % 10 == 0 && !body.is_empty() {
-            match client.upload(&body) {
-                Ok(_) => {}
-                Err(e) => eprintln!("upload: {e}"),
-            }
-            sent_bytes += body.len();
-            body.clear();
-        }
         if !stopped && chunk_end_us > stop_at {
             let _ = client.event(serde_json::json!({"t": "session_stop"}));
             stopped = true;
-        }
-        let target = if fast { (chunk_end_us - t0) / 1e6 / 10.0 } else { (chunk_end_us - t0) / 1e6 };
-        let el = wall.elapsed().as_secs_f64();
-        if target > el {
-            std::thread::sleep(Duration::from_secs_f64(target - el));
         }
         // Free rendered calls that are done.
         for p in plan.iter_mut() {
@@ -327,19 +599,16 @@ fn stream(m: &HashMap<String, String>) {
             }
         }
     }
-    if !body.is_empty() {
-        let _ = client.upload(&body);
-        sent_bytes += body.len();
-    }
+    uplink.finish();
     if !stopped {
         let _ = client.event(serde_json::json!({"t": "session_stop"}));
     }
     eprintln!(
         "streamed {:.0} s of audio in {:.1} s: {} kB sent ({:.0} kbit/s, x{:.2} vs raw 24 kHz)",
-        n_chunks as f64 * 0.1,
+        n_chunks as f64 * chunk_s,
         wall.elapsed().as_secs_f64(),
         sent_bytes / 1000,
-        sent_bytes as f64 * 8.0 / 1000.0 / (n_chunks as f64 * 0.1),
+        sent_bytes as f64 * 8.0 / 1000.0 / (n_chunks as f64 * chunk_s),
         raw_bytes as f64 / sent_bytes.max(1) as f64
     );
     if let Some(f) = m.get("truth-out") {
@@ -425,6 +694,67 @@ fn follow(m: &HashMap<String, String>) {
         }
     }
     let _ = FS48;
+}
+
+/// Device stream for the Returns (probe) mode: calls at scheduled times, each
+/// announced in the schedule file ~1 s before it plays (JSON lines:
+/// id, emit_us, az, el, range_mm, call, planes).
+fn probe_device(m: &HashMap<String, String>) {
+    use std::io::Write;
+    let seed: u64 = num(m, "seed", 5);
+    let mut rng = Rng(seed | 1);
+    let (mut scene, _truth) = scene_from(m, &mut rng);
+    let cen = scene.geom.centroid();
+    scene.room.planes.push(pacal_sim::synth::Plane::axis(2, cen[2] + 1300.0, 0.5));
+    let calls: usize = num(m, "calls", 5);
+    let every: f64 = num(m, "every", 3.0);
+    let lag_s: f64 = num(m, "lag", 0.3);
+    let sched_path = m.get("schedule").expect("--schedule FILE required").clone();
+    let mut sched = std::fs::OpenOptions::new().create(true).append(true).open(&sched_path).expect("schedule file");
+    let t0 = now_us() - lag_s * 1e6;
+    let boot_id = ((rng.next_u64() ^ now_us() as u64) & 0xffff_ffff) as u32;
+    let mut emu = DeviceEmu::new(boot_id, t0, 20.0, seed).with_packet_frames(packet_frames(m));
+    let mut planner = FftPlanner::new();
+    let call = CallSpec::default();
+    let mut uplink = Uplink::start(m);
+    let start = now_us();
+    let mut plan: Vec<(f64, bool)> = (0..calls).map(|k| (start + (2.0 + every * k as f64) * 1e6, false)).collect();
+    let end_us = start + (2.0 + every * calls as f64 + 2.0) * 1e6;
+    let mut renders: Vec<Rendered> = Vec::new();
+    // Half a packet per chunk (50 ms at the default 100 ms packets).
+    let chunk = emu.packet_frames;
+    let mut n = 0u64;
+    eprintln!("probe-device: streaming {lag_s} s behind real time; {calls} calls every {every} s; schedule in {sched_path}");
+    while now_us() < end_us {
+        let c0 = (n * chunk as u64) as i64;
+        let chunk_end_us = emu.time_of_input((c0 + chunk as i64) as f64);
+        while now_us() < chunk_end_us + lag_s * 1e6 {
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        for (k, p) in plan.iter_mut().enumerate() {
+            // Announce ~1 s ahead (like the phone, which reports a call before it plays), then render.
+            if !p.1 && now_us() > p.0 - 1e6 {
+                p.1 = true;
+                let (az, el) = Dist::Full.sample(&mut rng);
+                let r = 700.0 + 800.0 * rng.u();
+                let src = scene.source_at(az, el, r);
+                let line = serde_json::json!({"id": 1000 + k as u64, "emit_us": p.0, "az": az, "el": el, "range_mm": r, "call": call, "planes": scene.room.planes, "wall_x_mm": scene.room.wall_x_mm, "table_z_mm": scene.room.table_z_mm});
+                writeln!(sched, "{line}").unwrap();
+                sched.flush().unwrap();
+                eprintln!("probe-device: call {} at az {az:.0} el {el:.0} r {r:.0} mm", 1000 + k);
+                renders.push(render_call(&mut planner, &scene, &call, src, emu.input_at(p.0)));
+            }
+        }
+        renders.retain(|r| r.end() > c0);
+        let active: Vec<&Rendered> = renders.iter().collect();
+        let frames = mix(c0, chunk, &active, scene.noise_lsb, &mut rng);
+        for pk in emu.feed(&frames) {
+            uplink.send(pk);
+        }
+        n += 1;
+    }
+    uplink.finish();
+    std::thread::sleep(Duration::from_millis(500));
 }
 
 fn compare(m: &HashMap<String, String>) {

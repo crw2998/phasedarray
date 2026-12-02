@@ -4,14 +4,23 @@
 //! https://phasedarray-cal.east.colewinstanley.com/
 //!
 //! Endpoints
+//! * `GET  /api/ingest/ws`         device token; WebSocket uplink (firmware >= 0.3.0): binary
+//!                                 messages = packets, text = telemetry; the server sends
+//!                                 `ack`, `cmd` (pushed at once), `reject` (see ingest_ws.rs)
 //! * `POST /api/ingest`            device token; body = concatenated packets (pacal-proto)
 //! * `POST /api/ingest/events`     device token; JSON session_start / emit / session_stop
 //!                                 (simulator, or a future calibration speaker)
 //! * `GET  /api/ingest/events`     device token; recent phone emits (simulator follow mode)
 //! * `POST /api/ingest/status`     device token; JSON telemetry report (supply, capture,
-//!                                 uplink, Wi-Fi, memory, recent log lines); shown on the phone
+//!                                 uplink, Wi-Fi, memory, recent log lines); shown on the phone.
+//!                                 The response carries a pending remote `cmd` {id, name}.
+//! * `POST /api/device/command`    signed-in user, same origin; {"cmd": "start"|"stop"}
+//! * `POST /api/settings/room-temp` signed-in user, same origin; {"room_c": f64}: sets the
+//!                                 BMP388 self-heating offset (room - device reading)
 //! * `GET  /`                      phone web app (static; data needs sign-in)
-//! * `GET  /ws`                    phone WebSocket (session cookie + same Origin)
+//! * `GET  /ws`                    phone WebSocket (session cookie + same Origin); besides the
+//!                                 session messages it gets `levels` (meters, up to 20 Hz on new
+//!                                 audio) and `device` (status + diagnostics, 1 Hz)
 //! * `GET  /api/me`, `/api/sessions`, `/api/sessions/{id}/{file}`, `/api/tokens`
 //! * `POST /auth/code` (access key), `GET /auth/login`, `GET /auth/callback/` (login.east OIDC), `POST /auth/logout`
 //!
@@ -20,12 +29,19 @@
 //! `token-list`, `token-revoke <id>`. Each new secret is printed once to stdout; only its hash is stored.
 //! * `GET  /firmware/{file}`       prebuilt firmware images (pacal-firmware-merged.bin, ...)
 //! * `GET  /healthz`
+//! * Returns mode (single-chirp probes, no session): WebSocket `probe`, `probe_get`, `probe_list`
+//!   -> `probe_ack`, `probe_result`, `probe_error`, `probe_list` (see returns.rs); `GET /returns.js`.
 
 mod auth;
 mod diag;
+mod ingest_ws;
+mod latency;
 mod state;
 mod stream;
 mod writer;
+// Returns mode (single-chirp echogram / correlogram / SRP views).
+mod returns;
+mod returns_model;
 
 use auth::{Auth, Oidc, PKCE_COOKIE};
 use axum::body::Bytes;
@@ -46,6 +62,7 @@ const INDEX_HTML: &str = include_str!("../../web/index.html");
 const APP_JS: &str = include_str!("../../web/app.js");
 const STYLE_CSS: &str = include_str!("../../web/style.css");
 const ICON_SVG: &str = include_str!("../../web/icon.svg");
+const RETURNS_JS: &str = include_str!("../../web/returns.js");
 
 #[derive(Clone)]
 struct App {
@@ -54,6 +71,7 @@ struct App {
     origin: String,
     oidc: Option<Oidc>,
     pkce: Arc<Mutex<HashMap<String, (String, u64)>>>,
+    probes: returns::Probes,
 }
 
 fn env(k: &str) -> Option<String> {
@@ -118,18 +136,45 @@ async fn main() {
     }
     let (st, _rx) = State::new(data_dir.clone());
     let st: Shared = Arc::new(Mutex::new(st));
+    let probes = spawn_loops(&st);
+    let app = App { st, auth, origin, oidc, pkce: Arc::new(Mutex::new(HashMap::new())), probes };
+    let router = router(app);
+    eprintln!("pacal-server listening on {bind}, data in {}, dev_no_auth={dev}", data_dir.display());
+    // TCP_NODELAY on every accepted socket: device acks/commands and the 20 Hz
+    // level pushes are small frames that Nagle would otherwise hold for an ACK.
+    use axum::serve::ListenerExt;
+    let listener = tokio::net::TcpListener::bind(&bind).await.expect("bind").tap_io(|tcp| {
+        if let Err(e) = tcp.set_nodelay(true) {
+            eprintln!("warning: TCP_NODELAY not set: {e}");
+        }
+    });
+    axum::serve(listener, router).await.expect("serve");
+}
+
+/// The background loops: call processing, Returns probes, level meters.
+fn spawn_loops(st: &Shared) -> returns::Probes {
     tokio::spawn(state::processing_loop(st.clone()));
-    let app = App { st, auth, origin, oidc, pkce: Arc::new(Mutex::new(HashMap::new())) };
-    let router = Router::new()
+    tokio::spawn(state::levels_loop(st.clone()));
+    let probes = returns::new_store();
+    tokio::spawn(returns::probe_loop(st.clone(), probes.clone()));
+    probes
+}
+
+fn router(app: App) -> Router {
+    Router::new()
         .route("/", get(|| async { Html(INDEX_HTML) }))
         .route("/app.js", get(|| async { ([(header::CONTENT_TYPE, "text/javascript; charset=utf-8"), (header::CACHE_CONTROL, "no-cache")], APP_JS) }))
         .route("/style.css", get(|| async { ([(header::CONTENT_TYPE, "text/css; charset=utf-8"), (header::CACHE_CONTROL, "no-cache")], STYLE_CSS) }))
         .route("/icon.svg", get(|| async { ([(header::CONTENT_TYPE, "image/svg+xml")], ICON_SVG) }))
+        .route("/returns.js", get(|| async { ([(header::CONTENT_TYPE, "text/javascript; charset=utf-8"), (header::CACHE_CONTROL, "no-cache")], RETURNS_JS) }))
         .route("/healthz", get(|| async { "ok" }))
         .route("/firmware/{file}", get(firmware_file))
         .route("/api/ingest", post(ingest).layer(DefaultBodyLimit::max(16 << 20)))
+        .route("/api/ingest/ws", get(ingest_ws_upgrade))
         .route("/api/ingest/events", post(device_events).get(device_event_log))
         .route("/api/ingest/status", post(device_telemetry).layer(DefaultBodyLimit::max(diag::TELEMETRY_MAX_BYTES)))
+        .route("/api/device/command", post(device_command))
+        .route("/api/settings/room-temp", post(set_room_temp))
         .route("/api/me", get(me))
         .route("/api/sessions", get(sessions))
         .route("/api/sessions/{id}/{file}", get(session_file))
@@ -140,10 +185,7 @@ async fn main() {
         .route("/auth/callback/", get(oidc_callback))
         .route("/auth/logout", post(logout))
         .route("/ws", get(ws_upgrade))
-        .with_state(app);
-    eprintln!("pacal-server listening on {bind}, data in {}, dev_no_auth={dev}", data_dir.display());
-    let listener = tokio::net::TcpListener::bind(&bind).await.expect("bind");
-    axum::serve(listener, router).await.expect("serve");
+        .with_state(app)
 }
 
 fn err(code: StatusCode, m: &str) -> Response {
@@ -259,6 +301,15 @@ async fn ingest(AxState(app): AxState<App>, h: HeaderMap, body: Bytes) -> Respon
     Json(serde_json::json!({"ok": true, "packets": packets.len(), "accepted": accepted, "end_frame": end, "server_us": now_us() as i64})).into_response()
 }
 
+/// The device's WebSocket uplink (see ingest_ws.rs); device token as for POST.
+async fn ingest_ws_upgrade(AxState(app): AxState<App>, h: HeaderMap, ws: WebSocketUpgrade) -> Response {
+    let Some(label) = app.auth.device(hdr(&h, header::AUTHORIZATION)) else { return err(StatusCode::UNAUTHORIZED, "device token required") };
+    let st = app.st.clone();
+    let (auth, authorization) = (app.auth.clone(), hdr(&h, header::AUTHORIZATION).unwrap_or("").to_string());
+    let still_valid = move || auth.device(Some(&authorization)).is_some();
+    ws.max_message_size(ingest_ws::MAX_MESSAGE_BYTES).max_frame_size(ingest_ws::MAX_MESSAGE_BYTES).on_upgrade(move |socket| ingest_ws::run(st, label, still_valid, socket))
+}
+
 /// Device telemetry (see diag.rs): free-form JSON object, shown on the phone.
 async fn device_telemetry(AxState(app): AxState<App>, h: HeaderMap, body: Bytes) -> Response {
     let Some(label) = app.auth.device(hdr(&h, header::AUTHORIZATION)) else { return err(StatusCode::UNAUTHORIZED, "device token required") };
@@ -271,7 +322,60 @@ async fn device_telemetry(AxState(app): AxState<App>, h: HeaderMap, body: Bytes)
         st.device.label = label;
     }
     match st.device.diag.telemetry(now_us(), v) {
-        Ok(()) => Json(serde_json::json!({"ok": true, "server_us": now_us() as i64})).into_response(),
+        Ok(()) => {
+            // A pending remote start/stop rides on the response (firmware >= 0.2.5).
+            let mut body = serde_json::json!({"ok": true, "server_us": now_us() as i64});
+            if let Some((id, name)) = st.device.diag.pending_command(now_us()) {
+                body["cmd"] = serde_json::json!({"id": id, "name": name});
+            }
+            Json(body).into_response()
+        }
+        Err(e) => err(StatusCode::BAD_REQUEST, &e),
+    }
+}
+
+#[derive(Deserialize)]
+struct RoomTempBody {
+    room_c: f64,
+}
+
+/// Web app: set the BMP388 self-heating offset from a room thermometer reading.
+async fn set_room_temp(AxState(app): AxState<App>, h: HeaderMap, Json(b): Json<RoomTempBody>) -> Response {
+    if user(&app, &h).is_none() {
+        return err(StatusCode::UNAUTHORIZED, "sign in");
+    }
+    if !same_origin(&app, &h) {
+        return err(StatusCode::FORBIDDEN, "origin");
+    }
+    let mut st = app.st.lock().unwrap();
+    match st.set_room_temp(b.room_c) {
+        Ok(s) => Json(serde_json::json!({"ok": true, "temp_offset_c": s.temp_offset_c})).into_response(),
+        Err(e) => err(StatusCode::BAD_REQUEST, &e),
+    }
+}
+
+#[derive(Deserialize)]
+struct CommandBody {
+    cmd: String,
+}
+
+/// Web app: queue a remote capture start/stop for the device (signed-in user,
+/// same origin; only "start" and "stop" exist).
+async fn device_command(AxState(app): AxState<App>, h: HeaderMap, Json(b): Json<CommandBody>) -> Response {
+    let Some(u) = user(&app, &h) else { return err(StatusCode::UNAUTHORIZED, "sign in") };
+    if !same_origin(&app, &h) {
+        return err(StatusCode::FORBIDDEN, "origin");
+    }
+    let mut st = app.st.lock().unwrap();
+    match st.device.diag.queue_command(now_us(), &b.cmd) {
+        Ok(id) => {
+            eprintln!("device: remote {} queued by {} (id {id})", b.cmd, u.user);
+            // A device on the WebSocket uplink gets it now; POST devices with their next telemetry.
+            let _ = st.device_tx.send(msg("cmd", serde_json::json!({"id": id, "name": b.cmd})));
+            let s = st.device_status();
+            st.broadcast(s);
+            Json(serde_json::json!({"ok": true, "id": id})).into_response()
+        }
         Err(e) => err(StatusCode::BAD_REQUEST, &e),
     }
 }
@@ -510,7 +614,7 @@ async fn ws_upgrade(AxState(app): AxState<App>, h: HeaderMap, ws: WebSocketUpgra
 #[serde(tag = "t", rename_all = "snake_case")]
 enum ClientMsg {
     Ping { c: f64 },
-    Start { temp_c: f64, call: Option<CallSpec>, surface_mm: Option<f64>, label: Option<String> },
+    Start { temp_c: f64, call: Option<CallSpec>, surface_mm: Option<f64>, label: Option<String>, temp_source: Option<String> },
     Emit { id: u64, server_us: f64, call: Option<CallSpec> },
     Stop,
     Solve,
@@ -525,17 +629,22 @@ async fn ws_session(app: App, mut socket: WebSocket) {
     if socket.send(Message::Text(snap.into())).await.is_err() || socket.send(Message::Text(dev.into())).await.is_err() {
         return;
     }
+    // Returns mode: results for this client's probes arrive on this channel.
+    let (probe_tx, mut probe_rx) = tokio::sync::mpsc::unbounded_channel::<String>();
     loop {
         tokio::select! {
             m = socket.recv() => {
                 let Some(Ok(m)) = m else { break };
                 let Message::Text(t) = m else { continue };
-                let reply = match serde_json::from_str::<ClientMsg>(&t) {
+                let reply = if let Some(r) = returns::ws_message(&app.probes, &app.st, &t, &probe_tx) { r } else { match serde_json::from_str::<ClientMsg>(&t) {
                     Ok(ClientMsg::Ping { c }) => Some(msg("pong", serde_json::json!({"c": c, "s": now_us()}))),
-                    Ok(ClientMsg::Start { temp_c, call, surface_mm, label }) => {
+                    Ok(ClientMsg::Start { temp_c, call, surface_mm, label, temp_source }) => {
                         let mut st = app.st.lock().unwrap();
                         match st.start_session(label.as_deref().unwrap_or("phone"), temp_c, call.unwrap_or_default(), surface_mm, "phone") {
-                            Ok(_) => None,
+                            Ok(_) => {
+                                st.set_session_temp_source(temp_source.as_deref().unwrap_or("manual"));
+                                None
+                            }
                             Err(e) => Some(msg("error", serde_json::json!({"error": e}))),
                         }
                     }
@@ -557,10 +666,13 @@ async fn ws_session(app: App, mut socket: WebSocket) {
                     }
                     Ok(ClientMsg::Snapshot) => Some(app.st.lock().unwrap().snapshot()),
                     Err(e) => Some(msg("error", serde_json::json!({"error": format!("bad message: {e}")}))),
-                };
+                } };
                 if let Some(r) = reply {
                     if socket.send(Message::Text(r.into())).await.is_err() { break; }
                 }
+            }
+            Some(r) = probe_rx.recv() => {
+                if socket.send(Message::Text(r.into())).await.is_err() { break; }
             }
             b = rx.recv() => {
                 match b {

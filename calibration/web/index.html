@@ -35,6 +35,10 @@
         <span id="devdetail" class="muted small"></span>
       </div>
       <div id="meters" class="meters" aria-label="Channel levels"></div>
+      <div class="row gap capctl">
+        <button id="capbtn" class="btn" disabled>Start capture</button>
+        <span id="capnote" class="small muted"></span>
+      </div>
       <p id="devwarn" class="warn small hidden"></p>
       <details id="diag" class="diag" open>
         <summary><span class="small strong">Diagnostics</span> <span id="diagsum" class="small muted"></span></summary>
@@ -47,7 +51,7 @@
     <section class="card" id="setupcard">
       <h2>Calibration run</h2>
       <div class="grid2">
-        <label>Room temperature (&deg;C)<input id="temp" type="number" step="0.5" value="21" inputmode="decimal"></label>
+        <label>Room temperature (&deg;C)<input id="temp" type="number" step="0.1" value="21" inputmode="decimal"></label>
         <label>Hard surface below the ports
           <select id="surface">
             <option value="">40 cm or more (recommended)</option>
@@ -67,6 +71,14 @@
         <label>Every (s)<input id="interval" type="number" step="0.25" min="1" max="5" value="1.5" inputmode="decimal"></label>
         <label>Run for (min)<input id="duration" type="number" step="0.5" min="0.5" max="15" value="4" inputmode="decimal"></label>
         <label>Volume<input id="volume" type="range" min="0.1" max="1" step="0.05" value="1"></label>
+      </div>
+      <div class="tempdev small">
+        <label class="inline"><input type="checkbox" id="tempdev" checked> Use the device's temperature sensor</label>
+        <span id="tempsrc" class="muted"></span>
+        <details class="tempcal"><summary>Correct the sensor with a room thermometer</summary>
+          <div class="row gap"><input id="roomtemp" type="number" step="0.1" inputmode="decimal" placeholder="thermometer &deg;C"><button id="roomtempbtn" class="btn">Set offset</button></div>
+          <p class="muted">The sensor is on the controller board and reads warm while the board runs. Once the board has been on for 10+ minutes, enter a room thermometer reading near the array; the server stores the difference and applies it from then on.</p>
+        </details>
       </div>
       <div class="row gap">
         <button id="testbtn" class="btn">Test sound</button>
@@ -90,6 +102,44 @@
       <details class="small muted"><summary>How to read this plot</summary>
         <p>Seen from above. Centre = straight up, edge = horizon (level with the ports). Top = rear (+Y), bottom = front (&minus;Y, the side with the two front stand rods), right = +X. Each dot is one detected call; the ring around it is its 95% error cone. The shaded heat patch is the latest call's probability map. Sky cells turn green once a call came from them; the hatched ones are still missing.</p>
       </details>
+    </section>
+
+    <!-- Returns mode (single chirp, no calibration run): web/returns.js -->
+    <section class="card" id="retcard">
+      <div class="row between">
+        <h2>Returns (single chirp)</h2>
+        <span id="retbadge" class="badge">no probe</span>
+      </div>
+      <div class="grid2">
+        <label>Call
+          <select id="retcall">
+            <option value="chirp">Chirp 2&ndash;10 kHz, 50 ms</option>
+            <option value="wide">Chirp 1&ndash;11 kHz, 60 ms</option>
+            <option value="low">Chirp 1&ndash;8 kHz, 80 ms</option>
+            <option value="noise">Noise burst 2&ndash;10 kHz, 60 ms</option>
+          </select>
+        </label>
+        <label>Geometry
+          <select id="retgeom">
+            <option value="auto">Latest calibration (else nominal)</option>
+            <option value="nominal">Nominal (CAD)</option>
+          </select>
+        </label>
+        <label>Volume<input id="retvol" type="range" min="0.1" max="1" step="0.05" value="1"></label>
+      </div>
+      <div class="row gap">
+        <button id="retchirp" class="btn primary grow">Chirp</button>
+        <button id="retprev" class="btn" aria-label="Previous probe" disabled>&lsaquo;</button>
+        <span id="retpos" class="small muted retpos">&ndash;</span>
+        <button id="retnext" class="btn" aria-label="Next probe" disabled>&rsaquo;</button>
+      </div>
+      <div id="retstate" class="small"></div>
+      <div id="retviews" class="seg views" role="group" aria-label="View">
+        <button type="button" data-v="echo" class="on">Echogram</button><button type="button" data-v="cg">Correlogram</button><button type="button" data-v="srp">Spatial</button>
+      </div>
+      <div id="retopts" class="retopts"></div>
+      <div class="retwrap"><canvas id="retcanvas" aria-label="Returns of the selected probe"></canvas></div>
+      <div id="retinfo" class="retinfo"></div>
     </section>
 
     <section class="card hidden" id="resultcard">
@@ -124,5 +174,6 @@
   </div>
 </main>
 <script src="/app.js"></script>
+<script src="/returns.js"></script>
 </body>
 </html>

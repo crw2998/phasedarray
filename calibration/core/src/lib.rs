@@ -9,10 +9,14 @@
 pub mod coverage;
 pub mod direction;
 pub mod dsp;
+pub mod geofit;
 pub mod geometry;
 pub mod linalg;
 pub mod pipeline;
 pub mod report;
+// Returns mode (single-chirp echogram / correlogram / SRP views).
+pub mod returns;
+pub mod session;
 pub mod signals;
 pub mod solver;
 pub mod tdoa;

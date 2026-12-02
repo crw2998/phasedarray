@@ -9,6 +9,13 @@
 //! local tangent plane (plus log-range and emission time), whose covariance
 //! gives the error ellipse and cone. If the grid posterior is broad or
 //! multimodal the cone is taken from the grid mass instead.
+//!
+//! Honest uncertainty: the per-channel variances are what the arrivals and
+//! the model claim. If the arrivals do not fit one source that well
+//! (chi^2/dof > 1 at the refined fit: a wrong peak, unmodelled acoustics, a
+//! poor array model), the covariance is scaled by k = max(1, chi^2/dof) and
+//! the grid likelihood tempered by 1/k, so the cone grows with the misfit
+//! (x sqrt(k)) instead of staying tight around a wrong answer.
 
 use crate::geometry::{angle_between_deg, az_el_of, dist, unit_from_az_el};
 use crate::linalg::{inverse_spd, sym_eigen, Mat};
@@ -28,6 +35,9 @@ pub struct ArrayModel {
     pub c_mm_per_us: f64,
     /// Extra per-channel timing std from calibration uncertainty, us.
     pub model_sigma_us: f64,
+    /// From a calibration solve (else the nominal CAD geometry).
+    #[serde(default)]
+    pub calibrated: bool,
 }
 
 impl ArrayModel {
@@ -42,9 +52,16 @@ impl ArrayModel {
     }
 }
 
+/// Direction grid over the whole sphere (rows from -90 to +90 deg; sources
+/// below the array plane are legitimate when the array is tilted). The
+/// phone's probability map covers the upper hemisphere: its elevation index
+/// counts rows from the horizon (`row - n_el_below`).
 pub struct HemiGrid {
     pub n_az: usize,
+    /// Rows in total.
     pub n_el: usize,
+    /// Rows below the horizon.
+    pub n_el_below: usize,
     pub units: Vec<[f64; 3]>,
     pub omega: Vec<f64>,
 }
@@ -52,12 +69,13 @@ pub struct HemiGrid {
 impl HemiGrid {
     fn build() -> Self {
         let n_az = (360.0 / GRID_STEP_DEG) as usize;
-        let n_el = (90.0 / GRID_STEP_DEG) as usize;
+        let n_el_below = (90.0 / GRID_STEP_DEG) as usize;
+        let n_el = 2 * n_el_below;
         let mut units = Vec::with_capacity(n_az * n_el);
         let mut omega = Vec::with_capacity(n_az * n_el);
         let d = GRID_STEP_DEG.to_radians();
         for e in 0..n_el {
-            let el = (e as f64 + 0.5) * GRID_STEP_DEG;
+            let el = (e as f64 + 0.5) * GRID_STEP_DEG - 90.0;
             let (lo, hi) = ((el - 0.5 * GRID_STEP_DEG).to_radians(), (el + 0.5 * GRID_STEP_DEG).to_radians());
             let w = d * (hi.sin() - lo.sin());
             for a in 0..n_az {
@@ -66,7 +84,7 @@ impl HemiGrid {
                 omega.push(w);
             }
         }
-        Self { n_az, n_el, units, omega }
+        Self { n_az, n_el, n_el_below, units, omega }
     }
     pub fn get() -> &'static HemiGrid {
         static G: OnceLock<HemiGrid> = OnceLock::new();
@@ -102,13 +120,25 @@ pub struct DirectionEstimate {
     /// Posterior mass more than ~10 deg (or 3 cones) away from the MAP.
     pub far_mass: f64,
     /// Sparse probability map: (az index, el index, level 1..255 log scale
-    /// over 3 decades), on the GRID_STEP_DEG grid.
+    /// over 3 decades), on the GRID_STEP_DEG grid, upper hemisphere only (el
+    /// index 0 = 0..2 deg).
     pub map: Vec<(u16, u8, u8)>,
     /// Weighted RMS of arrival residuals at the refined fit, us.
     pub residual_rms_us: f64,
     pub source_mm: [f64; 3],
     /// Emission time in the arrivals' time base, us.
     pub emission_us: f64,
+    /// chi^2 per degree of freedom of the refined fit (expected noise =
+    /// arrival variance + model variance).
+    #[serde(default)]
+    pub fit_chi2_dof: f64,
+    /// Factor applied to the cones and ellipse for the misfit, sqrt(max(1, chi^2/dof)).
+    #[serde(default = "one")]
+    pub cone_scale: f64,
+}
+
+fn one() -> f64 {
+    1.0
 }
 
 fn channel_weights(model: &ArrayModel, arr: &Arrivals) -> [f64; CHANNELS] {
@@ -165,19 +195,32 @@ pub fn estimate(model: &ArrayModel, arr: &Arrivals) -> DirectionEstimate {
     let w = channel_weights(model, arr);
     let cen = model.centroid();
     let ncell = grid.units.len();
-    let mut logp = vec![0.0; ncell];
+    let nr = RANGES_MM.len();
     let mut best_range = vec![0usize; ncell];
-    let mut ll = [0.0; RANGES_MM.len()];
+    let mut ll_all = vec![0.0; ncell * nr];
     for (i, u) in grid.units.iter().enumerate() {
+        let ll = &mut ll_all[i * nr..(i + 1) * nr];
         for (r, &rng) in RANGES_MM.iter().enumerate() {
             let s = [cen[0] + rng * u[0], cen[1] + rng * u[1], cen[2] + rng * u[2]];
             ll[r] = -0.5 * profiled_cost(model, arr, &w, s).0;
         }
-        best_range[i] = (0..ll.len()).max_by(|&a, &b| ll[a].partial_cmp(&ll[b]).unwrap()).unwrap();
-        logp[i] = logsumexp(&ll) - (RANGES_MM.len() as f64).ln() + grid.omega[i].ln();
+        best_range[i] = (0..nr).max_by(|&a, &b| ll[a].partial_cmp(&ll[b]).unwrap()).unwrap();
     }
-    let z = logsumexp(&logp);
-    let p: Vec<f64> = logp.iter().map(|l| (l - z).exp()).collect();
+    // Grid posterior with the likelihood tempered by 1/k.
+    let posterior = |k: f64| -> Vec<f64> {
+        let mut tmp = vec![0.0; nr];
+        let logp: Vec<f64> = (0..ncell)
+            .map(|i| {
+                for r in 0..nr {
+                    tmp[r] = ll_all[i * nr + r] / k;
+                }
+                logsumexp(&tmp) - (nr as f64).ln() + grid.omega[i].ln()
+            })
+            .collect();
+        let z = logsumexp(&logp);
+        logp.iter().map(|l| (l - z).exp()).collect()
+    };
+    let mut p = posterior(1.0);
     let imap = (0..ncell).max_by(|&a, &b| p[a].partial_cmp(&p[b]).unwrap()).unwrap();
 
     // Local refinement in (alpha, beta, ln R) with the emission time profiled
@@ -266,11 +309,21 @@ pub fn estimate(model: &ArrayModel, arr: &Arrivals) -> DirectionEstimate {
     }
     let (rfin, t) = resid(u, ln_r);
     let nres = rfin.len() - 1;
-    let wrms = {
-        let ss: f64 = rfin[..nres].iter().map(|x| x * x).sum();
-        (ss / sw).sqrt()
-    };
-    let cov4 = cov3;
+    let chi2: f64 = rfin[..nres].iter().map(|x| x * x).sum();
+    let wrms = (chi2 / sw).sqrt();
+    // Misfit scale: 4 parameters (direction, range, emission time).
+    let dof = nres.saturating_sub(4).max(1) as f64;
+    let chi2_dof = chi2 / dof;
+    let k = chi2_dof.max(1.0);
+    if k > 1.0 {
+        p = posterior(k);
+    }
+    let mut cov4 = cov3;
+    for i in 0..3 {
+        for j in 0..3 {
+            cov4[(i, j)] *= k;
+        }
+    }
     // Tangent-plane covariance (radians^2) -> ellipse.
     let mut c2 = Mat::zeros(2, 2);
     for i in 0..2 {
@@ -308,19 +361,22 @@ pub fn estimate(model: &ArrayModel, arr: &Arrivals) -> DirectionEstimate {
         cone68 = cone68.max(g68.unwrap_or(90.0));
         cone95 = cone95.max(g95.unwrap_or(90.0));
     }
+    cone68 = cone68.min(180.0);
+    cone95 = cone95.min(180.0);
     let far_radius = (3.0 * cone95).max(10.0);
     let far_mass = by_angle.iter().filter(|x| x.0 > far_radius).map(|x| x.1).sum::<f64>() / total;
 
     // Sparse map.
-    let pmax = p[imap];
-    let mut cells: Vec<(usize, f64)> = (0..ncell).filter(|&i| p[i] >= 1e-3 * pmax).map(|i| (i, p[i])).collect();
+    let pmax = p.iter().cloned().fold(0.0, f64::max).max(1e-300);
+    let first_up = grid.n_el_below * grid.n_az;
+    let mut cells: Vec<(usize, f64)> = (first_up..ncell).filter(|&i| p[i] >= 1e-3 * pmax).map(|i| (i, p[i])).collect();
     cells.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
     cells.truncate(400);
     let map = cells
         .iter()
         .map(|&(i, v)| {
             let level = (255.0 * (1.0 + (v / pmax).log10() / 3.0)).round().clamp(1.0, 255.0) as u8;
-            ((i % grid.n_az) as u16, (i / grid.n_az) as u8, level)
+            ((i % grid.n_az) as u16, (i / grid.n_az - grid.n_el_below) as u8, level)
         })
         .collect();
 
@@ -341,6 +397,8 @@ pub fn estimate(model: &ArrayModel, arr: &Arrivals) -> DirectionEstimate {
         residual_rms_us: wrms,
         source_mm: [cen[0] + r * u[0], cen[1] + r * u[1], cen[2] + r * u[2]],
         emission_us: t,
+        fit_chi2_dof: chi2_dof,
+        cone_scale: k.sqrt(),
     }
 }
 
@@ -355,7 +413,7 @@ mod tests {
         for (i, m) in g.mics.iter().enumerate() {
             pos[i] = m.pos_mm;
         }
-        ArrayModel { pos_mm: pos, delay_us: [0.0; CHANNELS], c_mm_per_us: sound_speed_mm_per_us(20.0), model_sigma_us: 0.5 }
+        ArrayModel { pos_mm: pos, delay_us: [0.0; CHANNELS], c_mm_per_us: sound_speed_mm_per_us(20.0), model_sigma_us: 0.5, calibrated: true }
     }
 
     fn arrivals_for(m: &ArrayModel, s: [f64; 3], noise: &[f64]) -> Arrivals {
@@ -373,6 +431,7 @@ mod tests {
             inlier_pairs: 28,
             mean_coherence: 0.9,
             gating_shift_us: 0.0,
+            ..Default::default()
         }
     }
 
@@ -380,7 +439,7 @@ mod tests {
     fn recovers_direction_and_cone() {
         let m = model();
         let cen = m.centroid();
-        for &(az, el, r) in &[(30.0, 20.0, 800.0), (200.0, 55.0, 1500.0), (300.0, 80.0, 600.0), (95.0, 8.0, 2000.0)] {
+        for &(az, el, r) in &[(30.0, 20.0, 800.0), (200.0, 55.0, 1500.0), (300.0, 80.0, 600.0), (95.0, 8.0, 2000.0), (140.0, -35.0, 900.0), (250.0, -70.0, 1200.0)] {
             let u = unit_from_az_el(az, el);
             let s = [cen[0] + r * u[0], cen[1] + r * u[1], cen[2] + r * u[2]];
             let est = estimate(&m, &arrivals_for(&m, s, &[0.0]));

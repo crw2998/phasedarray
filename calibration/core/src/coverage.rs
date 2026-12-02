@@ -2,7 +2,11 @@
 //! calibration? Combines a direction-cell census on the hemisphere with the
 //! solver's predicted precision at those directions (the real arbiter: the
 //! z-offset of a mic and its delay are only separable if elevations vary,
-//! horizontal offsets need azimuth spread).
+//! horizontal offsets need azimuth spread). `session::assess_coverage` adds
+//! the "reflections" check from the surface-echo detector
+//! ([`surface_check`]) and the per-port "channels" check. Calls from below
+//! the array plane count in the low band (a "below" band would be needed to
+//! guide a tilted-array run).
 
 use serde::{Deserialize, Serialize};
 
@@ -102,11 +106,16 @@ fn cell_of(cells: &[Cell], az: f64, el: f64) -> Option<usize> {
 /// `dirs`: (azimuth, elevation) of accepted calls. `predicted`: solver
 /// predicted (max position sigma mm, max delay sigma us) at those directions.
 /// `outlier_fraction`: from the latest solve, if any. `reflection`: median
-/// over calls of (largest arrival shift caused by reflection gating, pair
-/// sigma), both us. A median shift above max(0.6 us, 3 x pair sigma) means an
-/// echo overlaps the direct sound (in simulation: a hard surface ~10-15 cm
-/// under the ports, biasing positions by 0.1-0.4 mm while the statistical
-/// sigma stays small), so the sample is not called good.
+/// over calls of (largest differential arrival shift caused by reflection
+/// gating, pair sigma), both us. The shift is per channel, gated minus
+/// ungated arrival, with the call's common shift (median over channels)
+/// removed: multipath at the source (phone body, hand) shifts every channel
+/// alike and cancels in the TDOAs, while a reflector close under the ports
+/// delays its echo differently for low and tall ports. A median shift above
+/// max(0.6 us, 3 x pair sigma) means such an echo overlaps the direct sound
+/// (in simulation: a hard surface ~10-15 cm under the ports, biasing
+/// positions by 0.1-0.4 mm while the statistical sigma stays small), so the
+/// sample is not called good.
 pub fn assess(
     dirs: &[(f64, f64)],
     last: Option<(f64, f64)>,
@@ -181,14 +190,7 @@ pub fn assess(
         });
     }
     let all_ok = checks.iter().all(|c| c.ok);
-    let n_ok = checks.iter().filter(|c| c.ok).count();
-    let verdict = if all_ok {
-        Verdict::Good
-    } else if dirs.len() >= cfg.min_calls / 2 && n_ok + 1 >= checks.len() {
-        Verdict::Almost
-    } else {
-        Verdict::Collecting
-    };
+    let verdict = judge(&checks, dirs.len(), cfg);
     let precision_score = match predicted {
         Some((sp, sd)) => (cfg.max_sigma_pos_mm / sp).min(cfg.max_sigma_delay_us / sd).min(1.0),
         None => 0.0,
@@ -236,6 +238,64 @@ pub fn assess(
         next_hint,
         missing,
         calls_needed,
+    }
+}
+
+/// Echo strength (relative to the direct sound, coherent over the ports) at
+/// which a surface under the ports fails the "reflections" check.
+pub const SURFACE_ECHO_LIMIT: f64 = 0.25;
+/// Surfaces further below than this are harmless (their echo trails the
+/// direct sound by more than the reflection gate).
+pub const SURFACE_MAX_MM: f64 = 250.0;
+
+/// The "reflections" check from each accepted call's surface-echo estimate
+/// (height mm, relative amplitude; see `tdoa::Arrivals::surface_echo`):
+/// the median amplitude over the calls that could see such an echo, and the
+/// median height of those. `None` with fewer than 8 such calls.
+pub fn surface_check(echoes: &[(f64, f64)], gating_shift_us: Option<f64>) -> Option<Check> {
+    if echoes.len() < 8 {
+        return None;
+    }
+    let med = |mut v: Vec<f64>| {
+        v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        v[v.len() / 2]
+    };
+    let strength = med(echoes.iter().map(|e| e.1).collect());
+    let h = med(echoes.iter().map(|e| e.0).collect());
+    let ok = strength < SURFACE_ECHO_LIMIT || h > SURFACE_MAX_MM;
+    let shift = gating_shift_us.map(|s| format!("; gating shift {s:.2} us")).unwrap_or_default();
+    Some(Check {
+        name: "reflections".into(),
+        ok,
+        detail: if ok {
+            format!("no strong surface echo under the array (strongest at ~{:.0} cm: {:.0}% of the direct sound{shift})", h / 10.0, 100.0 * strength)
+        } else {
+            format!(
+                "a surface about {:.0} cm under the ports echoes {:.0}% of the sound (limit {:.0}%){shift}: raise the array 25-40 cm, put a towel under it, or set the surface option",
+                h / 10.0,
+                100.0 * strength,
+                100.0 * SURFACE_ECHO_LIMIT
+            )
+        },
+    })
+}
+
+fn judge(checks: &[Check], n_calls: usize, cfg: &CoverageConfig) -> Verdict {
+    let n_ok = checks.iter().filter(|c| c.ok).count();
+    if n_ok == checks.len() {
+        Verdict::Good
+    } else if n_calls >= cfg.min_calls / 2 && n_ok + 1 >= checks.len() {
+        Verdict::Almost
+    } else {
+        Verdict::Collecting
+    }
+}
+
+/// Recompute the verdict after checks were added to `cov.checks`.
+pub fn rejudge(cov: &mut Coverage, cfg: &CoverageConfig) {
+    cov.verdict = judge(&cov.checks, cov.n_calls, cfg);
+    if cov.verdict != Verdict::Good && cov.next_hint.is_none() {
+        cov.next_hint = cov.checks.iter().find(|c| !c.ok).map(|c| c.detail.clone());
     }
 }
 

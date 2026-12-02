@@ -100,9 +100,19 @@ minutes once the device streams.
    - predicted worst-case mic position uncertainty ≤ 0.5 mm and delay
      uncertainty ≤ 2 µs at the directions collected;
    - after the first solves, ≤ 25 % of arrivals flagged as outliers;
-   - no strong early echo ("reflections" check). If it fails, a hard surface
-     is too close under the array: raise it or put a towel under it, and
-     start a new run.
+   - no strong surface echo under the array ("reflections" check; it names
+     the estimated height of the surface). If it fails, a hard surface is
+     too close under the ports: raise the array or put a towel under it, and
+     start a new run;
+   - no port that disagrees with the array model in most calls
+     ("channels" check). If it fails for a port, check its cable, the port
+     map (`set portmap`) and that board.
+
+   Calls whose arrival times cannot be explained by one sound source (an
+   echo or a correlation side lobe won on several mics) are rejected with
+   "arrivals inconsistent with a single source"; a few per run in an echoey
+   room are normal. A call that fits poorly but is kept is drawn with a
+   wide cone.
 
    If only the precision check fails, the hint says roughly how many calls
    in total reach the target at the noise level measured in your room; keep
@@ -129,6 +139,11 @@ minutes once the device streams.
   odd and even calls, scaled to the full set: if it is several times larger
   than the stated σ, something systematic (reflections, a moving array, a
   wrong temperature) is going on. Repeat with the array raised.
+- Runs repeated in different rooms (2 Dec 2026) agreed to about 1.1 mm
+  horizontally and 1.3 mm in z per port, several times the stated σ: treat
+  the stated σ as a lower bound until repeated runs agree better. Port
+  heights and channel delays trade against each other when every call comes
+  from above (see the note on tilting below).
 - Rows marked "prior-dominated" were not determined by the data (too few
   directions for that mic): collect more calls, especially low and overhead.
 
@@ -141,4 +156,17 @@ minutes once the device streams.
 - Phone timing is only used to find each call in the stream (±0.15/+0.45 s
   window); the calibration uses the microphones' relative arrival times.
 - Sessions are stored on the server (`/mnt/agent/appdata/phasedarray-cal/sessions/<id>/`:
-  raw audio packets, emits, detections, result) and can be reprocessed.
+  raw audio packets, emits, detections, result) and can be reprocessed with
+  the current code, read-only, into a separate directory:
+  ```
+  pacal-reprocess /mnt/agent/appdata/phasedarray-cal/sessions/<id> --out /tmp/rerun-<id> [--surface-mm 100]
+  pacal-reprocess cross /tmp/rerun-A /tmp/rerun-B   # compare two runs' corrections
+  ```
+  It writes `report.md` (old against new), `report.json`, `detections.jsonl`
+  and `result.json/csv`.
+- Calls from below the array plane (tilting the array on a soft support,
+  e.g. on its side, for part of the run) are processed like any other: in
+  simulation 30 % such calls cut the z error about 3x and decouple port
+  heights from channel delays. The hemisphere plot does not show them yet
+  and the coverage cells count them as "low"; until the app guides it, tilt
+  the array only for the second half of a run and keep it still otherwise.

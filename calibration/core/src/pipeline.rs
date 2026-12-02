@@ -2,8 +2,8 @@
 //! GCC-PHAT arrivals on the detected segment. Shared by the server (live) and
 //! the simulator (offline evaluation).
 
+use crate::direction::ArrayModel;
 use crate::dsp::{matched_filter, median};
-use crate::geometry::Geometry;
 use crate::signals::CallSpec;
 use crate::tdoa::{self, Arrivals, TdoaConfig};
 use pacal_proto::CHANNELS;
@@ -31,15 +31,30 @@ pub struct CallAnalysis {
 
 /// `chans[c]`: samples (i16 units) of channel c starting at absolute frame
 /// `first_frame`. `exclude[c]`: channels to ignore (e.g. configured dead).
+/// `model`: the current array model (nominal before the first solve), used
+/// to validate the arrival picks.
 pub fn analyze(
     planner: &mut FftPlanner<f64>,
     chans: &[Vec<f64>],
     first_frame: f64,
     fs: f64,
     call: &CallSpec,
-    geom: &Geometry,
-    c_mm_per_us: f64,
+    model: &ArrayModel,
     exclude: [bool; CHANNELS],
+) -> Option<CallAnalysis> {
+    analyze_with(planner, chans, first_frame, fs, call, model, exclude, &TdoaConfig::default())
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn analyze_with(
+    planner: &mut FftPlanner<f64>,
+    chans: &[Vec<f64>],
+    first_frame: f64,
+    fs: f64,
+    call: &CallSpec,
+    model: &ArrayModel,
+    exclude: [bool; CHANNELS],
+    cfg: &TdoaConfig,
 ) -> Option<CallAnalysis> {
     let template = call.synth(fs);
     // High-pass/DC removal happens implicitly: the matched filter and GCC are band-limited.
@@ -83,7 +98,7 @@ pub fn analyze(
             usable[c] = false;
         }
     }
-    match tdoa::estimate(planner, &seg, usable, fs, &template, call.band(), geom, c_mm_per_us, &TdoaConfig::default()) {
+    match tdoa::estimate(planner, &seg, usable, fs, &template, call.band(), model, cfg) {
         Ok(a) => out.arrivals = Some(a),
         Err(e) => out.reject = Some(e.to_string()),
     }

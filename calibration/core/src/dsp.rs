@@ -89,6 +89,7 @@ impl Gcc {
                 bins.push((k, w));
             }
         }
+        debug_assert!(bins.windows(2).all(|w| w[1].0 == w[0].0 + 1), "band bins must be consecutive");
         let weight_sum: f64 = bins.iter().map(|b| b.1).sum();
         let max_lag = max_lag_us * 1e-6 * fs;
         let step = step_us * 1e-6 * fs;
@@ -104,27 +105,68 @@ impl Gcc {
         Self { n, fs, bins, weight_sum, lags, twiddle }
     }
 
-    /// PHAT-weighted cross-spectrum of two channel spectra (length n).
-    fn cross(&self, xi: &[Complex64], xj: &[Complex64]) -> Vec<Complex64> {
+    /// PHAT-weighted cross-spectrum of two channel spectra (length n), on
+    /// the band bins.
+    pub fn cross(&self, xi: &[Complex64], xj: &[Complex64]) -> Vec<Complex64> {
         let raw: Vec<Complex64> = self.bins.iter().map(|&(k, _)| xi[k] * xj[k].conj()).collect();
         let maxmag = raw.iter().fold(0.0f64, |m, c| m.max(c.norm()));
         let eps = 1e-3 * maxmag + 1e-30;
         raw.iter().zip(&self.bins).map(|(c, &(_, w))| c * (w / (c.norm() + eps))).collect()
     }
 
-    /// Correlation and its first two derivatives at a lag (samples).
+    /// Correlation and its first two derivatives at a lag (samples). The
+    /// band bins are consecutive, so e^{jw lag} is advanced by a complex
+    /// rotation per bin instead of a cos/sin per bin.
     fn eval(&self, g: &[Complex64], lag: f64) -> (f64, f64, f64) {
         let (mut r, mut d1, mut d2) = (0.0, 0.0, 0.0);
-        for (c, &(k, _)) in g.iter().zip(&self.bins) {
-            let w = 2.0 * PI * k as f64 / self.n as f64;
-            let e = Complex64::new((w * lag).cos(), (w * lag).sin());
+        let Some(&(k0, _)) = self.bins.first() else { return (0.0, 0.0, 0.0) };
+        let dw = 2.0 * PI / self.n as f64;
+        let ph0 = dw * k0 as f64 * lag;
+        let mut e = Complex64::new(ph0.cos(), ph0.sin());
+        let rot = Complex64::new((dw * lag).cos(), (dw * lag).sin());
+        for (idx, c) in g.iter().enumerate() {
+            let w = dw * (k0 + idx) as f64;
             let v = c * e;
             r += v.re;
             // d/dlag of Re(c e^{jw lag}) = Re(j w c e) = -w Im(c e)
             d1 += -w * v.im;
             d2 += -w * w * v.re;
+            e *= rot;
         }
         (r / self.weight_sum, d1 / self.weight_sum, d2 / self.weight_sum)
+    }
+
+    /// The strongest correlation peak within `center_us +- half_us`: the
+    /// correlation is evaluated on a 2 us grid over the window, the best
+    /// interior local maximum is refined by Newton iteration and kept inside
+    /// the window. `None` if the correlation has no maximum inside the window
+    /// (it rises toward an edge: the real peak is elsewhere).
+    pub fn peak_near(&self, xi: &[Complex64], xj: &[Complex64], center_us: f64, half_us: f64) -> Option<Peak> {
+        let g = self.cross(xi, xj);
+        self.peak_near_cross(&g, center_us, half_us)
+    }
+
+    pub fn peak_near_cross(&self, g: &[Complex64], center_us: f64, half_us: f64) -> Option<Peak> {
+        let to_s = 1e-6 * self.fs;
+        let (lo, hi) = ((center_us - half_us) * to_s, (center_us + half_us) * to_s);
+        let steps = ((2.0 * half_us / 2.0).ceil() as usize).max(2);
+        let h = (hi - lo) / steps as f64;
+        let vals: Vec<f64> = (0..=steps).map(|i| self.eval(g, lo + i as f64 * h).0).collect();
+        let best = (1..steps).filter(|&i| vals[i] >= vals[i - 1] && vals[i] >= vals[i + 1]).max_by(|&a, &b| vals[a].partial_cmp(&vals[b]).unwrap())?;
+        let mut lag = lo + best as f64 * h;
+        for _ in 0..8 {
+            let (_, d1, d2) = self.eval(g, lag);
+            if d2 >= 0.0 {
+                break;
+            }
+            let delta = (-d1 / d2).clamp(-h, h);
+            lag = (lag + delta).clamp(lo, hi);
+            if delta.abs() < 1e-6 {
+                break;
+            }
+        }
+        let (v, _, _) = self.eval(g, lag);
+        Some(Peak { lag_us: lag / self.fs * 1e6, value: v })
     }
 
     /// Up to `max_peaks` local maxima within +-`limit_us`, strongest first.
@@ -279,6 +321,31 @@ mod tests {
             let pk = gcc.peaks(&xa, &xb, 550.0, 3);
             assert!((pk[0].lag_us - true_us).abs() < 0.05, "{} vs {}", pk[0].lag_us, true_us);
             assert!(pk[0].value > 0.95);
+        }
+    }
+
+    #[test]
+    fn peak_near_finds_the_local_peak_only() {
+        let fs = 24_000.0;
+        let call = CallSpec::default();
+        let mut x = vec![0.0; 300];
+        x.extend(call.synth(fs));
+        x.resize(2048, 0.0);
+        let mut p = FftPlanner::new();
+        let gcc = Gcc::new(2048, fs, call.band(), 600.0, 5.0);
+        for &true_us in &[-417.3, -12.34, 0.0, 3.21, 77.7, 401.9] {
+            let a = delayed(&mut p, &x, 0.0, 2048);
+            let b = delayed(&mut p, &x, -true_us * 1e-6 * fs, 2048);
+            let (xa, xb) = (fft_real(&mut p, &a, 2048), fft_real(&mut p, &b, 2048));
+            for off in [-9.0, -3.0, 0.0, 4.0, 9.0] {
+                let pk = gcc.peak_near(&xa, &xb, true_us + off, 12.0).expect("peak inside the window");
+                assert!((pk.lag_us - true_us).abs() < 0.05, "{} vs {} (offset {off})", pk.lag_us, true_us);
+                assert!(pk.value > 0.95);
+            }
+            // A window one carrier cycle away holds a side lobe, never the main peak.
+            if let Some(pk) = gcc.peak_near(&xa, &xb, true_us + 160.0, 30.0) {
+                assert!(pk.value < 0.5, "side lobe {}", pk.value);
+            }
         }
     }
 

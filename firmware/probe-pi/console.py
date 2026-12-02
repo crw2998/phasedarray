@@ -98,6 +98,9 @@ def main():
                 ser = s
                 noport = False
                 log.write(f"[probe] opened {s.port}")
+                # Flush any partial line the device holds (after a reboot the
+                # first command otherwise arrives with junk in front of it).
+                ser.write(b"\n")
             except Exception as e:
                 if not noport:
                     log.write(f"[probe] cannot open port: {e}")

@@ -11,6 +11,9 @@ the firmware is in [`../firmware/rust-stream`](../firmware/rust-stream/README.md
 
 - **App:** <https://phasedarray-cal.east.colewinstanley.com/> (phone UI)
 - **Upload URL (fixed):** `https://phasedarray-cal.east.colewinstanley.com/api/ingest`
+  (HTTPS POST); firmware >= 0.3.0 streams over the WebSocket
+  `wss://phasedarray-cal.east.colewinstanley.com/api/ingest/ws` and falls
+  back to POST (see "Latency and the WebSocket uplink").
 
 ```
 calibration/
@@ -27,11 +30,14 @@ calibration/
 
 ```
 E7 firmware (Rust, esp-idf)            server (axum)                           phone (browser)
-native_pdm.c 8 x 48 kHz  --FFI-->      POST /api/ingest (Bearer device token)
-halfband -> 24 kHz                     decode, per-epoch ring (90 s),          WS /ws: ping/pong clock sync,
-100 ms packets, Rice codec  --HTTPS->  frame->time map (lower envelope)  <---  start, emit{id, server_us, call}
-PSRAM ring (10 s), retries             per emit: window -0.15..+0.45 s         --->  detection{dir, cone, map}
-SNTP + esp_timer stamps                matched filter -> GCC-PHAT (gated)            coverage{cells, verdict, hint}
+native_pdm.c 8 x 48 kHz  --FFI-->      WS /api/ingest/ws or POST /api/ingest
+halfband -> 24 kHz                     (Bearer device token)                   WS /ws: ping/pong clock sync,
+20 ms packets (0.3.0; 100 ms before),  decode, per-epoch ring (90 s),    <---  start, emit{id, server_us, call}
+Rice codec  --WSS (acks) / HTTPS-->    frame->time map (lower envelope)  --->  levels (20 Hz), device (1 Hz)
+PSRAM ring (10 s), resend unacked      per emit, as soon as audio covers:      detection{dir, cone, map}:
+SNTP + esp_timer stamps                  early: short window (-0.15..~+0.18 s)   early (provisional), then
+                                         final: wide window (-0.15..+0.45 s)     final (stored, solved with)
+                                       matched filter -> GCC-PHAT (gated)            coverage{cells, verdict, hint}
                                        -> arrivals -> direction posterior           calibration{mics +- sigma}
                                        every 5 calls: joint solve                   final{result.json/.csv}
                                        sessions in /mnt/agent/appdata/phasedarray-cal
@@ -43,7 +49,8 @@ Raw capture is 8 x 48 kHz x 16 bit = 6.1 Mbit/s, too much to rely on over
 TLS from an ESP32-S3 while it also services PDM DMA. The calls use 1-11 kHz,
 so the firmware halves the rate with a 55-tap Kaiser halfband (flat to
 10 kHz within 0.002 dB, >= 78 dB above 14 kHz, integer arithmetic, identical
-in firmware and simulator) to 24 kHz: 3.07 Mbit/s raw. Each 100 ms packet is
+in firmware and simulator) to 24 kHz: 3.07 Mbit/s raw. Each packet (100 ms up
+to firmware 0.2.x, 20 ms from 0.3.0, about 2 % more bytes in total) is
 then losslessly coded per channel (fixed polynomial predictor order 0-3 +
 partitioned Rice codes with escape; falls back to raw if not smaller). Room
 noise plus calls compress about x4: ~0.75 Mbit/s in the simulator (real MEMS
@@ -73,33 +80,71 @@ overflow restarts, payload length and CRC-32.
   The detections report the measured phone latency (arrival - reported
   emission) as a diagnostic.
 
-### Per-call processing (`core/src/pipeline.rs`, `tdoa.rs`, `direction.rs`)
+### Per-call processing (`core/src/session.rs`, `pipeline.rs`, `tdoa.rs`, `geofit.rs`, `direction.rs`)
+
+The server, the offline tool (`pacal-reprocess`) and the Returns mode's
+probes (`returns::analyze_probe`, `pacal-returns`) run the same code,
+`session::process_call`.
 
 1. Multichannel matched filter with the call template (the phone and server
    synthesise the same call from the same formula and seed) over the search
    window; peak-to-median >= 13 dB.
-2. GCC-PHAT on all 28 pairs of the call segment, three peaks per pair within
-   the physical lag limit, evaluated directly on a 5 us grid and refined by
-   Newton iteration on the band-limited correlation (no interpolation bias;
-   < 0.05 us on synthetic fractional delays).
+2. Pulse compression per channel (phase-only matched filter, Hann spectral
+   window for low sidelobes). GCC-PHAT on all 28 pairs of the compressed
+   pulses within one common window around the direct sound (0.8 ms before to
+   1.6 ms after the earliest strong peak of the summed pulse power), three
+   peaks per pair, evaluated on a 5 us grid and refined by Newton iteration
+   on the band-limited correlation (no interpolation bias; < 0.05 us on
+   synthetic fractional delays). The window is the same for all channels, so
+   it biases no TDOA, and it leaves out the room's later reverberation: GCC
+   over the whole 50 ms segment was biased by 20-50 us in a reverberant room
+   (first hardware run) and then the gated passes below failed.
 3. Robust fit of 8 relative arrival times (consensus start, IRLS, per-pair
    peak re-selection), pair-closure sigma as the call's noise.
 4. Reflection gating: chirps are 50 ms long, so a table echo 0.1-0.7 ms later
-   overlaps the direct sound and biases plain GCC. Each channel is
-   pulse-compressed (phase-only matched filter, Hann spectral window for low
-   sidelobes), gated with a Hann window around its own direct arrival, and
-   GCC is repeated on the gated pulses (twice). In simulation this cut the
-   bias from a table 11 cm below the ports from 0.4 mm to ~0.06-0.2 mm, and to
-   the noise floor at >= 25 cm.
-5. Direction: likelihood over a 2 x 2 deg azimuth/elevation grid of the upper
-   hemisphere, marginalised over ranges 0.4-5 m, emission time profiled out,
-   per-channel variance = arrival variance + model variance (4 us before
-   calibration, from the calibration covariance after, floor 0.5 us). The MAP
-   is refined by Gauss-Newton in the tangent plane; its covariance gives the
-   error ellipse and the 68/95 % cone, replaced by the grid mass radius when
-   the posterior is broad or multimodal (then flagged ambiguous). The phone
+   overlaps the direct sound and biases plain GCC. Each channel's compressed
+   pulse is gated with a Hann window (1.6 pulse widths) around its own
+   direct arrival, the earliest strong aligned arrival (the direct path
+   precedes its echoes), and GCC is repeated on the gated pulses (twice).
+5. **Geometric validation and re-picking** (`tdoa::validate`,
+   `geofit::robust_fit`). Pair closure cannot see a channel whose whole pulse
+   was picked one carrier cycle off (a PHAT side lobe, 120-170 us) or on an
+   echo: every pair with that channel shifts alike, so its closure stays at
+   0.05 us. That was the main failure on the first hardware run (68 of 149
+   calls fitting the final solve at 18-165 us, 1-3 wrong channels each). So
+   the arrivals are fitted with a point source and the current array model
+   (nominal, or the latest solve): a grid search over the whole sphere and
+   ranges with a truncated cost finds the source most channels agree with
+   (to max(15 us, 5 sigma), sigma^2 = arrival + model variance), then
+   Gauss-Newton on those. Each disagreeing channel is re-gated at its
+   predicted arrival and re-picked within +-(4 us + 3 sigma) of it by GCC
+   against the agreeing channels; it is kept only if that peak is coherent
+   (median PHAT value >= max(0.25, half the call's mean)), otherwise
+   dropped. All arrivals are refined once more with narrow lag windows and
+   the fit is re-checked (the worst channel dropped while any is out). Fewer
+   than 5 agreeing channels, or fewer than 6 left, rejects the call:
+   "arrivals inconsistent with a single source". The fit RMS and chi^2/dof
+   are kept with the arrivals.
+6. Direction: likelihood over a 2 x 2 deg azimuth/elevation grid of the whole
+   sphere (sources below the array plane are fine: tilt the array),
+   marginalised over ranges 0.4-5 m, emission time profiled out, per-channel
+   variance = arrival variance + model variance (4 us before calibration;
+   after, the calibration covariance's timing sigma combined with the
+   solver's per-observation scatter, floor 0.5 us). The MAP is refined by
+   Gauss-Newton in the tangent plane; its covariance gives the error ellipse
+   and the 68/95 % cone, replaced by the grid mass radius when the posterior
+   is broad or multimodal (then flagged ambiguous). **Honest cones:** the
+   covariance is scaled by k = max(1, chi^2/dof) of that fit and the grid
+   likelihood tempered by 1/k, so a call that fits one source badly gets a
+   cone sqrt(k) wider instead of a tight cone around a wrong answer. The phone
    gets direction, range, cones, ellipse and a sparse log-scale probability
-   map.
+   map (upper hemisphere).
+7. Reflection diagnostics (see Coverage): the gating shift (gated arrivals
+   against arrivals from a wider gate reaching 0.8 ms after the direct
+   sound, per channel, after removing the call's common shift = median over
+   channels, which source-side multipath like the phone body or the hand
+   produces), its low-port minus high-port part, and a matched detector for
+   the echo of a plane under the ports.
 
 ### Self-calibration solver (`core/src/solver.rs`)
 
@@ -114,9 +159,16 @@ k and channel i.
   are invariant to moving/rotating everything and to a common delay, so these
   7 directions are removed rather than left to the prior. The result is in
   the CAD frame, best-fitted to nominal.
-- **CAD prior:** p ~ N(0, 3 mm^2) per component, q ~ N(0, 25 us^2); a weak
+- **CAD prior:** p ~ N(0, 3 mm^2) per component, q ~ N(0, sigma_d^2); a weak
   log-range prior (1 m, x/e^1.5) keeps far-field calls' range/emission-time
-  near-degeneracy well conditioned.
+  near-degeneracy well conditioned. The solver's generic sigma_d is 25 us;
+  session solves (server, `pacal-reprocess`) use `session::DELAY_PRIOR_US` =
+  2 us. All channels share one PDM clock and identical decimation, so real
+  channel delays are small, and with sources above the array a port 1 mm
+  higher looks like a channel ~2 us later (z <-> delay degeneracy, posterior
+  correlation 0.75-0.9 per mic). On the three hardware sessions of 2 Dec
+  2 us left the fit RMS unchanged, halved the split-half differences and
+  kept the live cones honest (see "Hardware sessions" below).
 - **Robust loss:** Cauchy (scale 2.5 sigma), sigma re-estimated from the
   residual MAD with the 4 per-call degrees of freedom accounted for; calls
   whose median residual exceeds 4 sigma are dropped. Calls are weighted by
@@ -138,14 +190,172 @@ k and channel i.
 covered, >= 5 calls per elevation band, the solver's *predicted* worst mic
 sigma <= 0.5 mm and delay sigma <= 2 us at the collected directions (this is
 the real conditioning test: z offsets and delays separate only with varied
-elevations), <= 25 % outlier arrivals, and no strong early echo: the median
-over calls of the largest arrival shift caused by reflection gating must stay
-below max(0.6 us, 3 x the pair-closure sigma). That last check catches the one
-failure mode the statistical sigma cannot see (a hard surface ~10-15 cm under
-the ports biases positions by 0.1-0.4 mm while sigma stays tiny). The hint
+elevations), <= 25 % outlier arrivals, no strong surface echo under the
+array ("reflections"), and no port that disagrees with the array model in
+most calls ("channels": a port dropped by the geometric validation in more
+than half of the calls points at wiring, the port map or the board).
+
+The reflections check is a matched detector (`tdoa::surface_echo`): for a
+plane h = 50-400 mm under the lowest ports, the image source of the fitted
+source gives each port's echo delay; each port's pulse train after the
+direct sound is correlated with its own gated direct pulse at that delay and
+the complex amplitudes are averaged over the ports (a specular echo is
+coherent across ports, room clutter is not). The check fails when the median
+over calls of the best amplitude reaches 25 % of the direct sound at a median
+height up to 25 cm (a hard surface there biases positions by 0.1-0.4 mm
+while sigma stays tiny). It replaces the earlier gating-shift threshold
+(0.6 us): on real hardware the gating shift is 2-3 us even with no surface
+nearby (the fixture's own scattering, absent from the simulator), so that
+check failed on every run. The hint
 names the nearest empty cell ("low on the rear-left side") and, when the
 precision target is not met, roughly how many calls in total would meet it at
 the measured noise (precision ~ 1/sqrt(calls) at a fixed spread).
+
+### Returns mode: one chirp, three views (`core/src/returns.rs`, `server/src/returns.rs`, `web/returns.js`)
+
+A separate card in the app ("Returns (single chirp)"): **Chirp** plays one
+call and sends `{"t":"probe", id, server_us, call, temp_c, geometry}` on the
+WebSocket. No calibration session is created or touched (probes are refused
+only while a run is chirping). Once the device audio covers the usual search
+window the server runs the calibration's per-call processing on it
+(`analyze_probe` calls `session::process_call`, exactly as the session does for
+each call, with the array model a call would get: detection, arrivals with
+the geometric validation's re-picks and drops, direction, accept/reject; only
+the session's duplicate check is not part of it) and answers that page with
+`probe_result` (direction, cone, SNR, accept/reject reason, which channels the
+validation re-picked or dropped, and the views' payload, ~100 kB: u8 images
+in base64). The last 20 results stay in memory (`probe_list`, `probe_get`);
+each probe's raw window is also written to `data_dir/probes/<id>.json` +
+`.pcm`. Geometry: the running session's solution, else the newest saved
+`result.json` (with the session's model sigma), else nominal ("Nominal (CAD)"
+forces it).
+
+All three views are relative to each microphone's *predicted* direct arrival,
+from a robust re-fit of the source to the pipeline's picks: for validated
+picks the validation's own fit (`geofit::robust_fit`), so the views show the
+picks the calibration uses. When the validation re-picked or dropped a
+channel, or rejected the call's arrivals ("arrivals inconsistent with a
+single source"), the picks from before it are recomputed (the same pipeline
+with the validation off, identical up to that step) and shown too; a rejected
+call's views use those "raw picks", fitted with `geofit::anchored_fit` (basin
+chosen jointly with the matched-filter envelope peaks, which cannot
+cycle-slip, so four mutually consistent but slipped picks, which fit *some*
+source exactly, cannot win). Without picks: the envelope peaks alone. Picks
+that all locked onto a reflection fit one (image) source and pass the
+validation; the views show that as the envelope fit and the direct slice's
+SRP peak far from the picks' fit, and "the first strong arrival is ... before
+the picks" (seven accepted calls of session 025602-MOjv, #69 and #71-76).
+
+- **Echogram:** matched-filter envelope per microphone in dB (plain, or PHAT
+  whitened; Hann band window, sidelobes -31 dB), -0.5..5 ms, +-1 ms with the
+  waveform, or 0..10 ms. Markers: the pipeline's pick (amber > 5 us, red
+  > 30 us off the prediction: a cycle slip), where a re-picked or dropped
+  channel's pick was before the validation (hollow), the envelope peak and the
+  strongest other peaks.
+- **Correlogram:** 12 identical Hann sub-bands (whitened by the array-mean
+  spectrum), normalised correlation with the call vs delay, per microphone;
+  ridge position per band and its spread (raw and after removing the array
+  median: the phone speaker's own dispersion is common to all microphones). A
+  ridge is ~1.6 ms wide, so echoes nearer than that show as bent or broken
+  ridges rather than a second ridge.
+- **Spatial:** delay-and-sum steered response power of the whitened outputs
+  (cross terms) over the sphere down to -40 deg, in the Directions plot's
+  projection, for slices -0.1..0.1, 0.1..0.3, 0.3..0.6, 0.6..1.2, 1.2..2.5,
+  2.5..5 and 5..10 ms after the direct sound; each focused at the image-source
+  range, with the direct pulse nulled spatially in the later slices. Each map
+  is normalised; its peak level re the direct sound and its coherence are shown.
+
+Offline: `pacal-returns <session_dir> <emit id | #N> --out f.json` (or `list`,
+or `--probe data_dir/probes/<id>.json`) runs the same code on recorded audio;
+`tools/returns_render.mjs` + `returns_render.py` draw the page's canvases to PNG
+without a browser, and `tools/returns_e2e.mjs` with `pacal-sim probe-device`
+checks the live round trip against a local server.
+
+## Latency and the WebSocket uplink
+
+Before: 100 ms packets in POST batches (~4.6 posts/s), level meters in the
+1 Hz `device` status, a processing loop polling every 200 ms, and every call
+searched in a window ending 0.45 s + the call after its reported emission, so
+no result could appear before the stream covered that. Now:
+
+- **Measured** (Diagnostics, Server view, and `diag.latency` in the `device`
+  status): *packet age* = server receive time minus the device clock at the
+  packet's last frame (`unix_us`, SNTP; relative to the fastest packet of
+  the epoch without SNTP), p50/p90/max over the last 10 s; *call results* and
+  *probe results* = the call's end at the array (mapped arrival + duration)
+  to the result being pushed, with its compute part; *level updates* per
+  second. `diag.server` has the transport (`ws`/`post`) and the WebSocket's
+  counters; firmware 0.3.0's `uplink_transport`, `ws_rtt_ms`, `ring_age_ms`,
+  `pkt_ms`, `ws_connects`, `ws_failures` are shown in the device report.
+- **WebSocket uplink** `GET /api/ingest/ws` (`server/src/ingest_ws.rs`),
+  device token in `Authorization` as for POST. Device -> server: binary
+  message = one PAC1 packet (fed to the same `State::ingest`), text = the
+  telemetry JSON of `POST /api/ingest/status` (`cmd_ack`/`cmd_result` as
+  before), optionally `{"t":"cmd_ack","id","result"}` or
+  `{"t":"ping","c"}`; WebSocket pings are answered with the payload echoed.
+  Server -> device: `{"t":"ack","boot_id","epoch","end_frame"}` (every frame
+  of that epoch before `end_frame` is held or never needed; at most every
+  100 ms while data flows, duplicates included, after the last message,
+  and on connect), `{"t":"cmd","id","name"}` pushed the moment the web app
+  queues it (and on connect / after telemetry while unacknowledged; POST
+  devices still get it in the telemetry response),
+  `{"t":"reject","boot_id","epoch","first_frame","reason"}` for a packet
+  that does not parse (null ids if its header does not either), counted in
+  the diagnostics. Messages up to 1 MiB (fragmented ones are reassembled);
+  a connection silent for 35 s is closed. The POST endpoints are unchanged
+  (fallback, firmware <= 0.2.x).
+- **Gateway:** the microvms gateway is L4 (SNI, TLS termination offering
+  ALPN `http/1.1`, then a byte splice; it never parses HTTP and has no idle
+  timeout beyond TCP keepalive), so the upgrade on `/api/ingest/ws` passes
+  exactly like the phone's `/ws`.
+- **Idempotent ingest:** a packet the stream holds, the overlapping part of
+  one, or a packet of an epoch already replaced by a newer one (a resend
+  after a reconnect) changes nothing and is counted (`dup_packets`); only new
+  audio goes to the session's `audio.pac`.
+- **Level meters:** on new audio the server pushes `{"t":"levels",
+  levels_dbfs, peak_dbfs, online, age_ms}` (RMS and peak over all audio since
+  the previous message, `age_ms` = audio age) at most every 50 ms (20 Hz);
+  the page animates the bars (90 ms CSS transition).
+- **Event-driven processing:** the processing and probe loops wake on new
+  audio or emits (`State::wake`, a `tokio::sync::watch`) instead of polling.
+- **Two passes per call.** The *early* pass runs as soon as the stream covers
+  a short window: -0.15 s .. +(0.10 s latest arrival after the reported
+  emission + 0.01 s propagation + call + 0.02 s) (`session::search_window_us`;
+  arrival minus reported emission was -45..+32 ms on the hardware sessions,
+  +20..+66 ms in the simulator). Its result goes to the phones at once as a
+  provisional `detection`. The *final* pass runs when the old wide window
+  (-0.15 .. +0.45 s + call) is covered, exactly as before; it is what is
+  stored, solved with and shown afterwards (`detection_final` with the SNR,
+  or a full `detection` if anything else changed, counted as "early results
+  corrected"). The early SNR differs: the short window's median includes the
+  room's reverberation (-17..+2 dB median on the hardware sessions). If the
+  short window holds no complete call (`session::needs_wide_window`: no call
+  found, or one ending within 8 ms of its end) the phone waits for the final
+  pass. Probes have one pass: the short window, or the wide one when the call
+  plus the views' 14 ms margin does not fit.
+- **Checked on the recorded sessions:** `pacal-reprocess` now runs both passes
+  like the server. On the five sessions in appdata (three hardware, two
+  simulated) the final detections and `result.json` are byte-identical to the
+  code before this change, and all 652 early results agreed with their final
+  pass in decision, reject reason, arrivals and direction (4 simulated calls
+  had no early result). The short window closes 119 / 134 / 170 ms after the
+  call's end (median; S1 / S2 / S3), against ~440-490 ms for the wide one.
+
+Measured with the simulator against a local server (this VM, 2 vCPU; see
+"Build, test, run locally"):
+
+| setup (24 calls, 1.5 s apart, real time) | packet age p50 / p90 | call result after the call ends, p50 / p90 (max) | level meter updates | probe result after the call ends, p50 (range) |
+|---|---|---|---|---|
+| before: old server; POST device, 100 ms packets, ~2 per POST, 200 ms simulated round trip (like 0.2.5) | not measured (same uplink as the next row) | 742 / 859 ms (946) | 1 Hz (`device` status) | 962 ms (907-1001) |
+| after: this server, the same POST device | 106 / 177 ms | 329 / 371 ms (436) | 4.9 Hz (one per POST) | - |
+| after: this server, WebSocket device, 20 ms packets (like 0.3.0) | 3.6 / 5.5 ms | 184 / 208 ms (221) | 19.5 Hz (every 51 ms) | 451 ms (430-509) |
+
+Compute is ~82 ms per call (early pass) and ~335 ms per probe (the views);
+every early result agreed with its final pass. These runs are on one machine
+(`pacal-sim stream ... --ws --packet-ms 20` or `--packet-ms 100 --post-rtt-ms
+200`, `tools/latency_e2e.mjs`; probes: `pacal-sim probe-device --lag 0` and
+`tools/returns_e2e.mjs`): the real uplink adds Wi-Fi, TLS and the gateway to
+the packet age, and so to every result.
 
 ## Simulation results
 
@@ -261,6 +471,69 @@ Reading it:
 
 
 
+### Study: hard acoustics, old against new picking
+
+`pacal-sim eval --calls 60 --trials 2 --seed 11` (plus the options below;
+table under the array at 40 cm unless stated), the code of 1 Dec ("old")
+against this one ("new"). "Shadowed": on 1-3 channels of each affected
+call the direct sound is 10 dB down and a local echo 3x stronger follows
+60-400 us later (the real failure). "Reverb": floor, four walls, ceiling
+and a diffuse tail (RT60 0.6 s). Wrong picks: valid arrivals of accepted
+calls more than 20 us from the truth. Live cone: the 95 % cone of each call
+as first shown (nominal model) against the true direction.
+
+| scenario | wrong picks old -> new | live cone95 covers old -> new | calls > 10 deg off | pos err mm old -> new |
+|---|---|---|---|---|
+| clean room | 0 -> 0 of 480 | 92-100 % -> 97-100 % | 0 -> 0 | 0.007-0.012 -> 0.007-0.012 |
+| reverb | 1-8 -> 1-8 of 480 | 88-97 % -> 93-97 % | 0-1 -> 0-1 | 0.007-0.009 -> 0.007-0.010 |
+| reverb, 60 % of calls shadowed | 43-55 -> 5-8 of ~460 | 50-52 % -> 90-97 % | 24-28 -> 0-1 | 0.013 -> 0.011-0.038 |
+| every call shadowed, no wall | 73-78 -> 2-4 of ~440 | 20-28 % -> 89-98 % | 38-42 -> 0 | 0.05-0.21 -> 0.11-0.24 |
+| reverb, hard table 10 cm under the ports | 1 -> 1-8 of 480 | 82-90 % -> 83-92 % | 0-3 -> 1-2 | 0.30-0.62 -> 0.28-0.56 |
+| reverb, absorbing table 10 cm under | 1-8 -> 1-8 of 480 | 88-95 % -> 92-95 % | 0-1 -> 0-1 | 0.014-0.078 -> 0.027-0.079 |
+
+A hard surface close under the ports still biases the calibration (the
+echo overlaps the direct pulse); the reflections check is what catches it:
+the surface-echo detector reads 0.52 (110 mm, reflection coefficient 0.5),
+0.70 (150 mm, 0.7), 0.64 (250 mm, 0.7), 0.21 (110 mm, absorbing) and 0.06
+without a surface, each time at the right height. Calls from below the
+array plane (`--below 0.3`: 30 % of calls at -60..0 deg, 90 calls, 2 us
+unmodelled jitter) cut the z error from 0.39-0.53 mm to 0.06-0.15 mm, the
+largest stated z sigma from ~0.5 to ~0.22 mm, the delay error from 0.8-1.6
+to 0.15-0.43 us, and the per-mic z/delay posterior correlation from 0.86
+to ~0.5. Tests: `sim/tests/robust_picks.rs`.
+
+## Hardware sessions (2 Dec 2026), reprocessed
+
+Three phone runs, all with the array on pillows (ports ~9-12 cm above the
+pillow), surface option unset: S1 a very reverberant room, S2 a less echoey
+room, S3 on a large heap of pillows. `pacal-reprocess <session>` replays
+the raw audio through this code (live solves every 5 calls, 2 us delay
+prior) and compares with what the live server stored.
+
+| | S1 old -> new | S2 old -> new | S3 old -> new |
+|---|---|---|---|
+| accepted / rejected | 149/12 -> 138/23 | 159/0 -> 158/1 | 159/0 -> 154/5 |
+| calls with RMS > 10 us in the final solve | 68 (46 %) -> 0 | 34 (21 %) -> 0 | 20 (13 %) -> 0 |
+| outlier arrivals | 11.4 % -> 1.5 % | 4.7 % -> 2.9 % | 5.1 % -> 3.7 % |
+| split-half, mm / us | 0.65 / 2.69 -> 0.23 / 0.67 | 0.49 / 1.81 -> 0.20 / 0.32 | 0.19 / 1.08 -> 0.16 / 0.31 |
+| stated max sigma, mm / us | 0.67 / 2.10 -> 0.43 / 1.23 | 0.59 / 1.44 -> 0.37 / 0.98 | 0.39 / 1.09 -> 0.31 / 0.89 |
+| live direction vs solved source, median (> 10 deg) | 8.6 deg (61) -> 0.8 deg (0) | 1.6 deg (19) -> 0.7 deg (0) | 2.4 deg (11) -> 0.7 deg (0) |
+| solved source inside the live 95 % cone | 21 % -> 97 % | 67 % -> 97 % | 52 % -> 88 % |
+| live cone95 median | 3.0 -> 2.8 deg | 2.4 -> 1.9 deg | 1.8 -> 2.2 deg |
+| per-call processing, median ms (this VM) | 82 -> 72 | 90 -> 72 | 100 -> 82 |
+
+The new reflections check finds the pillow: "a surface about 8 cm under
+the ports echoes 36 % / 30 % / 31 % of the sound" in S1 / S2 / S3. With
+the surface option at 100 mm (S1) the corrections move by 0.97 mm
+horizontally and 0.88 mm in z (RMS), as much as the runs differ from each
+other: between runs the corrections differ by 1.2-1.3 mm horizontally and
+1.3 mm in z per port (old or new picking alike, 5-10x the split-half), and
+the z differences follow the delay differences (r = +0.86..+0.97, ~1.4-1.8
+us/mm). With the delays fixed at zero the z differences drop to ~0.5 mm,
+the horizontal ones stay. Raise the array off its support (>= 25-40 cm) or
+use a thick open-cell foam under it, and add calls from below the array
+plane, before trusting sub-millimetre corrections.
+
 ## Build, test, run locally
 
 Rust per `/mnt/agent/context/rust.md`; keep target dirs under /root.
@@ -277,6 +550,18 @@ target/release/pacal-sim stream --url http://127.0.0.1:8090 --token-file /tmp/pa
 target/release/pacal-sim compare --truth /tmp/truth.json --result /tmp/pacal/sessions/<id>/result.json
 target/release/pacal-sim eval --calls 45 --dist full --trials 5     # offline, no server
 target/release/pacal-sim sweep --trials 4                          # the study table
+target/release/pacal-sim eval --calls 60 --reverb --shadow 0.6      # hard acoustics (see --help in sim/src/main.rs)
+target/release/pacal-reprocess /path/to/sessions/<id> --out /tmp/rerun-<id> [--surface-mm 100]   # replay a recorded session (also checks the early pass against the final)
+target/release/pacal-reprocess cross /tmp/rerun-A /tmp/rerun-B     # run-to-run consistency
+target/release/pacal-returns /path/to/sessions/<id> '#81' --out /tmp/call81.json   # Returns views of one recorded call (or `list`)
+# Firmware-0.3.0-like device: WebSocket uplink, 20 ms packets, real time; a script playing the phone reports latencies
+target/release/pacal-sim stream --url http://127.0.0.1:8090 --token-file /tmp/pacal-token --calls 24 --ws --packet-ms 20 &
+node tools/latency_e2e.mjs ws://127.0.0.1:8090/ws /tmp/latency.json --seconds 75
+#   (0.2.x-like POST device instead: --packet-ms 100 --post-rtt-ms 200; --batch N caps packets per POST)
+# Returns mode round trip: device emulator + a script playing the phone, against the local server
+target/release/pacal-sim probe-device --url http://127.0.0.1:8090 --token-file /tmp/pacal-token --schedule /tmp/pacal/sched.jsonl --calls 6 &
+node tools/returns_e2e.mjs ws://127.0.0.1:8090/ws /tmp/pacal/sched.jsonl /tmp/returns-e2e --calls 6
+node tools/returns_render.mjs /tmp/call81.json /tmp/r81 && python3 tools/returns_render.py /tmp/r81/frames-light.json /tmp/r81   # views to PNG
 target/release/pacal-sim follow --url ... --token-file ...           # render calls for a real phone page
 ```
 
