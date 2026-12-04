@@ -578,7 +578,10 @@ fn replay(dir: &Path, geom: &Geometry, temp_c: f64, surface_mm: Option<f64>, emi
     }
     let calls: Vec<(&Arrivals, &DirectionEstimate)> = final_dets.iter().filter(|d| d.ok).filter_map(|d| Some((d.arrivals.as_ref()?, d.direction.as_ref()?))).collect();
     let all: Vec<&Arrivals> = final_dets.iter().filter_map(|d| d.arrivals.as_ref()).collect();
-    let cov = session::assess_coverage(geom, c, &calls, &all, Some(&sol));
+    let mut cov = session::assess_coverage(geom, c, &calls, &all, Some(&sol));
+    if let Some(e) = emits.first() {
+        session::add_call_check(&mut cov, &e.call);
+    }
     let mut ec = EarlyCheck { calls: checks.len(), ..Default::default() };
     let mut snr = Vec::new();
     for (id, ch) in &checks {

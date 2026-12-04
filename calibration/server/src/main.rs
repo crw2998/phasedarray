@@ -29,10 +29,19 @@
 //! `token-list`, `token-revoke <id>`. Each new secret is printed once to stdout; only its hash is stored.
 //! * `GET  /firmware/{file}`       prebuilt firmware images (pacal-firmware-merged.bin, ...)
 //! * `GET  /healthz`
-//! * Returns mode (single-chirp probes, no session): WebSocket `probe`, `probe_get`, `probe_list`
-//!   -> `probe_ack`, `probe_result`, `probe_error`, `probe_list` (see returns.rs); `GET /returns.js`.
+//! * Returns mode (single-chirp probes, no session): WebSocket `probe`, `probe_get`, `probe_list`,
+//!   `probe_motion`, `probe_motion_bias`, `probe_motion_bias_clear`, `probe_still`
+//!   -> `probe_ack`, `probe_result`, `probe_error`, `probe_list`, `probe_motion`, `probe_motion_bias`
+//!   (see returns.rs); `GET /returns.js`.
+//! * Dataset screen (real recordings of randomized bird-like calls labelled by reference
+//!   chirps, no session): WebSocket `dataset_list`, `dataset_get`, `dataset_save`,
+//!   `dataset_plan`, `dataset_emits` -> `dataset_list`, `dataset_info`, `dataset_plan`,
+//!   `dataset_ack`, `dataset_result`, `dataset_error` (see dataset.rs); `GET /dataset.js`;
+//!   `GET /api/datasets/{name}/archive.tar` (signed-in user) downloads a dataset.
 
 mod auth;
+// Dataset screen: capture and storage (the evaluation methods are in the pacal-dataset crate).
+mod dataset;
 mod diag;
 mod ingest_ws;
 mod latency;
@@ -40,6 +49,8 @@ mod state;
 mod stream;
 mod writer;
 // Returns mode (single-chirp echogram / correlogram / SRP views).
+// Returns mode's Motion view: stationary-bias calibration.
+mod motion_bias;
 mod returns;
 mod returns_model;
 
@@ -63,6 +74,7 @@ const APP_JS: &str = include_str!("../../web/app.js");
 const STYLE_CSS: &str = include_str!("../../web/style.css");
 const ICON_SVG: &str = include_str!("../../web/icon.svg");
 const RETURNS_JS: &str = include_str!("../../web/returns.js");
+const DATASET_JS: &str = include_str!("../../web/dataset.js");
 
 #[derive(Clone)]
 struct App {
@@ -72,6 +84,7 @@ struct App {
     oidc: Option<Oidc>,
     pkce: Arc<Mutex<HashMap<String, (String, u64)>>>,
     probes: returns::Probes,
+    datasets: dataset::Datasets,
 }
 
 fn env(k: &str) -> Option<String> {
@@ -136,8 +149,8 @@ async fn main() {
     }
     let (st, _rx) = State::new(data_dir.clone());
     let st: Shared = Arc::new(Mutex::new(st));
-    let probes = spawn_loops(&st);
-    let app = App { st, auth, origin, oidc, pkce: Arc::new(Mutex::new(HashMap::new())), probes };
+    let (probes, datasets) = spawn_loops(&st);
+    let app = App { st, auth, origin, oidc, pkce: Arc::new(Mutex::new(HashMap::new())), probes, datasets };
     let router = router(app);
     eprintln!("pacal-server listening on {bind}, data in {}, dev_no_auth={dev}", data_dir.display());
     // TCP_NODELAY on every accepted socket: device acks/commands and the 20 Hz
@@ -151,13 +164,15 @@ async fn main() {
     axum::serve(listener, router).await.expect("serve");
 }
 
-/// The background loops: call processing, Returns probes, level meters.
-fn spawn_loops(st: &Shared) -> returns::Probes {
+/// The background loops: call processing, Returns probes, level meters, dataset captures.
+fn spawn_loops(st: &Shared) -> (returns::Probes, dataset::Datasets) {
     tokio::spawn(state::processing_loop(st.clone()));
     tokio::spawn(state::levels_loop(st.clone()));
     let probes = returns::new_store();
     tokio::spawn(returns::probe_loop(st.clone(), probes.clone()));
-    probes
+    let datasets = dataset::new_hub();
+    tokio::spawn(dataset::dataset_loop(st.clone(), datasets.clone()));
+    (probes, datasets)
 }
 
 fn router(app: App) -> Router {
@@ -167,6 +182,8 @@ fn router(app: App) -> Router {
         .route("/style.css", get(|| async { ([(header::CONTENT_TYPE, "text/css; charset=utf-8"), (header::CACHE_CONTROL, "no-cache")], STYLE_CSS) }))
         .route("/icon.svg", get(|| async { ([(header::CONTENT_TYPE, "image/svg+xml")], ICON_SVG) }))
         .route("/returns.js", get(|| async { ([(header::CONTENT_TYPE, "text/javascript; charset=utf-8"), (header::CACHE_CONTROL, "no-cache")], RETURNS_JS) }))
+        .route("/dataset.js", get(|| async { ([(header::CONTENT_TYPE, "text/javascript; charset=utf-8"), (header::CACHE_CONTROL, "no-cache")], DATASET_JS) }))
+        .route("/api/datasets/{name}/archive.tar", get(dataset_archive))
         .route("/healthz", get(|| async { "ok" }))
         .route("/firmware/{file}", get(firmware_file))
         .route("/api/ingest", post(ingest).layer(DefaultBodyLimit::max(16 << 20)))
@@ -562,6 +579,15 @@ async fn sessions(AxState(app): AxState<App>, h: HeaderMap) -> Response {
     Json(list).into_response()
 }
 
+/// Download a dataset as a tar (signed-in users only).
+async fn dataset_archive(AxState(app): AxState<App>, h: HeaderMap, Path(name): Path<String>) -> Response {
+    if user(&app, &h).is_none() {
+        return err(StatusCode::UNAUTHORIZED, "sign in");
+    }
+    let dir = app.st.lock().unwrap().data_dir.clone();
+    dataset::archive_response(dir, name).await
+}
+
 async fn session_file(AxState(app): AxState<App>, h: HeaderMap, Path((id, file)): Path<(String, String)>) -> Response {
     if user(&app, &h).is_none() {
         return err(StatusCode::UNAUTHORIZED, "sign in");
@@ -629,14 +655,14 @@ async fn ws_session(app: App, mut socket: WebSocket) {
     if socket.send(Message::Text(snap.into())).await.is_err() || socket.send(Message::Text(dev.into())).await.is_err() {
         return;
     }
-    // Returns mode: results for this client's probes arrive on this channel.
+    // Returns mode and the dataset screen: replies for this client arrive on this channel.
     let (probe_tx, mut probe_rx) = tokio::sync::mpsc::unbounded_channel::<String>();
     loop {
         tokio::select! {
             m = socket.recv() => {
                 let Some(Ok(m)) = m else { break };
                 let Message::Text(t) = m else { continue };
-                let reply = if let Some(r) = returns::ws_message(&app.probes, &app.st, &t, &probe_tx) { r } else { match serde_json::from_str::<ClientMsg>(&t) {
+                let reply = if let Some(r) = returns::ws_message(&app.probes, &app.st, &t, &probe_tx) { r } else if let Some(r) = dataset::ws_message(&app.datasets, &t, &probe_tx) { r } else { match serde_json::from_str::<ClientMsg>(&t) {
                     Ok(ClientMsg::Ping { c }) => Some(msg("pong", serde_json::json!({"c": c, "s": now_us()}))),
                     Ok(ClientMsg::Start { temp_c, call, surface_mm, label, temp_source }) => {
                         let mut st = app.st.lock().unwrap();

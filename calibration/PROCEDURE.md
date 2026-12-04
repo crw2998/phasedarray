@@ -147,6 +147,53 @@ minutes once the device streams.
 - Rows marked "prior-dominated" were not determined by the data (too few
   directions for that mic): collect more calls, especially low and overhead.
 
+## 5. Optional: the Motion experiment (Returns card, Motion view)
+
+Can one call show how its source moved? This tests it. Calibrate first (the
+Returns card uses the latest calibration), set the array up as for a run,
+and stand 1-1.5 m away.
+
+1. **Call:** "Motion: 3 sweeps 2-10 kHz, 150 ms" (also try 90 and 60 ms).
+   Keep the fraction at 33 % (each part is then exactly one sweep). The
+   50 ms chirp is not usable for this: on the hardware its first and last
+   thirds disagree by ~2 deg even when nothing moves (frequency-dependent
+   effects of the board and the room).
+2. **Null test (bias calibration):** tick "This chirp: holding still". Rest
+   the phone on something (a chair back, a tripod), not in your hand, and
+   chirp 8-10 times from each of 3-4 directions you will later swing through
+   (e.g. low front, high front, side). The Motion view shows the bias
+   estimate (n, mean, scatter) for this call and fraction; the scatter is the
+   real null, i.e. the smallest motion you can hope to see. Untick the box
+   afterwards.
+3. **Still check:** 5 more still chirps *without* the box: they should come
+   out "not significant" (Delta/sigma below ~2.5) after the bias subtraction.
+4. **Swings at known rates:** hold the phone at arm's length (about 0.7 m from
+   your shoulder) and turn on the spot, or sweep the arm, at a steady pace
+   through the chirp, e.g. 90 deg in 3 s (30 deg/s), 90 deg in 1 s
+   (90 deg/s), 90 deg in 10 s (9 deg/s), each 5 times, horizontally and
+   vertically. Note the direction you moved. Compare the reported rate and
+   bearing with what you did; a phone metronome helps with the pace. Then try
+   the slow end (2-5 deg/s, a bird) to see where it disappears into the
+   null scatter.
+5. Use the slider to re-run a probe at 10-50 % without chirping again
+   (shorter parts: a longer lever arm but less sound in each part).
+
+Repeat 2-4 with "Noise 2-10 kHz, 150 ms" and "Chirp 2-10 kHz, 150 ms" for
+comparison, and with the array lifted off its support or on thick foam (the
+board/pillow reflection is what spoils the chirp).
+
+## 6. Optional: record bird-call datasets (Dataset card)
+
+After a good calibration in the same setup, the **Dataset** card records
+real samples of randomized thrush and warbler calls, each labelled with the
+direction of two reference chirps played before and after the calls. Rest
+the phone on something (or hold it very still) for each ~2.5-5 s sample; the
+card flags a sample whose chirps disagree by more than 1 deg. Go round the
+array at 8 azimuths, near (1 m) and far (2-3 m), low and high, 2 thrush and
+2 warbler samples per position, until all 20 sky cells are green on both
+datasets. Details, positions and the file schema: [DATASET.md](DATASET.md).
+Download a dataset with the card's "Download dataset (.tar)".
+
 ## Notes
 
 - The solution frame is the fixture CAD frame with an explicit gauge: the

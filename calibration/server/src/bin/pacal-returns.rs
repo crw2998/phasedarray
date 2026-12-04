@@ -3,6 +3,17 @@
 //!   pacal-returns <session_dir> <call> [--out FILE] [--geometry session|nominal|FILE] [--temp C] [--full]
 //!   pacal-returns <session_dir> list [--geometry ...]      one line per call (recomputed)
 //!   pacal-returns --probe <data_dir/probes/ID.json> [--out FILE] [--full]
+//!   pacal-returns <session_dir> motion [--fraction F] [--geometry ...] [--ok-only] [--out FILE]
+//!   pacal-returns --probes <data_dir/probes> motion [--fraction F]
+//!       Motion view (early vs late part of each call, pacal_core::motion) for
+//!       every call of a session or every saved probe, without the views; one
+//!       line per call and the null statistics (the phone was still during a
+//!       call): mean and scatter of the early -> late difference, against
+//!       the stated sigma, raw and after a leave-one-out stationary bias
+//!       (the other calls within 25 deg, as the server does).
+//!
+//! --fraction F (0.1..0.5, default 1/3): share of the call in each part of the
+//! motion analysis (all modes; single calls print the motion result too).
 //!
 //! <call> is an emit id (as in events.jsonl / detections.jsonl `emit_id`) or
 //! `#N` for detection N. The session directory is only read. The search
@@ -25,7 +36,9 @@ mod returns_model;
 
 use pacal_core::direction::ArrayModel;
 use pacal_core::geometry::Geometry;
-use pacal_core::returns::{analyze_probe, payload, Flag, ProbeOutcome, ReturnsConfig};
+use pacal_core::motion::{self, BiasSample, MotionEstimate};
+use pacal_core::returns::{analyze_probe, motion_of, payload, Flag, ProbeOutcome, ReturnsConfig};
+use pacal_core::session;
 use pacal_core::signals::CallSpec;
 use pacal_core::timebase::TimeBase;
 use pacal_core::CHANNELS;
@@ -53,7 +66,7 @@ fn args() -> Args {
     let mut i = 0;
     while i < v.len() {
         if let Some(k) = v[i].strip_prefix("--") {
-            if i + 1 < v.len() && !v[i + 1].starts_with("--") && k != "full" {
+            if i + 1 < v.len() && !v[i + 1].starts_with("--") && k != "full" && k != "ok-only" {
                 opt.insert(k.to_string(), v[i + 1].clone());
                 i += 2;
             } else {
@@ -195,6 +208,63 @@ fn summary(out: &ProbeOutcome, geom: &Geometry) -> Value {
     })
 }
 
+fn fraction(opt: &HashMap<String, String>) -> f64 {
+    opt.get("fraction").and_then(|f| f.parse::<f64>().ok()).unwrap_or(motion::DEFAULT_FRACTION)
+}
+
+fn returns_cfg(opt: &HashMap<String, String>) -> ReturnsConfig {
+    ReturnsConfig { motion_fraction: fraction(opt), ..ReturnsConfig::default() }
+}
+
+/// The motion result in a few lines.
+fn print_motion(m: Option<&MotionEstimate>, err: Option<&str>) {
+    let Some(m) = m else {
+        println!("   motion: none ({})", err.unwrap_or("?"));
+        return;
+    };
+    let d = &m.delta;
+    println!(
+        "   motion (f = {:.0} %, {}): {:.3} +- {:.3} deg (noise only +- {:.3}) = {:.2} +- {:.2} deg/s over {:.1} ms (nominal {:.1}); az {:+.2} el {:+.2} deg/s; bearing {:.0} deg (+- {:.0}); significance {:.1} (p {:.3}); chi2/dof {:.1}",
+        100.0 * m.fraction,
+        if m.same_spectrum { "parts with the same spectrum" } else { "parts in different bands" },
+        d.angle_deg,
+        d.sigma_deg,
+        d.sigma_noise_deg,
+        d.rate_deg_s,
+        d.rate_sigma_deg_s,
+        m.dt_ms,
+        m.dt_nominal_ms,
+        d.rate_az_deg_s,
+        d.rate_el_deg_s,
+        d.bearing_deg,
+        d.bearing_sigma_deg,
+        d.significance,
+        d.p_value,
+        m.chi2_dof
+    );
+    for (name, s) in ["early", "late"].iter().zip(&m.segments) {
+        println!(
+            "     {name:<5} {:>5.1}-{:<5.1} ms (centre {:.1}), {:.1}-{:.1} kHz (rms {:.1}): az {:.3} el {:.3}, 1 sigma {:.3} x {:.3} deg, SNR {:.0} dB, {} channels, fit rms {:.2} us",
+            s.t0_ms,
+            s.t1_ms,
+            s.centre_ms,
+            s.band_hz.0 / 1000.0,
+            s.band_hz.1 / 1000.0,
+            s.rms_hz / 1000.0,
+            s.az_deg,
+            s.el_deg,
+            s.ellipse.major_deg,
+            s.ellipse.minor_deg,
+            s.snr_db,
+            s.channels,
+            s.rms_us
+        );
+    }
+    if let Some(n) = &m.note {
+        println!("     note: {n}");
+    }
+}
+
 fn print_human(id: &str, s: &Value) {
     println!("== {id}: {} (SNR {} dB)", if s["accepted"] == true { "accepted".to_string() } else { format!("rejected: {}", s["reject"].as_str().unwrap_or("?")) }, s["snr_db"]);
     if let Some(p) = s["pipeline"].as_object() {
@@ -249,6 +319,7 @@ fn message(id: u64, server_us: f64, call: &CallSpec, temp_c: f64, geometry: &str
         "arrivals": returns_model::arrivals_json(out),
         "compute_ms": compute_ms.round(),
         "returns": out.returns.as_ref().map(|r| payload(r, geom)),
+        "motion": out.motion, "motion_error": out.motion_error, "motion_fraction": out.motion.as_ref().map(|m| m.fraction), "still": false, "motion_bias": Value::Null,
     })
 }
 
@@ -278,10 +349,11 @@ fn probe_file(a: &Args) {
         (serde_json::from_value(meta["model"].clone()).unwrap_or_else(|_| returns_model::nominal_model(&geom, temp)), meta["geometry"].as_str().unwrap_or("stored").to_string())
     };
     let t = std::time::Instant::now();
-    let out = analyze_probe(&mut FftPlanner::new(), &chans, meta["first_frame"].as_f64().unwrap_or(0.0), meta["rate"].as_f64().unwrap_or(24_000.0), &call, &model, meta["gap"].as_bool().unwrap_or(false), &ReturnsConfig::default());
+    let out = analyze_probe(&mut FftPlanner::new(), &chans, meta["first_frame"].as_f64().unwrap_or(0.0), meta["rate"].as_f64().unwrap_or(24_000.0), &call, &model, meta["gap"].as_bool().unwrap_or(false), &returns_cfg(&a.opt));
     let ms = t.elapsed().as_secs_f64() * 1e3;
     let s = summary(&out, &geom);
     print_human(&format!("probe {}", meta["id"]), &s);
+    print_motion(out.motion.as_ref(), out.motion_error.as_deref());
     eprintln!("   geometry: {label}; computed in {ms:.0} ms");
     let msg = message(meta["id"].as_u64().unwrap_or(0), meta["server_us"].as_f64().unwrap_or(0.0), &call, temp, &label, &out, ms, &geom);
     let mut v = json!({"probe": meta, "geometry": label, "compute_ms": ms.round(), "summary": s, "message": msg});
@@ -291,8 +363,106 @@ fn probe_file(a: &Args) {
     write_out(&a.opt, &v);
 }
 
+/// One call's motion line for `motion` mode, and the call's sample.
+struct MotionRow {
+    id: String,
+    est: Result<MotionEstimate, String>,
+}
+
+/// Null statistics of `motion` mode (see the top of the file).
+fn motion_report(rows: &[MotionRow], opt: &HashMap<String, String>) {
+    let ok: Vec<&MotionEstimate> = rows.iter().filter_map(|r| r.est.as_ref().ok()).collect();
+    println!("\n{} calls, {} with a motion estimate", rows.len(), ok.len());
+    if ok.len() < 3 {
+        return;
+    }
+    let stat = |v: &[f64]| -> (f64, f64, f64) {
+        let n = v.len() as f64;
+        let m = v.iter().sum::<f64>() / n;
+        let sd = (v.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (n - 1.0)).sqrt();
+        let mut s = v.to_vec();
+        s.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        (m, sd, s[s.len() / 2])
+    };
+    let med = |mut v: Vec<f64>| -> f64 {
+        v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        v[v.len() / 2]
+    };
+    let raw_az: Vec<f64> = ok.iter().map(|m| m.raw.d_deg[0]).collect();
+    let raw_el: Vec<f64> = ok.iter().map(|m| m.raw.d_deg[1]).collect();
+    let (maz, saz, _) = stat(&raw_az);
+    let (mel, sel, _) = stat(&raw_el);
+    let ang: Vec<f64> = ok.iter().map(|m| m.raw.angle_deg).collect();
+    let sig: Vec<f64> = ok.iter().map(|m| (0.5 * (m.raw.cov_deg2[0][0] + m.raw.cov_deg2[1][1])).sqrt()).collect();
+    let sig_n: Vec<f64> = ok.iter().map(|m| m.raw.sigma_noise_deg).collect();
+    let z: Vec<f64> = ok.iter().map(|m| m.raw.significance).collect();
+    let p5 = ok.iter().filter(|m| m.raw.p_value < 0.05).count() as f64 / ok.len() as f64;
+    let dt = med(ok.iter().map(|m| m.dt_ms).collect());
+    println!("fraction {:.3}, dt {:.1} ms; segments {} / {} kHz (rms), SNR {:.0} / {:.0} dB (medians)", ok[0].fraction, dt, med(ok.iter().map(|m| m.segments[0].rms_hz / 1000.0).collect()), med(ok.iter().map(|m| m.segments[1].rms_hz / 1000.0).collect()), med(ok.iter().map(|m| m.segments[0].snr_db).collect()), med(ok.iter().map(|m| m.segments[1].snr_db).collect()));
+    println!("raw early -> late difference: mean [{maz:+.3}, {mel:+.3}] deg (|mean| {:.3}, se {:.3}/{:.3}), scatter [{saz:.3}, {sel:.3}] deg; median |d| {:.3} deg", maz.hypot(mel), saz / (ok.len() as f64).sqrt(), sel / (ok.len() as f64).sqrt(), med(ang.clone()));
+    println!("  stated 1 sigma per axis: median {:.3} deg (noise only {:.3}); median chi2/dof {:.1}; median significance {:.2}; p < 5 %: {:.0} %", med(sig.clone()), med(sig_n.clone()), med(ok.iter().map(|m| m.chi2_dof).collect()), med(z), 100.0 * p5);
+    println!("  as a rate: scatter {:.2} / {:.2} deg/s per axis; 2 sigma (pooled scatter) = minimum detectable rate {:.1} deg/s", saz / (dt * 1e-3), sel / (dt * 1e-3), 2.0 * ((saz * saz + sel * sel) / 2.0).sqrt() / (dt * 1e-3));
+    // Leave-one-out stationary bias, as the server applies it.
+    let samples: Vec<BiasSample> = ok.iter().map(|m| m.sample.clone()).collect();
+    let mut corr: Vec<[f64; 2]> = Vec::new();
+    let mut near = 0;
+    for (i, m) in ok.iter().enumerate() {
+        let others: Vec<BiasSample> = samples.iter().enumerate().filter(|(j, _)| *j != i).map(|(_, s)| s.clone()).collect();
+        let mut e = (*m).clone();
+        let b = motion::bias_from(&others, m.az_deg, m.el_deg);
+        near += b.as_ref().is_some_and(|b| b.near) as usize;
+        motion::apply_bias(&mut e, b);
+        corr.push(e.delta.d_deg);
+    }
+    let (caz, csz, _) = stat(&corr.iter().map(|c| c[0]).collect::<Vec<_>>());
+    let (cel, cse, _) = stat(&corr.iter().map(|c| c[1]).collect::<Vec<_>>());
+    println!("after a leave-one-out stationary bias ({near} of {} from calls within {} deg): mean [{caz:+.3}, {cel:+.3}], scatter [{csz:.3}, {cse:.3}] deg; minimum detectable rate {:.1} deg/s", ok.len(), motion::BIAS_NEAR_DEG, 2.0 * ((csz * csz + cse * cse) / 2.0).sqrt() / (dt * 1e-3));
+    if let Some(p) = opt.get("out") {
+        let v = json!({"rows": rows.iter().map(|r| json!({"id": r.id, "motion": r.est.as_ref().ok(), "error": r.est.as_ref().err()})).collect::<Vec<_>>()});
+        std::fs::write(p, serde_json::to_string(&v).unwrap()).unwrap_or_else(|e| die(&format!("{p}: {e}")));
+        eprintln!("wrote {p}");
+    }
+}
+
+fn motion_line(id: &str, est: &Result<MotionEstimate, String>) {
+    match est {
+        Ok(m) => println!(
+            "{id:<22} az {:6.1} el {:5.1} | d [{:+.3} {:+.3}] = {:.3} +- {:.3} deg (noise {:.3}) | {:5.1} +- {:4.1} deg/s | sig {:4.1} | chi2 {:5.1} | SNR {:3.0}/{:3.0} | {} ch",
+            m.az_deg, m.el_deg, m.raw.d_deg[0], m.raw.d_deg[1], m.raw.angle_deg, m.raw.sigma_deg, m.raw.sigma_noise_deg, m.raw.rate_deg_s, m.raw.rate_sigma_deg_s, m.raw.significance, m.chi2_dof, m.segments[0].snr_db, m.segments[1].snr_db, m.segments[0].channels
+        ),
+        Err(e) => println!("{id:<22} -- {e}"),
+    }
+}
+
+/// `--probes DIR motion`: every saved probe.
+fn probes_motion(a: &Args) {
+    let dir = PathBuf::from(a.opt.get("probes").unwrap());
+    let mut files: Vec<PathBuf> = std::fs::read_dir(&dir).unwrap_or_else(|e| die(&format!("{}: {e}", dir.display()))).flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "json")).collect();
+    files.sort();
+    let geom = Geometry::nominal();
+    let f = fraction(&a.opt);
+    let mut planner = FftPlanner::new();
+    let mut rows = Vec::new();
+    for p in files {
+        let Ok(sp) = returns_model::load_probe(&p) else { continue };
+        let temp = a.opt.get("temp").and_then(|t| t.parse().ok()).unwrap_or(sp.temp_c);
+        let model = if a.opt.contains_key("geometry") { model_for(&a.opt, None, temp, &geom).0 } else { sp.model.clone().unwrap_or_else(|| returns_model::nominal_model(&geom, temp)) };
+        let id = format!("{} {}", p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default(), sp.call.label());
+        let est = match session::process_call(&mut planner, &sp.chans, sp.first_frame, sp.rate, &sp.call, &model, None, sp.gap) {
+            Some(o) => motion_of(&mut planner, &sp.chans, sp.first_frame, sp.rate, &sp.call, &model, &o, f),
+            None => Err("window too short".into()),
+        };
+        motion_line(&id, &est);
+        rows.push(MotionRow { id, est });
+    }
+    motion_report(&rows, &a.opt);
+}
+
 fn main() {
     let a = args();
+    if a.opt.contains_key("probes") {
+        return probes_motion(&a);
+    }
     if a.opt.contains_key("probe") {
         return probe_file(&a);
     }
@@ -314,7 +484,7 @@ fn main() {
     eprintln!("audio: {} epoch(s), {:.1} s, read in {:.1} s", epochs.len(), epochs.values().map(|e| (e.end() - e.base) as f64 / e.rate as f64).sum::<f64>(), t.elapsed().as_secs_f64());
 
     // Calls to process: (detection index or None, emit).
-    let targets: Vec<(Option<&Value>, &Value)> = if a.pos[1] == "list" {
+    let targets: Vec<(Option<&Value>, &Value)> = if a.pos[1] == "list" || a.pos[1] == "motion" {
         emits.iter().map(|e| (dets.iter().find(|d| d["emit_id"] == e["id"]), e)).collect()
     } else if let Some(n) = a.pos[1].strip_prefix('#') {
         let n: usize = n.parse().unwrap_or_else(|_| die("bad #N"));
@@ -327,6 +497,8 @@ fn main() {
         vec![(dets.iter().find(|d| d["emit_id"] == e["id"]), e)]
     };
     let list = a.pos[1] == "list";
+    let motion_mode = a.pos[1] == "motion";
+    let mut motion_rows: Vec<MotionRow> = Vec::new();
     if list {
         println!("det   emit        stored            resid  SNR | now               | robust fit rms  flags (warn/bad: ports)                 | validation (re-picked/dropped) | vs pipe  vs env  vs SRP | SRP dB re direct per slice");
     }
@@ -365,8 +537,20 @@ fn main() {
             eprintln!("{id}: no audio covers it");
             continue;
         };
+        if motion_mode {
+            if a.opt.contains_key("ok-only") && !det.is_some_and(|d| d["ok"] == true) {
+                continue;
+            }
+            let est = match session::process_call(&mut planner, &chans, f0 as f64, rate, &call, &model, None, gap) {
+                Some(o) => motion_of(&mut planner, &chans, f0 as f64, rate, &call, &model, &o, fraction(&a.opt)),
+                None => Err("window too short".into()),
+            };
+            motion_line(&id, &est);
+            motion_rows.push(MotionRow { id, est });
+            continue;
+        }
         let t = std::time::Instant::now();
-        let out = analyze_probe(&mut planner, &chans, f0 as f64, rate, &call, &model, gap, &ReturnsConfig::default());
+        let out = analyze_probe(&mut planner, &chans, f0 as f64, rate, &call, &model, gap, &returns_cfg(&a.opt));
         let ms = t.elapsed().as_secs_f64() * 1e3;
         let s = summary(&out, &geom);
         let start_diff = match (det.and_then(|d| d["start_frame"].as_f64()), out.call.as_ref()) {
@@ -400,6 +584,7 @@ fn main() {
             continue;
         }
         print_human(&id, &s);
+        print_motion(out.motion.as_ref(), out.motion_error.as_deref());
         eprintln!("   computed in {ms:.0} ms; start frame vs the session's detection: {:?} samples", start_diff.map(|d| (d * 100.0).round() / 100.0));
         let stored = det.map(|d| {
             let mut d = d.clone();
@@ -419,5 +604,8 @@ fn main() {
             v["full"] = serde_json::to_value(&out).unwrap();
         }
         write_out(&a.opt, &v);
+    }
+    if motion_mode {
+        motion_report(&motion_rows, &a.opt);
     }
 }

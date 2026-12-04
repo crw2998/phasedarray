@@ -8,6 +8,9 @@ direction with an error cone, and jointly solves the microphone positions,
 per-channel delays and every source position from the audio and its timing
 metadata alone. The procedure for Cole is in [PROCEDURE.md](PROCEDURE.md);
 the firmware is in [`../firmware/rust-stream`](../firmware/rust-stream/README.md).
+The **Dataset** card records real bird-like calls labelled with a direction
+from reference chirps, for developing localization methods offline; its
+protocol and file schema are in [DATASET.md](DATASET.md).
 
 - **App:** <https://phasedarray-cal.east.colewinstanley.com/> (phone UI)
 - **Upload URL (fixed):** `https://phasedarray-cal.east.colewinstanley.com/api/ingest`
@@ -211,6 +214,45 @@ names the nearest empty cell ("low on the rear-left side") and, when the
 precision target is not met, roughly how many calls in total would meet it at
 the measured noise (precision ~ 1/sqrt(calls) at a fixed spread).
 
+### Calls (`core/src/signals.rs`, `web/app.js`)
+
+The phone synthesises each call from a formula and the server the same
+formula at the stream rate (the matched filter is the call);
+`core/tests/web_parity.rs` evaluates app.js's `makeCall` / `callSample` under
+node for every call of the app and compares them sample by sample with
+`CallSpec::preset` / `CallSpec::sample`. Kinds: `chirp` (linear; the
+calibration call: 2-10 kHz 50 ms, also 1-11 kHz 60 ms, 1-8 kHz 80 ms, and
+90 / 150 ms for the Motion view), `noise` (64 random-phase tones),
+`sweeps` (Motion view: 3 identical 2-10 kHz sweeps, 60 / 90 / 150 ms, each
+with 2 ms edges), and three **realistic bird-like test calls, not for
+calibration**, selectable in the run, the Returns card and the Motion view:
+`bird_sweep` 5 -> 7 kHz, 80 ms, raised-cosine frequency glide;
+`sibilant` 6 kHz +-750 Hz sinusoidal FM, 4 cycles in 100 ms, phase-continuous;
+`whistle` ("thrush") 2 -> 3.5 kHz exponential glide in 250 ms, a gentle swell
+(0.6 + 0.4 sin) and a second harmonic at -20 dB outside the processing band
+(`band()` = the fundamental's). All have raised-cosine edges (no clicks).
+The Dataset card's randomized calls use `whistle` at any mean pitch and
+`warbler`: the sibilant's phase-continuous FM with a start phase and up to
+60 FM cycles (its band follows Carson's rule, fc +- (dev + cycles / dur),
+because at fast FM the energy sits in sidebands spaced by the FM rate); the
+server draws them and sends the `CallSpec`s to the phone, and
+`core/tests/web_parity.rs` compares randomized draws of both too.
+The search windows scale with the call's duration, so the 250 ms whistle
+fits (`session::search_window_us`, the probe windows); a run's interval is
+raised to max(1 s, (duration + 0.55 s) / 0.75) because the phone jitters it
+by +-25 %.
+
+Narrowband calls (bandwidth < 0.8 x centre frequency: the bird tests) have a
+broad correlation envelope (1/B = 0.5-0.7 ms) and strong carrier side lobes:
+picks can slip whole cycles on several channels at once and still fit a side
+lobe or the mirror below the array plane, and an echo within one pulse width
+(the table) cannot be gated off and shifts all picks coherently. For them
+the geometric validation's source basin is chosen jointly with the
+compressed pulses' envelope peaks (`geofit::anchored_fit`), and each arrival's
+sigma includes 0.025 pulse widths (12.5-17 us, `tdoa::narrowband_sigma_us`):
+the cones become honest (wide) instead of tight around a wrong answer. See
+"Study: bird-like test calls". Wideband calls are unchanged.
+
 ### Returns mode: one chirp, three views (`core/src/returns.rs`, `server/src/returns.rs`, `web/returns.js`)
 
 A separate card in the app ("Returns (single chirp)"): **Chirp** plays one
@@ -270,6 +312,233 @@ or `--probe data_dir/probes/<id>.json`) runs the same code on recorded audio;
 `tools/returns_render.mjs` + `returns_render.py` draw the page's canvases to PNG
 without a browser, and `tools/returns_e2e.mjs` with `pacal-sim probe-device`
 checks the live round trip against a local server.
+
+### Returns mode, fourth view: Motion (experimental; `core/src/motion.rs`, `server/src/motion_bias.rs`)
+
+Can one call reveal how its source moved? The Motion view compares the
+direction of the first fraction `f` of a probe's call (default 1/3, set
+10-50 % with the slider) with the direction of its last `f`, and turns the
+difference into an angular rate with an honest uncertainty. Birds move
+2-5 deg/s, 0.1-0.75 deg in one call; a swung phone tens of deg/s.
+
+**Estimator** (`motion::estimate`, run after the calibration's per-call
+processing, whose validated picks anchor it):
+
+1. The call template (`CallSpec::synth`) is cut into its first and last `f`
+   (cut edge tapered over 1 ms; `f` snapped to a sweep boundary of a
+   `sweeps` call within 0.005). Each part's band is what the call sweeps
+   in it (`CallSpec::inst_band`; the whole band for noise).
+2. Each channel is matched-filtered with each part (plain, band-limited).
+3. **Anchored search:** a part's arrival at channel c is expected at the full
+   call's validated pick + the part's offset + one common offset (the
+   speaker's group delay differs by band) + the change a direction change
+   would cause. A steered coherent sum over the valid channels finds the
+   offset (envelope, +-0.15..0.4 ms) and the direction change (grid +-12 deg,
+   0.5 deg) together, so the anchor follows a coherent swing without any
+   channel moving on its own; each channel's arrival is then the largest
+   maximum of its correlation within +-(12 us + 3 sigma_pick) of that (at most
+   0.4 carrier periods of the part's top frequency: no cycle slips; if a fast
+   swing smeared the full call's pick, a second window centred on the
+   model's prediction is tried). The correlation is gated around it with a
+   flat-topped gate (a Hann gate pulls the peak toward its centre by ~10 %
+   of their offset at 6 kHz, which showed up as false motion in the
+   simulation).
+4. **Noise:** each arrival's sigma is the noise of the correlation's
+   derivative over the audio before the call, divided by the correlation's
+   curvature at the peak.
+5. **Fit:** both parts jointly, each its own direction and emission time, one
+   shared range (prior: the full call's), the same channels and the same
+   weights 1 / (sigma_early^2 + sigma_late^2): a per-channel array-model
+   error then moves both directions alike and cancels in their difference.
+   Directions live in one tangent plane at the call's direction (e1 =
+   increasing azimuth, e2 = increasing elevation): d = (Delta-az cos el,
+   Delta-el), well defined at the zenith.
+6. **Uncertainty of d** = arrival noise (sandwich covariance), scaled by
+   k = max(1, chi^2/dof) of the arrival *differences* after the direction
+   change (model errors cancel there; band-dependent effects, reverberation
+   and anything else that differs between the parts do not), plus the range's
+   scale uncertainty (the full call's range sigma) and the array model's
+   position uncertainty (timing sigma x c per axis): wrong port positions
+   mis-scale and rotate a direction change by ~1-3 % per mm. Both last terms
+   grow with |d| and are zero for a still source.
+7. **Reported** (also `pacal-returns`): angle |d| and its 1-sigma along d
+   (and from noise alone), angular speed = angle / dt with dt the time
+   between the parts' *timing centres* (squared-derivative-weighted mean
+   time: what a matched filter's delay averages; the end tapers pull them
+   inward, e.g. 30.2 ms instead of (1 - f) x 50 = 33.3 ms for the default
+   chirp), az/el rate components, bearing of travel on the sky plot
+   (clockwise from +Y), significance = angle / sigma (a still source gives
+   ~1.25 on average: |d| / sigma is Rayleigh distributed) with the
+   Mahalanobis distance and its p-value, and per part: time span, band, RMS
+   frequency, direction, 1-sigma ellipse (arrival noise only: the model error
+   is common to both parts), cone, SNR, channels, residuals.
+
+**The frequency confound.** A chirp's first and last thirds are different
+bands (2-4.7 and 7.3-10 kHz). Whatever depends on frequency in the arrival
+times (diffraction by the towers, the controller board's reflection
+4.5-7.75 cm under the ports, the pillow, the microphones' phase responses)
+moves the two directions apart for a still source. Two remedies:
+
+* **(a) Calls whose parts have the same spectrum.** `sweeps` ("Motion: 3
+  sweeps 2-10 kHz", 60 / 90 / 150 ms): three identical linear 2-10 kHz
+  sweeps back to back, each with its own 2 ms raised-cosine edges, so at
+  `f` = 1/3 the two parts are the same waveform. (`f` off a sweep boundary:
+  the parts are different pieces of the sweeps; the view says so.) The
+  noise call also works: all 64 tones are in every part, so the parts have
+  the same expected spectrum (over 30 seeds, 90 ms, f = 1/3: the parts' RMS
+  frequencies differ by -3 +- 40 Hz, against 5 kHz for a chirp; at f = 0.1
+  the tones are no longer resolved, +-250 Hz).
+* **(b) Stationary-bias calibration.** Tick "This chirp: holding still" and
+  chirp >= 5 times holding the phone still (at the directions you will test).
+  The server stores each still probe's raw difference per call type (the call
+  up to its noise seed) and fraction (`data_dir/motion-bias.json`; a still
+  probe's difference at a new fraction is recomputed from its raw window),
+  and subtracts the mean of the other still probes within 25 deg of a probe's
+  direction (else all of that call type and fraction) from its estimate,
+  adding the mean's uncertainty (their scatter / sqrt(n), at least their
+  stated sigma) to its covariance. The view shows the bias (mean, scatter, n)
+  and raw against corrected values; "Clear still calls" forgets them, and a
+  shown probe can be marked or unmarked as still afterwards.
+
+**Protocol** (on the phone WebSocket; `server/src/returns.rs`):
+`probe` takes `motion_fraction` (0.1..0.5) and `still`; `probe_result` adds
+`motion` (`MotionEstimate`: `raw`, bias-corrected `delta`, `bias`, `segments`,
+`dt_ms`, `same_spectrum`, `note`, ...), `motion_error`, `motion_fraction`,
+`still`, `motion_bias` (summary of the still calls of this call type and
+fraction). `{"t":"probe_motion", id, fraction}` re-analyses a stored probe at
+another fraction without chirping again (the raw window of the last 20
+probes is kept in memory, ~0.3 MB each; older saved probes are read back from
+`probes/<id>`) and answers `probe_motion {id, fraction, motion,
+motion_error, still, motion_bias}`. `probe_motion_bias {call?, fraction?}`,
+`probe_motion_bias_clear {call?}` and `probe_still {id, still}` answer
+`probe_motion_bias {groups, total}`.
+
+**Compute:** the motion estimate takes 25-60 ms (more for longer calls) on
+top of a probe's ~335 ms; a re-analysis at another fraction the same from
+memory, plus ~80 ms per probe read back from disk.
+
+**View** (`web/returns.js`): a sky plot in the Directions plot's projection,
+zoomed around the call (scale bar, whole-sky locator), with the early and late
+directions, their 1- and 2-sigma ellipses, the raw arrow and, with a bias,
+the bias-corrected one; the numbers; the slider, the "holding still" toggle,
+the bias summary and its buttons. `tools/returns_render.mjs` draws it
+without a browser (`--call`, `--frac`).
+
+**Offline:** `pacal-returns <session_dir> motion [--fraction F] [--ok-only]`
+or `pacal-returns --probes <data_dir/probes> motion` runs it for every call
+(no views) and prints the null statistics (raw, and after a leave-one-out
+stationary bias as the server applies it); single calls and probes print the
+motion result too.
+
+**Simulation:** `pacal-sim motion` (`sim/src/motion.rs`): a source moving on a
+great circle around the array at a constant rate, rendered per sample at its
+retarded position (`synth::render_moving`: each channel a time-varying delay;
+agrees with the FFT renderer to -110 dB for a still source), through the
+decimator, `session::process_call` (nominal model; the true array off by
+0.5 mm / 1 us) and the estimator, against the true displacement between the
+parts' timing centres. Rooms: `free`, `board` (hard plate 6 cm under the
+ports, coefficient 0.6), `disp` (each microphone's phase delay drifting by
++-0.2..1 us/kHz), `reverb` (walls, ceiling, floor 40 cm under, RT60 0.6 s
+diffuse tail). Tests: `sim/tests/motion.rs`, `server/src/returns/tests.rs`
+(`motion_probe_reanalysis_and_bias`), `core/src/motion.rs`.
+
+**Results.** `pacal-sim motion`; error = estimate - true displacement
+between the parts' timing centres; 20-24 trials per row, random directions
+(el 10-80 deg) and travel directions, source 1 m away unless stated, true
+array off the nominal model by 0.5 mm / 1 us; f = 1/3; MDR = minimum
+detectable rate = 2 x the error spread / dt (still source). Full tables
+and scripts: `/mnt/agent/scratch/phasedarray-motion-2026-12-02/` (not in the
+repo).
+
+| call | dt ms (60 / 90 / 150 ms call) | still: spread / stated sigma, deg (90 ms) | MDR deg/s, free field, 60 / 90 / 150 ms | rate est / true at 30 and 100 deg/s | MDR, reverberant room, 60 / 150 ms | MDR, board 6 cm under the ports, 60 / 150 ms |
+|---|---|---|---|---|---|---|
+| chirp 2-10 kHz | 36.7 / 55.9 / 94.5 | 0.010 / 0.008 | 0.8 / 0.3 / 0.2 | 0.985-0.993 | 8.6 / 3.3 | 65 / 20 |
+| 3 sweeps 2-10 kHz | 40.0 / 60.0 / 100.0 | 0.007 / 0.008 | 0.5 / 0.2 / 0.1 | 0.996-1.000 | 13 / 2.9 | 0.5 / 0.1 |
+| noise 2-10 kHz | 37.6 / 57.1 / 97.1 | 0.016 / 0.019 | 0.8 / 0.5 / 0.4 | 0.986-0.999 | 26 / 7.8 | 2.2 / 0.3 |
+
+* **Unbiased:** rates come out within 1.5 % for the sweeps and noise at 30
+  and 100 deg/s; the chirp reads 0.7-1.5 % low (the simulated phone speaker colours the
+  low third, which moves its timing centre; the sweeps' and noise's parts
+  are coloured alike).
+* **Stated sigma:** for a still source z = error / sigma has a spread of
+  0.8-1.2 in every row (noise only), and the sigma scales with SNR: segment
+  SNR 62 / 50 / 38 dB gives MDR 0.3 / 1.0 / 4.0 deg/s for 90 ms sweeps at 1 m
+  (0.7 / 2.7 / 11 at 2.5 m). For a moving source it is conservative (z 0.3-0.6)
+  because the array-model term uses the uncalibrated model's 4 us; with the
+  true array off by the model's own claim (1.4 mm, 3 us) z = 0.7-0.8.
+* **Fraction f:** shorter parts mean a longer lever arm but less energy; at
+  high SNR the two nearly cancel (90 ms sweeps: MDR 0.3 / 0.3 / 0.2 deg/s at
+  f = 0.1 / 0.2 / 1/3; chirp 0.9 / 0.5 / 0.3 / 0.3 at 0.1 / 0.2 / 1/3 / 0.5;
+  noise 1.1 / 0.8 / 0.8 / 0.9). For the sweeps f = 1/3 is the one to use: at
+  f = 0.5 the halves are cut mid-sweep and the still-source spread is ~3x
+  the stated sigma (0.025 deg; not understood, small next to the room).
+* **The room decides.** In the reverberant room (RT60 0.6 s, direct and
+  reverberant energy equal at 1 m) the still-source spread grows 10-30x and
+  the chi^2 scaling keeps the stated sigma roughly honest (z 1.0-1.8). The
+  chirp resists reverberation best (pulse compression puts each echo at its
+  own delay), the sweeps next (the room's response to sweeps 1 and 2,
+  delayed by exactly one and two sweeps, lines up with sweep 3), noise worst
+  (every delay of the room leaks through its random autocorrelation). A
+  time-reversed last sweep (same magnitude spectrum) was tried and is worse
+  (0.27-0.38 deg instead of 0.19-0.36 deg): it correlates weakly with every
+  delay instead of strongly with two.
+* **The frequency confound** is the chirp's undoing: a hard plate 6 cm under
+  the ports (the controller board is 4.5-7.75 cm under the mics) or
+  +-0.2..1 us/kHz of per-microphone dispersion moves a still chirp's thirds
+  apart by 0.7-1.4 deg (chi^2/dof 3000-10000); the sweeps stay at their noise
+  (0.005-0.012 deg), noise nearly so (0.015-0.046 deg).
+
+**Real data (hardware session 3, 20261202-025602-MOjv: 159 calls of the
+50 ms 2-10 kHz chirp, the phone held still during each call;
+`pacal-returns <session> motion --ok-only`, the session's calibration).**
+143 of 159 calls give an estimate (16: fewer than 5 channels agree in both
+thirds). The early (2-4.7 kHz) and late (7.3-10 kHz) directions of a still
+source differ by a median 2.0 deg: mean [Delta-az cos el, Delta-el] =
+[-0.31, +0.16] deg (+-0.15 / 0.21), scatter [1.79, 2.46] deg per axis,
+chi^2/dof of the arrival differences ~8600 (band-dependent per-channel
+differences of ~3 us: in call #81 the low third points 4.8 deg higher than the
+high third, residuals up to 6 us in the low band), stated sigma 1.3 deg per
+axis (noise alone 0.014 deg), 31 % of still calls "significant" at p < 5 %.
+As a rate that is 59 / 81 deg/s per axis: MDR 142 deg/s. Subtracting a
+leave-one-out stationary bias of the calls within 25 deg (as the server does)
+does not help (scatter [1.82, 2.40] deg, MDR 141 deg/s): the bias changes from
+call to call, not with the call type. At f = 0.1 / 0.2 / 0.5 the MDR is 169 /
+143 / 121 deg/s (corrected). This matches the simulated board reflector
+(1.4-3.1 deg for a still chirp) and is the frequency confound, not motion.
+The six saved 60 ms noise probes (hand-held, not a controlled null) give
+0.25-2.4 deg (median 0.75 deg) with chi^2/dof 6-15000: reverberation
+(simulated noise-call null in a reverberant room: 0.4-0.5 deg) and possibly
+the hand. A controlled null with the Motion sweeps has not been recorded yet.
+
+## Dataset card: recordings of randomized bird-like calls (`core/src/dataset.rs`, `server/src/dataset.rs`, `web/dataset.js`)
+
+Collects real recordings with ground-truth directions so localization
+methods can be developed and ablated on real data. One sample = reference
+chirp (2-10 kHz, 50 ms), gap, 1-3 calls drawn at random by the server, gap,
+reference chirp, played with the phone held still or resting on something.
+The two chirps go through `session::process_call` with the array model a
+probe would get and give the label (mean direction, mean near-field
+position, agreement); a sample is flagged `moved` (chirps differ by more than
+1 deg, editable) or `ref_rejected`, and kept. Generators: `thrush` (whistle,
+250 ms, 1.5 kHz glide, mean pitch = arithmetic centre uniform in
+2.0-3.5 kHz) and `warbler` (75 ms, +-750 Hz FM, carrier uniform in
+5.25-6.75 kHz, 3-50 FM cycles log-uniform, random FM start phase); every
+range is editable on the card while a dataset has no samples. Storage is
+`data_dir/datasets/<name>/{dataset.json, index.jsonl,
+samples/<id>/{audio.pcm, input.json, labels.json}}`: `input.json` is all a
+model may read besides the audio (array model, temperature, gaps, and a
+coarse window per call: its true extent with 100-300 ms of random padding on
+each side, never a reference chirp); `labels.json` holds the emission
+times, the calls' specs and seed, the chirps' results and the label. The
+card shows the counts, a sky plot of the label directions over the 20
+coverage cells and the last sample's chirps; "Download dataset (.tar)"
+streams `datasets/<name>/` as a tar (signed-in users). Nothing touches a
+calibration session; recording is refused while a run chirps. Protocol
+messages: `server/src/dataset.rs`; schema and the recording session:
+[DATASET.md](DATASET.md). Tests: `core/src/dataset.rs` (generators, an
+analytically rendered sample through `record`, written and read back, a
+moved source flagged), `server/src/dataset/tests.rs` (simulated device ->
+plan -> emits -> labelled sample on disk -> archive; refusals).
 
 ## Latency and the WebSocket uplink
 
@@ -502,6 +771,56 @@ largest stated z sigma from ~0.5 to ~0.22 mm, the delay error from 0.8-1.6
 to 0.15-0.43 us, and the per-mic z/delay posterior correlation from 0.86
 to ~0.5. Tests: `sim/tests/robust_picks.rs`.
 
+### Study: bird-like test calls
+
+`pacal-sim eval --calls 60 --trials 3 --call NAME` (the default simulated
+room: a hard table 11 cm under the ports and a wall; `--reverb`: walls,
+ceiling and an RT60 0.6 s tail; `--jitter 2`: 2 us unmodelled per-arrival
+error), with the narrowband handling of "Calls" (envelope-anchored
+validation, 0.025 pulse widths of extra arrival sigma). Live = the nominal
+model, as before the first solve. Truth perturbation 1 mm / 5 us.
+
+| room | call | accepted / rejected | wrong picks (> 20 us) | live direction error, median | live cone95, median | truth inside cone95 | accepted calls > 10 deg off | calibration: position error RMS (stated max sigma, errors within 1.96 sigma) |
+|---|---|---|---|---|---|---|---|---|
+| table 11 cm | chirp 2-10 kHz 50 ms | 180 / 0 | 0 % | 1.6 deg | 3.6 deg | 92 % | 0 | 0.12 mm (0.04, 16 %) |
+| table 11 cm | bird sweep 5-7 kHz 80 ms | 164 / 16 | 1.2 % | 2.7 deg | 10.2 deg | 98 % | 19 (12 %) | 1.15 mm (0.42, 26 %) |
+| table 11 cm | sibilant 6 kHz +-750 Hz 100 ms | 149 / 31 | 4.5 % | 2.2 deg | 11.6 deg | 88 % | 21 (14 %) | 1.19 mm (0.55, 41 %) |
+| table 11 cm | thrush 2-3.5 kHz 250 ms | 154 / 26 | 13 % | 4.3 deg | 15.6 deg | 99 % | 22 (14 %) | 3.75 mm (0.62, 30 %) |
+| reverberant | chirp | 180 / 0 | 0.8 % | 1.5 deg | 4.5 deg | 92 % | 2 | 0.22 mm (0.04, 20 %) |
+| reverberant | bird sweep | 156 / 24 | 1.5 % | 2.4 deg | 9.4 deg | 97 % | 18 (12 %) | 1.20 mm |
+| reverberant | sibilant | 128 / 52 | 7 % | 2.5 deg | 11.0 deg | 82 % | 29 (23 %) | 1.30 mm |
+| reverberant | thrush | 160 / 20 | 14 % | 4.5 deg | 14.5 deg | 99 % | 30 (19 %) | 4.01 mm |
+| 2 us jitter | chirp | 180 / 0 | 0 % | 1.7 deg | 4.3 deg | 98 % | 0 | 0.44 mm (0.54, 80 %) |
+| 2 us jitter | bird / sibilant / thrush | 156 / 134 / 155 accepted | 0.7 / 8 / 13 % | 2.0 / 3.1 / 4.8 deg | 9.3 / 11.2 / 15.5 deg | 97 / 82 / 97 % | 10-23 % | 1.1 / 1.1 / 3.8 mm |
+
+What to expect from real bird calls with this array:
+
+* **Direction:** a few degrees typical (median 2-5 deg, against 1.5 deg for
+  the chirp), with 95 % cones of 9-16 deg that hold the truth in 82-99 % of
+  accepted calls; 9-29 % of calls rejected ("arrivals inconsistent with a
+  single source"), and 10-23 % of accepted calls more than 10 deg off (mostly inside
+  their wide cones). Before the narrowband handling the cones were ~4 deg and
+  held the truth in only 53-76 % of calls (sibilant: 26 % of calls > 10 deg
+  off, wrong lobes and the mirror below the array); the envelope anchoring
+  cut the sibilant's wrong picks from 8 % to 3-5 % and its far-off calls by
+  about half; for the 2-3.5 kHz whistle the envelope (0.7 ms wide) cannot tell
+  cycles (0.36 ms) apart well and 13 % of its picks stay wrong. Most of
+  the error is the table echo inside the long pulse, which no gate removes.
+* **Self-calibration:** useless or harmful (1.1-4 mm position error against
+  ~1 mm uncalibrated in this simulation, with a stated sigma that covers it
+  26-59 % of the time). A run with a narrowband call therefore gets a failing
+  "call" check and is never "good"; calibrate with a chirp.
+* **Motion** (`pacal-sim motion --calls bird,sibilant,thrush`): in free field
+  the bird sweep and the whistle behave (still-source spread = stated sigma,
+  MDR 0.3 and 0.1 deg/s at 61-67 dB), the sibilant fails now and then
+  (spread 0.2 deg against a stated 0.006: occasional wrong lobes; at
+  30 deg/s some estimates are off by degrees). In the reverberant room all
+  three are far worse than the chirp (MDR 17-32 deg/s, chirp 5.5): their
+  parts are different bands (sweep, whistle) or overlap their own
+  reverberation, and their narrow band makes each pick fragile. None has
+  parts with the same spectrum (the sibilant's thirds each hold 1.3 FM
+  cycles, similar but not identical), so the frequency confound applies too.
+
 ## Hardware sessions (2 Dec 2026), reprocessed
 
 Three phone runs, all with the array on pillows (ports ~9-12 cm above the
@@ -554,6 +873,9 @@ target/release/pacal-sim eval --calls 60 --reverb --shadow 0.6      # hard acous
 target/release/pacal-reprocess /path/to/sessions/<id> --out /tmp/rerun-<id> [--surface-mm 100]   # replay a recorded session (also checks the early pass against the final)
 target/release/pacal-reprocess cross /tmp/rerun-A /tmp/rerun-B     # run-to-run consistency
 target/release/pacal-returns /path/to/sessions/<id> '#81' --out /tmp/call81.json   # Returns views of one recorded call (or `list`)
+target/release/pacal-returns /path/to/sessions/<id> motion --ok-only [--fraction 0.2]   # Motion view of every call + null statistics
+target/release/pacal-sim motion --calls chirp,motion,noise --durs 60,90,150 --rates 0,5,30,100 [--room reverb|board|disp]   # motion Monte Carlo
+target/release/pacal-sim eval --calls 60 --call thrush        # any call of the app (bird tests: bird, sibilant, thrush)
 # Firmware-0.3.0-like device: WebSocket uplink, 20 ms packets, real time; a script playing the phone reports latencies
 target/release/pacal-sim stream --url http://127.0.0.1:8090 --token-file /tmp/pacal-token --calls 24 --ws --packet-ms 20 &
 node tools/latency_e2e.mjs ws://127.0.0.1:8090/ws /tmp/latency.json --seconds 75

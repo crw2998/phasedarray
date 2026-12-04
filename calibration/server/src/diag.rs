@@ -439,6 +439,11 @@ impl Diag {
         (-20.0..=60.0).contains(&c).then_some((c, age_ms))
     }
 
+    /// Firmware version from the latest telemetry report (`fw`), if any.
+    pub fn firmware(&self) -> Option<String> {
+        self.telemetry.as_ref()?.1.get("fw")?.as_str().map(String::from)
+    }
+
     /// JSON for the phone: `{server, telemetry, log}`; ages in ms.
     pub fn view(&self, now_us: f64) -> Value {
         let age = |t: f64| ((now_us - t) / 1000.0).max(0.0).round();

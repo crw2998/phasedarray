@@ -9,4 +9,10 @@ license.workspace = true
 pacal-proto = { path = "../proto" }
 rustfft = "6.4"
 serde = { version = "1", features = ["derive"] }
+# dataset.rs reads and writes the dataset files (input.json, labels.json, dataset.json).
+serde_json = "1"
 
+
+[dev-dependencies]
+# tests/web_parity.rs reads node's JSON output.
+serde_json = "1"

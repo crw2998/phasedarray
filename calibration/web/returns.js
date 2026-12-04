@@ -1,6 +1,8 @@
 // Returns mode: play one call and show what the eight microphones received
-// (echogram, sub-band correlogram, spatial echogram). Separate from the
-// calibration run: the server analyses the probe and answers this page only.
+// (echogram, sub-band correlogram, spatial echogram), and the experimental
+// Motion view (direction of the call's first part vs its last part, see
+// core/src/motion.rs). Separate from the calibration run: the server
+// analyses the probe and answers this page only.
 // Uses app.js globals: S, $, send, syncBurst, ensureAudio, makeCall,
 // callBuffer, emissionPerfMs, serverUs, css, fmt, escapeHtml.
 'use strict';
@@ -16,8 +18,56 @@
     cgMic: null, cgWin: 'std', cgNorm: false,
     cgRange: 20, srpRange: 10, srpSel: null,
     lastWs: null,
+    // Motion view: segment fraction (slider %, 33 = exactly 1/3), "holding
+    // still" for the next chirps, results per (probe, fraction), bias store.
+    fracPct: clampPct(Number(load('pacal.motionFracPct')) || 33),
+    still: load('pacal.motionStill') === '1',
+    motion: new Map(), // `${id}|${fkey}` -> {motion, error, still, bias, fraction, gen}
+    motionReq: new Map(), // id -> {key, at}: probe_motion requests in flight
+    stillOf: new Map(), // id -> bool
+    bias: null, // last probe_motion_bias {groups, total}
+    biasGen: 0, // bumped whenever the still samples change (bias-corrected results go stale)
+    biasDirty: false,
+    fracTimer: null,
+    helpOpen: false,
   };
   const FLAG_TXT = { ok: 'ok', warn: '5–30 µs off', bad: 'aliased?', none: 'no pick' };
+
+  // Per-viewer conveniences only (fraction, "holding still"); never required.
+  function load(k) { try { return window.localStorage ? window.localStorage.getItem(k) : null; } catch (e) { return null; } }
+  function store(k, v) { try { if (window.localStorage) window.localStorage.setItem(k, String(v)); } catch (e) { /* private mode */ } }
+  function clampPct(p) { return Math.min(50, Math.max(10, Math.round(p))); }
+  // Fraction actually requested for a call: 33 % means exactly 1/3; a
+  // 'sweeps' call snaps to its sweep boundaries within 1 % (signals.rs).
+  function effFrac(spec, pct) {
+    let f = pct === 33 ? 1 / 3 : pct / 100;
+    f = Math.min(0.5, Math.max(0.1, f));
+    if (spec && spec.kind === 'sweeps' && spec.count > 0) {
+      const k = Math.round(f * spec.count);
+      if (k >= 1 && Math.abs(f - k / spec.count) <= 0.01 + 1e-9) return k / spec.count;
+    }
+    return f;
+  }
+  const fkey = (f) => Number(f).toFixed(4);
+  function onSweepBoundary(spec, f) { return !!spec && spec.kind === 'sweeps' && Math.abs(f * spec.count - Math.round(f * spec.count)) < 1e-6; }
+  // CallSpec::label() (core/src/signals.rs), to find a call type's bias group.
+  function callLabel(spec) {
+    if (!spec || !spec.kind) return '';
+    const khz = (f) => String(Math.round(f / 100) / 10);
+    const lo = spec.kind === 'sibilant' ? spec.fc - Math.abs(spec.dev) : Math.min(spec.f0, spec.f1);
+    const hi = spec.kind === 'sibilant' ? spec.fc + Math.abs(spec.dev) : Math.max(spec.f0, spec.f1);
+    const b = `${khz(lo)}-${khz(hi)} kHz`, ms = `${Math.round(spec.dur * 1000)} ms`;
+    switch (spec.kind) {
+      case 'chirp': return `chirp ${b} ${ms}`;
+      case 'noise': return `noise ${b} ${ms}`;
+      case 'sweeps': return `${spec.count} sweeps ${b} ${ms}`;
+      case 'bird_sweep': return `bird sweep ${b} ${ms}`;
+      case 'sibilant': return `sibilant ${b} ${spec.cycles} FM cycles ${ms}`;
+      case 'whistle': return `whistle ${b} ${ms}`;
+      default: return '';
+    }
+  }
+  function selectedCall() { try { return makeCall($('retcall').value) || null; } catch (e) { return null; } }
 
   // ------------------------------------------------------------ decoding
   function u8(s) {
@@ -66,12 +116,12 @@
     const when = ctx.currentTime + 0.12;
     src.start(when);
     const id = Date.now();
-    send({ t: 'probe', id, server_us: serverUs(emissionPerfMs(ctx, when)), call: spec, temp_c: parseFloat($('temp').value) || 21, geometry: $('retgeom').value });
+    send({ t: 'probe', id, server_us: serverUs(emissionPerfMs(ctx, when)), call: spec, temp_c: parseFloat($('temp').value) || 21, geometry: $('retgeom').value, motion_fraction: effFrac(spec, R.fracPct), still: R.still });
     R.pending = { id, at: performance.now() };
-    // One search window spans -0.15..+0.5 s: keep probes apart.
+    // One search window spans -0.15..+0.45 s + the call: keep probes apart.
     $('retchirp').disabled = true;
-    setTimeout(() => { $('retchirp').disabled = false; }, 1200);
-    status('Chirped; waiting for the device audio…');
+    setTimeout(() => { $('retchirp').disabled = false; }, Math.max(1200, (spec.dur + 0.95) * 1000));
+    status(R.still ? 'Chirped (holding still: a bias sample); waiting for the device audio…' : 'Chirped; waiting for the device audio…');
   }
 
   function status(t, cls) { const e = $('retstate'); e.textContent = t; e.className = 'small ' + (cls || ''); }
@@ -86,7 +136,7 @@
         break;
       case 'probe_list': {
         const have = new Set(R.list.map((x) => x.id));
-        for (const p of m.probes || []) if (!have.has(p.id)) R.list.push(p);
+        for (const p of m.probes || []) { if (!have.has(p.id)) R.list.push(p); if (p.still !== undefined) R.stillOf.set(p.id, !!p.still); }
         R.list.sort((a, b) => a.id - b.id);
         R.list = R.list.slice(-HISTORY);
         if (R.id === null && R.list.length) show(R.list[R.list.length - 1].id);
@@ -96,7 +146,13 @@
       case 'probe_result': {
         R.cache.set(m.id, m);
         while (R.cache.size > HISTORY) R.cache.delete(R.cache.keys().next().value);
-        const sum = { id: m.id, server_us: m.server_us, accepted: m.accepted, reject: m.reject, snr_db: m.snr_db, az: m.direction && m.direction.az_deg, el: m.direction && m.direction.el_deg };
+        const fresh = !R.stillOf.has(m.id);
+        if (m.still !== undefined) R.stillOf.set(m.id, !!m.still);
+        // A new still probe changes every other probe's bias correction.
+        if (m.still && fresh) R.biasGen++;
+        if ('motion' in m || 'motion_error' in m) putMotion(m, m.motion_fraction != null ? m.motion_fraction : m.motion && m.motion.fraction, false);
+        if (m.still && fresh) requestBias();
+        const sum = { id: m.id, server_us: m.server_us, accepted: m.accepted, reject: m.reject, snr_db: m.snr_db, az: m.direction && m.direction.az_deg, el: m.direction && m.direction.el_deg, still: !!m.still };
         R.list = R.list.filter((x) => x.id !== m.id).concat([sum]).sort((a, b) => a.id - b.id).slice(-HISTORY);
         const mine = R.pending && R.pending.id === m.id;
         if (mine) R.pending = null;
@@ -104,7 +160,56 @@
         else renderNav();
         break;
       }
+      case 'probe_motion': {
+        if (m.still !== undefined) R.stillOf.set(m.id, !!m.still);
+        putMotion(m, m.fraction, true);
+        if (m.id === R.id) {
+          const pm = R.cache.get(R.id);
+          if (pm) renderStatus(pm);
+          renderNav();
+          if (R.view === 'motion') render(); else updateMotionOpts();
+        }
+        break;
+      }
+      case 'probe_motion_bias': {
+        R.bias = m;
+        if (R.biasDirty) { R.biasDirty = false; R.biasGen++; }
+        if (R.view === 'motion') render(); else updateMotionOpts();
+        break;
+      }
     }
+  }
+
+  // Store a motion result under every fraction key it answers: the one it
+  // reports and (for a probe_motion) the one this page asked for.
+  function putMotion(m, f, reply) {
+    const e = { motion: m.motion || null, error: m.motion_error || null, still: !!m.still, bias: m.motion_bias || null, fraction: f, gen: R.biasGen };
+    const keys = new Set();
+    if (f != null) keys.add(fkey(f));
+    if (m.motion && m.motion.fraction != null) keys.add(fkey(m.motion.fraction));
+    const req = R.motionReq.get(m.id);
+    if (reply && req) { keys.add(req.key); R.motionReq.delete(m.id); }
+    for (const k of keys) R.motion.set(m.id + '|' + k, e);
+    // Keep the map bounded (20 probes x a few fractions).
+    while (R.motion.size > 120) R.motion.delete(R.motion.keys().next().value);
+  }
+  function motionFor(id, spec) {
+    const f = effFrac(spec, R.fracPct);
+    return { f, key: fkey(f), e: R.motion.get(id + '|' + fkey(f)) };
+  }
+  // Ask the server to re-analyse a stored probe at the current fraction
+  // (once per probe and fraction, unless 5 s pass without an answer).
+  function requestMotion(id, f) {
+    const key = fkey(f), now = performance.now(), q = R.motionReq.get(id);
+    if (q && q.key === key && now - q.at < 5000) return;
+    R.motionReq.set(id, { key, at: now });
+    send({ t: 'probe_motion', id, fraction: f });
+  }
+  function requestBias() {
+    const call = selectedCall();
+    const msg = { t: 'probe_motion_bias' };
+    if (call) { msg.call = call; msg.fraction = effFrac(call, R.fracPct); }
+    send(msg);
   }
 
   function show(id) {
@@ -124,7 +229,7 @@
 
   function renderNav() {
     const i = R.list.findIndex((x) => x.id === R.id);
-    $('retpos').textContent = R.list.length ? `${i + 1} / ${R.list.length}` : '–';
+    $('retpos').textContent = R.list.length ? `${i + 1} / ${R.list.length}${R.stillOf.get(R.id) ? ' · still' : ''}` : '–';
     $('retprev').disabled = i <= 0;
     $('retnext').disabled = i < 0 || i >= R.list.length - 1;
     const b = $('retbadge');
@@ -141,7 +246,7 @@
     if (!m.accepted) parts.push(`<span class="err">Rejected: ${escapeHtml(m.reject || '?')}</span>`);
     const d = m.direction;
     if (d) parts.push(`Direction az ${fmt(d.az_deg)}°, el ${fmt(d.el_deg)}°, ~${fmt(d.range_mm / 1000, 2)} m · cone ±${fmt(d.cone68_deg, 2)}° (68%) / ±${fmt(d.cone95_deg, 2)}° (95%)${d.ambiguous ? ' · <span class="err">ambiguous</span>' : ''} · fit ${fmt(d.residual_rms_us, 1)} µs`);
-    parts.push(`SNR ${fmt(m.snr_db, 0)} dB${m.latency_ms != null ? ` · latency ${fmt(m.latency_ms, 0)} ms` : ''} · ${escapeHtml(t)} · ${escapeHtml(m.geometry || '')} · computed in ${fmt(m.compute_ms, 0)} ms`);
+    parts.push(`SNR ${fmt(m.snr_db, 0)} dB${m.latency_ms != null ? ` · latency ${fmt(m.latency_ms, 0)} ms` : ''} · ${escapeHtml(t)} · ${escapeHtml(m.geometry || '')} · computed in ${fmt(m.compute_ms, 0)} ms${R.stillOf.get(m.id) ? ' · <span class="tag" title="Recorded holding the phone still: a bias-calibration sample for the Motion view">still</span>' : ''}`);
     const r = m.returns;
     if (r && r.fit) {
       const name = (c) => `S${c.station} ${c.port}`;
@@ -172,7 +277,11 @@
   function renderOpts(m) {
     const o = $('retopts');
     let h = '';
-    if (R.view === 'echo') {
+    $('retmotionopts').classList.toggle('hidden', R.view !== 'motion');
+    if (R.view === 'motion') updateMotionOpts();
+    if (R.view === 'motion') {
+      // Controls are static (index.html #retmotionopts) so the slider survives re-renders.
+    } else if (R.view === 'echo') {
       h = seg('echoWin', [['detail', '±1 ms'], ['std', '−0.5–5 ms'], ['room', '0–10 ms']], R.echoWin)
         + seg('filter', [['plain', 'Matched'], ['phat', 'PHAT']], R.filter)
         + seg('floor', [[-30, '30 dB'], [-40, '40 dB'], [-60, '60 dB']], R.floor);
@@ -482,6 +591,273 @@
     $('retinfo').innerHTML = `<p class="small muted">Steered response power (delay-and-sum of the whitened matched-filter outputs, ${s.channels} microphones) in time slices after the direct sound, in the Directions plot's projection: centre = straight up, solid ring = horizon, outer edge = ${s.el_min}°, top = rear (+Y). Each map is scaled to its own peak (top ${R.srpRange} dB shown); the subtitle gives that peak re the direct sound, its azimuth/elevation and its coherence (how much of the slice's power one direction explains, 0–1). + = fitted direct direction, ○ = the slice's peak. Reflections show as spots in later slices: a ceiling near the centre, walls near the horizon, a floor or table below it. The later slices have the direct pulse (±${fmt(2 * r.pulse_us, 0)} µs) nulled; slices more than 30 dB below the direct sound are faded. Tap a map to enlarge it.</p>`;
   }
 
+
+  // ------------------------------------------------------------ D. motion
+  // Early vs late part of the call (core/src/motion.rs). The sky plot is the
+  // Directions plot's projection (azimuthal equidistant, centre = zenith,
+  // +Y up, +X right, extended below the horizon like the spatial maps),
+  // magnified around the call's direction: the displacement is 0.01-10 deg.
+
+  // Sky-plot coordinates in degrees (r = 90 - el; +X right, +Y up).
+  function skyXY(az, el) { const r = 90 - el, a = az * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; }
+  // A tangent-plane step at (az, el) (d1 along increasing azimuth x cos el,
+  // d2 along increasing elevation; deg) on the sky plot (deg): the local
+  // Jacobian of the projection (motion.rs `delta_of`).
+  function tanToSky(az, el, d1, d2) {
+    const a = az * Math.PI / 180, eps = (90 - el) * Math.PI / 180;
+    const k = Math.abs(Math.sin(eps)) > 1e-9 ? eps / Math.sin(eps) : 1;
+    return [-d2 * Math.cos(a) - k * d1 * Math.sin(a), -d2 * Math.sin(a) + k * d1 * Math.cos(a)];
+  }
+  // 1-sigma ellipse of a 2x2 covariance (deg^2): {major, minor, angle deg from axis 1 toward axis 2}.
+  function eig2(c) {
+    const a = c[0][0], b = 0.5 * (c[0][1] + c[1][0]), d = c[1][1];
+    const tr = 0.5 * (a + d), det = Math.sqrt(Math.max(0, 0.25 * (a - d) * (a - d) + b * b));
+    const l1 = tr + det, l2 = tr - det;
+    const ang = Math.abs(b) < 1e-30 && a >= d ? 0 : Math.atan2(l1 - a, b || 1e-30) * 180 / Math.PI;
+    return { major: Math.sqrt(Math.max(0, l1)), minor: Math.sqrt(Math.max(0, l2)), angle: ang };
+  }
+  function dfmt(x) {
+    // Degrees with sensible precision for 0.001..20 deg.
+    if (x == null || !isFinite(x)) return '–';
+    const a = Math.abs(x);
+    return x.toFixed(a >= 10 ? 1 : a >= 1 ? 2 : a >= 0.1 ? 3 : 4);
+  }
+  // A grid or scale value with as many decimals as its step needs.
+  function gfmt(x, step) {
+    let d = Math.max(0, Math.ceil(-Math.log10(step) - 1e-9));
+    if (Math.abs(step * Math.pow(10, d) - Math.round(step * Math.pow(10, d))) > 1e-6) d++;
+    return x.toFixed(Math.min(4, d));
+  }
+  function arrow(ctx, x0, y0, x1, y1, head) {
+    const L = Math.hypot(x1 - x0, y1 - y0);
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    if (L < 2) return;
+    const ux = (x1 - x0) / L, uy = (y1 - y0) / L, h = Math.min(head, 0.45 * L);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - h * ux + 0.5 * h * uy, y1 - h * uy - 0.5 * h * ux); ctx.lineTo(x1 - h * ux - 0.5 * h * uy, y1 - h * uy + 0.5 * h * ux); ctx.closePath(); ctx.fill();
+  }
+
+  function drawMotion(m, E) {
+    const M = E.motion;
+    const { ctx, w, h } = canvas((w) => Math.min(w, 460) + 62);
+    const top = 46, size = h - top - 16, cx = w / 2, cy = top + size / 2;
+    const az0 = M.az_deg, el0 = M.el_deg;
+    const [se, sl] = M.segments;
+    const pE = skyXY(se.az_deg, se.el_deg), pL = skyXY(sl.az_deg, sl.el_deg);
+    const raw = M.raw, del = M.delta, b = M.bias;
+    const add = (p, v) => [p[0] + v[0], p[1] + v[1]];
+    // Bias-corrected late direction: the late one minus the bias.
+    const pC = b ? add(pL, tanToSky(az0, el0, -b.d_deg[0], -b.d_deg[1])) : null;
+    const tip = pC || pL;
+    const tipEll = eig2(del.cov_deg2);
+    // Window: everything drawn, with margin; at least +-0.02 deg.
+    const kmax = (() => { const eps = (90 - el0) * Math.PI / 180; return Math.abs(Math.sin(eps)) > 1e-9 ? Math.max(1, eps / Math.sin(eps)) : 1; })();
+    const pts = [[pE, 2 * se.ellipse.major_deg * kmax], [pL, 2 * sl.ellipse.major_deg * kmax], [tip, 2 * tipEll.major * kmax]];
+    if (pC) pts.push([pL, 0]);
+    const mx = 0.5 * (Math.min(...pts.map((q) => q[0][0])) + Math.max(...pts.map((q) => q[0][0])));
+    const my = 0.5 * (Math.min(...pts.map((q) => q[0][1])) + Math.max(...pts.map((q) => q[0][1])));
+    let hw = 0.02;
+    for (const [p, ext] of pts) hw = Math.max(hw, 1.18 * (Math.max(Math.abs(p[0] - mx), Math.abs(p[1] - my)) + ext));
+    const sc = (size / 2) / hw; // px per plot degree
+    const X = (p) => cx + sc * (p[0] - mx), Y = (p) => cy - sc * (p[1] - my);
+    // Frame and grid (clipped to the square).
+    const x0 = cx - size / 2, y0 = top;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, size, size); ctx.fillStyle = css('--sky'); ctx.fill(); ctx.clip();
+    const g = niceStep(2 * hw, 5);
+    const r0 = 90 - el0;
+    ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1; ctx.fillStyle = css('--muted'); ctx.font = '9px system-ui';
+    // Elevation circles (arcs near the view) and azimuth radials.
+    const dAz = Math.min(180, (2.2 * hw / Math.max(r0 - 1.5 * hw, 1e-6)) * 180 / Math.PI);
+    let nEl = 0;
+    // Labels sit ~0.8 window half-widths from the data: elevation labels on
+    // the left side, azimuth labels on the lower side.
+    const side = Math.min(170, (0.8 * hw / Math.max(r0, 1e-6)) * 180 / Math.PI);
+    for (let el = Math.ceil((el0 - 1.6 * hw) / g) * g; el <= el0 + 1.6 * hw + 1e-9 && nEl < 40; el += g, nEl++) {
+      if (el > 90 + 1e-9 || el < -90) continue;
+      ctx.setLineDash(Math.abs(el) < 1e-9 ? [] : [2, 3]);
+      ctx.lineWidth = Math.abs(el) < 1e-9 ? 1.4 : 1;
+      ctx.beginPath();
+      for (let i = 0; i <= 96; i++) { const p = skyXY(az0 - dAz + 2 * dAz * i / 96, el); if (i === 0) ctx.moveTo(X(p), Y(p)); else ctx.lineTo(X(p), Y(p)); }
+      ctx.stroke();
+      const [a, b] = [skyXY(az0 - side, el), skyXY(az0 + side, el)];
+      const lp = X(a) < X(b) ? a : b;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+      ctx.fillText(`el ${gfmt(el, g)}°`, Math.max(x0 + 2, X(lp) + 3), Y(lp) - 1);
+    }
+    const ga = niceStep(Math.min(90, (2 * hw / Math.max(r0, 2 * hw)) * 180 / Math.PI), 4);
+    let nAz = 0;
+    for (let az = Math.ceil((az0 - dAz) / ga) * ga; az <= az0 + dAz + 1e-9 && nAz < 40; az += ga, nAz++) {
+      const a = skyXY(az, Math.min(90, el0 + 3 * hw)), z = skyXY(az, el0 - 3 * hw);
+      ctx.setLineDash([2, 3]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(a), Y(a)); ctx.lineTo(X(z), Y(z)); ctx.stroke();
+      const [a1, a2] = [skyXY(az, Math.min(90, el0 + 0.8 * hw)), skyXY(az, el0 - 0.8 * hw)];
+      const lp = Y(a1) > Y(a2) ? a1 : a2;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      if (nAz % 2 === 0 && r0 > 2 * hw) ctx.fillText(`az ${gfmt(((az % 360) + 360) % 360, ga)}°`, Math.min(x0 + size - 32, Math.max(x0 + 32, X(lp))), Y(lp) + 2);
+    }
+    ctx.setLineDash([]);
+    if (r0 < 2 * hw) { const z = [0, 0]; ctx.fillStyle = css('--muted'); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillRect(X(z) - 2, Y(z) - 0.5, 4, 1); ctx.fillRect(X(z) - 0.5, Y(z) - 2, 1, 4); ctx.fillText('zenith', X(z) + 4, Y(z)); }
+    // Ellipses in the tangent plane at the call's direction -> sky plot.
+    const ellipse = (p, major, minor, angDeg, k) => {
+      const a = angDeg * Math.PI / 180;
+      ctx.beginPath();
+      for (let i = 0; i <= 64; i++) {
+        const t = 2 * Math.PI * i / 64;
+        const d1 = k * (major * Math.cos(t) * Math.cos(a) - minor * Math.sin(t) * Math.sin(a));
+        const d2 = k * (major * Math.cos(t) * Math.sin(a) + minor * Math.sin(t) * Math.cos(a));
+        const q = add(p, tanToSky(az0, el0, d1, d2));
+        if (i === 0) ctx.moveTo(X(q), Y(q)); else ctx.lineTo(X(q), Y(q));
+      }
+      ctx.closePath();
+    };
+    // The difference's 1-sigma ellipse at the tip (all terms: noise x chi^2, range, array model, bias).
+    ellipse(tip, tipEll.major, tipEll.minor, tipEll.angle, 1);
+    ctx.fillStyle = `rgba(${css('--heat')},0.14)`; ctx.fill(); ctx.strokeStyle = css('--cone'); ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+    const segColor = [css('--accent'), css('--warn')];
+    [se, sl].forEach((sg, i) => {
+      const p = i ? pL : pE;
+      ctx.strokeStyle = segColor[i];
+      ellipse(p, sg.ellipse.major_deg, sg.ellipse.minor_deg, sg.ellipse.angle_deg, 2); ctx.globalAlpha = 0.45; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ellipse(p, sg.ellipse.major_deg, sg.ellipse.minor_deg, sg.ellipse.angle_deg, 1); ctx.lineWidth = 1.6; ctx.stroke();
+    });
+    // Arrows: raw early -> late; bias-corrected (dashed) and the bias (dotted).
+    const head = 9;
+    if (pC) {
+      ctx.strokeStyle = css('--muted'); ctx.fillStyle = css('--muted'); ctx.lineWidth = 1; ctx.setLineDash([1.5, 2.5]);
+      ctx.beginPath(); ctx.moveTo(X(pC), Y(pC)); ctx.lineTo(X(pL), Y(pL)); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.strokeStyle = css('--ink'); ctx.fillStyle = css('--ink'); ctx.lineWidth = 1.8;
+    arrow(ctx, X(pE), Y(pE), X(pL), Y(pL), head);
+    if (pC) { ctx.strokeStyle = css('--ok'); ctx.fillStyle = css('--ok'); ctx.lineWidth = 2; ctx.setLineDash([5, 3]); arrow(ctx, X(pE), Y(pE), X(pC), Y(pC), head); ctx.setLineDash([]); }
+    [pE, pL].forEach((p, i) => { ctx.fillStyle = segColor[i]; ctx.beginPath(); ctx.arc(X(p), Y(p), 3.6, 0, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = css('--card'); ctx.lineWidth = 1; ctx.stroke(); });
+    ctx.restore();
+    ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; ctx.beginPath(); ctx.rect(x0, y0, size, size); ctx.stroke();
+    // Scale bar (bottom left) in plot degrees: 1 deg of elevation = 1 deg here.
+    const L = niceStep(hw * 0.9, 2), lx = x0 + 10, ly = y0 + size - 12;
+    ctx.strokeStyle = css('--ink'); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + L * sc, ly); ctx.moveTo(lx, ly - 4); ctx.lineTo(lx, ly + 4); ctx.moveTo(lx + L * sc, ly - 4); ctx.lineTo(lx + L * sc, ly + 4); ctx.stroke();
+    ctx.fillStyle = css('--ink'); ctx.font = '600 10px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText(`${gfmt(L, L)}°`, lx, ly - 5);
+    // Locator: the whole sky (horizon ring), the zoom window marked.
+    const ri = Math.max(18, Math.min(30, size * 0.09)), ix = x0 + size - ri - 6, iy = y0 + ri + 6, Rh = ri / (130 / 90);
+    ctx.fillStyle = css('--card'); ctx.beginPath(); ctx.arc(ix, iy, ri + 4, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ix, iy, Rh, 0, 2 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(ix, iy, ri, 0, 2 * Math.PI); ctx.setLineDash([1.5, 2]); ctx.stroke(); ctx.setLineDash([]);
+    const c0 = skyXY(az0, el0), q = Rh / 90, bx = ix + c0[0] * q, by = iy - c0[1] * q, bs = Math.max(3, hw * q);
+    ctx.strokeStyle = css('--bad'); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.rect(bx - bs, by - bs, 2 * bs, 2 * bs); ctx.stroke();
+    ctx.fillStyle = css('--muted'); ctx.font = '8px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText('+Y', ix, iy - ri - 1);
+    // Legend and headline above the plot.
+    const khz = (bnd) => `${fmt(bnd[0] / 1000, 1)}–${fmt(bnd[1] / 1000, 1)} kHz`;
+    ctx.font = '600 12px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = css('--ink');
+    ctx.fillText(`Δ ${dfmt(del.angle_deg)}° ± ${dfmt(del.sigma_deg)}° · ${fmt(del.rate_deg_s, del.rate_deg_s < 10 ? 2 : 1)} ± ${fmt(del.rate_sigma_deg_s, del.rate_sigma_deg_s < 10 ? 2 : 1)} °/s · Δ/σ ${fmt(del.significance, 1)}`, 2, 2);
+    ctx.font = '10px system-ui';
+    ctx.fillStyle = segColor[0]; ctx.fillText(`● early ${fmt(se.t0_ms, 0)}–${fmt(se.t1_ms, 0)} ms · ${khz(se.band_hz)}`, 2, 18);
+    ctx.fillStyle = segColor[1]; ctx.fillText(`● late ${fmt(sl.t0_ms, 0)}–${fmt(sl.t1_ms, 0)} ms · ${khz(sl.band_hz)}`, 2, 31);
+    ctx.textAlign = 'right'; ctx.fillStyle = css('--muted');
+    ctx.fillText(b ? '→ raw  ⇢ bias-corrected' : '→ early to late', w - 2, 18);
+    ctx.fillText('shaded: 1σ of Δ', w - 2, 31);
+  }
+
+  function renderMotionInfo(m, E, pending) {
+    const v = (x, d) => (x == null ? '–' : fmt(x, d));
+    if (!E || !E.motion) {
+      const err = E && E.error ? escapeHtml(E.error) : pending ? 'Re-analysing this probe at the new fraction…' : 'No motion estimate for this probe.';
+      $('retinfo').innerHTML = `<p class="small ${E && E.error ? 'err' : 'muted'}">${err}</p>` + motionHelp();
+      bindHelp();
+      return;
+    }
+    const M = E.motion, d = M.delta, r = M.raw, b = M.bias;
+    const [se, sl] = M.segments;
+    const rate = (x, s) => `${v(x, Math.abs(x) < 10 ? 2 : 1)} ± ${v(s, Math.abs(s) < 10 ? 2 : 1)}`;
+    const p = d.p_value < 0.001 ? 'p &lt; 0.001' : `p = ${v(d.p_value, 3)}`;
+    const verdict = d.mahalanobis > 2.45 ? '<span class="warn">moved (p &lt; 5 %)</span>' : '<span class="muted">consistent with a still source</span>';
+    const bearing = d.bearing_sigma_deg >= 90 ? 'undetermined' : `${v(d.bearing_deg, 0)}° ± ${v(d.bearing_sigma_deg, 0)}°`;
+    let h = `<div class="motionsum">Δ ${dfmt(d.angle_deg)}° ± ${dfmt(d.sigma_deg)}° · ${rate(d.rate_deg_s, d.rate_sigma_deg_s)} °/s<div class="sub">Δ/σ ${v(d.significance, 2)} · ${p} · ${verdict}${b ? ' · bias-corrected' : ''}</div></div>`;
+    if (M.note) h += `<p class="small warn">${escapeHtml(M.note)}</p>`;
+    if (E.still) h += '<p class="small"><span class="tag">still</span> This probe is a bias-calibration sample (recorded holding still).</p>';
+    const rows = [
+      ['Angle early → late', `${dfmt(d.angle_deg)}° ± ${dfmt(d.sigma_deg)}° <span class="pm">noise alone ± ${dfmt(d.sigma_noise_deg)}°</span>`],
+      ['Angular speed', `${rate(d.rate_deg_s, d.rate_sigma_deg_s)} °/s`],
+      ['along azimuth (× cos el)', `${rate(d.rate_az_deg_s, d.rate_az_sigma_deg_s)} °/s <span class="pm">Δaz·cos el ${dfmt(d.d_deg[0])}°</span>`],
+      ['along elevation', `${rate(d.rate_el_deg_s, d.rate_el_sigma_deg_s)} °/s <span class="pm">Δel ${dfmt(d.d_deg[1])}°</span>`],
+      ['Travel on the sky plot', `${bearing} <span class="pm">clockwise from up (+Y, rear)</span>`],
+      ['Significance', `Δ/σ ${v(d.significance, 2)} · Mahalanobis ${v(d.mahalanobis, 2)} · ${p}`],
+      ['Arrival differences', `χ²/dof ${v(M.chi2_dof, 2)} (${M.dof} dof)${M.chi2_dof > 1 ? ' <span class="pm">σ scaled by √(χ²/dof)</span>' : ''}`],
+      ['Time between parts', `${v(M.dt_ms, 1)} ms <span class="pm">timing centres; nominal (1 − f)·duration ${v(M.dt_nominal_ms, 1)} ms</span>`],
+      ['Same spectrum in both parts', M.same_spectrum ? '<span class="ok">yes</span>' : '<span class="warn">no</span>'],
+      ['Range (shared)', `${v(M.range_mm / 1000, 2)} m`],
+    ];
+    if (b) {
+      rows.push(['Raw (before bias)', `${dfmt(r.angle_deg)}° ± ${dfmt(r.sigma_deg)}° · ${rate(r.rate_deg_s, r.rate_sigma_deg_s)} °/s · Δ/σ ${v(r.significance, 2)}`]);
+      rows.push(['Bias subtracted', `Δaz·cos el ${dfmt(b.d_deg[0])}°, Δel ${dfmt(b.d_deg[1])}° (|${dfmt(b.angle_deg)}°|) <span class="pm">mean of ${b.n} still call${b.n === 1 ? '' : 's'} ${b.near ? 'within 25° of this direction' : 'of this call type (none near this direction)'}; their scatter ${dfmt(b.scatter_deg[0])}° / ${dfmt(b.scatter_deg[1])}°</span>`]);
+    } else {
+      rows.push(['Bias subtracted', '<span class="muted">none (no still calls of this call type and fraction yet)</span>']);
+    }
+    h += `<div class="tablewrap"><table class="rettable motion">${rows.map(([k, x]) => `<tr><td>${k}</td><td>${x}</td></tr>`).join('')}</table></div>`;
+    const seg = (s) => [
+      `${v(s.t0_ms, 1)}–${v(s.t1_ms, 1)} ms <span class="pm">centre ${v(s.centre_ms, 1)} ms</span>`,
+      `${v(s.band_hz[0] / 1000, 2)}–${v(s.band_hz[1] / 1000, 2)} kHz <span class="pm">RMS ${v(s.rms_hz / 1000, 2)} kHz</span>`,
+      `${v(s.snr_db, 0)} dB`,
+      `${s.channels}`,
+      `${v(s.az_deg, 2)}° / ${v(s.el_deg, 2)}°`,
+      `±${dfmt(s.cone68_deg)}° / ±${dfmt(s.cone95_deg)}°`,
+      `${v(s.rms_us, 2)} µs`,
+    ];
+    const names = ['Part of the call', 'Band', 'SNR (correlation)', 'Channels', 'Direction az / el', 'Cone 68 / 95 % (noise)', 'Fit residual RMS'];
+    const a = seg(se), c = seg(sl);
+    h += `<div class="tablewrap"><table class="rettable motion"><tr><th></th><th>Early</th><th>Late</th></tr>${names.map((n, i) => `<tr><td>${n}</td><td>${a[i]}</td><td>${c[i]}</td></tr>`).join('')}</table></div>`;
+    h += `<p class="small muted">${escapeHtml(M.call)} · f = ${v(100 * M.fraction, 1)} % · computed in ${v(M.compute_ms, 0)} ms. Sky plot: the Directions plot's projection magnified around this call (scale bar in degrees; the small disc shows where); ● early and late directions with their 1σ (solid) and 2σ (dotted) ellipses from arrival noise alone (the array model's error moves both alike and cancels in their difference); the shaded ellipse is the difference's 1σ with everything included.</p>`;
+    $('retinfo').innerHTML = h + motionHelp();
+    bindHelp();
+  }
+  function motionHelp() {
+    return `<details id="rethelp" class="small"${R.helpOpen ? ' open' : ''}><summary>How the Motion view works</summary>
+<p><b>What it measures.</b> The direction of the first f of the call against that of the last f (f = 10–50 %, default one third). Each part's arrival at each microphone is found with that part of the call as the matched filter, anchored on the calibration pipeline's validated picks (so no part can slip a carrier cycle); both parts are fitted with the same channels, weights and range, so the array model's own error cancels in their difference. Angular speed = angle / time between the parts' timing centres. σ: arrival noise (measured before the call), scaled by √(χ²/dof) of the arrival differences, plus the range and array-model uncertainty (which grow with the angle), plus the bias's own uncertainty.</p>
+<p><b>Reading it.</b> For a still source Δ/σ is about 1.25 on average and above 2.45 in 5 % of calls; above ~2.5 suggests real motion. The angle is never negative, so tiny "motions" are mostly noise. Birds move 2–5 °/s: 0.1–0.75° per call, at or below what this array resolves; swing the phone (tens of °/s) to see clear motion.</p>
+<p><b>Frequency confound.</b> A chirp's first and last thirds are different bands (2–4.7 vs 7.3–10 kHz for the 2–10 kHz chirp), so anything frequency-dependent (diffraction by the towers, the board's reflection a few cm under the ports, the microphones' phase) looks like motion. The Motion calls repeat one 2–10 kHz sweep three times, so at f = 33 % both parts are the same sweep (the "2 up + 1 down" variant plays the last sweep time-reversed: the same spectrum, but the room's reverberation of the earlier sweeps, which arrives exactly one or two sweeps later, no longer lines up with it); the noise burst's parts have statistically the same spectrum. The bird tests are narrowband and their parts cover different frequencies.</p>
+<p><b>Bias calibration.</b> Tick "holding still" and take at least 5 chirps per call type and fraction with the phone held still, from the directions you will test. The server stores each still call's early→late difference and subtracts the mean of the still calls within 25° of a probe's direction (else of all still calls of that call type and fraction), adding its uncertainty. "Mark this probe as still" adds a probe after the fact; "Clear still calls" starts over for the selected call type.</p></details>`;
+  }
+  function bindHelp() {
+    const info = $('retinfo');
+    const d = info.querySelector ? info.querySelector('#rethelp') : null;
+    if (d && d.addEventListener) d.addEventListener('toggle', () => { R.helpOpen = d.open; });
+  }
+
+  // Motion controls (static in index.html): fraction label and alignment,
+  // still checkbox, the bias estimate of the selected call type, buttons.
+  function updateMotionOpts() {
+    const m = R.cache.get(R.id);
+    const spec = (m && m.call) || selectedCall();
+    const f = effFrac(spec, R.fracPct);
+    $('retfracval').textContent = R.fracPct === 33 || Math.abs(f - 1 / 3) < 1e-9 ? '33 %' : `${R.fracPct} %`;
+    let note;
+    if (!spec) note = '';
+    else if (spec.kind === 'sweeps') note = onSweepBoundary(spec, f) ? `f = ${fmt(100 * f, 0)} % (aligned with the sweeps: both parts are the same sweep)` : `f = ${fmt(100 * f, 0)} % is not on a sweep boundary (every ${fmt(100 / spec.count, 1)} %): the parts differ in frequency`;
+    else if (spec.kind === 'noise') note = `f = ${fmt(100 * f, 0)} %: the noise burst's parts have statistically the same spectrum`;
+    else note = `f = ${fmt(100 * f, 0)} %: this call's parts cover different frequencies (frequency confound; use the bias calibration)`;
+    const E = m ? motionFor(m.id, m.call).e : null;
+    if (E && E.motion && E.motion.note && !(spec && spec.kind === 'sweeps' && onSweepBoundary(spec, f))) note = E.motion.note;
+    $('retfracnote').textContent = note;
+    $('retstill').checked = R.still;
+    // Bias of the selected call type at this fraction.
+    const call = selectedCall();
+    const cf = effFrac(call, R.fracPct);
+    const groups = (R.bias && R.bias.groups) || [];
+    const label = callLabel(call);
+    let gi = groups.find((x) => x.label === label && Math.abs(x.fraction - cf) < 0.002);
+    if (!gi && groups.length === 1 && Math.abs(groups[0].fraction - cf) < 0.002 && !groups[0].label) gi = groups[0];
+    let bh;
+    if (!R.bias) bh = '<span class="muted">Bias estimate: asking the server…</span>';
+    else if (!gi || !gi.n) bh = `<span class="muted">No still calls yet for ${escapeHtml(label || 'this call type')} at f = ${fmt(100 * cf, 0)} % (take ≥ 5 holding the phone still).</span>`;
+    else {
+      bh = `<b>Still-call bias</b> for ${escapeHtml(gi.label || label)}, f = ${fmt(100 * gi.fraction, 0)} %: n = ${gi.n}${gi.n < 5 ? ' <span class="warn">(fewer than 5)</span>' : ''} · Δaz·cos el ${dfmt(gi.d_deg[0])}°, Δel ${dfmt(gi.d_deg[1])}° · |mean| ${dfmt(gi.angle_deg)}° ± ${dfmt(gi.se_deg)}° · scatter ${dfmt(gi.scatter_deg[0])}° / ${dfmt(gi.scatter_deg[1])}°`;
+    }
+    if (R.bias && R.bias.total != null) bh += ` <span class="muted">· ${R.bias.total} still probe${R.bias.total === 1 ? '' : 's'} stored</span>`;
+    $('retbias').innerHTML = bh;
+    const ms = $('retmarkstill');
+    ms.disabled = R.id === null;
+    ms.textContent = R.stillOf.get(R.id) ? 'Unmark: not still' : 'Mark this probe as still';
+  }
+
   // ------------------------------------------------------------ render
   function render() {
     for (const b of $('retviews').querySelectorAll('button')) b.classList.toggle('on', b.dataset.v === R.view);
@@ -489,6 +865,25 @@
     renderOpts(m);
     const cv = $('retcanvas');
     if (R.view !== 'srp') cv.onclick = null;
+    if (R.view === 'motion' && m) {
+      const { f, e } = motionFor(m.id, m.call);
+      // Missing or stale (the still samples changed since): ask for it.
+      const stale = !e || e.gen !== R.biasGen;
+      if (stale && m.snr_db != null) requestMotion(m.id, f);
+      try {
+        if (e && e.motion) drawMotion(m, e);
+        else {
+          const { ctx, w, h } = canvas(() => 110);
+          ctx.fillStyle = css('--muted'); ctx.font = '13px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(e && e.error ? 'No motion estimate: ' + e.error : stale ? 'Re-analysing at f = ' + fmt(100 * f, 0) + ' %…' : 'No motion estimate for this probe', w / 2, h / 2);
+        }
+        renderMotionInfo(m, e, stale);
+      } catch (err) {
+        $('retinfo').textContent = 'Drawing failed: ' + err.message;
+        throw err;
+      }
+      return;
+    }
     if (!m || !m.returns) {
       const { ctx, w, h } = canvas(() => 110);
       ctx.fillStyle = css('--muted'); ctx.font = '13px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -512,10 +907,31 @@
   $('retprev').addEventListener('click', () => { const i = R.list.findIndex((x) => x.id === R.id); if (i > 0) show(R.list[i - 1].id); });
   $('retnext').addEventListener('click', () => { const i = R.list.findIndex((x) => x.id === R.id); if (i >= 0 && i < R.list.length - 1) show(R.list[i + 1].id); });
   for (const b of $('retviews').querySelectorAll('button')) b.addEventListener('click', () => { R.view = b.dataset.v; render(); });
+  // Motion controls.
+  $('retfrac').value = String(R.fracPct);
+  $('retfrac').addEventListener('input', () => {
+    R.fracPct = clampPct(Number($('retfrac').value));
+    $('retfracval').textContent = `${R.fracPct} %`;
+    clearTimeout(R.fracTimer);
+    R.fracTimer = setTimeout(() => { store('pacal.motionFracPct', R.fracPct); requestBias(); render(); }, 300);
+  });
+  $('retstill').addEventListener('change', () => { R.still = !!$('retstill').checked; store('pacal.motionStill', R.still ? '1' : '0'); });
+  $('retcall').addEventListener('change', () => { requestBias(); updateMotionOpts(); });
+  $('retbiasclear').addEventListener('click', () => {
+    const call = selectedCall();
+    if (typeof confirm === 'function' && !confirm(`Clear the still calls of ${callLabel(call) || 'this call type'}?`)) return;
+    R.biasDirty = true;
+    send(call ? { t: 'probe_motion_bias_clear', call } : { t: 'probe_motion_bias_clear' });
+  });
+  $('retmarkstill').addEventListener('click', () => {
+    if (R.id === null) return;
+    R.biasDirty = true;
+    send({ t: 'probe_still', id: R.id, still: !R.stillOf.get(R.id) });
+  });
   window.addEventListener('resize', () => render());
   try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render()); } catch (e) { /* old browsers */ }
   // After every (re)connect, fetch the server's probe history.
-  setInterval(() => { if (S.wsReady && S.ws !== R.lastWs) { R.lastWs = S.ws; send({ t: 'probe_list' }); } }, 500);
+  setInterval(() => { if (S.wsReady && S.ws !== R.lastWs) { R.lastWs = S.ws; send({ t: 'probe_list' }); requestBias(); } }, 500);
   window.Returns = { handle, render, state: R };
   render();
 })();

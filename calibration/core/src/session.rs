@@ -12,7 +12,7 @@ use crate::pipeline;
 use crate::report::CalibrationResult;
 use crate::signals::CallSpec;
 use crate::solver::{self, CallObs, Solution, SolveError, SolverConfig};
-use crate::tdoa::Arrivals;
+use crate::tdoa::{self, Arrivals};
 use pacal_proto::CHANNELS;
 use rustfft::FftPlanner;
 use serde::{Deserialize, Serialize};
@@ -268,6 +268,22 @@ pub fn assess_coverage(geom: &Geometry, c_mm_per_us: f64, calls: &[(&Arrivals, &
         coverage::rejudge(&mut cov, &CoverageConfig::default());
     }
     cov
+}
+
+/// A narrowband call (the bird-like test calls) cannot calibrate the array:
+/// its picks can slip whole carrier cycles and an echo within its 0.5-0.7 ms
+/// pulse cannot be gated off, so in simulation the positions come out 1-4 mm
+/// wrong with a stated sigma that covers that a third of the time. Such a
+/// run gets a failing "call" check (never "good").
+pub fn add_call_check(cov: &mut Coverage, call: &CallSpec) {
+    if tdoa::is_narrowband(call.band()) {
+        cov.checks.push(Check {
+            name: "call".into(),
+            ok: false,
+            detail: format!("{} is a narrowband test call (bird-like), not a calibration call: its directions have wide cones and a solve with it is not trustworthy (1-4 mm off in simulation). Calibrate with a chirp.", call.label()),
+        });
+        coverage::rejudge(cov, &CoverageConfig::default());
+    }
 }
 
 /// Per-port share of calls in which the port disagreed with the array model

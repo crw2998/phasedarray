@@ -1,7 +1,8 @@
 //! Pieces of the Returns mode shared by the server (`returns.rs`) and the
 //! offline `pacal-returns` CLI (included there with `#[path]`): the array
 //! model (nominal geometry, or the calibration saved in a session's
-//! `result.json`), and the direction and arrivals JSON of `probe_result`.
+//! `result.json`), the direction and arrivals JSON of `probe_result`, and
+//! reading a saved probe's raw window (`data_dir/probes/<id>.json` + `.pcm`).
 //!
 //! `result.json` is read as loose JSON (`solution.mics[].channel`,
 //! `position_mm`, `delay_us`; `solution.model_sigma_us`, `sigma_us`) so that
@@ -12,6 +13,7 @@
 use pacal_core::direction::ArrayModel;
 use pacal_core::geometry::{sound_speed_mm_per_us, Geometry};
 use pacal_core::returns::ProbeOutcome;
+use pacal_core::signals::CallSpec;
 use pacal_core::session;
 use pacal_core::CHANNELS;
 use std::path::Path;
@@ -88,5 +90,37 @@ pub fn arrivals_json(out: &ProbeOutcome) -> Option<serde_json::Value> {
             "pair_sigma_us": a.pair_sigma_us, "gating_shift_us": a.gating_shift_us, "mean_coherence": a.mean_coherence, "inlier_pairs": a.inlier_pairs, "valid": a.valid,
             "repicked": a.repicked, "dropped": a.dropped, "fit_rms_us": a.fit_rms_us, "fit_chi2_dof": a.fit_chi2_dof,
         })
+    })
+}
+
+/// A probe's raw window as saved by the server (`pacal-probe-v1`).
+pub struct SavedProbe {
+    #[allow(dead_code)]
+    pub meta: serde_json::Value,
+    pub chans: Vec<Vec<f64>>,
+    pub call: CallSpec,
+    pub first_frame: f64,
+    pub rate: f64,
+    pub gap: bool,
+    pub temp_c: f64,
+    /// The array model the probe was analysed with, if stored.
+    pub model: Option<ArrayModel>,
+}
+
+/// Read `<path>` (the probe's .json) and its .pcm (i16 LE interleaved).
+pub fn load_probe(json_path: &Path) -> Result<SavedProbe, String> {
+    let meta: serde_json::Value = serde_json::from_slice(&std::fs::read(json_path).map_err(|e| format!("{}: {e}", json_path.display()))?).map_err(|e| e.to_string())?;
+    let pcm = std::fs::read(json_path.with_extension("pcm")).map_err(|e| format!("pcm: {e}"))?;
+    let frames = pcm.len() / (2 * CHANNELS);
+    let chans: Vec<Vec<f64>> = (0..CHANNELS).map(|c| (0..frames).map(|f| i16::from_le_bytes([pcm[(f * CHANNELS + c) * 2], pcm[(f * CHANNELS + c) * 2 + 1]]) as f64).collect()).collect();
+    Ok(SavedProbe {
+        call: serde_json::from_value(meta["call"].clone()).unwrap_or_default(),
+        first_frame: meta["first_frame"].as_f64().unwrap_or(0.0),
+        rate: meta["rate"].as_f64().unwrap_or(24_000.0),
+        gap: meta["gap"].as_bool().unwrap_or(false),
+        temp_c: meta["temp_c"].as_f64().unwrap_or(21.0),
+        model: serde_json::from_value(meta["model"].clone()).ok(),
+        meta,
+        chans,
     })
 }

@@ -50,6 +50,7 @@ use crate::direction::{ArrayModel, DirectionEstimate};
 use crate::dsp::{fft_real, median, next_pow2};
 use crate::geofit;
 use crate::geometry::{angle_between_deg, dist, unit_from_az_el, Geometry};
+use crate::motion::{self, MotionConfig, MotionEstimate};
 use crate::pipeline::{self, MIN_CHANNEL_SNR_DB, MIN_SNR_DB};
 use crate::session::{self, CallOutcome};
 use crate::signals::CallSpec;
@@ -91,6 +92,13 @@ pub struct ReturnsConfig {
     /// Segment margins around the call, ms.
     pub pre_ms: f64,
     pub post_ms: f64,
+    /// Motion view: fraction of the call in each of the early and late parts.
+    #[serde(default = "default_fraction")]
+    pub motion_fraction: f64,
+}
+
+fn default_fraction() -> f64 {
+    motion::DEFAULT_FRACTION
 }
 
 impl Default for ReturnsConfig {
@@ -114,6 +122,7 @@ impl Default for ReturnsConfig {
             bad_us: 30.0,
             pre_ms: 6.0,
             post_ms: 14.0,
+            motion_fraction: motion::DEFAULT_FRACTION,
         }
     }
 }
@@ -984,6 +993,12 @@ pub struct ProbeOutcome {
     pub accepted: bool,
     pub reject: Option<String>,
     pub returns: Option<Returns>,
+    /// Early vs late part of the call ([`motion::estimate`], raw: no
+    /// stationary bias subtracted), or why there is none.
+    #[serde(default)]
+    pub motion: Option<MotionEstimate>,
+    #[serde(default)]
+    pub motion_error: Option<String>,
 }
 
 impl ProbeOutcome {
@@ -1004,11 +1019,25 @@ impl ProbeOutcome {
 #[allow(clippy::too_many_arguments)]
 pub fn analyze_probe(planner: &mut FftPlanner<f64>, chans: &[Vec<f64>], first_frame: f64, fs: f64, call: &CallSpec, model: &ArrayModel, gap: bool, cfg: &ReturnsConfig) -> ProbeOutcome {
     let Some(o) = session::process_call(planner, chans, first_frame, fs, call, model, None, gap) else {
-        return ProbeOutcome { call: None, raw_arrivals: None, accepted: false, reject: Some("window too short".into()), returns: None };
+        return ProbeOutcome { call: None, raw_arrivals: None, accepted: false, reject: Some("window too short".into()), returns: None, motion: None, motion_error: Some("window too short".into()) };
     };
     let raw = raw_arrivals(planner, chans, first_frame, fs, call, model, &o);
     let returns = compute(planner, &ReturnsInput { chans, first_frame, fs, call, model, outcome: &o, raw: raw.as_ref() }, cfg);
-    ProbeOutcome { accepted: o.ok, reject: o.reject.clone(), call: Some(o), raw_arrivals: raw, returns: Some(returns) }
+    let (motion, motion_error) = match motion_of(planner, chans, first_frame, fs, call, model, &o, cfg.motion_fraction) {
+        Ok(m) => (Some(m), None),
+        Err(e) => (None, Some(e)),
+    };
+    ProbeOutcome { accepted: o.ok, reject: o.reject.clone(), call: Some(o), raw_arrivals: raw, returns: Some(returns), motion, motion_error }
+}
+
+/// The Motion view's estimate for an analysed call at fraction `f`
+/// ([`motion::estimate`] with the default settings).
+#[allow(clippy::too_many_arguments)]
+pub fn motion_of(planner: &mut FftPlanner<f64>, chans: &[Vec<f64>], first_frame: f64, fs: f64, call: &CallSpec, model: &ArrayModel, o: &CallOutcome, f: f64) -> Result<MotionEstimate, String> {
+    if o.snr_db < MIN_SNR_DB {
+        return Err("no call found".into());
+    }
+    motion::estimate(planner, chans, first_frame, fs, call, model, o, &MotionConfig { fraction: f, ..MotionConfig::default() })
 }
 
 /// The call's arrivals before the geometric validation: the same pipeline

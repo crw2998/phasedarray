@@ -30,7 +30,12 @@
 //!    gets an arrival sigma of at least 3 us). All arrivals are then refined
 //!    once more with narrow lag windows and the fit is re-checked; a call
 //!    that still does not fit one source (a channel out after dropping down
-//!    to 6, or chi^2/dof > 25) is rejected.
+//!    to 6, or chi^2/dof > 25) is rejected. For narrowband calls (bandwidth
+//!    < 0.8 x centre frequency: the bird-like test calls) the source's basin
+//!    is chosen jointly with each channel's compressed-pulse envelope peak
+//!    (`geofit::anchored_fit`): picks slipped by whole carrier cycles on
+//!    several channels at once can fit a side lobe or the mirror below the
+//!    array exactly; the envelope cannot slip a cycle.
 //! 5. Validity: a channel needs >= 3 consistent pairs; a call needs >= 6
 //!    channels, >= 12 consistent pairs, a pair-closure RMS <= 15 us and at
 //!    least 5 channels agreeing with one source.
@@ -661,6 +666,17 @@ pub fn estimate(
     if cfg.geo_check {
         result = validate(planner, &gcc, &compressed, &usable, &result, t0, half, fs, band, model, cfg)?;
     }
+    if is_narrowband(band) {
+        // An echo within about one pulse width (1/B: 0.5-0.7 ms for the
+        // bird-like calls) cannot be gated off and shifts the picks
+        // coherently by up to tens of us; pair closure does not see it.
+        let extra = narrowband_sigma_us(band);
+        for c in 0..CHANNELS {
+            if result.valid[c] {
+                result.sigma_us[c] = result.sigma_us[c].hypot(extra);
+            }
+        }
+    }
     result.diag = diag;
     reflection_metric(planner, &gcc, &compressed, t0, half, fs, &mut result, model, cfg);
     Ok(result)
@@ -782,6 +798,48 @@ pub fn channel_var(result: &Arrivals, model: &ArrayModel) -> [f64; CHANNELS] {
     })
 }
 
+/// Calls narrower than this fraction of their centre frequency (the bird-like
+/// test calls; not the chirps, noise or sweeps) get their geometric
+/// validation anchored on envelope peaks (see [`validate`]).
+pub const NARROWBAND_FRACTION: f64 = 0.8;
+
+pub fn is_narrowband(band: (f64, f64)) -> bool {
+    band.1 - band.0 < NARROWBAND_FRACTION * 0.5 * (band.0 + band.1)
+}
+
+/// Extra arrival sigma of a narrowband call's picks, us: `NARROWBAND_SIGMA_K`
+/// pulse widths (1/B) for early reflections that cannot be gated off.
+pub const NARROWBAND_SIGMA_K: f64 = 0.025;
+
+pub fn narrowband_sigma_us(band: (f64, f64)) -> f64 {
+    NARROWBAND_SIGMA_K * 1e6 / (band.1 - band.0).max(1.0)
+}
+
+/// Envelope peak of each valid channel's compressed pulse within +-1.2 pulse
+/// widths (1/B) of its pick, in the picks' time base (us).
+fn envelope_times(compressed: &[Vec<Complex64>], a: &[f64; CHANNELS], valid: &[bool; CHANNELS], t0: f64, fs: f64, band: (f64, f64)) -> ([f64; CHANNELS], [bool; CHANNELS]) {
+    let to_s = 1e-6 * fs;
+    let w = 1.2e6 / (band.1 - band.0) * to_s;
+    let mut env = [0.0; CHANNELS];
+    let mut ok = [false; CHANNELS];
+    for c in 0..CHANNELS {
+        if !valid[c] {
+            continue;
+        }
+        let y = &compressed[c];
+        let centre = t0 + a[c] * to_s;
+        let lo = (centre - w).floor().max(1.0) as usize;
+        let hi = ((centre + w).ceil() as usize).min(y.len().saturating_sub(2));
+        let Some(i) = (lo..=hi).max_by(|&x, &z| y[x].norm().partial_cmp(&y[z].norm()).unwrap()) else { continue };
+        let (l, m, r) = (y[i - 1].norm(), y[i].norm(), y[i + 1].norm());
+        let den = l - 2.0 * m + r;
+        let d = if den < 0.0 { (0.5 * (l - r) / den).clamp(-0.5, 0.5) } else { 0.0 };
+        env[c] = (i as f64 + d - t0) / to_s;
+        ok[c] = true;
+    }
+    (env, ok)
+}
+
 /// Step 4 of the module doc: geometric validation, re-picking and the final
 /// narrow-window refinement.
 #[allow(clippy::too_many_arguments)]
@@ -802,7 +860,18 @@ fn validate(
     let thr: [f64; CHANNELS] = std::array::from_fn(|c| cfg.geo_min_us.max(cfg.geo_k * var[c].sqrt()));
     let win: [f64; CHANNELS] = std::array::from_fn(|c| cfg.repick_base_us + cfg.repick_k * var[c].sqrt());
     let nvalid = count(&result.valid);
-    let Some(rf) = geofit::robust_fit(model, &result.a_us, &var, &result.valid, &thr) else {
+    // A narrowband call's picks can be off by whole carrier cycles on several
+    // channels at once and still fit *some* source (a side lobe, the mirror
+    // below the array plane). Its source basin is then chosen jointly with the
+    // compressed pulses' envelope peaks, which cannot slip a cycle.
+    let fit = if is_narrowband(band) {
+        let (env, env_ok) = envelope_times(compressed, &result.a_us, &result.valid, t0, fs, band);
+        let env_thr = (0.15e6 / (band.1 - band.0)).max(45.0);
+        geofit::anchored_fit(model, &result.a_us, &var, &result.valid, &thr, &env, &env_ok, &[env_thr; CHANNELS])
+    } else {
+        geofit::robust_fit(model, &result.a_us, &var, &result.valid, &thr)
+    };
+    let Some(rf) = fit else {
         return Err(Reject::Geometry(0, nvalid, 0.0));
     };
     let agree = count(&rf.used);

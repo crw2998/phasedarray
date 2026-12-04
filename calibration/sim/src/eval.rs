@@ -442,7 +442,8 @@ pub fn run_trial(cfg: &EvalConfig) -> EvalResult {
     let reflection = Some((res.median_gating_shift_us, median(arrivals.iter().map(|a| a.pair_sigma_us).collect())));
     let _ = (pred, reflection);
     let all: Vec<&pacal_core::tdoa::Arrivals> = all_arrivals.iter().collect();
-    let cov = session::assess_coverage(&geom, c, &arrivals.iter().zip(&dirs_live).collect::<Vec<_>>(), &all, Some(&sol));
+    let mut cov = session::assess_coverage(&geom, c, &arrivals.iter().zip(&dirs_live).collect::<Vec<_>>(), &all, Some(&sol));
+    session::add_call_check(&mut cov, &cfg.call);
     res.verdict = match cov.verdict {
         Verdict::Good => "good",
         Verdict::Almost => "almost",

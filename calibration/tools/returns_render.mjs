@@ -6,6 +6,10 @@
 // replays them to PNG with PIL.
 //
 //   node calibration/tools/returns_render.mjs <probe.json> <outdir> [--width 298] [--dpr 2] [--theme light|dark]
+//        [--call motion90]     (the Returns card's call select, for the Motion view's bias line)
+//        [--frac 33]           (the Motion view's fraction slider, %)
+//        [--extra msgs.json]   (a JSON array of further messages fed after the probe_result,
+//                               e.g. probe_motion_bias, probe_motion)
 //   python3 calibration/tools/returns_render.py <outdir>/frames-<theme>.json <outdir>
 import fs from 'node:fs';
 import path from 'node:path';
@@ -98,7 +102,7 @@ function mkEl(id) {
   const e = { id, value: '', textContent: '', innerHTML: '', className: '', disabled: false, style: {}, dataset: {}, classList: { toggle() {}, add() {}, remove() {} }, addEventListener() {}, querySelectorAll: () => [] };
   return e;
 }
-const views = ['echo', 'cg', 'srp'].map((v) => Object.assign(mkEl('view-' + v), { dataset: { v } }));
+const views = ['echo', 'cg', 'srp', 'motion'].map((v) => Object.assign(mkEl('view-' + v), { dataset: { v } }));
 function $(id) {
   if (els[id]) return els[id];
   if (id === 'retcanvas') { const cv = makeCanvas(); cv.clientWidth = W; cv.parentNode = { clientWidth: W }; return (els[id] = cv); }
@@ -125,15 +129,27 @@ ctx.window = ctx;
 ctx.window.devicePixelRatio = DPR;
 ctx.window.addEventListener = () => {};
 ctx.window.matchMedia = () => ({ addEventListener() {} });
+// The phone's call definitions (app.js, from `const NOISE_TONES` to `function callBuffer`): makeCall.
+{
+  const app = fs.readFileSync(path.join(here, '../web/app.js'), 'utf8');
+  const a = app.indexOf('const NOISE_TONES'), b = app.indexOf('function callBuffer');
+  if (a >= 0 && b > a) vm.runInContext(app.slice(a, b) + '\nthis.makeCall = makeCall;', ctx, { filename: 'app-calls.js' });
+}
+if (opt('call')) $('retcall').value = opt('call');
 vm.runInContext(fs.readFileSync(path.join(here, '../web/returns.js'), 'utf8'), ctx, { filename: 'returns.js' });
 const Rt = ctx.window.Returns;
+if (opt('frac')) Rt.state.fracPct = Number(opt('frac'));
 Rt.handle(msg);
+if (opt('extra')) for (const m of JSON.parse(fs.readFileSync(opt('extra'), 'utf8'))) Rt.handle(m);
 
 // ---------------------------------------------------------------- frames
 const frames = [];
 const cv = $('retcanvas');
 function snap(name) {
-  frames.push({ name, width: cv.width, height: cv.height, bg: theme['--card'], ops: cv.ops, info: $('retinfo').innerHTML, status: $('retstate').innerHTML || $('retstate').textContent, opts: $('retopts').innerHTML });
+  frames.push({
+    name, width: cv.width, height: cv.height, bg: theme['--card'], ops: cv.ops, info: $('retinfo').innerHTML, status: $('retstate').innerHTML || $('retstate').textContent, opts: $('retopts').innerHTML,
+    motion_opts: { frac: $('retfracval').textContent, note: $('retfracnote').textContent, bias: $('retbias').innerHTML, mark: $('retmarkstill').textContent },
+  });
 }
 const R = Rt.state;
 const worst = R.cgMic;
@@ -148,6 +164,7 @@ const combos = [
   ['cg-room', { view: 'cg', cgWin: 'room', cgNorm: false, cgMic: worst }],
   ['srp-grid', { view: 'srp', srpRange: 20, srpSel: null }],
   ['srp-single', { view: 'srp', srpRange: 20, srpSel: 4 }],
+  ['motion', { view: 'motion' }],
 ];
 let failures = 0;
 for (const [name, st] of combos) {

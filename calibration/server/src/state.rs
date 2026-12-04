@@ -832,7 +832,8 @@ fn update_coverage(st: &mut State) {
     let Some(sess) = st.session.as_mut() else { return };
     let calls: Vec<(&Arrivals, &DirectionEstimate)> = sess.detections.iter().filter(|d| d.ok).filter_map(|d| Some((d.arrivals.as_ref()?, d.direction.as_ref()?))).collect();
     let all: Vec<&Arrivals> = sess.detections.iter().filter_map(|d| d.arrivals.as_ref()).collect();
-    let cov = session::assess_coverage(&geom, sound_speed_mm_per_us(sess.meta.temp_c), &calls, &all, sess.solution.as_ref());
+    let mut cov = session::assess_coverage(&geom, sound_speed_mm_per_us(sess.meta.temp_c), &calls, &all, sess.solution.as_ref());
+    session::add_call_check(&mut cov, &sess.meta.call);
     let _ = tx.send(msg("coverage", &cov));
     sess.coverage = Some(cov);
 }

@@ -34,6 +34,9 @@ summary { cursor: pointer; }
 label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 4px; }
 input, select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; min-height: 40px; }
 input[type=range] { padding: 0; }
+/* Long option labels must not widen the page at phone width (360 px). */
+select { max-width: 100%; }
+.grid2 > * { min-width: 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; cursor: pointer; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
@@ -128,3 +131,38 @@ label.inline input { min-height: 0; }
 .tempdev #tempsrc { margin-left: 4px; }
 .tempcal { margin-top: 6px; }
 .tempcal input { max-width: 160px; }
+
+/* Returns: Motion view (web/returns.js) */
+.seg.views button { padding: 7px 6px; }
+.retmotion { margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+.retmotion .slider { color: var(--muted); }
+.retmotion .sliderrow { gap: 8px; }
+.retmotion .sliderrow input { flex: 1; min-width: 0; }
+.retmotion .sliderrow span { min-width: 3.2em; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+.retmotion .row.gap { margin-top: 0; }
+.retmotion .btn { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+.motionsum { font-size: 15px; font-weight: 650; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.motionsum .sub { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.rettable.motion td, .rettable.motion th { white-space: normal; text-align: left; vertical-align: top; }
+.rettable.motion td:first-child { color: var(--muted); width: 38%; }
+.tag { display: inline-block; font-size: 11px; font-weight: 650; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
+.retinfo details { margin-top: 8px; }
+.retinfo details p { margin: 6px 0; }
+
+/* Dataset screen (web/dataset.js) */
+#dsbar { height: 100%; width: 0; background: var(--accent); transition: width 0.1s linear; }
+#dsstate { margin-top: 4px; min-height: 1.4em; overflow-wrap: anywhere; }
+#dsstate.okc { color: var(--ok); font-weight: 600; }
+.dsgen { margin: 8px 0 0; }
+.dsedit { margin-top: 8px; }
+.dsedit summary { color: var(--accent); }
+.dsform { margin-top: 8px; }
+.dsform .err { margin: 4px 0 0; }
+.dscounts { margin: 6px 0; }
+.dslast { margin-top: 8px; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.dslast .motionsum { margin: 2px 0; }
+#dssky { width: 100%; height: 100%; display: block; touch-action: manipulation; }
+.tag.bad { border-color: var(--bad); color: var(--bad); }
+.dsrecent { margin-top: 8px; }
+.dsrecent .toklist li .btn { min-height: 34px; padding: 4px 12px; }
+.dslast .btn.danger { min-height: 38px; }

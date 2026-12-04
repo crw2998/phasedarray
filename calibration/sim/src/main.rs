@@ -3,6 +3,7 @@
 //!   pacal-sim eval    [--calls N] [--dist D] [--trials T] [--seed S] [--table-z MM|none] [--table-coef K] [--table-lowpass HZ]
 //!                     [--reverb] [--shadow P [--shadow-max N] [--shadow-direct G] [--shadow-echo G] [--shadow-delay LO,HI]]
 //!                     [--guard MM] [--noise LSB] [--level LSB] [--jitter US] [--no-solve] [--below FRAC] [--delay-prior US] [--dump-features CSV] [--json]
+//!                     [--call NAME]   (a call of the app: chirp (default), wide, low, noise, motion90, bird, sibilant, thrush, ...)
 //!   pacal-sim sweep   [--trials T] [--table-z MM|none] [--jitter US]  (study table: calls x direction spread)
 //!   pacal-sim stream  --url URL --token-file F [--calls N] [--interval S] [--fast] [--seed S] [--dist D] [--table-z MM|none] [--surface MM] [--truth-out F]
 //!                     [UPLINK]   (UPLINK: see below)
@@ -12,6 +13,11 @@
 //!       (Returns mode check: streams like the device, renders a call every S s with a ceiling and a
 //!        wall reflector, and appends each call's emission time and source to F before it plays,
 //!        for tools/returns_e2e.mjs to send as a phone probe) [UPLINK]
+//!
+//!   pacal-sim motion  [--calls chirp,motion,noise] [--durs 60,90,150] [--rates 0,5,30,100] [--ranges 1000]
+//!                     [--noise 4] [--level 150] [--fractions 0.3333] [--room free|board|disp|reverb] [--trials 40]
+//!                     [--pos-sigma MM] [--delay-sigma US] [--seed S] [--json] [--verbose]   (Monte Carlo of the Returns "Motion" analysis on moving sources;
+//!                     calls: chirp | motion (3 sweeps) | noise, at each duration, or a preset name: bird, sibilant, thrush, ...)
 //!
 //! D: full | ring | high | low | oneside.
 //!
@@ -97,6 +103,12 @@ fn eval_cfg(m: &HashMap<String, String>) -> EvalConfig {
     c.pos_sigma_mm = num(m, "pos-sigma", c.pos_sigma_mm);
     c.delay_sigma_us = num(m, "delay-sigma", c.delay_sigma_us);
     c.jitter_us = num(m, "jitter", c.jitter_us);
+    if let Some(name) = m.get("call") {
+        c.call = CallSpec::preset(name).unwrap_or_else(|| {
+            eprintln!("unknown call {name} (chirp, wide, low, noise, chirp150, noise150, motion60/90/150, bird, sibilant, thrush)");
+            std::process::exit(2)
+        });
+    }
     c
 }
 
@@ -181,9 +193,128 @@ fn main() {
         "follow" => follow(&m),
         "compare" => compare(&m),
         "probe-device" => probe_device(&m),
+        "motion" => motion_study(&m),
         _ => {
             eprintln!("usage: see the top of sim/src/main.rs (eval | sweep | stream | follow | compare | probe-device)");
             std::process::exit(2);
+        }
+    }
+}
+
+fn list<T: std::str::FromStr>(m: &HashMap<String, String>, k: &str, d: &str) -> Vec<T> {
+    m.get(k).map(String::as_str).unwrap_or(d).split(',').filter_map(|x| x.trim().parse().ok()).collect()
+}
+
+/// Monte Carlo of the motion analysis (see sim/src/motion.rs): one table row
+/// per call x duration x fraction x range x noise x rate.
+fn motion_study(m: &HashMap<String, String>) {
+    use pacal_sim::motion::{call_named, room_named, run_motion_trial, summarize, MotionTrialConfig};
+    let calls: Vec<String> = list(m, "calls", "chirp,motion,noise");
+    let durs: Vec<f64> = list(m, "durs", "60,90,150");
+    let rates: Vec<f64> = list(m, "rates", "0,5,30,100");
+    let ranges: Vec<f64> = list(m, "ranges", "1000");
+    let noises: Vec<f64> = list(m, "noise", "4");
+    let fractions: Vec<f64> = list(m, "fractions", "0.333333");
+    let trials: u64 = num(m, "trials", 40);
+    let seed: u64 = num(m, "seed", 1);
+    let level: f64 = num(m, "level", 150.0);
+    let room_name = m.get("room").cloned().unwrap_or_else(|| "free".into());
+    let (room, disp) = room_named(&room_name).unwrap_or_else(|| {
+        eprintln!("unknown room {room_name}");
+        std::process::exit(2)
+    });
+    let json = m.contains_key("json");
+    if !json {
+        println!("room: {room_name}; {trials} trials per row; error = estimate - truth (displacement between the segments' timing centres)");
+        println!("| call | f | range m | noise LSB | rate deg/s | est. | dt ms | SNR early/late dB | bias along deg (se) | sd along / across deg | stated sigma (noise only) deg | z sd (noise only) | in 95% ellipse | rate est / true | p<5% | MDR 2 sigma deg/s (stated) | chi2/dof | ms |");
+        println!("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+    }
+    let mut planner = FftPlanner::new();
+    for name in &calls {
+        let durs_here: Vec<f64> = if matches!(name.as_str(), "chirp" | "motion" | "sweeps" | "noise") { durs.clone() } else { vec![0.0] };
+        for &dur in &durs_here {
+            let Some(call) = call_named(name, dur) else {
+                eprintln!("unknown call {name}");
+                continue;
+            };
+            for &f in &fractions {
+                for &range in &ranges {
+                    for &noise in &noises {
+                        for &rate in &rates {
+                            let rs: Vec<_> = (0..trials)
+                                .map(|t| {
+                                    let cfg = MotionTrialConfig {
+                                        call: call.clone(),
+                                        fraction: f,
+                                        rate_deg_s: rate,
+                                        range_mm: range,
+                                        noise_lsb: noise,
+                                        level_lsb_at_1m: level,
+                                        room: room.clone(),
+                                        dispersion_us_per_khz: disp.clone(),
+                                        seed: seed * 1_000_003 + t * 7919 + (rate as u64) * 31,
+                                        pos_sigma_mm: num(m, "pos-sigma", 0.5),
+                                        delay_sigma_us: num(m, "delay-sigma", 1.0),
+                                        ..MotionTrialConfig::default()
+                                    };
+                                    run_motion_trial(&cfg, &mut planner)
+                                })
+                                .collect();
+                            if m.contains_key("verbose") {
+                                for t in &rs {
+                                    if let Some(e) = &t.est {
+                                        let d = e.raw.d_deg;
+                                        eprintln!(
+                                            "  range {:.0} az {:5.1} el {:4.1} travel {:5.1}: truth [{:+.3} {:+.3}] est [{:+.3} {:+.3}] err [{:+.3} {:+.3}] sigma {:.3} chi2 {:.1} early {:.1}/{:.1} late {:.1}/{:.1} resid e {:?} l {:?}",
+                                            e.range_mm, t.az_deg, t.el_deg, t.travel_deg, t.truth_d_deg[0], t.truth_d_deg[1], d[0], d[1], d[0] - t.truth_d_deg[0], d[1] - t.truth_d_deg[1], e.raw.sigma_deg, e.chi2_dof,
+                                            e.segments[0].az_deg, e.segments[0].el_deg, e.segments[1].az_deg, e.segments[1].el_deg,
+                                            e.segments[0].resid_us.map(|r| r.map(|v| (v * 10.0).round() / 10.0)), e.segments[1].resid_us.map(|r| r.map(|v| (v * 10.0).round() / 10.0))
+                                        );
+                                    } else {
+                                        eprintln!("  az {:5.1} el {:4.1}: {:?}", t.az_deg, t.el_deg, t.error);
+                                    }
+                                }
+                            }
+                            let s = summarize(&rs);
+                            if json {
+                                println!("{}", serde_json::json!({"call": call.label(), "fraction": f, "range_mm": range, "noise_lsb": noise, "rate_deg_s": rate, "room": room_name, "stats": s}));
+                                continue;
+                            }
+                            println!(
+                                "| {} | {:.2} | {:.1} | {} | {} | {}/{} | {:.1} | {:.0}/{:.0} | {:+.3} ({:.3}) | {:.3} / {:.3} | {:.3} ({:.3}) | {:.2} ({:.2}) | {:.0}% | {} | {:.0}% | {:.1} ({:.1}) | {:.1} | {:.0} |",
+                                call.label(),
+                                f,
+                                range / 1000.0,
+                                noise,
+                                rate,
+                                s.estimated,
+                                s.trials,
+                                s.dt_ms,
+                                s.snr_early_db,
+                                s.snr_late_db,
+                                s.along_mean_deg,
+                                s.along_se_deg,
+                                s.along_sd_deg,
+                                s.perp_sd_deg,
+                                s.sigma_deg,
+                                s.sigma_noise_deg,
+                                s.z_sd,
+                                s.z_sd_noise,
+                                100.0 * s.cover95,
+                                if s.rate_ratio.is_finite() { format!("{:.3}", s.rate_ratio) } else { "-".into() },
+                                100.0 * s.detected,
+                                s.mdr_2sigma_deg_s,
+                                s.mdr_stated_deg_s,
+                                s.chi2_dof,
+                                s.ms_median
+                            );
+                            if !s.errors.is_empty() {
+                                eprintln!("  ({} {f:.2} {rate}: {:?})", call.label(), s.errors);
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

@@ -7,11 +7,15 @@
 //! [`report`].
 
 pub mod coverage;
+// Dataset screen: randomized bird-like calls, labels from reference chirps, storage.
+pub mod dataset;
 pub mod direction;
 pub mod dsp;
 pub mod geofit;
 pub mod geometry;
 pub mod linalg;
+// Returns mode's Motion view: early vs late part of one call.
+pub mod motion;
 pub mod pipeline;
 pub mod report;
 // Returns mode (single-chirp echogram / correlogram / SRP views).

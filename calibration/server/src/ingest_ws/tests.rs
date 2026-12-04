@@ -45,8 +45,8 @@ async fn start() -> Harness {
     let (_, token) = auth.create_token("sim-ws");
     let (st, _rx) = State::new(dir.clone());
     let st: Shared = Arc::new(Mutex::new(st));
-    let probes = spawn_loops(&st);
-    let app = App { st: st.clone(), auth, origin: "http://127.0.0.1".into(), oidc: None, pkce: Arc::new(Mutex::new(HashMap::new())), probes };
+    let (probes, datasets) = spawn_loops(&st);
+    let app = App { st: st.clone(), auth, origin: "http://127.0.0.1".into(), oidc: None, pkce: Arc::new(Mutex::new(HashMap::new())), probes, datasets };
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = listener.local_addr().unwrap();
     tokio::spawn(async move { axum::serve(listener, router(app)).await.unwrap() });

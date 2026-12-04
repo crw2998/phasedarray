@@ -28,26 +28,82 @@ function noiseTones(spec) {
   }
   return out;
 }
-function taper(spec, t) {
-  const d = spec.dur, edge = Math.min(0.2 * d, 0.005);
+function edges(t, d, edge) {
   if (t < 0 || t > d) return 0;
   if (t < edge) return 0.5 - 0.5 * Math.cos(Math.PI * t / edge);
   if (t > d - edge) return 0.5 - 0.5 * Math.cos(Math.PI * (d - t) / edge);
   return 1;
 }
-function callSample(spec, t, tones) {
-  const w = taper(spec, t);
-  if (w === 0) return 0;
-  if (spec.kind === 'chirp') return w * Math.sin(2 * Math.PI * (spec.f0 * t + 0.5 * (spec.f1 - spec.f0) / spec.dur * t * t));
-  let s = 0;
-  for (const [f, p] of tones) s += Math.cos(2 * Math.PI * f * t + p);
-  return w * s / Math.sqrt(NOISE_TONES);
+// Amplitude envelope (signals.rs `envelope`): edge tapers; per sweep for
+// 'sweeps' (min(10 % of a sweep, 2 ms)); the whistle's gentle swell.
+function envelope(spec, t) {
+  const d = spec.dur;
+  if (spec.kind === 'sweeps') {
+    if (t < 0 || t > d) return 0;
+    const ts = d / spec.count;
+    const i = Math.min(Math.max(Math.floor(t / ts), 0), spec.count - 1);
+    return edges(t - i * ts, ts, Math.min(0.1 * ts, 0.002));
+  }
+  const w = edges(t, d, Math.min(0.2 * d, 0.005));
+  if (spec.kind === 'whistle') return w === 0 ? 0 : w * (0.6 + 0.4 * Math.sin(Math.PI * t / d));
+  return w;
 }
+function callSample(spec, t, tones) {
+  const w = envelope(spec, t);
+  if (w === 0) return 0;
+  switch (spec.kind) {
+    case 'chirp': return w * Math.sin(2 * Math.PI * (spec.f0 * t + 0.5 * (spec.f1 - spec.f0) / spec.dur * t * t));
+    case 'sweeps': {
+      const ts = spec.dur / spec.count;
+      const i = Math.min(Math.max(Math.floor(t / ts), 0), spec.count - 1);
+      const tau = t - i * ts;
+      return w * Math.sin(2 * Math.PI * (spec.f0 * tau + 0.5 * (spec.f1 - spec.f0) / ts * tau * tau));
+    }
+    case 'bird_sweep': {
+      const ph = spec.f0 * t + (spec.f1 - spec.f0) * 0.5 * (t - spec.dur / Math.PI * Math.sin(Math.PI * t / spec.dur));
+      return w * Math.sin(2 * Math.PI * ph);
+    }
+    case 'sibilant': {
+      const k = 2 * Math.PI * spec.cycles / spec.dur;
+      const ph = spec.fc * t + spec.dev / k * (1 - Math.cos(k * t));
+      return w * Math.sin(2 * Math.PI * ph);
+    }
+    case 'warbler': {
+      // The sibilant's FM with a start phase (dataset screen, randomized).
+      const k = 2 * Math.PI * spec.cycles / spec.dur;
+      const ph = spec.fc * t + spec.dev / k * (Math.cos(spec.phase) - Math.cos(k * t + spec.phase));
+      return w * Math.sin(2 * Math.PI * ph);
+    }
+    case 'whistle': {
+      const g = Math.log(spec.f1 / spec.f0) / spec.dur;
+      const ph = 2 * Math.PI * spec.f0 * (Math.exp(g * t) - 1) / g;
+      return w * (Math.sin(ph) + spec.harmonic * Math.sin(2 * ph));
+    }
+    default: {
+      let s = 0;
+      for (const [f, p] of tones) s += Math.cos(2 * Math.PI * f * t + p);
+      return w * s / Math.sqrt(NOISE_TONES);
+    }
+  }
+}
+// Select values -> call specs (signals.rs `CallSpec::preset`; the noise
+// calls get a random seed here).
 function makeCall(kind) {
+  const seed = () => (Math.random() * 4294967295) >>> 0;
   switch (kind) {
     case 'wide': return { kind: 'chirp', f0: 1000, f1: 11000, dur: 0.06 };
     case 'low': return { kind: 'chirp', f0: 1000, f1: 8000, dur: 0.08 };
-    case 'noise': return { kind: 'noise', f0: 2000, f1: 10000, dur: 0.06, seed: (Math.random() * 4294967295) >>> 0 };
+    case 'noise': return { kind: 'noise', f0: 2000, f1: 10000, dur: 0.06, seed: seed() };
+    case 'chirp90': return { kind: 'chirp', f0: 2000, f1: 10000, dur: 0.09 };
+    case 'chirp150': return { kind: 'chirp', f0: 2000, f1: 10000, dur: 0.15 };
+    case 'noise90': return { kind: 'noise', f0: 2000, f1: 10000, dur: 0.09, seed: seed() };
+    case 'noise150': return { kind: 'noise', f0: 2000, f1: 10000, dur: 0.15, seed: seed() };
+    case 'motion60': return { kind: 'sweeps', f0: 2000, f1: 10000, dur: 0.06, count: 3 };
+    case 'motion90': return { kind: 'sweeps', f0: 2000, f1: 10000, dur: 0.09, count: 3 };
+    case 'motion150': return { kind: 'sweeps', f0: 2000, f1: 10000, dur: 0.15, count: 3 };
+    case 'bird': return { kind: 'bird_sweep', f0: 5000, f1: 7000, dur: 0.08 };
+    case 'sibilant': return { kind: 'sibilant', fc: 6000, dev: 750, cycles: 4, dur: 0.1 };
+    case 'thrush': return { kind: 'whistle', f0: 2000, f1: 3500, dur: 0.25, harmonic: 0.1 };
     default: return { kind: 'chirp', f0: 2000, f1: 10000, dur: 0.05 };
   }
 }
@@ -107,7 +163,7 @@ $('logout').addEventListener('click', async (e) => {
 function connect() {
   const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
   S.ws = ws;
-  ws.onopen = () => { S.wsReady = true; syncBurst(); };
+  ws.onopen = () => { S.wsReady = true; syncBurst(); if (window.Dataset) window.Dataset.connected(); };
   ws.onclose = () => { S.wsReady = false; setTimeout(connect, 1500); };
   ws.onmessage = (ev) => { let m; try { m = JSON.parse(ev.data); } catch (e) { return; } handle(m); };
 }
@@ -130,6 +186,8 @@ const serverUs = (perfMs) => perfMs * 1000 + S.sync.offsetUs;
 function handle(m) {
   // Returns mode (web/returns.js) owns the probe_* messages.
   if (typeof m.t === 'string' && m.t.startsWith('probe')) { if (window.Returns) window.Returns.handle(m); return; }
+  // The dataset screen (web/dataset.js) owns the dataset_* messages.
+  if (typeof m.t === 'string' && m.t.startsWith('dataset_')) { if (window.Dataset) window.Dataset.handle(m); return; }
   switch (m.t) {
     case 'pong': onPong(m); break;
     case 'device': S.device = m; renderDevice(); break;
@@ -521,8 +579,7 @@ $('startbtn').addEventListener('click', async () => {
     S.detections = []; S.latest = null; S.calibration = null; renderCalibration();
   }
   S.nextEmitId = Date.now() % 1000000000;
-  // >= 1 s so one search window (-0.15..+0.5 s) never holds two calls.
-  const interval = Math.max(1.0, parseFloat($('interval').value) || 1.5);
+  const interval = runInterval(kind).interval;
   const durMs = Math.max(0.5, parseFloat($('duration').value) || 4) * 60000;
   S.run = { start: performance.now(), end: performance.now() + durMs, interval, kind, sent: 0, detected: 0, accepted: 0, noAudio: 0, timer: null, seen: new Map() };
   try { if (navigator.wakeLock) S.run.lock = await navigator.wakeLock.request('screen'); } catch (e) { /* optional */ }
@@ -530,6 +587,22 @@ $('startbtn').addEventListener('click', async () => {
   $('exports').classList.add('hidden');
   scheduleNext(1.0);
 });
+// Interval between calls: at least 1 s, and long enough that one search
+// window (-0.15 .. +0.45 s + the call) never holds two calls even with the
+// scheduler's -25 % jitter: (duration + 0.55 s) / 0.75 (1.07 s for the 250 ms
+// thrush whistle). Returns {interval, raised, floor}.
+function runInterval(kind) {
+  const want = parseFloat($('interval').value) || 1.5;
+  const spec = makeCall(kind);
+  const floor = Math.max(1.0, (spec.dur + 0.55) / 0.75);
+  return { interval: Math.max(want, floor), raised: want < floor, floor };
+}
+function renderIntervalNote() {
+  const r = runInterval($('calltype').value);
+  $('intnote').textContent = r.raised ? `raised to ${r.floor.toFixed(2)} s for this call (each search window must hold one call)` : '';
+}
+for (const id of ['calltype', 'interval']) { $(id).addEventListener('change', renderIntervalNote); $(id).addEventListener('input', renderIntervalNote); }
+renderIntervalNote();
 function scheduleNext(delayS) {
   if (!S.run) return;
   S.run.timer = setTimeout(() => {

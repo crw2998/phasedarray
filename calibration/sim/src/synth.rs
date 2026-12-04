@@ -22,6 +22,8 @@ use serde::{Deserialize, Serialize};
 use std::f64::consts::PI;
 
 pub const FS48: f64 = 48_000.0;
+/// Reference frequency of `Scene::dispersion_us_per_khz`, Hz.
+pub const DISPERSION_REF_HZ: f64 = 6000.0;
 
 /// xorshift64* PRNG (deterministic across platforms).
 #[derive(Clone)]
@@ -181,11 +183,32 @@ pub struct Scene {
     pub jitter_us: f64,
     #[serde(default)]
     pub shadow: Option<Shadow>,
+    /// Band-dependent delay per channel (a microphone's phase response, or
+    /// diffraction that differs by band): channel c's phase delay changes by
+    /// `dispersion_us_per_khz[c]` us per kHz about 6 kHz. Empty: none.
+    #[serde(default)]
+    pub dispersion_us_per_khz: Vec<f64>,
 }
 
 impl Scene {
     pub fn new(truth: Truth) -> Self {
-        Self { geom: Geometry::nominal(), truth, temp_c: 21.0, noise_lsb: 4.0, level_lsb_at_1m: 150.0, room: Room::default(), speaker_hp_hz: 900.0, jitter_us: 0.0, shadow: None }
+        Self {
+            geom: Geometry::nominal(),
+            truth,
+            temp_c: 21.0,
+            noise_lsb: 4.0,
+            level_lsb_at_1m: 150.0,
+            room: Room::default(),
+            speaker_hp_hz: 900.0,
+            jitter_us: 0.0,
+            shadow: None,
+            dispersion_us_per_khz: Vec::new(),
+        }
+    }
+
+    /// Extra phase delay of channel `c` at `f` Hz, us (see `dispersion_us_per_khz`).
+    pub fn dispersion_us(&self, c: usize, f_hz: f64) -> f64 {
+        self.dispersion_us_per_khz.get(c).map_or(0.0, |s| s * (f_hz.abs() - DISPERSION_REF_HZ) / 1000.0)
     }
 
     /// True relative arrival (us, before any common offset) of the direct
@@ -337,7 +360,8 @@ pub fn render_call(planner: &mut FftPlanner<f64>, scene: &Scene, call: &CallSpec
                 let off = emit_sample + delay - start as f64;
                 for k in 0..n {
                     let f = if k <= n / 2 { k as f64 } else { k as f64 - n as f64 };
-                    let ph = -2.0 * PI * f * off / n as f64;
+                    let disp = if scene.dispersion_us_per_khz.is_empty() { 0.0 } else { scene.dispersion_us(i, f * FS48 / n as f64) * 1e-6 * FS48 };
+                    let ph = -2.0 * PI * f * (off + disp) / n as f64;
                     let mut h = Complex64::new(ph.cos(), ph.sin()) * amp;
                     if lp {
                         h /= Complex64::new(1.0, f * FS48 / n as f64 / lp_corner);
@@ -346,21 +370,8 @@ pub fn render_call(planner: &mut FftPlanner<f64>, scene: &Scene, call: &CallSpec
                 }
             }
             if let Some(t) = &scene.room.tail {
-                // Noise impulse response from the direct arrival + onset, at
-                // the level of the direct sound at 1 m less drr_db.
-                let mut h = vec![0.0; n];
-                let mut nrng = Rng((emit_sample.to_bits() ^ 0xA076_1D64_78BD_642F_u64.wrapping_mul(i as u64 + 7)) | 1);
                 let d0 = (emit_sample + pv[0].0 - start as f64 + t.onset_ms * 1e-3 * FS48).round().max(0.0) as usize;
-                let decay = 6.91 / (t.rt60_s * FS48);
-                let len = tail_len.saturating_sub((t.onset_ms * 1e-3 * FS48) as usize);
-                let energy: f64 = (0..len).map(|k| (-2.0 * decay * k as f64).exp()).sum();
-                let a1m = scene.level_lsb_at_1m * scene.truth.gain[i];
-                let sd = a1m * (10f64.powf(-t.drr_db / 10.0) / energy.max(1e-12)).sqrt();
-                for k in 0..len {
-                    if d0 + k < n {
-                        h[d0 + k] = sd * nrng.g() * (-decay * k as f64).exp();
-                    }
-                }
+                let h = tail_ir(scene, t, i, emit_sample, d0, tail_len, n);
                 let hs = fft_real(planner, &h, n);
                 for k in 0..n {
                     y[k] += wspec[k] * hs[k];
@@ -371,6 +382,196 @@ pub fn render_call(planner: &mut FftPlanner<f64>, scene: &Scene, call: &CallSpec
         })
         .collect();
     Rendered { start, chans, shadowed }
+}
+
+/// Diffuse tail impulse response of channel `i` (see [`Tail`]): noise
+/// from sample `d0` (the direct arrival + onset), at the level of the direct
+/// sound at 1 m less `drr_db`, in a buffer of `n` samples.
+fn tail_ir(scene: &Scene, t: &Tail, i: usize, emit_sample: f64, d0: usize, tail_len: usize, n: usize) -> Vec<f64> {
+    let mut h = vec![0.0; n];
+    let mut nrng = Rng((emit_sample.to_bits() ^ 0xA076_1D64_78BD_642F_u64.wrapping_mul(i as u64 + 7)) | 1);
+    let decay = 6.91 / (t.rt60_s * FS48);
+    let len = tail_len.saturating_sub((t.onset_ms * 1e-3 * FS48) as usize);
+    let energy: f64 = (0..len).map(|k| (-2.0 * decay * k as f64).exp()).sum();
+    let a1m = scene.level_lsb_at_1m * scene.truth.gain[i];
+    let sd = a1m * (10f64.powf(-t.drr_db / 10.0) / energy.max(1e-12)).sqrt();
+    for k in 0..len {
+        if d0 + k < n {
+            h[d0 + k] = sd * nrng.g() * (-decay * k as f64).exp();
+        }
+    }
+    h
+}
+
+/// Windowed-sinc fractional-delay interpolation table: 64 taps (Blackman
+/// window), 512 phases per sample; exact to < -90 dB for the calls' band
+/// (<= 11 kHz at 48 kHz).
+struct SincTable {
+    half: i64,
+    phases: usize,
+    taps: Vec<f64>,
+}
+
+impl SincTable {
+    fn get() -> &'static SincTable {
+        static T: std::sync::OnceLock<SincTable> = std::sync::OnceLock::new();
+        T.get_or_init(|| {
+            let (half, phases) = (32i64, 512usize);
+            let w = 2 * half as usize;
+            let mut taps = vec![0.0; (phases + 1) * w];
+            for p in 0..=phases {
+                let frac = p as f64 / phases as f64;
+                for k in 0..w {
+                    // Tap k multiplies sample floor(x) - half + 1 + k.
+                    let x = (k as f64 - half as f64 + 1.0) - frac;
+                    let sinc = if x.abs() < 1e-12 { 1.0 } else { (PI * x).sin() / (PI * x) };
+                    let r = (x / half as f64).clamp(-1.0, 1.0);
+                    let win = 0.42 + 0.5 * (PI * r).cos() + 0.08 * (2.0 * PI * r).cos();
+                    taps[p * w + k] = sinc * win;
+                }
+            }
+            SincTable { half, phases, taps }
+        })
+    }
+
+    /// Band-limited value of `x` (samples at integer positions) at `pos`.
+    fn at(&self, x: &[f64], pos: f64) -> f64 {
+        let i = pos.floor();
+        let frac = pos - i;
+        let p = (frac * self.phases as f64).floor() as usize;
+        let g = frac * self.phases as f64 - p as f64;
+        let w = 2 * self.half as usize;
+        let (a, b) = (&self.taps[p * w..(p + 1) * w], &self.taps[(p + 1) * w..(p + 2) * w]);
+        let base = i as i64 - self.half + 1;
+        let mut acc = 0.0;
+        for k in 0..w {
+            let j = base + k as i64;
+            if j >= 0 && (j as usize) < x.len() {
+                acc += x[j as usize] * (a[k] * (1.0 - g) + b[k] * g);
+            }
+        }
+        acc
+    }
+}
+
+/// Render a call from a moving source: `path(t)` is the source position (mm)
+/// `t` seconds after the call starts at the source. Each microphone gets the
+/// waveform the source emitted at the retarded time (solved per output
+/// sample: t_e + |path(t_e) - m| / c = t, delays and jitter included), with
+/// 1/r spreading, along the direct path and the image of the moving source
+/// in each reflecting plane (table, wall, `room.planes`; a low-passed table
+/// is treated as plain). The diffuse tail (if any) and the channels'
+/// dispersion are applied afterwards as filters. No shadowing. With a still
+/// `path` this agrees with [`render_call`] (see the tests).
+pub fn render_moving(planner: &mut FftPlanner<f64>, scene: &Scene, call: &CallSpec, path: &dyn Fn(f64) -> [f64; 3], emit_sample: f64) -> Rendered {
+    let c = sound_speed_mm_per_us(scene.temp_c);
+    let mut w = call.synth(FS48);
+    speaker_filter(&mut w, scene.speaker_hp_hz);
+    let mics = scene.true_positions();
+    let mut planes: Vec<Plane> = Vec::new();
+    if let Some(z) = scene.room.table_z_mm {
+        planes.push(Plane::axis(2, z, scene.room.table_coef));
+    }
+    if let Some(x) = scene.room.wall_x_mm {
+        planes.push(Plane::axis(0, x, scene.room.wall_coef));
+    }
+    planes.extend(scene.room.planes.iter().copied());
+    let pos = |k: usize, t: f64| -> [f64; 3] {
+        let s = path(t);
+        if k == 0 {
+            s
+        } else {
+            planes[k - 1].image(s)
+        }
+    };
+    let coef = |k: usize| if k == 0 { 1.0 } else { planes[k - 1].coef };
+    let dur = call.duration();
+    let jitter: Vec<f64> = (0..CHANNELS)
+        .map(|i| {
+            if scene.jitter_us > 0.0 {
+                let mut h = Rng((emit_sample.to_bits() ^ (0x9E37_79B9_7F4A_7C15u64.wrapping_mul(i as u64 + 1))) | 1);
+                h.next_u64();
+                scene.jitter_us * h.g()
+            } else {
+                0.0
+            }
+        })
+        .collect();
+    // Delay range over the call (samples).
+    let (mut dmin, mut dmax) = (f64::INFINITY, f64::NEG_INFINITY);
+    for (i, m) in mics.iter().enumerate() {
+        for k in 0..=planes.len() {
+            for j in 0..=8 {
+                let d = (dist(pos(k, dur * j as f64 / 8.0), *m) / c + scene.truth.delay_us[i] + jitter[i]) * 1e-6 * FS48;
+                dmin = dmin.min(d);
+                dmax = dmax.max(d);
+            }
+        }
+    }
+    let tail_len = scene.room.tail.as_ref().map_or(0, |t| ((t.onset_ms * 1e-3 + (2.0 * t.rt60_s / 6.91).min(0.15)) * FS48) as usize);
+    let start = (emit_sample + dmin).floor() as i64 - 64;
+    let len = w.len() + (dmax - dmin).ceil() as usize + 192;
+    let n = next_pow2(len + tail_len + 64);
+    let table = SincTable::get();
+    let mut chans: Vec<Vec<f64>> = Vec::with_capacity(CHANNELS);
+    for (i, m) in mics.iter().enumerate() {
+        let mut y = vec![0.0; n];
+        let gain = scene.level_lsb_at_1m * scene.truth.gain[i] * 1000.0;
+        let fixed = (scene.truth.delay_us[i] + jitter[i]) * 1e-6;
+        for k in 0..=planes.len() {
+            let a = gain * coef(k);
+            for (idx, yv) in y.iter_mut().enumerate().take(len) {
+                // Arrival time of this output sample, s after the call start at the source.
+                let t = (start as f64 + idx as f64 - emit_sample) / FS48;
+                let mut te = t - (dist(pos(k, t), *m) / c) * 1e-6 - fixed;
+                for _ in 0..3 {
+                    te = t - (dist(pos(k, te), *m) / c) * 1e-6 - fixed;
+                }
+                let x = te * FS48;
+                if x < -40.0 || x > w.len() as f64 + 40.0 {
+                    continue;
+                }
+                let r = dist(pos(k, te), *m).max(50.0);
+                *yv += a / r * table.at(&w, x);
+            }
+        }
+        chans.push(y);
+    }
+    // Filters: the diffuse tail (as a fixed impulse response) and dispersion.
+    if scene.room.tail.is_some() || !scene.dispersion_us_per_khz.is_empty() {
+        for (i, y) in chans.iter_mut().enumerate() {
+            let mut ys = fft_real(planner, y, n);
+            if let Some(t) = &scene.room.tail {
+                let r0 = dist(path(0.0), mics[i]);
+                let d0 = ((r0 / c + scene.truth.delay_us[i]) * 1e-6 * FS48 + emit_sample - start as f64 + t.onset_ms * 1e-3 * FS48).round().max(0.0) as usize;
+                // The tail IR is relative to the direct arrival: shift it back to the call's start.
+                let lead = (emit_sample + (r0 / c + scene.truth.delay_us[i]) * 1e-6 * FS48 - start as f64).round().max(0.0) as usize;
+                let h = tail_ir(scene, t, i, emit_sample, d0.saturating_sub(lead), tail_len, n);
+                let hs = fft_real(planner, &h, n);
+                // `h` is scaled for the unit call waveform; `y` already carries
+                // the direct sound's level at this microphone.
+                let k_lvl = r0.max(50.0) / (1000.0 * scene.level_lsb_at_1m * scene.truth.gain[i]);
+                for k in 0..n {
+                    let v = ys[k];
+                    ys[k] = v + v * hs[k] * k_lvl;
+                }
+            }
+            if !scene.dispersion_us_per_khz.is_empty() {
+                for k in 0..n {
+                    let f = if k <= n / 2 { k as f64 } else { k as f64 - n as f64 };
+                    let disp = scene.dispersion_us(i, f * FS48 / n as f64) * 1e-6 * FS48;
+                    let ph = -2.0 * PI * f * disp / n as f64;
+                    ys[k] *= Complex64::new(ph.cos(), ph.sin());
+                }
+            }
+            ys[n / 2] = Complex64::new(0.0, 0.0);
+            *y = ifft(planner, ys).iter().map(|v| v.re).collect();
+        }
+    }
+    for y in chans.iter_mut() {
+        y.truncate(len + tail_len);
+    }
+    Rendered { start, chans, shadowed: [false; CHANNELS] }
 }
 
 /// Mix rendered calls and noise into interleaved 48 kHz i16 frames
