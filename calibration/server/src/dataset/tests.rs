@@ -72,30 +72,51 @@ async fn dataset_capture_round_trip() {
     let items = p["items"].as_array().unwrap();
     assert_eq!(items.len(), 3);
     assert_eq!(items[1]["call"]["kind"], "whistle");
+    assert_eq!(p["queued"], 0);
+    // Recording continuously: the phone asks for the next plan while it plays
+    // this one, and plays it after a 2.5 s pause to move (another spot).
+    ws_message(&hub, r#"{"t":"dataset_plan","name":"thrush","gap_s":1.0}"#, &tx);
+    let p2 = next(&mut rx, "dataset_plan").await;
+    assert_eq!(p2["t"], "dataset_plan", "{p2}");
+    assert_ne!(p2["plan_id"], p["plan_id"]);
+    let src2 = scene.source_at(250.0, 20.0, 1500.0);
     let emit0 = t0 + 2.0e6;
+    let emit0_2 = emit0 + (p["total_s"].as_f64().unwrap() + 2.5) * 1e6;
     let mut planner = FftPlanner::new();
     let mut rendered = Vec::new();
-    let mut reported = Vec::new();
-    for it in items {
-        let call: pacal_core::signals::CallSpec = serde_json::from_value(it["call"].clone()).unwrap();
-        let e = emit0 + it["offset_s"].as_f64().unwrap() * 1e6;
-        rendered.push(render_call(&mut planner, &scene, &call, src, emu.input_at(e)));
-        // Reported 25 ms early (output latency), like a real phone.
-        reported.push(e - 25_000.0);
+    let (mut reported, mut reported2) = (Vec::new(), Vec::new());
+    for (plan, e0, at, out) in [(&p, emit0, src, &mut reported), (&p2, emit0_2, src2, &mut reported2)] {
+        for it in plan["items"].as_array().unwrap() {
+            let call: pacal_core::signals::CallSpec = serde_json::from_value(it["call"].clone()).unwrap();
+            let e = e0 + it["offset_s"].as_f64().unwrap() * 1e6;
+            rendered.push(render_call(&mut planner, &scene, &call, at, emu.input_at(e)));
+            // Reported 25 ms early (output latency), like a real phone.
+            out.push(e - 25_000.0);
+        }
     }
     let m = serde_json::json!({"t": "dataset_emits", "plan_id": p["plan_id"], "emits": reported, "temp_c": 21.0, "temp_source": "manual"}).to_string();
     ws_message(&hub, &m, &tx);
     let ack = next(&mut rx, "dataset_ack").await;
     assert_eq!(ack["t"], "dataset_ack", "{ack}");
     let sample = ack["sample_id"].as_str().unwrap().to_string();
+    let m = serde_json::json!({"t": "dataset_emits", "plan_id": p2["plan_id"], "emits": reported2, "temp_c": 21.0, "temp_source": "manual"}).to_string();
+    ws_message(&hub, &m, &tx);
+    let ack2 = next(&mut rx, "dataset_ack").await;
+    assert_eq!(ack2["t"], "dataset_ack", "{ack2}");
+    let sample2 = ack2["sample_id"].as_str().unwrap().to_string();
     let refs: Vec<&_> = rendered.iter().collect();
-    feed(&mut emu, 2.0 + p["total_s"].as_f64().unwrap() + 1.2, &refs, &mut rng);
+    feed(&mut emu, 2.0 + p["total_s"].as_f64().unwrap() + 2.5 + p2["total_s"].as_f64().unwrap() + 1.2, &refs, &mut rng);
     let r = next(&mut rx, "dataset_result").await;
     assert_eq!(r["t"], "dataset_result", "{r}");
     let s = &r["sample"];
     assert_eq!(s["sample_id"], sample.as_str());
     assert_eq!(s["flag"], "ok", "{s}");
     assert_eq!(r["counts"]["total"], 1);
+    let r2 = next(&mut rx, "dataset_result").await;
+    assert_eq!(r2["t"], "dataset_result", "{r2}");
+    assert_eq!((r2["sample"]["sample_id"].as_str(), r2["sample"]["flag"].as_str(), r2["counts"]["total"].as_u64()), (Some(sample2.as_str()), Some("ok"), Some(2)), "{r2}");
+    let err2 = angle_between_deg(unit_from_az_el(r2["sample"]["az_deg"].as_f64().unwrap(), r2["sample"]["el_deg"].as_f64().unwrap()), unit_from_az_el(250.0, 20.0));
+    assert!(err2 < 2.0, "second label {err2} deg off");
     let err = angle_between_deg(unit_from_az_el(s["az_deg"].as_f64().unwrap(), s["el_deg"].as_f64().unwrap()), unit_from_az_el(140.0, 35.0));
     assert!(err < 2.0, "label {err} deg off");
     assert!(s["agreement_deg"].as_f64().unwrap() < 0.5, "{}", s["agreement_deg"]);
@@ -141,7 +162,8 @@ async fn dataset_capture_round_trip() {
         assert!(!input_text.contains(leak), "input.json mentions {leak}");
     }
     let index = std::fs::read_to_string(ddir.join("index.jsonl")).unwrap();
-    assert_eq!(index.trim(), format!(r#"{{"sample_id":"{sample}","flag":"ok","n_calls":1}}"#));
+    let line2 = format!(r#"{{"sample_id":"{sample2}","flag":"ok","n_calls":1}}"#);
+    assert_eq!(index.trim(), format!("{{\"sample_id\":\"{sample}\",\"flag\":\"ok\",\"n_calls\":1}}\n{line2}"));
     let spec: serde_json::Value = serde_json::from_slice(&std::fs::read(ddir.join("dataset.json")).unwrap()).unwrap();
     assert_eq!((spec["schema"].as_u64(), spec["name"].as_str(), spec["kind"].as_str()), (Some(1), Some("thrush"), Some("thrush")));
     assert_eq!(spec["generator"]["mean_pitch_hz"], serde_json::json!([2000.0, 3500.0]));
@@ -150,7 +172,7 @@ async fn dataset_capture_round_trip() {
     // dataset_get lists it; the archive holds dataset.json and the sample's files.
     ws_message(&hub, r#"{"t":"dataset_get","name":"thrush"}"#, &tx);
     let info = next(&mut rx, "dataset_info").await;
-    assert_eq!(info["samples"].as_array().unwrap().len(), 1, "{info}");
+    assert_eq!(info["samples"].as_array().unwrap().len(), 2, "{info}");
     let resp = archive_response(dir.clone(), "thrush".into()).await;
     assert_eq!(resp.status(), StatusCode::OK);
     let len: usize = resp.headers()[header::CONTENT_LENGTH].to_str().unwrap().parse().unwrap();
@@ -187,6 +209,7 @@ async fn dataset_capture_round_trip() {
     ws_message(&hub, r#"{"t":"dataset_plan","name":"thrush"}"#, &tx);
     let e = next(&mut rx, "dataset_plan").await;
     assert!(e["error"].as_str().unwrap().contains("chirping"), "{e}");
+    assert_eq!(e["code"], "refused", "{e}");
     assert_eq!(shared.lock().unwrap().session.as_ref().unwrap().emits.len(), 1);
 
     // Deleting a sample (e.g. a ceiling-aliased chirp): moved to deleted/, out of the dataset.
@@ -195,9 +218,10 @@ async fn dataset_capture_round_trip() {
     let d = next(&mut rx, "dataset_deleted").await;
     assert_eq!(d["sample_id"], serde_json::Value::from(sample.clone()), "{d}");
     let info = next(&mut rx, "dataset_info").await;
-    assert_eq!(info["samples"].as_array().unwrap().len(), 0, "{info}");
+    assert_eq!(info["samples"].as_array().unwrap().len(), 1, "{info}");
     assert!(dir.join("datasets/thrush/deleted").join(&sample).join("labels.json").exists());
     assert!(!dir.join("datasets/thrush/samples").join(&sample).exists());
+    assert_eq!(std::fs::read_to_string(ddir.join("index.jsonl")).unwrap(), format!("{line2}\n"), "the other sample's index line is kept");
     ws_message(&hub, r#"{"t":"dataset_delete","name":"thrush","sample_id":"20261203-000000-none"}"#, &tx);
     assert_eq!(next(&mut rx, "dataset_deleted").await["t"], "dataset_error");
     tokio::time::sleep(std::time::Duration::from_millis(300)).await;

@@ -18,20 +18,30 @@
 //!   `dataset_deleted {name, sample_id}`, then `dataset_list` and `dataset_info`.
 //! * `dataset_plan {name, calls_per_sample?, gap_s?, moved_threshold_deg?}`:
 //!   the server draws a seed and the calls -> `dataset_plan {plan_id, name,
-//!   seed, protocol, items: [{role, index, call, offset_s}], total_s}`.
-//!   Refused (`dataset_error`) while a calibration run is chirping or without
-//!   device audio.
+//!   seed, protocol, items: [{role, index, call, offset_s}], total_s,
+//!   queued}`. Refused (`dataset_error {code: "refused"}`) while a
+//!   calibration run is chirping or without device audio, (`code:
+//!   "bad_plan"`) for an unknown dataset or bad settings, and (`code:
+//!   "busy"`) while `MAX_QUEUED` samples wait to be saved (ask again
+//!   shortly). A phone recording continuously asks for the next plan while
+//!   it plays the current one.
 //! * The phone plays the items at their offsets and reports each item's
-//!   emission in server time: `dataset_emits {plan_id, emits: [server_us],
-//!   temp_c?, temp_source?}` -> `dataset_ack {plan_id, sample_id, wait_s}`.
+//!   emission in server time, once the sample has been played in full
+//!   (a sample stopped part-way is never reported, and its plan expires):
+//!   `dataset_emits {plan_id, emits: [server_us], temp_c?, temp_source?}` ->
+//!   `dataset_ack {plan_id, sample_id, wait_s, queued}`.
 //!   Once the device audio covers the sample (`PRE_S` before the first
-//!   chirp's emission to `POST_S` after the last one's end), the loop cuts it,
-//!   labels it (`pacal_core::dataset::record`: both chirps through
+//!   chirp's emission to `POST_S` after the last one's end), the loop cuts it
+//!   and hands it to the file worker, which labels it
+//!   (`pacal_core::dataset::record`: both chirps through
 //!   `session::process_call` with the array model a probe would get), writes
 //!   `data_dir/datasets/<name>/samples/<sample_id>/` plus its `index.jsonl`
 //!   line, and answers that phone with `dataset_result {plan_id, name,
 //!   sample: SampleSummary, counts, compute_ms}` (or `dataset_error {plan_id,
-//!   error}`).
+//!   error}`). The loop itself never waits on the disk (the app's data
+//!   directory is a network file system, ~0.3 s per file operation), so
+//!   plans and cuts keep flowing while earlier samples are being saved.
+//!   Saves, deletes and dataset edits all go through the one worker, in order.
 //!
 //! Nothing here creates or touches a calibration session: it only reads the
 //! running one to refuse while it chirps. File schema: `calibration/DATASET.md`.
@@ -50,7 +60,7 @@ use serde::Deserialize;
 use std::collections::{HashMap, VecDeque};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
-use tokio::sync::mpsc::UnboundedSender;
+use tokio::sync::mpsc::{UnboundedReceiver, UnboundedSender};
 use tokio::sync::Notify;
 
 /// Give up on a sample whose audio has not arrived this long after its end, s.
@@ -59,6 +69,9 @@ pub const CAPTURE_TIMEOUT_S: f64 = 20.0;
 const PLAN_TTL_S: f64 = 120.0;
 /// Reported emissions may differ from the plan's offsets by this much, s.
 const OFFSET_TOLERANCE_S: f64 = 0.03;
+/// Samples cut and waiting for the file worker beyond which new plans are
+/// refused ("busy"); each holds its audio in memory (~15 MB at 48 kHz).
+pub const MAX_QUEUED: usize = 6;
 
 #[derive(Deserialize)]
 #[serde(tag = "t", rename_all = "snake_case")]
@@ -111,6 +124,12 @@ fn error(plan_id: Option<u64>, e: &str) -> String {
     msg("dataset_error", serde_json::json!({"plan_id": plan_id, "error": e}))
 }
 
+/// An error with a `code` the phone acts on: "refused" / "bad_plan" (stop
+/// recording), "busy" (ask again shortly).
+fn error_code(plan_id: Option<u64>, code: &str, e: &str) -> String {
+    msg("dataset_error", serde_json::json!({"plan_id": plan_id, "code": code, "error": e}))
+}
+
 /// Handle a phone message if it is ours (`t` starts with "dataset_"): the
 /// reply comes from the loop on `reply`; Some(Some(error)) for a bad message.
 pub fn ws_message(hub: &Datasets, text: &str, reply: &UnboundedSender<String>) -> Option<Option<String>> {
@@ -134,9 +153,101 @@ struct Loaded {
     specs: HashMap<String, DatasetSpec>,
     samples: HashMap<String, Vec<SampleSummary>>,
     plans: Vec<PendingPlan>,
+    /// Reported samples waiting for their audio.
     captures: Vec<CaptureReq>,
+    /// Cut samples handed to the file worker and not yet saved: (plan_id, dataset).
+    queued: Vec<(u64, String)>,
+    jobs: UnboundedSender<Job>,
+    done: UnboundedSender<Done>,
     cal: Option<SavedCalibration>,
     cal_at_us: f64,
+    /// A rescan of the latest saved calibration is running.
+    cal_scanning: bool,
+}
+
+/// Work for the file worker (one at a time, in order).
+enum Job {
+    Sample(Box<(CaptureReq, Cut)>),
+    Delete { name: String, sample_id: String, reason: Option<String>, reply: UnboundedSender<String> },
+    Save { spec: DatasetSpec, reply: UnboundedSender<String> },
+}
+
+/// What the file worker did, applied by the loop.
+enum Done {
+    Sample { plan_id: u64, name: String, reply: UnboundedSender<String>, out: Result<SampleSummary, String>, label_ms: f64, file_ms: f64 },
+    Deleted { name: String, sample_id: String, reason: Option<String>, reply: UnboundedSender<String>, out: Result<(), String> },
+    Saved { spec: DatasetSpec, reply: UnboundedSender<String>, out: Result<(), String> },
+    Cal(Option<SavedCalibration>),
+}
+
+impl Job {
+    /// The answer if the job dies (a panic in the blocking task).
+    fn failed(&self) -> Done {
+        let e = || "processing failed".to_string();
+        match self {
+            Job::Sample(b) => Done::Sample { plan_id: b.0.p.plan_id, name: b.0.p.name.clone(), reply: b.0.reply.clone(), out: Err(e()), label_ms: 0.0, file_ms: 0.0 },
+            Job::Delete { name, sample_id, reason, reply } => Done::Deleted { name: name.clone(), sample_id: sample_id.clone(), reason: reason.clone(), reply: reply.clone(), out: Err(e()) },
+            Job::Save { spec, reply } => Done::Saved { spec: spec.clone(), reply: reply.clone(), out: Err(e()) },
+        }
+    }
+
+    /// Run it (blocking: labels and files).
+    fn run(self, data_dir: &std::path::Path) -> Done {
+        match self {
+            Job::Sample(b) => {
+                let (c, x) = *b;
+                let dir = ds::datasets_dir(data_dir).join(&c.p.name);
+                let t0 = std::time::Instant::now();
+                let mut planner = rustfft::FftPlanner::new();
+                let geom = pacal_core::geometry::Geometry::nominal();
+                let cap = Capture {
+                    dataset: &c.p.name,
+                    sample_id: c.sample.clone(),
+                    chans: x.chans,
+                    fs: x.fs,
+                    first_frame: x.first_frame as f64,
+                    start_unix_us: x.start_unix_us,
+                    emit_us: c.emits.clone(),
+                    emit_frames: x.emit_frames,
+                    plan: &c.p.plan,
+                    moved_threshold_deg: c.p.protocol.moved_threshold_deg,
+                    geometry: &geom,
+                    model: x.model,
+                    calibration: x.calibration,
+                    temp_c: Some(x.temp_c),
+                    temp_source: x.temp_source,
+                    gaps: x.gaps,
+                    firmware: x.firmware,
+                    server_version: server_version(),
+                };
+                let rec = ds::record(&mut planner, &cap);
+                let label_ms = t0.elapsed().as_secs_f64() * 1e3;
+                let t1 = std::time::Instant::now();
+                let out = ds::write_sample(&dir, &rec).map(|_| SampleSummary::of(&rec.labels)).map_err(|e| format!("cannot write the sample: {e}"));
+                Done::Sample { plan_id: c.p.plan_id, name: c.p.name.clone(), reply: c.reply, out, label_ms, file_ms: t1.elapsed().as_secs_f64() * 1e3 }
+            }
+            Job::Delete { name, sample_id, reason, reply } => {
+                let out = ds::delete_sample(&ds::datasets_dir(data_dir).join(&name), &sample_id, reason.as_deref(), &now_utc()).map_err(|e| format!("cannot delete {sample_id}: {e}"));
+                Done::Deleted { name, sample_id, reason, reply, out }
+            }
+            Job::Save { spec, reply } => {
+                let out = ds::save_spec(&ds::datasets_dir(data_dir).join(&spec.name), &spec).map_err(|e| format!("cannot save: {e}"));
+                Done::Saved { spec, reply, out }
+            }
+        }
+    }
+}
+
+/// The file worker: runs the jobs one at a time on the blocking pool.
+async fn file_worker(data_dir: PathBuf, mut jobs: UnboundedReceiver<Job>, done: UnboundedSender<Done>) {
+    while let Some(job) = jobs.recv().await {
+        let failed = job.failed();
+        let dd = data_dir.clone();
+        let d = tokio::task::spawn_blocking(move || job.run(&dd)).await.unwrap_or(failed);
+        if done.send(d).is_err() {
+            return;
+        }
+    }
 }
 
 fn counts(v: &[SampleSummary]) -> serde_json::Value {
@@ -145,6 +256,74 @@ fn counts(v: &[SampleSummary]) -> serde_json::Value {
 }
 
 impl Loaded {
+    /// Apply what the file worker did and answer the phone that asked.
+    fn finish(&mut self, d: Done) {
+        match d {
+            Done::Sample { plan_id, name, reply, out, label_ms, file_ms } => {
+                self.queued.retain(|q| q.0 != plan_id);
+                let ms = label_ms + file_ms;
+                match out {
+                    Ok(sum) => {
+                        eprintln!("dataset: {name}/{} {:?} in {ms:.0} ms (labels {label_ms:.0} ms, files {file_ms:.0} ms; {} more queued)", sum.sample_id, sum.flag, self.queued.len());
+                        let list = self.samples.entry(name.clone()).or_default();
+                        list.push(sum.clone());
+                        let _ = reply.send(msg("dataset_result", serde_json::json!({"plan_id": plan_id, "name": name, "sample": sum, "counts": counts(list), "compute_ms": ms.round(), "queued": self.queued.len()})));
+                    }
+                    Err(e) => {
+                        eprintln!("dataset: {name}: {e}");
+                        let _ = reply.send(error(Some(plan_id), &e));
+                    }
+                }
+            }
+            Done::Deleted { name, sample_id, reason, reply, out } => match out {
+                Ok(()) => {
+                    if let Some(list) = self.samples.get_mut(&name) {
+                        list.retain(|s| s.sample_id != sample_id);
+                    }
+                    eprintln!("dataset: {name}/{sample_id} deleted ({})", reason.as_deref().unwrap_or("no reason given"));
+                    let _ = reply.send(msg("dataset_deleted", serde_json::json!({"name": name, "sample_id": sample_id})));
+                    let _ = reply.send(self.list_msg());
+                    let _ = reply.send(self.info_msg(&name));
+                }
+                Err(e) => {
+                    let _ = reply.send(error(None, &e));
+                }
+            },
+            Done::Saved { spec, reply, out } => match out {
+                Ok(()) => {
+                    let name = spec.name.clone();
+                    eprintln!("dataset: saved {name} ({})", spec.generator.kind());
+                    self.samples.entry(name.clone()).or_default();
+                    self.specs.insert(name.clone(), spec);
+                    let _ = reply.send(self.list_msg());
+                    let _ = reply.send(self.info_msg(&name));
+                }
+                Err(e) => {
+                    let _ = reply.send(error(None, &e));
+                }
+            },
+            Done::Cal(cal) => {
+                self.cal = cal;
+                self.cal_at_us = now_us();
+                self.cal_scanning = false;
+            }
+        }
+    }
+
+    /// Re-read the latest saved calibration in the background (it lists the
+    /// sessions on the network disk, seconds on the app).
+    fn rescan_cal(&mut self) {
+        if self.cal_scanning || now_us() - self.cal_at_us <= returns::CAL_RESCAN_S * 1e6 {
+            return;
+        }
+        self.cal_scanning = true;
+        let (dir, done) = (self.data_dir.join("sessions"), self.done.clone());
+        tokio::spawn(async move {
+            let cal = tokio::task::spawn_blocking(move || returns_model::latest_saved(&dir)).await.unwrap_or(None);
+            let _ = done.send(Done::Cal(cal));
+        });
+    }
+
     fn list_msg(&self) -> String {
         let mut names: Vec<&String> = self.specs.keys().collect();
         names.sort();
@@ -218,13 +397,29 @@ pub async fn dataset_loop(st: Shared, hub: Datasets) {
             }
             let specs = ds::list_datasets(&d);
             let samples: HashMap<String, Vec<SampleSummary>> = specs.iter().map(|s| (s.name.clone(), ds::summaries(&ds::datasets_dir(&d).join(&s.name)))).collect();
-            (specs, samples)
+            let cal = returns_model::latest_saved(&d.join("sessions"));
+            (specs, samples, cal)
         })
         .await
     };
-    let (specs, samples) = loaded.unwrap_or_default();
+    let (specs, samples, cal) = loaded.unwrap_or_default();
     eprintln!("dataset: {} datasets, {} samples", specs.len(), samples.values().map(Vec::len).sum::<usize>());
-    let mut ld = Loaded { data_dir, specs: specs.into_iter().map(|s| (s.name.clone(), s)).collect(), samples, plans: Vec::new(), captures: Vec::new(), cal: None, cal_at_us: f64::NEG_INFINITY };
+    let (jobs, jobs_rx) = tokio::sync::mpsc::unbounded_channel();
+    let (done, mut done_rx) = tokio::sync::mpsc::unbounded_channel();
+    tokio::spawn(file_worker(data_dir.clone(), jobs_rx, done.clone()));
+    let mut ld = Loaded {
+        data_dir,
+        specs: specs.into_iter().map(|s| (s.name.clone(), s)).collect(),
+        samples,
+        plans: Vec::new(),
+        captures: Vec::new(),
+        queued: Vec::new(),
+        jobs,
+        done,
+        cal,
+        cal_at_us: now_us(),
+        cal_scanning: false,
+    };
     let notify = hub.lock().unwrap().notify.clone();
     let mut wake = st.lock().unwrap().wake.subscribe();
     let mut tick = tokio::time::interval(std::time::Duration::from_millis(500));
@@ -232,16 +427,18 @@ pub async fn dataset_loop(st: Shared, hub: Datasets) {
     loop {
         let ops: Vec<Op> = hub.lock().unwrap().ops.drain(..).collect();
         for op in ops {
-            handle(&st, &mut ld, op).await;
+            handle(&st, &mut ld, op);
         }
         if !ld.captures.is_empty() {
-            captures(&st, &mut ld).await;
+            ld.rescan_cal();
+            captures(&st, &mut ld);
         }
         let now = now_us();
         ld.plans.retain(|p| now - p.created_us < PLAN_TTL_S * 1e6);
         tokio::select! {
             _ = tick.tick() => {}
             _ = notify.notified() => {}
+            Some(d) = done_rx.recv() => ld.finish(d),
             r = wake.changed() => {
                 if r.is_err() {
                     tick.tick().await;
@@ -266,7 +463,7 @@ fn refuse(st: &Shared) -> Option<String> {
     }
 }
 
-async fn handle(st: &Shared, ld: &mut Loaded, op: Op) {
+fn handle(st: &Shared, ld: &mut Loaded, op: Op) {
     let reply = op.reply;
     let send = |m: String| {
         let _ = reply.send(m);
@@ -279,22 +476,7 @@ async fn handle(st: &Shared, ld: &mut Loaded, op: Op) {
                 send(error(None, &format!("no dataset named {name}")));
                 return;
             }
-            let dir = ds::datasets_dir(&ld.data_dir).join(&name);
-            let (sid, why, now) = (sample_id.clone(), reason.clone(), now_utc());
-            let r = tokio::task::spawn_blocking(move || ds::delete_sample(&dir, &sid, why.as_deref(), &now)).await;
-            match r {
-                Ok(Ok(())) => {
-                    if let Some(list) = ld.samples.get_mut(&name) {
-                        list.retain(|s| s.sample_id != sample_id);
-                    }
-                    eprintln!("dataset: {name}/{sample_id} deleted ({})", reason.as_deref().unwrap_or("no reason given"));
-                    send(msg("dataset_deleted", serde_json::json!({"name": name, "sample_id": sample_id})));
-                    send(ld.list_msg());
-                    send(ld.info_msg(&name));
-                }
-                Ok(Err(e)) => send(error(None, &format!("cannot delete {sample_id}: {e}"))),
-                Err(_) => send(error(None, "delete failed")),
-            }
+            let _ = ld.jobs.send(Job::Delete { name, sample_id, reason, reply: reply.clone() });
         }
         DatasetMsg::DatasetSave { name, kind, generator } => {
             let generator: Generator = match serde_json::from_value(serde_json::json!({"kind": kind, "generator": generator})) {
@@ -307,26 +489,15 @@ async fn handle(st: &Shared, ld: &mut Loaded, op: Op) {
             if let Err(e) = generator.validate() {
                 return send(error(None, &e));
             }
-            if ld.samples.get(&name).is_some_and(|v| !v.is_empty()) && ld.specs.get(&name).is_some_and(|s| s.generator != generator) {
+            let pending = ld.queued.iter().any(|q| q.1 == name) || ld.captures.iter().any(|c| c.p.name == name) || ld.plans.iter().any(|p| p.name == name);
+            if (pending || ld.samples.get(&name).is_some_and(|v| !v.is_empty())) && ld.specs.get(&name).is_some_and(|s| s.generator != generator) {
                 return send(error(None, &format!("{name} already has samples, all from its current ranges: create a new dataset for other ranges")));
             }
             let spec = DatasetSpec { name: name.clone(), generator, created_utc: ld.specs.get(&name).map_or_else(now_utc, |s| s.created_utc.clone()) };
-            let dir = ds::datasets_dir(&ld.data_dir).join(&name);
-            let sp = spec.clone();
-            match tokio::task::spawn_blocking(move || ds::save_spec(&dir, &sp)).await {
-                Ok(Ok(())) => {
-                    eprintln!("dataset: saved {name} ({})", spec.generator.kind());
-                    ld.samples.entry(name.clone()).or_default();
-                    ld.specs.insert(name.clone(), spec);
-                    send(ld.list_msg());
-                    send(ld.info_msg(&name));
-                }
-                Ok(Err(e)) => send(error(None, &format!("cannot save: {e}"))),
-                Err(_) => send(error(None, "cannot save")),
-            }
+            let _ = ld.jobs.send(Job::Save { spec, reply: reply.clone() });
         }
         DatasetMsg::DatasetPlan { name, calls_per_sample, gap_s, moved_threshold_deg } => {
-            let Some(spec) = ld.specs.get(&name) else { return send(error(None, &format!("no dataset named {name}"))) };
+            let Some(spec) = ld.specs.get(&name) else { return send(error_code(None, "bad_plan", &format!("no dataset named {name}"))) };
             let d = Protocol::default();
             let protocol = Protocol {
                 calls_per_sample: calls_per_sample.unwrap_or(d.calls_per_sample),
@@ -334,16 +505,19 @@ async fn handle(st: &Shared, ld: &mut Loaded, op: Op) {
                 moved_threshold_deg: moved_threshold_deg.unwrap_or(d.moved_threshold_deg),
             };
             if let Err(e) = protocol.validate() {
-                return send(error(None, &e));
+                return send(error_code(None, "bad_plan", &e));
             }
             if let Some(e) = refuse(st) {
-                return send(error(None, &e));
+                return send(error_code(None, "refused", &e));
+            }
+            if ld.queued.len() >= MAX_QUEUED {
+                return send(error_code(None, "busy", &format!("the server is still saving {} samples", ld.queued.len())));
             }
             let seed = random_u32();
             let plan = ds::plan(&spec.generator, &protocol, seed);
             let plan_id = ((now_us() / 1000.0) as u64).max(ld.plans.last().map_or(0, |p| p.plan_id + 1));
             let items: Vec<serde_json::Value> = plan.items.iter().map(|it| serde_json::json!({"role": it.role, "index": it.index, "call": it.call, "offset_s": it.offset_s})).collect();
-            send(msg("dataset_plan", serde_json::json!({"plan_id": plan_id, "name": name, "seed": seed, "protocol": protocol, "items": items, "total_s": plan.total_s})));
+            send(msg("dataset_plan", serde_json::json!({"plan_id": plan_id, "name": name, "seed": seed, "protocol": protocol, "items": items, "total_s": plan.total_s, "queued": ld.queued.len()})));
             ld.plans.push(PendingPlan { plan_id, name, plan, protocol, created_us: now_us() });
         }
         DatasetMsg::DatasetEmits { plan_id, emits, temp_c, temp_source } => {
@@ -372,14 +546,14 @@ async fn handle(st: &Shared, ld: &mut Loaded, op: Op) {
                 }
             }
             if let Some(e) = refuse(st) {
-                return send(error(Some(plan_id), &e));
+                return send(error_code(Some(plan_id), "refused", &e));
             }
             let p = ld.plans.remove(i);
             let chirp = ds::reference_chirp();
             let start_us = emits[0] - ds::PRE_S * 1e6;
             let end_us = emits[n - 1] + (chirp.duration() + ds::POST_S) * 1e6;
             let sample = sample_id();
-            send(msg("dataset_ack", serde_json::json!({"plan_id": plan_id, "sample_id": sample, "wait_s": ((end_us - now) * 1e-6).max(0.0)})));
+            send(msg("dataset_ack", serde_json::json!({"plan_id": plan_id, "sample_id": sample, "wait_s": ((end_us - now) * 1e-6).max(0.0), "queued": ld.queued.len()})));
             ld.captures.push(CaptureReq { p, sample, emits, temp_c, temp_source, reply: reply.clone(), start_us, end_us });
         }
     }
@@ -400,18 +574,17 @@ struct Cut {
     firmware: Option<String>,
 }
 
-async fn captures(st: &Shared, ld: &mut Loaded) {
+/// Cut every reported sample whose audio has arrived and hand it to the
+/// file worker; give up on those whose audio never came.
+fn captures(st: &Shared, ld: &mut Loaded) {
     let now = now_us();
-    if now - ld.cal_at_us > returns::CAL_RESCAN_S * 1e6 {
-        let dir = ld.data_dir.join("sessions");
-        ld.cal = tokio::task::spawn_blocking(move || returns_model::latest_saved(&dir)).await.unwrap_or(None);
-        ld.cal_at_us = now;
-    }
-    let mut ready = Vec::new();
     let mut keep = Vec::new();
-    for c in ld.captures.drain(..) {
+    for c in std::mem::take(&mut ld.captures) {
         match cut(st, &c, ld.cal.as_ref()) {
-            Some(x) => ready.push((c, x)),
+            Some(x) => {
+                ld.queued.push((c.p.plan_id, c.p.name.clone()));
+                let _ = ld.jobs.send(Job::Sample(Box::new((c, x))));
+            }
             None if now > c.end_us + CAPTURE_TIMEOUT_S * 1e6 => {
                 let _ = c.reply.send(error(Some(c.p.plan_id), "no device audio covers this sample (is the device streaming?)"));
             }
@@ -419,54 +592,6 @@ async fn captures(st: &Shared, ld: &mut Loaded) {
         }
     }
     ld.captures = keep;
-    for (c, x) in ready {
-        let dir = ds::datasets_dir(&ld.data_dir).join(&c.p.name);
-        let (plan_id, name, reply) = (c.p.plan_id, c.p.name.clone(), c.reply.clone());
-        let t0 = std::time::Instant::now();
-        let out = tokio::task::spawn_blocking(move || {
-            let mut planner = rustfft::FftPlanner::new();
-            let geom = pacal_core::geometry::Geometry::nominal();
-            let cap = Capture {
-                dataset: &c.p.name,
-                sample_id: c.sample.clone(),
-                chans: x.chans,
-                fs: x.fs,
-                first_frame: x.first_frame as f64,
-                start_unix_us: x.start_unix_us,
-                emit_us: c.emits.clone(),
-                emit_frames: x.emit_frames,
-                plan: &c.p.plan,
-                moved_threshold_deg: c.p.protocol.moved_threshold_deg,
-                geometry: &geom,
-                model: x.model,
-                calibration: x.calibration,
-                temp_c: Some(x.temp_c),
-                temp_source: x.temp_source,
-                gaps: x.gaps,
-                firmware: x.firmware,
-                server_version: server_version(),
-            };
-            let rec = ds::record(&mut planner, &cap);
-            ds::write_sample(&dir, &rec).map(|_| SampleSummary::of(&rec.labels))
-        })
-        .await;
-        let ms = t0.elapsed().as_secs_f64() * 1e3;
-        match out {
-            Ok(Ok(sum)) => {
-                eprintln!("dataset: {name}/{} {:?} in {ms:.0} ms", sum.sample_id, sum.flag);
-                let list = ld.samples.entry(name.clone()).or_default();
-                list.push(sum.clone());
-                let _ = reply.send(msg("dataset_result", serde_json::json!({"plan_id": plan_id, "name": name, "sample": sum, "counts": counts(list), "compute_ms": ms.round()})));
-            }
-            Ok(Err(e)) => {
-                eprintln!("dataset: {name}: cannot write the sample: {e}");
-                let _ = reply.send(error(Some(plan_id), &format!("cannot write the sample: {e}")));
-            }
-            Err(_) => {
-                let _ = reply.send(error(Some(plan_id), "processing failed"));
-            }
-        }
-    }
 }
 
 /// Cut a sample's audio once the stream covers it (None: not yet / never).

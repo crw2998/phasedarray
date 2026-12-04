@@ -180,7 +180,7 @@
         <h2>Dataset</h2>
         <span id="dsbadge" class="badge">&ndash;</span>
       </div>
-      <p class="small muted">Records real bird-like calls with a ground-truth direction: reference chirp, the call(s), reference chirp. Hold the phone still (or rest it on something) for the whole sample.</p>
+      <p class="small muted">Records real bird-like calls with a ground-truth direction: reference chirp, the call(s), reference chirp. Start plays samples back to back until you pause: hold the phone still during each sample, and move it to a new spot in the pause between samples.</p>
       <div class="grid2">
         <label>Dataset<select id="dsname"></select></label>
         <label>Calls per sample
@@ -188,8 +188,10 @@
         </label>
         <label>Gap between items (s)<input id="dsgap" type="number" step="0.1" min="0.9" max="2.5" value="1.0" inputmode="decimal"></label>
         <label>Flag as moved above (&deg;)<input id="dsthr" type="number" step="0.1" min="0.1" max="20" value="1" inputmode="decimal"></label>
+        <label>Time to move between samples (s)<input id="dsmove" type="number" step="0.5" min="1.5" max="15" value="2.5" inputmode="decimal"></label>
         <label>Volume<input id="dsvol" type="range" min="0.1" max="1" step="0.05" value="1"></label>
       </div>
+      <label class="inline small dscue"><input type="checkbox" id="dscue" checked> Soft tick just before each sample (time to hold still)</label>
       <p id="dsgen" class="small muted dsgen"></p>
       <details id="dsedit" class="small dsedit"><summary>New dataset, or change the ranges</summary>
         <form id="dsform" class="dsform">
@@ -219,10 +221,12 @@
         </form>
       </details>
       <div class="row gap">
-        <button id="dsrec" class="btn primary grow">Record sample</button>
+        <button id="dsrec" class="btn primary grow">Start recording</button>
       </div>
+      <div id="dsphase" class="dsphase hidden" aria-live="polite"></div>
       <div class="progress"><div id="dsbar"></div></div>
       <div id="dsstate" class="small"></div>
+      <div id="dsnote" class="small dsnote"></div>
       <div id="dscounts" class="small muted dscounts"></div>
       <div class="skywrap"><canvas id="dssky" width="600" height="600" aria-label="Sky plot of the dataset's label directions"></canvas></div>
       <div id="dslast" class="small dslast"></div>
@@ -231,7 +235,8 @@
         <a id="dsdl" class="btn" href="#" download>Download dataset (.tar)</a>
       </div>
       <details class="small muted"><summary>How to record a good dataset</summary>
-        <p>Each sample plays a reference chirp, the randomized call(s) and the chirp again. The two chirps give the label (where the phone was); if they disagree by more than the limit, or one is rejected, the sample is kept but flagged. Hold the phone still for the whole sample, or rest it on something; record again from the same spot when a sample is flagged.</p>
+        <p>Each sample plays a reference chirp, the randomized call(s) and the chirp again. The two chirps give the label (where the phone was); if they disagree by more than the limit, or one is rejected, the sample is kept but flagged. Hold the phone still for the whole sample (the screen says <b>Hold still</b>; the soft tick comes just before the first chirp), and move it to the next spot when it says <b>Move</b>. Go back to a spot whose sample was flagged.</p>
+        <p>Recording runs until you pause. Pausing stops the sample being played; it is not saved. Samples already played are still saved, and their results appear a few seconds later, while you carry on.</p>
         <p>Cover the sky: green cells already have samples, red ones are still empty. Vary the distance (about 0.7&ndash;3 m), the height and the side, and keep the array where it will be used. Points on the rim are at or below the horizon.</p>
       </details>
     </section>

@@ -2,7 +2,9 @@
 // ground-truth direction from two reference chirps (server/src/dataset.rs,
 // core/src/dataset.rs; file schema in calibration/DATASET.md). One sample =
 // reference chirp, gap, 1-3 calls drawn by the server, gap, reference chirp,
-// played with the phone held still. No calibration session is involved.
+// played with the phone held still. Start records samples back to back (a
+// pause to move the phone between them) until Pause; the server saves them
+// in the background. No calibration session is involved.
 // Uses app.js globals: S, $, send, syncBurst, ensureAudio, callBuffer,
 // emissionPerfMs, serverUs, deviceTempInUse, proj, sector, conePath, css,
 // fmt, escapeHtml.
@@ -12,7 +14,6 @@
     list: [], // dataset_list entries
     name: load('pacal.dsName') || 'thrush',
     info: null, // dataset_info of the selected dataset
-    pending: null, // {plan_id, phase, until, timer}
     last: null, // last sample summary shown
   };
   const DEFAULTS = {
@@ -24,13 +25,16 @@
   // Per-viewer conveniences only (selected dataset, capture settings).
   function load(k) { try { return window.localStorage ? window.localStorage.getItem(k) : null; } catch (e) { return null; } }
   function store(k, v) { try { if (window.localStorage) window.localStorage.setItem(k, String(v)); } catch (e) { /* private mode */ } }
-  for (const [id, key] of [['dscalls', 'pacal.dsCalls'], ['dsgap', 'pacal.dsGap'], ['dsthr', 'pacal.dsThr'], ['dsvol', 'pacal.dsVol']]) {
+  for (const [id, key] of [['dscalls', 'pacal.dsCalls'], ['dsgap', 'pacal.dsGap'], ['dsthr', 'pacal.dsThr'], ['dsvol', 'pacal.dsVol'], ['dsmove', 'pacal.dsMove']]) {
     const v = load(key);
     if (v !== null && v !== '') $(id).value = v;
     $(id).addEventListener('change', () => store(key, $(id).value));
   }
+  if (load('pacal.dsCue') === '0') $('dscue').checked = false;
+  $('dscue').addEventListener('change', () => store('pacal.dsCue', $('dscue').checked ? '1' : '0'));
 
   function status(t, cls) { const e = $('dsstate'); e.textContent = t; e.className = 'small ' + (cls || ''); }
+  function note(t, cls) { const e = $('dsnote'); e.textContent = t || ''; e.className = 'small dsnote ' + (cls || ''); }
   function counts(c) { return c ? `${c.total} sample${c.total === 1 ? '' : 's'}: ${c.ok} ok, ${c.flagged} flagged` : ''; }
   const khz = (f) => (f / 1000).toFixed(2);
 
@@ -59,6 +63,7 @@
     $('dsdl').classList.toggle('hidden', !cur);
   }
   function select(name) {
+    if (R.on) pause('Paused: switched dataset.');
     D.name = name; store('pacal.dsName', name);
     D.info = null; D.last = null;
     renderList(); render();
@@ -99,56 +104,153 @@
   });
   fillForm('', 'thrush', null);
 
-  // ------------------------------------------------------------ record
-  async function record() {
-    const ctx = await ensureAudio();
-    if (S.sync.offsetUs === null) { syncBurst(); status('Syncing the clock with the server… press Record again in a second.'); return; }
-    if (S.run) { status('A calibration run is chirping; finish it first.', 'err'); return; }
-    if (D.pending) return;
-    D.pending = { plan_id: null, phase: 'plan' };
-    $('dsrec').disabled = true;
-    status('Preparing the sample…');
-    send({ t: 'dataset_plan', name: D.name, calls_per_sample: parseInt($('dscalls').value, 10), gap_s: parseFloat($('dsgap').value), moved_threshold_deg: parseFloat($('dsthr').value) });
-    D.pending.ctx = ctx;
-  }
-  $('dsrec').addEventListener('click', record);
+  // ------------------------------------------------------------ record (continuous)
+  // Start plays samples back to back until Pause: [soft tick] chirp, call(s),
+  // chirp, then the move time, then the next sample. The next plan is asked
+  // for when the current sample starts, and scheduled on the audio clock
+  // right away; a sample's emissions are reported once it has played in full,
+  // so Pause simply drops the one playing (its plan expires on the server).
+  // Results come back a few seconds later, while later samples play.
+  const CUE_LEAD_S = 0.8; // the tick plays this long before the first chirp (outside every sample's audio)
+  const R = {
+    on: false, ctx: null, lock: null, timer: null,
+    cur: null, next: null, // scheduled samples: {plan_id, items, t0, end, sources, sent}
+    asked: 0, // performance.now() of an unanswered dataset_plan, or 0
+    retryAt: 0, // performance.now() before which no plan is asked for (server busy)
+    nextStart: 0, // earliest audio-clock time of the next sample's first chirp
+    saving: new Set(), // plan ids reported, result not back yet
+    phase: '', played: 0, saved: 0, busy: '',
+  };
+  const moveS = () => { const v = parseFloat($('dsmove').value); return isFinite(v) ? Math.min(15, Math.max(1.5, v)) : 2.5; };
 
-  // The plan arrived: schedule every item on the audio clock and report their emissions.
-  async function play(m) {
-    const p = D.pending;
-    if (!p || p.phase !== 'plan') return;
-    const ctx = p.ctx, vol = parseFloat($('dsvol').value);
-    const when0 = ctx.currentTime + 0.25;
+  function askPlan() {
+    R.asked = performance.now();
+    send({ t: 'dataset_plan', name: D.name, calls_per_sample: parseInt($('dscalls').value, 10), gap_s: parseFloat($('dsgap').value), moved_threshold_deg: parseFloat($('dsthr').value) });
+  }
+
+  async function start() {
+    const ctx = await ensureAudio();
+    if (S.sync.offsetUs === null) { syncBurst(); status('Syncing the clock with the server… press Start again in a second.'); return; }
+    if (S.run) { status('A calibration run is chirping; finish it first.', 'err'); return; }
+    if (R.on) return;
+    Object.assign(R, { on: true, ctx, cur: null, next: null, asked: 0, retryAt: 0, phase: '', played: 0, saved: 0, busy: '' });
+    R.nextStart = ctx.currentTime + 1.2;
+    note('');
+    askPlan();
+    R.timer = setInterval(tick, 100);
+    try { if (navigator.wakeLock) R.lock = await navigator.wakeLock.request('screen'); } catch (e) { /* optional */ }
+    renderButton();
+    tick();
+  }
+
+  // Stop now: the sample playing (and the one queued behind it) are dropped.
+  function pause(why, cls) {
+    if (!R.on) return;
+    if (R.cur && R.ctx.currentTime >= R.cur.end) report(R.cur); // finished: keep it
+    for (const smp of [R.cur, R.next]) {
+      if (!smp || smp.sent) continue;
+      for (const src of smp.sources) { try { src.stop(); } catch (e) { /* */ } try { src.disconnect(); } catch (e) { /* */ } }
+    }
+    Object.assign(R, { on: false, cur: null, next: null, asked: 0 });
+    clearInterval(R.timer); R.timer = null;
+    if (R.lock) { try { R.lock.release(); } catch (e) { /* */ } R.lock = null; }
+    $('dsphase').classList.add('hidden');
+    $('dsbar').style.width = '0%';
+    renderButton();
+    const w = why || 'Paused.';
+    status(w + (/[.!?…]$/.test(w) ? '' : '.') + stillSaving(), cls || '');
+  }
+  $('dsrec').addEventListener('click', () => (R.on ? pause('Paused.') : start()));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && R.on) pause('Paused: the app went to the background.', 'warn'); });
+
+  function renderButton() {
+    const b = $('dsrec');
+    b.textContent = R.on ? 'Pause' : 'Start recording';
+    b.classList.toggle('primary', !R.on);
+  }
+  const savingText = () => (R.saving.size ? ` · ${R.saving.size} saving` : '');
+  const stillSaving = () => (R.saving.size ? ` ${R.saving.size} sample${R.saving.size === 1 ? '' : 's'} still saving.` : '');
+
+  // A plan arrived: schedule it on the audio clock after the current sample and the move time.
+  function schedule(m) {
+    if (!R.on || !R.asked) return; // paused meanwhile: the plan expires
+    R.asked = 0; R.busy = '';
+    const ctx = R.ctx, vol = parseFloat($('dsvol').value), cue = $('dscue').checked;
+    const t0 = Math.max(R.nextStart, ctx.currentTime + (cue ? CUE_LEAD_S + 0.15 : 0.3));
+    const sources = [];
     for (const it of m.items) {
       const src = ctx.createBufferSource();
       src.buffer = callBuffer(ctx, it.call, vol);
       src.connect(ctx.destination);
-      src.start(when0 + it.offset_s);
+      src.start(t0 + it.offset_s);
+      sources.push(src);
     }
-    const emits = m.items.map((it) => serverUs(emissionPerfMs(ctx, when0 + it.offset_s)));
+    if (cue) sources.push(cueTone(ctx, t0 - CUE_LEAD_S, vol));
+    const smp = { plan_id: m.plan_id, items: m.items, t0, end: t0 + m.total_s, sources, sent: false };
+    if (R.cur) R.next = smp; else R.cur = smp;
+    R.nextStart = smp.end + moveS();
+    tick();
+  }
+  // The soft tick: 60 ms at 1.2 kHz, well below the chirps' level.
+  function cueTone(ctx, when, vol) {
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.frequency.value = 1200;
+    g.gain.setValueAtTime(0, when);
+    g.gain.linearRampToValueAtTime(0.12 * vol, when + 0.008);
+    g.gain.setValueAtTime(0.12 * vol, when + 0.05);
+    g.gain.linearRampToValueAtTime(0, when + 0.06);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(when); osc.stop(when + 0.07);
+    return osc;
+  }
+
+  // Played in full: report its emissions (mapped with the current output
+  // timestamp and clock sync); the server cuts it once the device audio covers it.
+  function report(smp) {
+    if (smp.sent) return;
+    smp.sent = true;
+    if (!S.wsReady) { note('A sample was not saved: no connection to the server.', 'warn'); return; }
     const t = parseFloat($('temp').value);
-    send({ t: 'dataset_emits', plan_id: m.plan_id, emits, temp_c: isFinite(t) ? t : null, temp_source: deviceTempInUse() ? 'device' : 'manual' });
-    Object.assign(p, { plan_id: m.plan_id, phase: 'playing', start: performance.now() + 250, total: m.total_s * 1000, items: m.items });
-    try { if (navigator.wakeLock) p.lock = await navigator.wakeLock.request('screen'); } catch (e) { /* optional */ }
-    tickPlay();
+    const emits = smp.items.map((it) => serverUs(emissionPerfMs(R.ctx, smp.t0 + it.offset_s)));
+    send({ t: 'dataset_emits', plan_id: smp.plan_id, emits, temp_c: isFinite(t) ? t : null, temp_source: deviceTempInUse() ? 'device' : 'manual' });
+    R.saving.add(smp.plan_id);
+    R.played++;
   }
-  function tickPlay() {
-    const p = D.pending;
-    if (!p || p.phase !== 'playing') return;
-    const t = (performance.now() - p.start) / 1000;
-    const cur = p.items.find((it) => t >= it.offset_s - 0.05 && t <= it.offset_s + it.call.dur + 0.05);
-    const left = Math.max(0, p.total / 1000 - t);
-    $('dsbar').style.width = Math.min(100, Math.max(0, t / (p.total / 1000) * 100)) + '%';
-    status(`Hold the phone still… ${cur ? (cur.role === 'chirp' ? 'reference chirp' : 'call') : (t < 0 ? 'starting' : 'quiet')} · ${left.toFixed(1)} s`);
-    if (t < p.total / 1000 + 0.2) p.timer = setTimeout(tickPlay, 100);
-    else { p.phase = 'waiting'; status('Keep still a moment; waiting for the device audio…'); }
-  }
-  function done() {
-    const p = D.pending;
-    if (p) { clearTimeout(p.timer); if (p.lock) { try { p.lock.release(); } catch (e) { /* */ } } }
-    D.pending = null;
-    $('dsrec').disabled = false;
-    $('dsbar').style.width = '0%';
+
+  function tick() {
+    if (!R.on) return;
+    const now = R.ctx.currentTime, pnow = performance.now();
+    if (R.cur && now >= R.cur.end + 0.05) { report(R.cur); R.cur = R.next; R.next = null; }
+    // The next plan is wanted once the current sample starts (or when there is none).
+    const want = !R.next && (!R.cur || now >= R.cur.t0 - CUE_LEAD_S);
+    if (want && !R.asked && pnow >= R.retryAt) askPlan();
+    if (R.asked && pnow - R.asked > 5000) askPlan(); // lost (reconnect): ask again
+    // What the person should do now.
+    let phase, big, sub, frac;
+    const c = R.cur;
+    if (c && now >= c.t0 - CUE_LEAD_S) {
+      const t = now - c.t0;
+      const it = c.items.find((x) => t >= x.offset_s - 0.05 && t <= x.offset_s + x.call.dur + 0.05);
+      phase = 'hold'; big = 'Hold still';
+      sub = `${it ? (it.role === 'chirp' ? 'reference chirp' : 'call') : (t < 0 ? 'starting' : 'quiet')} · ${Math.max(0, c.end - now).toFixed(1)} s`;
+      frac = Math.max(0, t) / (c.end - c.t0);
+    } else {
+      const until = (c ? c.t0 : R.nextStart) - CUE_LEAD_S;
+      const left = until - now;
+      phase = 'move'; big = 'Move';
+      sub = left > 0 ? `to a new spot · next sample in ${left.toFixed(1)} s` : (R.busy || 'waiting for the server…');
+      frac = 1 - Math.max(0, left) / moveS();
+    }
+    if (phase !== R.phase) {
+      R.phase = phase;
+      try { if (navigator.vibrate) navigator.vibrate(phase === 'hold' ? 40 : [30, 60, 30]); } catch (e) { /* */ }
+    }
+    const el = $('dsphase');
+    el.classList.remove('hidden');
+    el.className = 'dsphase ' + phase;
+    el.innerHTML = `${big}<span class="sub">${escapeHtml(sub)}</span>`;
+    $('dsbar').style.width = (Math.min(1, Math.max(0, frac)) * 100).toFixed(1) + '%';
+    status(`Recording · ${R.played} played this run, ${R.saved} saved${savingText()}`);
   }
 
   // ------------------------------------------------------------ messages
@@ -166,26 +268,41 @@
         D.last = (m.samples || [])[(m.samples || []).length - 1] || null;
         render();
         break;
-      case 'dataset_plan': play(m); break;
-      case 'dataset_ack': if (D.pending && D.pending.plan_id === m.plan_id) D.pending.sample = m.sample_id; break;
+      case 'dataset_plan': schedule(m); break;
+      case 'dataset_ack': break;
       case 'dataset_result': {
         if (D.info && D.info.name === m.name) { D.info.samples.push(m.sample); D.info.counts = m.counts; }
         const e = D.list.find((d) => d.name === m.name);
         if (e) { e.counts = m.counts; renderList(); }
-        D.last = m.sample;
-        if (D.pending && D.pending.plan_id === m.plan_id) done();
+        if (m.name === D.name) D.last = m.sample;
+        if (R.saving.delete(m.plan_id)) R.saved++;
         const f = m.sample.flag;
-        status(f === 'ok' ? 'Sample saved. Move to a new position and record the next one.' : `Sample saved but flagged: ${FLAG_TXT[f] || f}. Record again from the same spot.`, f === 'ok' ? 'okc' : 'warn');
+        note(f === 'ok' ? `Saved ${m.sample.sample_id}: ok.` : `Saved ${m.sample.sample_id} but flagged: ${FLAG_TXT[f] || f}. Go back to that spot for another sample.`, f === 'ok' ? 'okc' : 'warn');
+        if (!R.on && !$('dsstate').classList.contains('err')) status('Paused.' + stillSaving());
         render();
         break;
       }
       case 'dataset_deleted':
-        if (m.name === D.name) status(`Deleted ${m.sample_id}. It is kept on the server (deleted/) and left out of the dataset.`, 'okc');
+        if (m.name === D.name) note(`Deleted ${m.sample_id}. It is kept on the server (deleted/) and left out of the dataset.`, 'okc');
         break;
       case 'dataset_error':
         if (D.saving) { $('dsformerr').textContent = m.error; D.saving = null; break; }
-        if (D.pending && (m.plan_id === null || m.plan_id === undefined || m.plan_id === D.pending.plan_id)) { done(); status('Not recorded: ' + m.error, 'err'); }
-        else status(m.error, 'err');
+        if (m.code === 'busy') {
+          // The server is behind on saving: ask again shortly.
+          if (R.on && R.asked) { R.asked = 0; R.retryAt = performance.now() + 1500; R.busy = m.error + '; waiting…'; }
+          break;
+        }
+        if (m.code === 'refused' || m.code === 'bad_plan') {
+          if (m.plan_id !== null && m.plan_id !== undefined) R.saving.delete(m.plan_id);
+          if (R.on) pause('Paused: ' + m.error, 'err'); else status(m.error, 'err');
+          break;
+        }
+        if (m.plan_id !== null && m.plan_id !== undefined && R.saving.delete(m.plan_id)) {
+          note('A sample was not saved: ' + m.error, 'warn');
+          if (!R.on && !$('dsstate').classList.contains('err')) status('Paused.' + stillSaving());
+          break;
+        }
+        note(m.error, 'err');
         break;
     }
   }
@@ -294,8 +411,15 @@
 
   window.Dataset = {
     handle,
-    // (Re)connected: refresh the list (and the selected dataset).
-    connected() { D.info = null; send({ t: 'dataset_list' }); },
+    // (Re)connected: refresh the list (and the selected dataset); a plan
+    // asked for before the drop is asked for again.
+    // Results of samples reported on the old connection come back to it, not
+    // here: they show up in the refreshed list instead.
+    connected() {
+      D.info = null; send({ t: 'dataset_list' });
+      R.saving.clear();
+      if (R.on && R.asked) askPlan();
+    },
   };
   render();
 })();

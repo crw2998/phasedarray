@@ -533,12 +533,19 @@ times, the calls' specs and seed, the chirps' results and the label. The
 card shows the counts, a sky plot of the label directions over the 20
 coverage cells and the last sample's chirps; "Download dataset (.tar)"
 streams `datasets/<name>/` as a tar (signed-in users). Nothing touches a
-calibration session; recording is refused while a run chirps. Protocol
-messages: `server/src/dataset.rs`; schema and the recording session:
-[DATASET.md](DATASET.md). Tests: `core/src/dataset.rs` (generators, an
-analytically rendered sample through `record`, written and read back, a
+calibration session; recording is refused while a run chirps. **Start
+recording** plays samples back to back, with a move time in between, until
+**Pause**. The phone fetches the next plan while the current sample plays.
+The server labels and saves samples in a background file worker (also used
+for deletes and dataset edits, in order), so the phone never waits for a
+save. Each save is ~0.2 s of labelling plus the file writes, ~0.3 s per file
+operation on the app's network data directory. Protocol messages:
+`server/src/dataset.rs`; schema, continuous recording and the recording
+session: [DATASET.md](DATASET.md). Tests: `core/src/dataset.rs` (generators,
+an analytically rendered sample through `record`, written and read back, a
 moved source flagged), `server/src/dataset/tests.rs` (simulated device ->
-plan -> emits -> labelled sample on disk -> archive; refusals).
+two plans in flight -> emits -> labelled samples on disk, in order ->
+archive; refusals; delete keeps the other samples' index lines).
 
 ## Latency and the WebSocket uplink
 

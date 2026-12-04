@@ -676,12 +676,14 @@ fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
 }
 
 /// Write `samples/<id>/` (audio and input first, labels last: a sample is
-/// complete once labels.json exists), then append its index.jsonl line.
+/// complete once labels.json exists, so only labels.json goes through a
+/// `.part` name; every file operation is slow on the app's network data
+/// directory), then append its index.jsonl line.
 pub fn write_sample(dataset_dir: &Path, rec: &Recorded) -> std::io::Result<PathBuf> {
     let dir = dataset_dir.join(SAMPLES_DIR).join(&rec.labels.sample_id);
     std::fs::create_dir_all(&dir)?;
-    write_atomic(&dir.join(AUDIO_FILE), &rec.pcm)?;
-    write_atomic(&dir.join(INPUT_FILE), &serde_json::to_vec_pretty(&rec.input).map_err(std::io::Error::other)?)?;
+    std::fs::write(dir.join(AUDIO_FILE), &rec.pcm)?;
+    std::fs::write(dir.join(INPUT_FILE), serde_json::to_vec_pretty(&rec.input).map_err(std::io::Error::other)?)?;
     write_atomic(&dir.join(LABELS_FILE), &serde_json::to_vec_pretty(&rec.labels).map_err(std::io::Error::other)?)?;
     let line = IndexLine { sample_id: rec.labels.sample_id.clone(), flag: rec.labels.label.flag, n_calls: rec.labels.calls.len() };
     let mut f = std::fs::OpenOptions::new().create(true).append(true).open(dataset_dir.join(INDEX_FILE))?;
@@ -793,7 +795,18 @@ pub fn delete_sample(dataset_dir: &Path, sample_id: &str, reason: Option<&str>, 
     if let Err(e) = write_atomic(&to.join("deleted.json"), &serde_json::to_vec_pretty(&note).unwrap_or_default()) {
         eprintln!("dataset: cannot write the deletion note for {sample_id}: {e}");
     }
-    let _ = summaries(dataset_dir); // rewrites index.jsonl without it
+    // index.jsonl without it (its other lines as they are: re-reading every
+    // sample's labels.json, as summaries() does, is slow on a network disk).
+    let idx = dataset_dir.join(INDEX_FILE);
+    let text: String = std::fs::read_to_string(&idx)
+        .unwrap_or_default()
+        .lines()
+        .filter(|l| !l.trim().is_empty() && serde_json::from_str::<IndexLine>(l).map_or(true, |x| x.sample_id != sample_id))
+        .map(|l| format!("{l}\n"))
+        .collect();
+    if let Err(e) = write_atomic(&idx, text.as_bytes()) {
+        eprintln!("dataset: cannot rewrite {}: {e}", idx.display());
+    }
     Ok(())
 }
 

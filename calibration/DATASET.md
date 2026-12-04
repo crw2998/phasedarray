@@ -38,6 +38,36 @@ reference chirp | gap | call 0 | gap | (call 1 | gap | call 2 | gap) | reference
   threshold (screen setting, default 1 deg), else `ok`. Flagged samples are
   kept.
 
+## Continuous recording
+
+**Start recording** plays samples back to back until **Pause**:
+
+```
+[tick] sample | move time | [tick] sample | move time | ...
+```
+
+* **Move time:** screen setting, 1.5-15 s, default 2.5 s. It runs from the
+  end of a sample's last chirp to the next sample's first chirp. The screen
+  shows a large **Hold still** (red) or **Move** (green) with a countdown,
+  and Android phones vibrate at each change.
+* **Tick:** optional, on by default. A quiet 60 ms 1.2 kHz tick 0.8 s before
+  each sample's first chirp, meaning "hold still now". With the 1.5 s
+  minimum move time it falls outside every sample's audio: after the
+  previous sample's 0.6 s tail, and before the next one's 0.3 s lead.
+* **Next plan:** the phone asks for it as soon as the current sample starts,
+  and schedules it on the audio clock right away.
+* **Reporting:** a sample's emissions are reported only once it has played
+  in full. Pause stops the sample being played; it is never reported, and
+  its plan expires on the server.
+* **Saving:** the server saves samples in the background, one at a time, in
+  order. Each result reaches the phone a few seconds after its sample,
+  while later samples play.
+* **Server busy:** while 6 samples are waiting to be saved, the server
+  refuses new plans with "busy", and the phone asks again 1.5 s later.
+* **Automatic pause:** recording pauses when the server refuses a plan (a
+  calibration run is chirping, or there is no device audio), and when the
+  app goes to the background.
+
 ## Layout
 
 ```
@@ -53,8 +83,8 @@ data_dir/datasets/<name>/
 `thrush` and `warbler` are created with the default generators when the
 server starts. `<sample_id>` is the UTC time plus a random suffix,
 `YYYYMMDD-HHMMSS-xxxx` (sorts by time). A sample is complete once its
-`labels.json` exists (written last; files are written to a hidden `.part`
-name and renamed). The download (`GET /api/datasets/<name>/archive.tar`,
+`labels.json` exists (written last, to a hidden `.part` name and renamed;
+a sample directory without it is incomplete and ignored). The download (`GET /api/datasets/<name>/archive.tar`,
 signed-in users, the card's "Download dataset (.tar)") is an uncompressed
 tar of `datasets/<name>/` as is, paths `<name>/...`.
 
@@ -283,7 +313,9 @@ On the card: pick the dataset, **Calls per sample 3** when the phone rests
 on something (3 calls per label; ~5 s per thrush sample, ~4 s per warbler
 sample), 1-2 when hand-held. Gap 1.0 s. Moved threshold 1 deg. Volume as
 for calibration (chirp SNR 25-45 dB; lower it if a chirp is rejected for
-clipping).
+clipping). Move time: about 2.5 s hand-held; longer (5-10 s) when you move a
+stand between samples. Press **Start recording** once, move on **Move** and
+keep still on **Hold still**; Pause when you need a break or switch dataset.
 
 Positions (straight-line distance r from the array, elevation e; height
 above the ports = r sin e, horizontal distance = r cos e):

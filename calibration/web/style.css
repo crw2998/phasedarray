@@ -153,6 +153,13 @@ label.inline input { min-height: 0; }
 #dsbar { height: 100%; width: 0; background: var(--accent); transition: width 0.1s linear; }
 #dsstate { margin-top: 4px; min-height: 1.4em; overflow-wrap: anywhere; }
 #dsstate.okc { color: var(--ok); font-weight: 600; }
+label.dscue { display: flex; margin-top: 8px; }
+.dsphase { margin-top: 10px; padding: 14px 12px; border-radius: 10px; text-align: center; font-size: 26px; font-weight: 750; letter-spacing: 0.02em; border: 2px solid var(--line); color: var(--muted); }
+.dsphase .sub { display: block; font-size: 13px; font-weight: 500; letter-spacing: 0; margin-top: 2px; }
+.dsphase.hold { color: var(--accent-ink); background: var(--bad); border-color: var(--bad); }
+.dsphase.move { color: var(--accent-ink); background: var(--ok); border-color: var(--ok); }
+.dsnote { margin-top: 4px; min-height: 1em; }
+.dsnote.okc { color: var(--ok); }
 .dsgen { margin: 8px 0 0; }
 .dsedit { margin-top: 8px; }
 .dsedit summary { color: var(--accent); }
