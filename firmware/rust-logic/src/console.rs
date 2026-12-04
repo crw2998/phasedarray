@@ -59,6 +59,42 @@ pub enum Value {
     Wifips(u8),
 }
 
+/// Rice coder selection (console `encoder`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum EncoderMode {
+    /// The device's fast coder on the capture core.
+    #[default]
+    Fast,
+    /// Fast coder, channels 4..7 on the other core.
+    Dual,
+    /// pacal-proto's reference coder (same bytes, slower).
+    Reference,
+}
+
+impl EncoderMode {
+    pub fn name(self) -> &'static str {
+        match self {
+            EncoderMode::Fast => "fast",
+            EncoderMode::Dual => "dual",
+            EncoderMode::Reference => "ref",
+        }
+    }
+    pub fn from_u8(v: u8) -> Self {
+        match v {
+            1 => EncoderMode::Dual,
+            2 => EncoderMode::Reference,
+            _ => EncoderMode::Fast,
+        }
+    }
+    pub fn to_u8(self) -> u8 {
+        match self {
+            EncoderMode::Fast => 0,
+            EncoderMode::Dual => 1,
+            EncoderMode::Reference => 2,
+        }
+    }
+}
+
 /// Which USB sources the CC supply gate accepts. The sense pin reads about
 /// 0.51 x the voltage on the connected CC pin (CC1/CC2 averaged through
 /// 100 k each).
@@ -122,6 +158,13 @@ pub enum Command {
     Bootloader,
     /// Print the BMP388 temperature and pressure.
     Env,
+    /// Test hook (RAM only): replace the captured audio with uniform noise
+    /// of this peak amplitude (None: off), for worst-case CPU/radio load.
+    Test(Option<u16>),
+    /// Rice coder for new packets (RAM only).
+    Encoder(EncoderMode),
+    /// Encoder/halfband micro-benchmark on the device.
+    Bench,
     Set(Key, Value),
     Clear(Key),
 }
@@ -146,6 +189,9 @@ pub const HELP: &str = "commands:
   scan                      list Wi-Fi networks in range (SSID, channel, RSSI, security)
   bootloader                stop, mic power off, reboot into ROM download mode (esptool over UART0 or USB)
   env                       onboard BMP388: temperature (board, reads above room air), pressure
+  test noise <peak> | off   TEST: replace the mic audio with loud noise (worst-case load; not saved)
+  encoder fast|dual|ref     Rice coder: fast (core 1), dual (channels 4-7 on core 0), ref (pacal-proto); same bytes; not saved
+  bench                     encoder / halfband timing on this device
   reboot                    restart (needed after changing ssid/pass)";
 
 /// Parse a DMA permutation "a,b,c,d,e,f,g,h" (must be a permutation of 0..7).
@@ -185,6 +231,24 @@ pub fn parse(line: &str) -> Result<Command, String> {
         "scan" => Ok(Command::Scan),
         "bootloader" => Ok(Command::Bootloader),
         "env" => Ok(Command::Env),
+        "bench" => Ok(Command::Bench),
+        "encoder" => match rest.trim() {
+            "fast" => Ok(Command::Encoder(EncoderMode::Fast)),
+            "ref" | "reference" => Ok(Command::Encoder(EncoderMode::Reference)),
+            "dual" => Ok(Command::Encoder(EncoderMode::Dual)),
+            _ => Err("encoder fast|dual|ref".into()),
+        },
+        "test" => {
+            let mut it = rest.split_whitespace();
+            match (it.next(), it.next()) {
+                (Some("off"), None) => Ok(Command::Test(None)),
+                (Some("noise"), Some(p)) => match p.parse::<u16>() {
+                    Ok(p) if (1..=32767).contains(&p) => Ok(Command::Test(Some(p))),
+                    _ => Err("test noise <peak 1..32767>".into()),
+                },
+                _ => Err("test noise <peak> | test off".into()),
+            }
+        }
         "clear" => Ok(Command::Clear(Key::parse(rest.trim())?)),
         "set" => {
             let rest = rest.trim_start();
@@ -325,6 +389,14 @@ mod tests {
         assert!(HELP.contains("scan"));
         assert_eq!(parse("bootloader").unwrap(), Command::Bootloader);
         assert_eq!(parse("env").unwrap(), Command::Env);
+        assert_eq!(parse("test noise 12000").unwrap(), Command::Test(Some(12000)));
+        assert_eq!(parse("test off").unwrap(), Command::Test(None));
+        assert!(parse("test noise 0").is_err());
+        assert!(parse("test noise 40000").is_err());
+        assert_eq!(parse("encoder ref").unwrap(), Command::Encoder(EncoderMode::Reference));
+        assert_eq!(parse("encoder fast").unwrap(), Command::Encoder(EncoderMode::Fast));
+        assert_eq!(parse("encoder dual").unwrap(), Command::Encoder(EncoderMode::Dual));
+        assert_eq!(parse("bench").unwrap(), Command::Bench);
         assert!(HELP.contains("env "));
         assert_eq!(parse("set supply usb-default").unwrap(), Command::Set(Key::Supply, Value::Supply(Supply::UsbDefault)));
         assert_eq!(parse("set supply usbc").unwrap(), Command::Set(Key::Supply, Value::Supply(Supply::UsbC)));

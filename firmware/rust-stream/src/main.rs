@@ -24,6 +24,7 @@ mod telemetry;
 mod capture;
 mod config;
 mod console_io;
+mod bench;
 mod env;
 mod net;
 mod power;
@@ -133,6 +134,16 @@ pub struct Status {
     pub env_boot_valid: AtomicBool,
     pub env_boot_c: AtomicU32,
     pub env_boot_at_ms: AtomicU32,
+    /// Test hook: noise peak replacing the mic audio (0: off), and the time
+    /// spent generating it (excluded from proc_busy_us).
+    pub test_noise_peak: AtomicU32,
+    pub test_gen_us: AtomicU32,
+    /// Rice coder (console `encoder`): EncoderMode as u8 (fast, dual, ref).
+    pub encoder_mode: AtomicU32,
+    /// Core-0 split helper: busy time this STATUS window, packets done.
+    pub helper_busy_us: AtomicU32,
+    /// kB sent at the previous periodic STATUS (upload rate).
+    pub kb_at_last_status: AtomicU32,
 }
 
 impl Status {
@@ -292,6 +303,21 @@ pub fn now_ms() -> u64 {
 /// windowed timing maxima; None (console `status`) leaves them running.
 fn print_status(s: &Status, ring: &ring::Ring, window_ms: Option<u64>) {
     let take = |a: &AtomicU32| if window_ms.is_some() { a.swap(0, Ordering::Relaxed) } else { a.load(Ordering::Relaxed) };
+    let kb_now = s.kbytes_sent.load(Ordering::Relaxed);
+    let up = match window_ms {
+        Some(w) if w > 0 => {
+            let prev = s.kb_at_last_status.swap(kb_now, Ordering::Relaxed);
+            format!("{:.1}", kb_now.saturating_sub(prev) as f64 * 1000.0 / w as f64)
+        }
+        _ => "-".into(),
+    };
+    let gen = take(&s.test_gen_us);
+    let helper = take(&s.helper_busy_us);
+    let helper_load = match window_ms {
+        Some(w) if w > 0 => format!("{}%", helper as u64 / 10 / w),
+        _ => "-".into(),
+    };
+    let test = s.test_noise_peak.load(Ordering::Relaxed);
     let gap = take(&s.read_gap_max_us);
     let proc = take(&s.proc_max_us);
     let busy = take(&s.proc_busy_us) as u64;
@@ -313,9 +339,10 @@ fn print_status(s: &Status, ring: &ring::Ring, window_ms: Option<u64>) {
     use esp_idf_svc::sys::{heap_caps_get_free_size, heap_caps_get_minimum_free_size, MALLOC_CAP_INTERNAL};
     let (int_free, int_min) = unsafe { (heap_caps_get_free_size(MALLOC_CAP_INTERNAL), heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL)) };
     println!(
-        "PACAL STATUS run={} capturing={} temp_c={} p_hpa={} supply_mode={} uplink={} ws_conn={} ws_fail={} rtt_ms={} ring_age_ms={} pktms={} wifi={} sntp={} epoch={} queued={} sent={} ({} kB) ring={}/{} dropped_frames={} dma_overflows={} queue_overflows={} last_stop={} http={} failed_posts={} rejected={} cc_mv={}..{}/{} cc_med_mv={} cc_outliers={} | read_gap_max_us={} proc_max_us={} proc_load={} queue_max={}/{} {pkt} int_free_kb={} int_min_kb={}{}",
+        "PACAL STATUS run={} capturing={} up_kBps={up} test_noise={test} test_gen_us={gen} encoder={} helper_load={helper_load} temp_c={} p_hpa={} supply_mode={} uplink={} ws_conn={} ws_fail={} rtt_ms={} ring_age_ms={} pktms={} wifi={} sntp={} epoch={} queued={} sent={} ({} kB) ring={}/{} dropped_frames={} dma_overflows={} queue_overflows={} last_stop={} http={} failed_posts={} rejected={} cc_mv={}..{}/{} cc_med_mv={} cc_outliers={} | read_gap_max_us={} proc_max_us={} proc_load={} queue_max={}/{} {pkt} int_free_kb={} int_min_kb={}{}",
         s.run.load(Ordering::Relaxed) as u8,
         s.capturing.load(Ordering::Relaxed) as u8,
+        pacal_fw_logic::console::EncoderMode::from_u8(s.encoder_mode.load(Ordering::Relaxed) as u8).name(),
         env::current(s).map_or("-".to_string(), |(t, _, _)| format!("{t:.2}")),
         env::current(s).map_or("-".to_string(), |(_, p, _)| format!("{:.2}", p / 100.0)),
         s.supply().name(),
@@ -387,6 +414,20 @@ fn handle(line: &str, store: &config::Store, status: &Status, ring: &ring::Ring)
             }
             None => println!("PACAL ENV BMP388 not available"),
         },
+        Ok(Command::Test(peak)) => {
+            let p = peak.unwrap_or(0) as u32;
+            status.test_noise_peak.store(p, Ordering::Relaxed);
+            if p > 0 {
+                log_warn!("TEST: mic audio replaced by uniform noise, peak {p} (test off to stop)");
+            } else {
+                log_info!("TEST: mic audio restored");
+            }
+        }
+        Ok(Command::Encoder(mode)) => {
+            status.encoder_mode.store(mode.to_u8() as u32, Ordering::Relaxed);
+            println!("PACAL encoder for new packets: {}", mode.name());
+        }
+        Ok(Command::Bench) => bench::run(),
         Ok(Command::Scan) => {
             status.scan_requested.store(true, Ordering::SeqCst);
             println!("PACAL Wi-Fi scan requested (a few seconds)");

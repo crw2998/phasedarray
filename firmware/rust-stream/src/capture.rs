@@ -30,7 +30,9 @@ use esp_idf_svc::hal::cpu::Core;
 use esp_idf_svc::hal::task::thread::ThreadSpawnConfiguration;
 use esp_idf_svc::sys::{self, esp_err_t, ESP_OK};
 use pacal_fw_logic::blockq::BlockIndex;
-use pacal_fw_logic::packetizer::{PacketTiming, Packetizer, Stamp};
+use pacal_fw_logic::console::EncoderMode;
+use pacal_fw_logic::packetizer::{encode_channels, PacketTiming, Packetizer, SharedFrames, SplitEncoder, Stamp};
+use std::sync::{Condvar, Mutex};
 use pacal_fw_logic::telemetry::Level;
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, OnceLock};
@@ -395,6 +397,90 @@ fn reader(cfg: Config, status: Arc<Status>, adc: Adc) {
     }
 }
 
+/// Core-0 split helper (`encoder dual`): encodes channels 4..7 of each
+/// packet while the processor encodes 0..3 on core 1. Started on first use.
+struct CoreHelper {
+    st: Mutex<HelperState>,
+    cv: Condvar,
+}
+
+#[derive(Default)]
+struct HelperState {
+    job: Option<(SharedFrames, usize)>,
+    result: Option<(Vec<u8>, bool, (u32, u32))>,
+}
+
+impl SplitEncoder for CoreHelper {
+    fn start(&self, frames: SharedFrames, first: usize) {
+        if let Ok(mut g) = self.st.lock() {
+            g.job = Some((frames, first));
+            g.result = None;
+        }
+        self.cv.notify_all();
+    }
+    fn finish(&self, bytes: &mut Vec<u8>) -> (bool, (u32, u32)) {
+        let mut g = self.st.lock().unwrap();
+        loop {
+            if let Some((b, clipped, pending)) = g.result.take() {
+                bytes.extend_from_slice(&b);
+                return (clipped, pending);
+            }
+            g = self.cv.wait(g).unwrap();
+        }
+    }
+}
+
+static HELPER: OnceLock<&'static CoreHelper> = OnceLock::new();
+
+fn helper(status: &Arc<Status>, decim: u8, pkt_ms: u32) -> Option<&'static CoreHelper> {
+    if let Some(h) = HELPER.get() {
+        return Some(h);
+    }
+    let fpp = Packetizer::frames_per_packet_for(decim, pkt_ms);
+    let p = unsafe { sys::heap_caps_malloc(fpp * 4, sys::MALLOC_CAP_INTERNAL | sys::MALLOC_CAP_8BIT) } as *mut i32;
+    if p.is_null() {
+        log_warn!("encoder dual: no internal RAM for the helper; staying on one core");
+        return None;
+    }
+    let scratch: &'static mut [i32] = unsafe { std::slice::from_raw_parts_mut(p, fpp) };
+    let h: &'static CoreHelper = Box::leak(Box::new(CoreHelper { st: Mutex::new(HelperState::default()), cv: Condvar::new() }));
+    let st = status.clone();
+    ThreadSpawnConfiguration { name: Some(c"pacal-enc0"), stack_size: 8 * 1024, priority: 11, pin_to_core: Some(Core::Core0), ..Default::default() }
+        .set()
+        .ok()?;
+    let spawned = std::thread::Builder::new().stack_size(8 * 1024).spawn(move || {
+        let mut out: Vec<u8> = Vec::with_capacity(fpp * 8 + 64);
+        loop {
+            let (frames, first) = {
+                let mut g = h.st.lock().unwrap();
+                loop {
+                    if let Some(j) = g.job.take() {
+                        break j;
+                    }
+                    g = h.cv.wait(g).unwrap();
+                }
+            };
+            let t0 = now_us();
+            out.clear();
+            let (clipped, pending) = encode_channels(unsafe { frames.as_slice() }, first, scratch, &mut out);
+            st.helper_busy_us.fetch_add((now_us() - t0).clamp(0, u32::MAX as i64) as u32, Ordering::Relaxed);
+            if let Ok(mut g) = h.st.lock() {
+                g.result = Some((std::mem::take(&mut out), clipped, pending));
+            }
+            out = Vec::with_capacity(fpp * 8 + 64);
+            h.cv.notify_all();
+        }
+    });
+    let _ = ThreadSpawnConfiguration::default().set();
+    if spawned.is_err() {
+        log_warn!("encoder dual: helper thread failed; staying on one core");
+        return None;
+    }
+    log_info!("encoder dual: channels 4-7 encoded on core 0");
+    let _ = HELPER.set(h);
+    HELPER.get().copied()
+}
+
 fn clock_us() -> u64 {
     now_us() as u64
 }
@@ -432,16 +518,39 @@ fn processor(cfg: Config, boot_id: u32, ring: Arc<Ring>, status: Arc<Status>) {
         ok
     };
     let mut seen = 0u32;
+    // Test hook (console `test noise <peak>`): uniform noise instead of the
+    // mic audio, generated here and timed separately (`test_gen_us`).
+    let mut noise = [0i16; READ_FRAMES * 8];
+    let mut rng: u32 = 0x9e37_79b9;
     loop {
-        let t0 = now_us();
+        let mode = EncoderMode::from_u8(status.encoder_mode.load(Ordering::Relaxed) as u8);
+        pk.reference_encoder = mode == EncoderMode::Reference;
+        pk.split = if mode == EncoderMode::Dual { helper(&status, cfg.decim, cfg.pktms).map(|h| h as &'static dyn SplitEncoder) } else { None };
+        let mut t0 = now_us();
         if let Some(i) = q.idx.read_slot() {
             let b = unsafe { q.block(i) };
             if b.kind == KIND_EPOCH {
                 pk.start_epoch(b.epoch, b.after_overflow);
             } else {
                 let stamp = Stamp { timer_us: b.timer_us, unix_us: (b.unix_us != i64::MIN).then_some(b.unix_us) };
-                // Decimate the block, then at most one encoding step.
-                pk.feed(&b.samples[..b.frames as usize * 8], stamp, &mut emit);
+                let n = b.frames as usize * 8;
+                let peak = status.test_noise_peak.load(Ordering::Relaxed);
+                if peak > 0 {
+                    let span = 2 * peak + 1;
+                    for v in noise[..n].iter_mut() {
+                        rng ^= rng << 13;
+                        rng ^= rng >> 17;
+                        rng ^= rng << 5;
+                        *v = ((((rng >> 16) * span) >> 16) as i32 - peak as i32) as i16;
+                    }
+                    let t1 = now_us();
+                    status.test_gen_us.fetch_add((t1 - t0).clamp(0, u32::MAX as i64) as u32, Ordering::Relaxed);
+                    t0 = t1;
+                    pk.feed(&noise[..n], stamp, &mut emit);
+                } else {
+                    // Decimate the block, then at most one encoding step.
+                    pk.feed(&b.samples[..n], stamp, &mut emit);
+                }
             }
             q.idx.commit_read();
         } else if pk.busy() {

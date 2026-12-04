@@ -1,7 +1,7 @@
 [package]
 name = "pacal-firmware"
 description = "ESP32-S3 (controller E7) firmware: 8-channel PDM capture via the validated native_pdm.c, 24 kHz lossless stream to the calibration server over HTTPS."
-version = "0.3.3"
+version = "0.4.6"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 rust-version = "1.82"
@@ -33,7 +33,7 @@ opt-level = "z"
 log = "0.4"
 esp-idf-svc = "0.54"
 pacal-proto = { path = "../../calibration/proto" }
-pacal-fw-logic = { path = "../rust-logic" }
+pacal-fw-logic = { path = "../rust-logic", features = ["iram"] }
 
 [build-dependencies]
 embuild = "0.33"

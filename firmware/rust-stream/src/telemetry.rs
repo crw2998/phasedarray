@@ -99,7 +99,9 @@ pub fn body(s: &Status, ring: &Ring, boot_id: u32, sent_bytes: u64, remote: &pac
         .num("ws_failures", s.ws_failures.load(r))
         .num("ws_rtt_ms", s.ws_rtt_ms.load(r))
         .num("ring_age_ms", ring.age_ms())
-        .num("pkt_ms", s.pkt_ms.load(r));
+        .num("pkt_ms", s.pkt_ms.load(r))
+        .num("test_noise_peak", s.test_noise_peak.load(r))
+        .str("encoder", pacal_fw_logic::console::EncoderMode::from_u8(s.encoder_mode.load(r) as u8).name());
     // Remote start/stop: the last command id run this boot (0: none).
     j.num("cmd_ack", remote.ack());
     if let Some(res) = remote.result() {

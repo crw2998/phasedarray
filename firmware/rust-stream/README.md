@@ -412,6 +412,127 @@ It never contains the token, the Wi-Fi password or the SSID. While idle, the
 main loop takes a non-gating 16-sample CC reading every ~2 s so the supply
 voltage stays live. That reading never starts or stops anything.
 
+## 48 kHz capture (0.4.x, experimental)
+
+The design assumes 48 kHz: harmonics above 10 kHz matter for localization
+(a warbler's 2nd harmonic is 10.5-13.5 kHz). `set decim 1` (reboot)
+streams 48 kHz with no halfband. The 0.4.x builds make that affordable
+and measurable. 24 kHz (`decim 2`) is unchanged.
+
+**Measurement hooks** (console; not saved, gone after a reboot):
+- `test noise <peak>`: the processor replaces the mic audio with uniform
+  noise of that peak amplitude. This is the worst case for the coder and the
+  radio (broadband, ~14 bits/sample at peak 12000). Generation time is
+  excluded from `proc_load` and shown as `test_gen_us`.
+- `encoder fast|dual|ref`: Rice coder for new packets. All three produce
+  the same bytes:
+  - `fast`: the device coder (`rust-logic/src/fastenc.rs`);
+  - `dual`: channels 4-7 of every packet on a core-0 helper (priority 11),
+    spliced bit-exactly;
+  - `ref`: pacal-proto's reference coder.
+- `bench`: coder (ref vs fast, internal RAM vs PSRAM input) and halfband
+  timing on the device, per 100 ms of audio.
+- STATUS adds `up_kBps` (upload rate over the window), `encoder`,
+  `helper_load`, `test_noise` and `test_gen_us`; telemetry adds
+  `test_noise_peak` and `encoder`.
+
+**Fast Rice coder:** byte-identical to pacal-proto's (host tests on >100
+cases, plus split/splice tests). It uses 32-bit sums, a fused residual,
+zig-zag and partition-statistics pass, and a 32-bit word bit writer. On the
+host it is 2.5x faster than the reference. With the `iram` feature of
+`pacal-fw-logic` its main loop sits in IRAM: the instruction cache is 16 kB,
+shared with Wi-Fi/TLS on core 0, and misses go to DIO flash.
+
+**Build variants:**
+
+| version | what | sdkconfig |
+|---|---|---|
+| 0.4.0 | hooks + fast coder | default |
+| 0.4.1 | + coder in IRAM | default |
+| 0.4.2 | + execute from PSRAM, PSRAM 80 MHz | + `sdkconfig.perf48` |
+| 0.4.3 | + TCP window scaling, 112 kB send buffer | + `sdkconfig.wnd48` |
+| 0.4.4 | 0.4.1 + `encoder dual` | default |
+| 0.4.5 | 0.4.4 + perf48 + wnd48 | + both |
+
+All are app-only (NVS kept). The perf variants are built in their own
+target directory with
+`ESP_IDF_SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.perf48[;sdkconfig.wnd48]"`.
+0.4.6 = 0.4.5 + lwIP's tcpip thread pinned to core 0
+(`CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU0`, in `sdkconfig.perf48`).
+0.4.2-0.4.5 were built but not flashed; 0.4.6 contains all of them.
+
+**Measurements on the E7** (2026-12-04; quiet room; supply usb-default; 20
+ms packets; WebSocket; STATUS medians per phase; packet age from the
+server's `latency` lines; `test noise` = uniform noise of that peak on all
+8 channels):
+
+| build, rate, encoder | input | proc_load | Rice code per packet | up (needed) | result |
+|---|---|---|---|---|---|
+| 0.3.3, 24 kHz | quiet | 63 % | 7.0 ms + halfband 4.6 ms | ~68 kB/s | stable; packet age p50 ~135 ms |
+| 0.4.0, 48 kHz, `ref` | quiet | 97 % | 17.3 ms | 158 kB/s | **not viable**: queue_full every ~8 s |
+| 0.4.0, 48 kHz, `fast` | quiet | 53 % (max 84) | 7.6 ms | 171 kB/s | stable 5.5 min; age p50 90 / p90 101 ms |
+| 0.4.0, 48 kHz, `fast` | noise 12000 | 65-83 % | 9.8 ms | ~300 of 721 kB/s | **not viable**: queue_full, WS send timeouts, ring full |
+| 0.4.1, 48 kHz, `fast` | quiet | 46 % (max 54) | 6.5 ms | 170 kB/s | stable; age p50 117 ms |
+| 0.4.1, 48 kHz, `fast` | noise 12000 | 64 % (max 72) | 9.0 ms | 187 of 721 kB/s | CPU ok, uplink far short: ring 19-30 s behind, frames dropped |
+| **0.4.6, 48 kHz, `fast`** | quiet | **31 %** (max 33) | 5.4 ms | 166 kB/s | stable; proc_max 2.8 ms, queue_max 3; age p50 81 / p90 93 ms |
+| 0.4.6, 48 kHz, `dual` | quiet | 23 % + helper 15 % on core 0 | 3.4 ms on core 1 | 164 kB/s | stable; age p50 78 ms; internal heap min 27 kB (fast: 40) |
+| 0.4.6, 48 kHz, `dual` | noise 50 | 25 % | 3.1 ms | 341 kB/s | keeps up; age p50 80 ms |
+| 0.4.6, 48 kHz, `dual` | noise 300 | 33 % | 3.6 ms | 471 kB/s | keeps up; age p50 110 ms |
+| 0.4.6, 48 kHz, `dual` | noise 3000 | 38 % | 3.7 ms | 557 of ~600 kB/s | short: ring 4-6 s behind, 56 k frames dropped in 60 s |
+| 0.4.6, 48 kHz, `dual` | noise 12000 | 42 % | 3.9 ms | 582 of 721 kB/s | short: ring full (6.6 s), ~8 % of frames dropped |
+| 0.4.6, 48 kHz, `fast` | noise 12000 | 48 % | 6.9 ms | 703-721 of 721 kB/s | almost: backlog drained 6.4 -> 3.5 s in 2 min, but dips to ~610 kB/s every ~30 s drop ~2 % of frames |
+| 0.4.6, 24 kHz, `fast` | quiet | 31 % | 2.5 ms + halfband 3.4 ms | 45 kB/s | stable; age p50 106 ms |
+| 0.4.6, 24 kHz, `fast` | noise 12000 | 38 % | 3.2 ms + halfband 3.6 ms | 350 kB/s | keeps up; age p50 110 ms |
+
+All phases: dma_overflows 0, queue_overflows 0; recovery after the noise
+was immediate (ring back to ~150 ms within 10 s). Under heavy traffic `dual`
+moves less data than `fast`: its helper runs on core 0 with Wi-Fi, lwIP
+and TLS, which need that core at 500+ kB/s. So `fast` is the better
+default; `dual` only helps when core 1 is short of time, which it is not
+on 0.4.6.
+
+`bench` on core 0, per 100 ms at 48 kHz (min of 5 runs):
+
+| input | 0.4.0 ref / fast | 0.4.1 ref / fast | 0.4.6 ref / fast |
+|---|---|---|---|
+| quiet, internal RAM | 107 / 25 ms | 56 / 23.2 ms | 53.8 / 21.8 ms |
+| quiet, PSRAM | 147 / 37 ms | 118 / 40 ms | 62.5 / 24.1 ms |
+| loud, internal RAM | 119 / 35 ms | 102 / 28 ms | 59.7 / 24.8 ms |
+| loud, PSRAM | 134 / 51 ms | 130 / 39 ms | 62.4 / 26.4 ms |
+| halfband (PSRAM) | 40 ms | 38.6 ms | 21.5 ms |
+
+Loud noise needs ~721 kB/s of uplink at 48 kHz (~350 kB/s at 24 kHz).
+`bench` takes its internal-RAM buffers from the internal heap; on 0.4.6
+`int_min_kb` fell to 10 kB during it, so run it only for measurements.
+
+**What 0.4.6 changes:** executing from PSRAM (XIP) with PSRAM at 80 MHz
+roughly halves code-fetch stalls on both cores (bench, `pkt_decim_us`
+1.2 -> 0.44 ms); TCP window scaling with a 112 kB send buffer lifts the
+uplink from ~190-300 to ~710 kB/s at a ~90 ms RTT; lwIP's thread is
+pinned to core 0. The 0.4.6 app runs on the existing bootloader (c9a10920,
+since 0.2.2). The published merged image uses that bootloader, not the
+one built with the perf sdkconfig (6fb4079b, never run on the E7).
+
+**Recommendation:** 0.4.6 at 48 kHz (`set decim 1`, reboot), encoder
+`fast` (the default after every boot). Quiet and realistic loud audio
+(broadband noise up to a few hundred counts peak, ~470 kB/s) stream
+without loss and with lower latency than 0.3.3 at 24 kHz. Only
+full-scale broadband noise on all channels (~721 kB/s) is at the radio's
+limit, with brief drops and a seconds-long backlog. 24 kHz still works
+on 0.4.6 (`set decim 2`, reboot).
+
+**Images:** 0.4.6 is served from the app's `/firmware/` (app
+`c6535d4b9d38…`, merged with bootloader c9a10920 `9d8fca1e80c7…`; full sums
+in `SHA256SUMS`). Every 0.4.x build is in the scratch `firmware-images/v0.4.x`
+folders, and 0.3.3 is in `v0.3.3` for rollback (app-only: `write_flash 0x10000
+pacal-firmware.bin`).
+
+**Levels:** the odd channels (1, 3, 5, 7) show a peak of about -43 dBFS in
+every `levels` message at both 24 and 48 kHz, while their AC RMS matches
+the even channels. The server's peak is not DC-removed, so this looks
+like a fixed offset of ~236 counts on those channels. It is not new at
+48 kHz.
+
 ## Temperature and pressure: onboard BMP388 (0.3.1)
 
 The speed of sound changes ~0.17 %/C, and the solved array scales with it.

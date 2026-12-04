@@ -19,6 +19,7 @@
 //! identical to `pacal_proto::packet::build` of the same frames. Only `emit`
 //! timing moves: up to `CHANNELS + 1` calls after the frames are complete.
 
+use crate::fastenc::FastEncoder;
 use pacal_proto::codec::Encoder;
 use pacal_proto::crc32::crc32;
 use pacal_proto::halfband::Decimator;
@@ -68,13 +69,95 @@ impl Scratch {
     }
 }
 
+/// The Rice coder: the device's fast one (default) or pacal-proto's
+/// reference; both produce the same bytes.
+enum Enc {
+    Fast(FastEncoder),
+    Ref(Encoder),
+}
+
+impl Enc {
+    fn channel(&mut self, x: &mut [i32], out: &mut Vec<u8>) {
+        match self {
+            Enc::Fast(e) => e.channel(x, out),
+            Enc::Ref(e) => e.channel(x, out),
+        }
+    }
+    fn finish(self, out: &mut Vec<u8>) {
+        match self {
+            Enc::Fast(e) => e.finish(out),
+            Enc::Ref(e) => e.finish(out),
+        }
+    }
+}
+
+impl Default for Enc {
+    fn default() -> Self {
+        Enc::Fast(FastEncoder::new())
+    }
+}
+
+/// Interleaved 8-channel frames shared with a split helper (another
+/// thread). Valid and unchanged until the helper's `finish` returns.
+#[derive(Clone, Copy, Debug)]
+pub struct SharedFrames {
+    ptr: *const i16,
+    frames: usize,
+}
+unsafe impl Send for SharedFrames {}
+unsafe impl Sync for SharedFrames {}
+
+impl SharedFrames {
+    pub fn frames(&self) -> usize {
+        self.frames
+    }
+    /// # Safety: only between the packetizer's `start` and `finish` calls.
+    pub unsafe fn as_slice(&self) -> &[i16] {
+        std::slice::from_raw_parts(self.ptr, self.frames * CHANNELS)
+    }
+}
+
+/// Encodes the last channels of each packet on another thread (the
+/// firmware's core-0 helper), so a packet's Rice coding is split between
+/// two cores. The spliced bytes are identical to one-core encoding.
+pub trait SplitEncoder: Sync {
+    /// Start encoding channels `first..CHANNELS` of `frames`.
+    fn start(&self, frames: SharedFrames, first: usize);
+    /// Wait for it: fills `bytes`; returns (clipped, pending bits).
+    fn finish(&self, bytes: &mut Vec<u8>) -> (bool, (u32, u32));
+}
+
+/// The helper's work: channels `first..CHANNELS` of `frames` with a fresh
+/// fast encoder, using `scratch` (>= frames). Returns (clipped, pending).
+pub fn encode_channels(frames: &[i16], first: usize, scratch: &mut [i32], out: &mut Vec<u8>) -> (bool, (u32, u32)) {
+    let n = frames.len() / CHANNELS;
+    let x = &mut scratch[..n];
+    let mut enc = FastEncoder::new();
+    let mut clipped = false;
+    for c in first..CHANNELS {
+        for (v, frame) in x.iter_mut().zip(frames.chunks_exact(CHANNELS)) {
+            let s = frame[c];
+            clipped |= s == i16::MAX || s == i16::MIN;
+            *v = s as i32;
+        }
+        enc.channel(x, out);
+    }
+    (clipped, enc.pending())
+}
+
+/// Channels the packetizer encodes itself when a split helper is set.
+pub const SPLIT_LOCAL_CHANNELS: usize = 4;
+
 struct Job {
     header: PacketHeader,
+    /// Channels encoded here (0..local_end); the rest by the split helper.
+    local_end: usize,
+    split: Option<&'static dyn SplitEncoder>,
     /// Epoch generation at completion (a later epoch must not see this
     /// packet's ring result in its flags).
     generation: u32,
     next_channel: usize,
-    enc: Encoder,
+    enc: Enc,
     clipped: bool,
     timing: PacketTiming,
 }
@@ -100,6 +183,11 @@ pub struct Packetizer {
     frames_per_packet: usize,
     clock: Option<fn() -> u64>,
     decim_acc_us: u64,
+    /// Use pacal-proto's reference encoder (A/B timing on the device).
+    pub reference_encoder: bool,
+    /// Split each packet's coding with another thread (fast encoder only).
+    pub split: Option<&'static dyn SplitEncoder>,
+    split_buf: Vec<u8>,
     /// Timing of the latest emitted packet; `packets_emitted` counts them.
     pub timing: PacketTiming,
     pub packets_emitted: u32,
@@ -173,6 +261,9 @@ impl Packetizer {
             frames_per_packet: fpp,
             clock: None,
             decim_acc_us: 0,
+            reference_encoder: false,
+            split: None,
+            split_buf: Vec::with_capacity(fpp * CHANNELS + 64),
             timing: PacketTiming::default(),
             packets_emitted: 0,
         }
@@ -258,10 +349,10 @@ impl Packetizer {
     /// header + `emit`. Returns whether work remains.
     pub fn step(&mut self, mut emit: impl FnMut(&[u8]) -> bool) -> bool {
         let Some(job) = self.job.as_ref() else { return false };
-        if job.next_channel < CHANNELS {
+        if job.next_channel < job.local_end {
             let t0 = self.now();
             for _ in 0..self.channels_per_step() {
-                if self.job.as_ref().is_some_and(|j| j.next_channel < CHANNELS) {
+                if self.job.as_ref().is_some_and(|j| j.next_channel < j.local_end) {
                     self.encode_next();
                 }
             }
@@ -316,7 +407,15 @@ impl Packetizer {
         self.out.resize(HEADER_LEN, 0);
         let timing = PacketTiming { decim_us: self.decim_acc_us.min(u32::MAX as u64) as u32, ..Default::default() };
         self.decim_acc_us = 0;
-        self.job = Some(Job { header, generation: self.generation, next_channel: 0, enc: Encoder::new(), clipped: false, timing });
+        let helper = if self.reference_encoder { None } else { self.split };
+        let local_end = if let Some(h) = helper {
+            h.start(SharedFrames { ptr: self.ready.as_ptr(), frames: self.frames_per_packet }, SPLIT_LOCAL_CHANNELS);
+            SPLIT_LOCAL_CHANNELS
+        } else {
+            CHANNELS
+        };
+        let enc = if self.reference_encoder { Enc::Ref(Encoder::new()) } else { Enc::default() };
+        self.job = Some(Job { header, local_end, split: helper, generation: self.generation, next_channel: 0, enc, clipped: false, timing });
     }
 
     fn encode_next(&mut self) {
@@ -326,10 +425,13 @@ impl Packetizer {
         let job = job.as_mut().expect("job");
         let c = job.next_channel;
         let x = &mut scratch.get()[..fpp];
+        let mut clipped = false;
         for (v, frame) in x.iter_mut().zip(ready.chunks_exact(CHANNELS)) {
-            *v = frame[c] as i32;
+            let s = frame[c];
+            clipped |= s == i16::MAX || s == i16::MIN;
+            *v = s as i32;
         }
-        job.clipped |= x.iter().any(|&v| v == i16::MAX as i32 || v == i16::MIN as i32);
+        job.clipped |= clipped;
         job.enc.channel(x, out);
         job.next_channel += 1;
         let dt = (self.now() - t0).min(u32::MAX as u64) as u32;
@@ -338,11 +440,19 @@ impl Packetizer {
     }
 
     fn finish(&mut self, emit: &mut impl FnMut(&[u8]) -> bool) {
-        while self.job.as_ref().is_some_and(|j| j.next_channel < CHANNELS) {
+        while self.job.as_ref().is_some_and(|j| j.next_channel < j.local_end) {
             self.encode_next();
         }
         let t0 = self.now();
         let mut job = self.job.take().expect("job");
+        if let Some(h) = job.split {
+            let (clipped, pending) = h.finish(&mut self.split_buf);
+            job.clipped |= clipped;
+            if let Enc::Fast(e) = &mut job.enc {
+                e.append(&self.split_buf, pending, &mut self.out);
+            }
+            self.split_buf.clear();
+        }
         std::mem::take(&mut job.enc).finish(&mut self.out);
         let mut h = job.header;
         h.channels = CHANNELS as u8;
@@ -462,6 +572,86 @@ mod tests {
         assert!(p.busy());
         p.flush(&mut check);
         assert_eq!(n, 1);
+    }
+
+    /// A helper thread encoding channels 4..8: same bytes as one thread.
+    #[test]
+    fn split_helper_gives_identical_packets() {
+        use std::sync::{Condvar, Mutex};
+        struct Helper {
+            st: Mutex<(Option<(SharedFrames, usize)>, Option<(Vec<u8>, bool, (u32, u32))>)>,
+            cv: Condvar,
+        }
+        impl SplitEncoder for Helper {
+            fn start(&self, frames: SharedFrames, first: usize) {
+                self.st.lock().unwrap().0 = Some((frames, first));
+                self.cv.notify_all();
+            }
+            fn finish(&self, bytes: &mut Vec<u8>) -> (bool, (u32, u32)) {
+                let mut g = self.st.lock().unwrap();
+                loop {
+                    if let Some((b, c, p)) = g.1.take() {
+                        bytes.extend_from_slice(&b);
+                        return (c, p);
+                    }
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+        let helper: &'static Helper = Box::leak(Box::new(Helper { st: Mutex::new((None, None)), cv: Condvar::new() }));
+        std::thread::spawn(move || {
+            let mut scratch = vec![0i32; 4800];
+            loop {
+                let job = {
+                    let mut g = helper.st.lock().unwrap();
+                    loop {
+                        if let Some(j) = g.0.take() {
+                            break j;
+                        }
+                        g = helper.cv.wait(g).unwrap();
+                    }
+                };
+                let mut out = Vec::new();
+                let (c, p) = encode_channels(unsafe { job.0.as_slice() }, job.1, &mut scratch, &mut out);
+                helper.st.lock().unwrap().1 = Some((out, c, p));
+                helper.cv.notify_all();
+            }
+        });
+        for (decim, ms) in [(1u8, 20u32), (2, 20), (1, 100)] {
+            let mut a = Packetizer::new_ms(7, decim, ms);
+            let mut b = Packetizer::new_ms(7, decim, ms);
+            b.split = Some(helper);
+            let (mut pa, mut pb) = (Vec::new(), Vec::new());
+            let mut seed = 5u64;
+            for k in 0..200usize {
+                let mut x = frames(128, k * 128);
+                for v in x.iter_mut() {
+                    seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+                    *v = v.wrapping_add(((seed >> 52) as i16) - 2048);
+                }
+                if k == 50 {
+                    x[5] = i16::MAX; // channel 5: the clipped flag comes from the helper
+                }
+                a.feed(&x, Stamp { timer_us: k as u64, unix_us: Some(1) }, |o| {
+                    pa.push(o.to_vec());
+                    true
+                });
+                b.feed(&x, Stamp { timer_us: k as u64, unix_us: Some(1) }, |o| {
+                    pb.push(o.to_vec());
+                    true
+                });
+            }
+            a.flush(|o| {
+                pa.push(o.to_vec());
+                true
+            });
+            b.flush(|o| {
+                pb.push(o.to_vec());
+                true
+            });
+            assert!(!pa.is_empty());
+            assert_eq!(pa, pb, "decim {decim}, {ms} ms");
+        }
     }
 
     /// 20 ms packets (480 frames at 24 kHz): parse, match packet::build,
