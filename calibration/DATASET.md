@@ -299,6 +299,32 @@ may differ.)
   `phase0`); `cycles` and `mean_hz` are shared.
 * `input.json` `temp_c` is never null (`"default"` gives 21.0).
 
+## Relabelling with a later calibration
+
+Each sample keeps its raw audio and its emission frames, so its labels can
+be recomputed for another array model. Use this, for example, after a
+calibration made after the dataset. `pacal-relabel <dataset-dir>
+--calibration <session-dir>` reruns `record`, the same code as at capture
+time, and prints how far each label moves:
+* It first replays every sample with the model stored in its own input.json;
+  that replay must reproduce the stored label exactly.
+* With `--write --backup <dir>` it then rewrites input.json (the array model
+  a model sees), labels.json and index.jsonl. The old files are copied to
+  `<dir>` first, and audio.pcm is never touched.
+* Restart the server afterwards: the screen keeps summaries in memory.
+
+`versions.server` records the relabelling.
+
+Example: thrush-48k was recorded with the Dec 2 (24 kHz) calibration, then
+relabelled with the 48 kHz one made right after it. Labels moved 0.67 deg
+median, mostly -0.5 deg in elevation; no flag changed.
+
+Known limit: the labels' source ranges (`source_mm`) come out about 2x short
+of the true distances: median ~0.8-1.0 m for positions at 1.5-3 m. The
+calibration's own sources do the same, even with its range prior off. The
+label directions barely depend on this (0.03-0.11 deg), but do not trust the
+ranges until a tape-measured check settles the cause.
+
 ## Recording session
 
 Before: run a calibration in the same setup (4-minute run, "good sample"),

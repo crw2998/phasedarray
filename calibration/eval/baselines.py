@@ -31,6 +31,24 @@ LAG_MARGIN_US = 30.0
 PAIRS = list(combinations(range(8), 2))
 
 
+def fast_len(n: int) -> int:
+    """Smallest 2^a 3^b 5^c >= n: FFT lengths with large prime factors are
+    many times slower (a 48 kHz window's 8x upsampled correlation took
+    ~130 ms per pair at an awkward length)."""
+    best = 1 << max(0, n - 1).bit_length()
+    f5 = 1
+    while f5 < best:
+        f35 = f5
+        while f35 < best:
+            p = f35
+            while p < n:
+                p *= 2
+            best = min(best, p)
+            f35 *= 3
+        f5 *= 5
+    return best
+
+
 def call_segment(inp: SampleInput, call: CallInput) -> np.ndarray:
     a, b = call.window
     a, b = max(0, a), min(len(inp.audio), b)
@@ -46,14 +64,14 @@ def estimate_band(x: np.ndarray, fs: float, snr_db: float = 10.0, lo_hz: float =
     floor) and the signal the 95th percentile. The band spans the lowest to
     the highest bin whose signal/floor exceeds `snr_db` (the whole extent, so
     an FM call's sideband comb is kept, not just its strongest line)."""
-    nf = 512
+    nf = int(round(512 * fs / 24_000))  # 21.3 ms at any rate (512 at 24 kHz)
     hop = nf // 2
     if len(x) < 2 * nf:
         return lo_hz, hi_hz
     win = np.hanning(nf)[:, None]
     frames = np.stack([x[i : i + nf] * win for i in range(0, len(x) - nf, hop)])  # [t, nf, ch]
     p = (np.abs(np.fft.rfft(frames, axis=1)) ** 2).sum(axis=2)  # [t, f]
-    # Average 5 neighbouring bins (~230 Hz): one periodogram bin of pure noise
+    # Average 5 neighbouring bins (~230 Hz at any rate): one periodogram bin of pure noise
     # spans >11 dB between its 20th and 95th percentiles; five bins ~4 dB.
     k = np.ones(5) / 5
     p = np.apply_along_axis(lambda v: np.convolve(v, k, mode="same"), 1, p)
@@ -76,10 +94,11 @@ def pair_lag_us(Xi: np.ndarray, Xj: np.ndarray, weights: np.ndarray, n: int, fs:
     """Lag (us) of the highest peak of Re[corr], where corr peaks at
     t_i - t_j (channel i later than j -> positive), and its height."""
     s = Xi * np.conj(Xj) * weights
-    m = n * UPSAMPLE
-    r = np.fft.irfft(s, m)  # r[k] = correlation at lag k / (fs * UPSAMPLE)
+    m = fast_len(n * UPSAMPLE)
+    step = n / (fs * m)  # lag per output sample (~1 / (fs * UPSAMPLE))
+    r = np.fft.irfft(s, m)  # r[k] = correlation at lag k * step
     r = np.concatenate([r[-(m // 2):], r[: m // 2]])  # lags -m/2 .. m/2-1
-    lag_s = (np.arange(m) - m // 2) / (fs * UPSAMPLE)
+    lag_s = (np.arange(m) - m // 2) * step
     sel = np.abs(lag_s) <= max_lag_us * 1e-6
     idx = np.flatnonzero(sel)
     k = idx[np.argmax(r[idx])]
@@ -90,7 +109,7 @@ def pair_lag_us(Xi: np.ndarray, Xj: np.ndarray, weights: np.ndarray, n: int, fs:
         d = 0.5 * (y0 - y2) / den if den != 0 else 0.0
     else:
         d = 0.0
-    return float((lag_s[k] + d / (fs * UPSAMPLE)) * 1e6), float(r[k])
+    return float((lag_s[k] + d * step) * 1e6), float(r[k])
 
 
 def fit_direction(lags_us: dict, inp: SampleInput) -> tuple[np.ndarray, float]:
@@ -114,8 +133,9 @@ def _localize(inp: SampleInput, call: CallInput, weighting: str) -> Estimate:
     n = len(x)
     if n < 64:
         return Estimate(accepted=False, reason="window too short")
-    X = np.fft.rfft(x * np.hanning(n)[:, None], axis=0)
-    f = np.fft.rfftfreq(n, 1 / inp.fs)
+    nfft = fast_len(n)  # zero-padded to a fast length
+    X = np.fft.rfft(x * np.hanning(n)[:, None], nfft, axis=0)
+    f = np.fft.rfftfreq(nfft, 1 / inp.fs)
     extra = {}
     if weighting == "raw":
         band_w = np.ones_like(f)
@@ -131,7 +151,7 @@ def _localize(inp: SampleInput, call: CallInput, weighting: str) -> Estimate:
         if weighting == "phat":
             mag = np.abs(X[:, i] * np.conj(X[:, j]))
             w = band_w / (mag + 1e-12 * mag.max() + 1e-30)
-        lags[(i, j)], _ = pair_lag_us(X[:, i], X[:, j], w, n, inp.fs, max_lag)
+        lags[(i, j)], _ = pair_lag_us(X[:, i], X[:, j], w, nfft, inp.fs, max_lag)
     u, rms = fit_direction(lags, inp)
     az, el = az_el_from_unit(u)
     extra.update(fit_rms_us=rms)

@@ -1,7 +1,7 @@
 //! pacal-reprocess: rerun a recorded calibration session with the current
 //! code and compare with what the live server produced.
 //!
-//!   pacal-reprocess <session-dir> [--out DIR] [--surface-mm MM|none] [--priors 25,5,2,1,0] [--label NAME] [--label-model result.json] [--delay-prior US]
+//!   pacal-reprocess <session-dir> [--out DIR] [--surface-mm MM|none] [--priors 25,5,2,1,0] [--label NAME] [--label-model result.json] [--delay-prior US] [--range-prior MM[,LNSD]]
 //!   pacal-reprocess cross <out-dir> <out-dir> [...]
 //!
 //! The session directory (`audio.pac`, `events.jsonl`, `detections.jsonl`,
@@ -51,6 +51,15 @@ use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
+
+/// `--range-prior MM[,LNSD]`: the solver's source-range prior (default 1000 mm, ln sd 1.5).
+static RANGE_PRIOR: std::sync::OnceLock<(f64, f64)> = std::sync::OnceLock::new();
+
+fn solver_cfg(c: f64, delay_prior: f64) -> SolverConfig {
+    let d = SolverConfig::default();
+    let (r, sd) = *RANGE_PRIOR.get().unwrap_or(&(d.range_prior_mm, d.range_prior_ln_sd));
+    SolverConfig { c_mm_per_us: c, sigma_delay_prior_us: delay_prior, range_prior_mm: r, range_prior_ln_sd: sd, ..d }
+}
 
 fn die(m: impl std::fmt::Display) -> ! {
     eprintln!("pacal-reprocess: {m}");
@@ -326,7 +335,7 @@ fn prior_runs(geom: &Geometry, c: f64, priors: &[f64], sets: &[(&str, Vec<&Det>)
     let mut out = Vec::new();
     for &p in priors {
         for (name, dets) in sets {
-            let cfg = SolverConfig { c_mm_per_us: c, sigma_delay_prior_us: if p <= 0.0 { 1e-3 } else { p }, ..Default::default() };
+            let cfg = solver_cfg(c, if p <= 0.0 { 1e-3 } else { p });
             let obs = obs_of(dets);
             let (sol, split) = session::solve(geom, &obs, &cfg, true);
             match sol {
@@ -519,7 +528,7 @@ fn replay(dir: &Path, geom: &Geometry, temp_c: f64, surface_mm: Option<f64>, emi
             if n_ok >= MIN_SOLVE_CALLS && n_ok >= *last_solve_n + SOLVE_EVERY {
                 let acc = accepted(dets);
                 *last_solve_n = acc.len();
-                let cfg = SolverConfig { c_mm_per_us: c, sigma_delay_prior_us: delay_prior, ..Default::default() };
+                let cfg = solver_cfg(c, delay_prior);
                 if let (Ok(s), _) = session::solve(geom, &obs_of(&acc), &cfg, false) {
                     *sol = Some(s);
                 }
@@ -567,7 +576,7 @@ fn replay(dir: &Path, geom: &Geometry, temp_c: f64, surface_mm: Option<f64>, emi
     // with the final model (as the server does after each solve; the live
     // directions in `dets` are kept as shown on the phone).
     let acc = accepted(&dets);
-    let cfg = SolverConfig { c_mm_per_us: c, sigma_delay_prior_us: delay_prior, ..Default::default() };
+    let cfg = solver_cfg(c, delay_prior);
     let (s, split) = session::solve(geom, &obs_of(&acc), &cfg, true);
     let sol = s.unwrap_or_else(|e| die(format!("final solve: {e}")));
     let model = session::array_model(geom, c, Some(&sol));
@@ -727,6 +736,10 @@ fn run_session(args: &[String]) {
             "--label" => label = v,
             "--label-model" => label_model = Some(PathBuf::from(v)),
             "--delay-prior" => delay_prior = v.parse().unwrap_or_else(|_| die("--delay-prior US")),
+            "--range-prior" => {
+                let x: Vec<f64> = v.split(',').map(|x| x.parse().unwrap_or_else(|_| die("--range-prior MM[,LNSD]"))).collect();
+                let _ = RANGE_PRIOR.set((x[0], x.get(1).copied().unwrap_or(1.5)));
+            }
             o => die(format!("unknown option {o}")),
         }
         i += 2;
@@ -939,7 +952,7 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         None | Some("-h") | Some("--help") => {
-            eprintln!("usage: pacal-reprocess <session-dir> [--out DIR] [--surface-mm MM|none] [--priors 25,5,2,1,0|none] [--label NAME] [--label-model result.json] [--delay-prior US]\n       pacal-reprocess cross <out-dir> <out-dir> [...]");
+            eprintln!("usage: pacal-reprocess <session-dir> [--out DIR] [--surface-mm MM|none] [--priors 25,5,2,1,0|none] [--label NAME] [--label-model result.json] [--delay-prior US] [--range-prior MM[,LNSD]]\n       pacal-reprocess cross <out-dir> <out-dir> [...]");
             std::process::exit(2);
         }
         Some("cross") => cross(&args[1..]),

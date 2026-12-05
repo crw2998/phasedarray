@@ -662,6 +662,101 @@ pub fn record(planner: &mut FftPlanner<f64>, cap: &Capture) -> Recorded {
     Recorded { input, labels, pcm }
 }
 
+/// A stored sample, read back as [`record`] saw it: its audio, the plan
+/// rebuilt from labels.json (chirp, calls by index, chirp; the calls' specs
+/// without the added `seed` / `mean_hz`) and the emission frames and times.
+pub struct Stored {
+    pub input: Input,
+    pub labels: Labels,
+    pub chans: Vec<Vec<f64>>,
+    pub plan: Plan,
+    pub emit_frames: Vec<f64>,
+    pub emit_us: Vec<f64>,
+}
+
+pub fn load_stored(sample_dir: &Path) -> Result<Stored, String> {
+    let input = load_input(sample_dir)?;
+    let labels = load_labels(sample_dir)?;
+    let chans = read_pcm(&sample_dir.join(AUDIO_FILE), input.channels)?;
+    if labels.refs.len() != 2 {
+        return Err(format!("{}: expected 2 reference chirps", labels.sample_id));
+    }
+    let fs = input.fs as f64;
+    let mut calls = labels.calls.clone();
+    calls.sort_by_key(|c| c.index);
+    let seed = calls.first().and_then(|c| c.spec.get("seed")).and_then(|v| v.as_u64()).unwrap_or(0) as u32;
+    let chirp = reference_chirp();
+    let at_us = |frame: f64| input.start_unix_us.map_or(0.0, |t| t + frame / fs * 1e6);
+    let e0 = labels.refs[0].emit_frame;
+    let mut items = vec![PlanItem { role: Role::Chirp, index: 0, call: chirp.clone(), offset_s: 0.0 }];
+    let (mut emit_frames, mut emit_us) = (vec![e0], vec![at_us(e0)]);
+    for c in &calls {
+        let mut spec = c.spec.clone();
+        if let Some(o) = spec.as_object_mut() {
+            o.remove("seed");
+            o.remove("mean_hz");
+        }
+        let call: CallSpec = serde_json::from_value(spec).map_err(|e| format!("{}: call {}: {e}", labels.sample_id, c.index))?;
+        items.push(PlanItem { role: Role::Call, index: c.index, call, offset_s: (c.emit_frame - e0) / fs });
+        emit_frames.push(c.emit_frame);
+        emit_us.push(c.emit_unix_us);
+    }
+    let e1 = labels.refs[1].emit_frame;
+    items.push(PlanItem { role: Role::Chirp, index: 1, call: chirp.clone(), offset_s: (e1 - e0) / fs });
+    emit_frames.push(e1);
+    emit_us.push(at_us(e1));
+    let plan = Plan { seed, items, total_s: (e1 - e0) / fs + chirp.duration() };
+    Ok(Stored { input, labels, chans, plan, emit_frames, emit_us })
+}
+
+/// Label a stored sample again with another array model (e.g. a later
+/// calibration): the same [`record`] as at capture time, on the stored audio
+/// and emission frames, so the input's array model, the chirps' results, the
+/// label and the calls' arrivals and windows are what that model would have
+/// given. `server_version` goes to labels.json `versions.server`.
+pub fn relabel(planner: &mut FftPlanner<f64>, st: &Stored, model: ArrayModel, calibration: Option<String>, moved_threshold_deg: f64, server_version: String) -> Recorded {
+    let geom = Geometry::nominal();
+    let cap = Capture {
+        dataset: &st.input.dataset,
+        sample_id: st.input.sample_id.clone(),
+        chans: st.chans.clone(),
+        fs: st.input.fs as f64,
+        first_frame: 0.0,
+        start_unix_us: st.input.start_unix_us,
+        emit_us: st.emit_us.clone(),
+        emit_frames: st.emit_frames.clone(),
+        plan: &st.plan,
+        moved_threshold_deg,
+        geometry: &geom,
+        model,
+        calibration,
+        temp_c: st.input.temp_c,
+        temp_source: st.input.temp_source.clone(),
+        gaps: st.input.gaps.clone(),
+        firmware: st.labels.versions.firmware.clone(),
+        server_version,
+    };
+    record(planner, &cap)
+}
+
+/// Replace a sample's input.json and labels.json (labels last, as when it
+/// was written); the audio is unchanged. The caller rewrites index.jsonl.
+pub fn rewrite_labels(dataset_dir: &Path, rec: &Recorded) -> std::io::Result<()> {
+    let dir = dataset_dir.join(SAMPLES_DIR).join(&rec.labels.sample_id);
+    write_atomic(&dir.join(INPUT_FILE), &serde_json::to_vec_pretty(&rec.input).map_err(std::io::Error::other)?)?;
+    write_atomic(&dir.join(LABELS_FILE), &serde_json::to_vec_pretty(&rec.labels).map_err(std::io::Error::other)?)
+}
+
+/// index.jsonl from the samples' labels (after [`rewrite_labels`]).
+pub fn rewrite_index(dataset_dir: &Path) -> std::io::Result<()> {
+    let text: String = list_samples(dataset_dir)
+        .iter()
+        .filter_map(|s| load_labels(&dataset_dir.join(SAMPLES_DIR).join(s)).ok())
+        .map(|l| format!("{}\n", serde_json::to_string(&IndexLine { sample_id: l.sample_id.clone(), flag: l.label.flag, n_calls: l.calls.len() }).unwrap_or_default()))
+        .collect();
+    write_atomic(&dataset_dir.join(INDEX_FILE), text.as_bytes())
+}
+
 // ------------------------------------------------------------- files
 
 pub fn datasets_dir(data_dir: &Path) -> PathBuf {

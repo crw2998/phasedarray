@@ -879,6 +879,9 @@ target/release/pacal-sim sweep --trials 4                          # the study t
 target/release/pacal-sim eval --calls 60 --reverb --shadow 0.6      # hard acoustics (see --help in sim/src/main.rs)
 target/release/pacal-reprocess /path/to/sessions/<id> --out /tmp/rerun-<id> [--surface-mm 100]   # replay a recorded session (also checks the early pass against the final)
 target/release/pacal-reprocess cross /tmp/rerun-A /tmp/rerun-B     # run-to-run consistency
+target/release/pacal-reprocess /path/to/sessions/<id> --out /tmp/rp --priors none --range-prior 3000,1.5   # re-solve with another source-range prior (default 1000 mm, ln sd 1.5)
+target/release/pacal-relabel /path/to/datasets/<name> --calibration /path/to/sessions/<id>   # dry run: how labels move with another calibration
+target/release/pacal-relabel /path/to/datasets/<name> --calibration /path/to/sessions/<id> --write --backup /path/outside/the/dataset   # rewrite input.json + labels.json (restart the server after)
 target/release/pacal-returns /path/to/sessions/<id> '#81' --out /tmp/call81.json   # Returns views of one recorded call (or `list`)
 target/release/pacal-returns /path/to/sessions/<id> motion --ok-only [--fraction 0.2]   # Motion view of every call + null statistics
 target/release/pacal-sim motion --calls chirp,motion,noise --durs 60,90,150 --rates 0,5,30,100 [--room reverb|board|disp]   # motion Monte Carlo

@@ -45,6 +45,21 @@ pub struct SolverConfig {
     pub max_iter: usize,
     pub min_calls: usize,
     pub outlier_factor: f64,
+    /// Weak log-normal prior on each call's source range (median, ln sd):
+    /// the data barely fix a source's range, so this centre also decides how
+    /// much wavefront curvature the solved delays and positions absorb.
+    #[serde(default = "default_range_prior_mm")]
+    pub range_prior_mm: f64,
+    #[serde(default = "default_range_prior_ln_sd")]
+    pub range_prior_ln_sd: f64,
+}
+
+fn default_range_prior_mm() -> f64 {
+    RANGE_PRIOR_MM
+}
+
+fn default_range_prior_ln_sd() -> f64 {
+    RANGE_PRIOR_LN_SD
 }
 
 impl Default for SolverConfig {
@@ -57,6 +72,8 @@ impl Default for SolverConfig {
             max_iter: 200,
             min_calls: 8,
             outlier_factor: 4.0,
+            range_prior_mm: RANGE_PRIOR_MM,
+            range_prior_ln_sd: RANGE_PRIOR_LN_SD,
         }
     }
 }
@@ -203,8 +220,9 @@ impl<'a> Problem<'a> {
     fn range_prior(&self, y: &[f64; 4]) -> (f64, [f64; 3]) {
         let v = [y[0] - self.cen[0], y[1] - self.cen[1], y[2] - self.cen[2]];
         let r2 = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).max(1.0);
-        let res = (0.5 * r2.ln() - RANGE_PRIOR_MM.ln()) / RANGE_PRIOR_LN_SD;
-        let g = [v[0] / (r2 * RANGE_PRIOR_LN_SD), v[1] / (r2 * RANGE_PRIOR_LN_SD), v[2] / (r2 * RANGE_PRIOR_LN_SD)];
+        let sd = self.cfg.range_prior_ln_sd;
+        let res = (0.5 * r2.ln() - self.cfg.range_prior_mm.ln()) / sd;
+        let g = [v[0] / (r2 * sd), v[1] / (r2 * sd), v[2] / (r2 * sd)];
         (res, g)
     }
 
