@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Verify supplied CPL membership, centers and rotations against source BOM/CAD.
+"""Verify a raw CAD-origin CPL export against source BOM/CAD.
 
-This checks the stated KiCad-to-Cartesian export convention. Supplier-specific
-reel orientation still requires the assembler's part preview.
+This only checks membership, board coordinates, layer and footprint angle. It
+does not account for supplier package origins, footprint-to-library rotations,
+3D-model offsets, or pin-1 alignment, so a clean report is not PCBA placement
+approval. Use tools/build_jlc_placement_candidate.py for the supplier-mapped
+candidate and its explicit DFM-preview release gate.
 """
 import csv
 import json
@@ -39,7 +42,9 @@ for ref in expected & cpl.keys():
     expected_layer='top'if value(f,'layer')=='F.Cu'else'bottom'
     if r['Layer'].lower()!=expected_layer:
         issues.append({'ref':ref,'expected_layer':expected_layer,'CPL_layer':r['Layer']})
-print(json.dumps({'source_bom':sys.argv[1],'board':sys.argv[2],'cpl':sys.argv[3],
+print(json.dumps({'audit_scope':'raw CAD origin/angle export equality only; supplier transforms and pin-1 alignment are not checked',
+                  'supplier_transform_checked':False,
+                  'source_bom':sys.argv[1],'board':sys.argv[2],'cpl':sys.argv[3],
                   'expected_SMT_parts':len(expected),'CPL_parts':len(rows),
                   'duplicate_CPL_refs':len(rows)!=len(cpl),
                   'missing_SMT_parts':sorted(expected-cpl.keys()),

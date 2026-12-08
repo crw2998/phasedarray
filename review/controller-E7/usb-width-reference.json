@@ -1,0 +1,77 @@
+{
+  "board_sha256": "364307e33fc007aa36418acc8b6bf958a1db51c36a82d9edc0e1bad65df0c681",
+  "reference_dielectric_mm": 0.0994,
+  "guard_distance_mm": 0.2982,
+  "scope": "Full post-resistor USB trace width; 3h guard screen for the moved signal antipads. Geometry screen, not an impedance field solver.",
+  "layers": [
+    {
+      "layer": "In1.Cu",
+      "gerber_sha256": "feb187e7ee645e83ddf507c77aab337ad91ca2333ae40841cf3c347cc249323b",
+      "cad_uncovered_trace_width_mm2": 0.0,
+      "gerber_uncovered_trace_width_mm2": 0.0,
+      "moved_signal_vias": [
+        {
+          "uuid": "cec798d0-0f57-41e8-a7b6-ed7918d2e434",
+          "net": "Net-(U5-EN)",
+          "position_mm": [
+            32.25,
+            13.9
+          ],
+          "trace_edge_to_antipad_mm": 0.4747856545300666,
+          "passes_3h_guard": true
+        },
+        {
+          "uuid": "529c49ec-3d6b-4c22-b860-b30f022fd2fb",
+          "net": "/ESP32-S3 MCU/SPARE_IO18",
+          "position_mm": [
+            34.35,
+            16.0
+          ],
+          "trace_edge_to_antipad_mm": 0.5247865892413329,
+          "passes_3h_guard": true
+        }
+      ]
+    },
+    {
+      "layer": "In2.Cu",
+      "gerber_sha256": "ca5c5fff40e08a6a0c288782419d1756361e43246e3fcdb70995ff513b72751d",
+      "cad_uncovered_trace_width_mm2": 0.0,
+      "gerber_uncovered_trace_width_mm2": 0.0,
+      "moved_signal_vias": [
+        {
+          "uuid": "cec798d0-0f57-41e8-a7b6-ed7918d2e434",
+          "net": "Net-(U5-EN)",
+          "position_mm": [
+            32.25,
+            13.9
+          ],
+          "trace_edge_to_antipad_mm": 0.4747856545300666,
+          "passes_3h_guard": true
+        },
+        {
+          "uuid": "529c49ec-3d6b-4c22-b860-b30f022fd2fb",
+          "net": "/ESP32-S3 MCU/SPARE_IO18",
+          "position_mm": [
+            34.35,
+            16.0
+          ],
+          "trace_edge_to_antipad_mm": 0.5247865892413329,
+          "passes_3h_guard": true
+        }
+      ]
+    }
+  ],
+  "C18_ground_return": {
+    "pad_mm": [
+      34.48,
+      15.0
+    ],
+    "via_mm": [
+      34.38,
+      14.3
+    ],
+    "pad_to_via_mm": 0.707106781186546,
+    "same_connected_top_ground_pour": true
+  },
+  "passed": true
+}

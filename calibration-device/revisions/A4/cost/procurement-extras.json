@@ -1,0 +1,31 @@
+{
+  "not_pcb_placements": true,
+  "not_duplicate_bom_components": true,
+  "items": [
+    {
+      "role": "Battery plug housing",
+      "references": "BT1 harness",
+      "quantity_per_device": 1,
+      "mpn": "PHR-2",
+      "manufacturer": "JST",
+      "code": "C157955",
+      "process": "Post-reflow mechanical assembly"
+    },
+    {
+      "role": "Battery crimp contacts",
+      "references": "BT1 harness",
+      "quantity_per_device": 2,
+      "mpn": "SPH-002T-P0.5S",
+      "manufacturer": "JST",
+      "code": "C111515",
+      "process": "Post-reflow crimp; actual insulation OD must be 0.9\u20131.5 mm"
+    }
+  ],
+  "alternative": {
+    "mpn": "SPH-004T-P0.5S",
+    "code": "C160351",
+    "quantity_per_device": 2,
+    "process": "Instead of C111515 for qualified AWG28 wire OD0.5\u20130.9mm"
+  },
+  "supplier_process_approval": false
+}

@@ -1,0 +1,28 @@
+{
+  "conditional_pass": true,
+  "source_bound_resistors_ohm": {
+    "R21": 1000.0,
+    "R24": 2200.0,
+    "R22": 100000.0
+  },
+  "source_topology_checked": true,
+  "gate": "TI SN74LVC1G97DBVR",
+  "function": "IN1(pin1)=GND: Y(pin4)=IN2(pin6) AND IN0(pin3)",
+  "SD_high_min_V": 1.6274425306513682,
+  "SD_low_max_V": 0.06874216583196738,
+  "SD_Ioff_max_V": 0.021772060024314567,
+  "B2_max_V": 1.5,
+  "B0_min_V": 0.08,
+  "maximum_gate_high_load_A": 0.001154723056145279,
+  "maximum_gate_low_load_A": 3.207564044847997e-05,
+  "assumptions": [
+    "Gate supply 3.0..3.6V for normal operation; VOHmin2.4V at16mA, VOLmax0.1V at100uA",
+    "Actual worst resistive high load is about1.16mA, bounded below1.5mA; low load below33uA; R21=1k1%, R24=2.2k1%, internalSDpull92..108k",
+    "Gate Ioffmax10uA atVCC=0; intermediate undefined supply intervals are not unconditionally bounded",
+    "Controlled OFF/UVLO sequencing requires scope qualification; this is not a general rail-fault guarantee"
+  ],
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf"
+  ]
+}

@@ -1,0 +1,58 @@
+A4 BATTERY / PH HARNESS — POST-REFLOW ASSEMBLY INSTRUCTION
+
+Cell: FLYOUNG FLY.502728.390, JLC C5154896, protected390mAh.
+Header on PCB: J2, JST S2B-PH-SM4-TB(LF)(SN).
+Added housing: JST PHR-2, C157955, one per device.
+Added contacts: two C111515/SPH-002T-P0.5S, conditional on actual
+wire insulation OD0.9–1.5mm and qualified AWG28 wire/tool combination.
+For OD0.5–0.9mm, C160351/SPH-004T-P0.5S is a qualified-process
+alternative; use this pair INSTEAD of C111515, not in addition.
+
+1. Complete PCB reflow, cleaning and hot work without the battery fitted.
+   HRO J1 has FOUR through-hole shell tabs: selectively/hand solder and inspect
+   them in addition to the SMT signal contacts. Confirm this operation in the
+   factory quote. Let all joints cool before fitting the cell.
+   The pouch cell must never enter reflow, wave soldering or a cleaning bath.
+2. Inspect exact cell model, protection/tape condition and wire construction.
+   Record actual insulation OD. Select the correct JST contact and tooling.
+3. Handle one lead at a time; keep the other electrically insulated.
+   Remove the factory solder-tinned end and all solder-wicked material.
+   Strip fresh wire to the dimension required by the approved crimp process.
+   Do not crimp onto solder-tinned strands or solder the completed crimp.
+4. Verify at least25mm prepared free service length from the PCM/cell exit.
+   This is an A4 finished-harness requirement. Reject a prepared harness that
+   cannot follow the case route without tension; do not pull on the foil joint.
+5. Crimp with approved tooling. Inspect crimp height, conductor/insulation
+   capture and terminal retention; apply the manufacturer's wire-specific
+   pull/inspection requirements. No invented generic pull-force value applies.
+6. Insert contacts into PHR-2 and check full terminal retention. Establish
+   polarity by the ACTUAL keyed mating contact and PCB nets:
+       cell red -> J2.1 -> BAT+
+       cell black -> J2.2 -> GND
+   Do not infer this from an unlabeled left/right connector drawing.
+7. Measure the unplugged harness: positive voltage with the positive probe on
+   the contact intended for BAT+. Verify the corresponding PCB pad continuity
+   on an unpowered board. Keep S1 OFF and USB disconnected during fitting.
+8. Fit the specified Semitec103JT-025 film NTC to the broad pouch face with
+   insulated thermal contact/tape and lead strain relief. Solder extensions
+   off-cell; let hot work cool first. Do not compress the sensing head or pouch.
+9. Fit pack in the verified A4 cradle and route the PH lead through its service
+   channel. Mate J2 LAST. Confirm no tension, trapped wires or case pressure.
+10. First-sample acceptance: charger current/temperature fault tests, NTC open
+    and short inhibit, polarity and OFF-state check, startup/radio/audio peak
+    current below the390mA cell rating, USB transitions, low-battery behavior,
+    case fit and radio/acoustic performance. Initial350mA operating target is
+    not a hardware limiter or a guarantee of current until measured.
+
+For service: unplug J2 through the access path before lifting the PCB.
+Do not lift the cell by its wires. Damaged/swollen cells are rejected.
+
+QUOTE ITEMS TO CONFIRM WITH JLC BEFORE ORDER:
+- Post-reflow cell/harness process and correct-contact crimp capability.
+- Actual material consumption/attrition and manual engineering/labor charges.
+- Selective/hand soldering and inspection of four HRO USB shell joints.
+- Whether cell thermistor attachment and final case fitting are included.
+- Installed-battery transport acceptance/documents, packaging and shipping.
+No purchase, supplier process approval or production release is implied here.
+
+Contact OD note: the archived PH catalog for C157955 specifies 0.9–1.5 mm for SPH-002T-P0.5S. A newer JST web catalog reports 0.8–1.5 mm. Use the conservative archived range until the supplier qualifies its exact wire/contact/tool combination; the SPH-004 variant covers 0.5–0.9 mm.

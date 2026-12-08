@@ -1,0 +1,15 @@
+(version 1)
+# JLCPCB one-ounce copper capabilities, checked 2026-09-29.
+# https://jlcpcb.com/capabilities/pcb-capabilities
+(rule "Plated component annulus, two layers"
+  (condition "A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.18mm)))
+(rule "Component drill separation"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint hole_to_hole (min 0.45mm)))
+(rule "SMD lands on different nets"
+  (condition "A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'")
+  (constraint clearance (min 0.15mm)))
+(rule "Plated component hole to trace"
+  (condition "A.Pad_Type == 'Through-hole' && B.Type == 'Track'")
+  (constraint hole_clearance (min 0.28mm)))

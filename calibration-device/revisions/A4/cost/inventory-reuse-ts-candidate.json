@@ -1,0 +1,47 @@
+{
+  "top_ohm": 49900,
+  "parallel_ohm": 100000,
+  "series_ohm": 100000,
+  "nominal_trip_C": [
+    7.680663733805915,
+    32.195902352451
+  ],
+  "cold_trip_C": [
+    6.187334196622215,
+    9.141647775716617
+  ],
+  "hot_trip_C": [
+    30.17466981482316,
+    34.29706246330343
+  ],
+  "leakage_at_VBUS_4_35V": {
+    "0C": {
+      "TS_ratio_range": [
+        0.2970532781609504,
+        0.3089882391592662
+      ],
+      "opposing_leakage_direction": "sink",
+      "minimum_leakage_budget_nA": 1577.3897197486178
+    },
+    "40C": {
+      "TS_ratio_range": [
+        0.09691611527890973,
+        0.10142074956565586
+      ],
+      "opposing_leakage_direction": "source",
+      "minimum_leakage_budget_nA": 762.3763890880045
+    },
+    "45C": {
+      "TS_ratio_range": [
+        0.08364818832250172,
+        0.08786615771842018
+      ],
+      "opposing_leakage_direction": "source",
+      "minimum_leakage_budget_nA": 1326.953833566074
+    }
+  },
+  "status": "Inventory-reuse proposal, not applied",
+  "source_evaluator_sha256": "247f54c8a6aa519fb8ab657ce0b584c2d9ce78322b0523894b048bb0aa416ef3",
+  "part_top": "0402WGF4992TCE / C25897",
+  "part_parallel": "0402WGF1003TCE / C25741"
+}

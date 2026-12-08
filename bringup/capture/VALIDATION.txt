@@ -1,0 +1,57 @@
+2026-11-03: capture bring-up validation
+======================================
+
+Hardware baseline reported by the user:
+- Both controller ESPs booted hello_world over native USB Serial/JTAG.
+- Stage-1 diagnostics identified 8388608-byte PSRAM and passed the 1 MiB pattern
+  test; BMP388 ID 0x50; USB CC approximately 440 mV in both plug orientations.
+- Controller switched rail measured 1.80 V; switched input 5.26 V; output
+  returned to 0 V after stop.
+- The user reports power checks passed for every port and every mic board.
+- One controller has its RJ45 connectors soldered; the second awaits assembly.
+
+Actual ESP target build: PASS
+----------------------------
+ESP-IDF tag v5.5.1, commit fcae32885b0296b32044cb99ecbdc50d98dddb83.
+Target esp32s3; Xtensa GCC 14.2.0, esp-14.2.0_20241119.
+Python 3.12.14 and dependencies installed with uv and the official v5.5
+constraints. Fresh app/bootloader/partition-table build completed, followed by
+an incremental build of the final sources. Native PDM source compiled and linked
+against the real target headers and libraries, not mocks.
+
+Confirmed configuration: flash 16 MB, USB Serial/JTAG console, octal PSRAM
+at 40 MHz. Application image is 0x43810 bytes and fits the 1 MiB app partition.
+The VM used a space-limited SDK checkout with the required submodules and the
+SDK's IDF_SKIP_CHECK_SUBMODULES=1 build option; omitted RF components are not in
+the application's dependency closure. No SDK source or API header was patched.
+Configuration warned that optional ROM debug ELFs were not installed in the VM;
+this affects generated GDB initialization, not the app/bootloader build. There
+were no C compiler warnings or errors in the application sources.
+
+SHA256 of this VM's final build (other builds can differ with timestamps/paths):
+96db3d8ec9ac29647f99d66fa7896e68659990485a58c28f04ebbd2619f1f3d1  array_capture_bringup.bin
+de56b61854f13be53ea9faafe0980035c96d73840ef069ad300dcd3056371887  bootloader.bin
+7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820  partition-table.bin
+
+Host validation: PASS
+---------------------
+- Eight tests: actual C base64/CRC implementation against Python reference
+  vectors, fragmented serial download, stale duplicate rejection, full-payload
+  corruption rejection, incorrect chunk length, invalid metadata/wrong firmware
+  format, PCM deinterleaving and WAV headers, unknown port mapping, no-overwrite
+  behavior, zero-signal JSON validity and clipping statistics.
+- Native PDM behavior suite: all 255 population masks, frame order, partial
+  reads, overflow at startup/read/stop, cleanup, bad configuration. It now also
+  asserts the 512-frame DMA setting which gives 2048-byte PDM descriptors on
+  the pinned driver. These host tests do not simulate hardware timing.
+- Existing power-test app's 14 host scenarios still pass.
+- git diff --check passes.
+
+Not yet established
+-------------------
+No prototype has run this new capture image yet. The first physical test must
+identify a responsive slot with one microphone on 1A. Audio quality, connector
+mapping, sample-clock accuracy, clock duty/edge quality, setup/hold, shared-bus
+handoff, channel simultaneity/phase and sustained recording remain bench work.
+Do not interpret a successful compile, transfer CRC or unpopulated-slot level
+as microphone or timing qualification.

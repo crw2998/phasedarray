@@ -1,0 +1,30 @@
+{
+  "conditional_pass": true,
+  "top_ohms": 39000,
+  "parallel_ohms": 30000,
+  "series_ohms": 100000,
+  "resistor_tolerance": 0.01,
+  "ntc_R25_tolerance": 0.01,
+  "ntc_B25_85_tolerance": 0.01,
+  "nominal_cold_C": 4.41264392576438,
+  "nominal_hot_C": 35.4197386796169,
+  "cold_trip_C": [
+    2.2335116489328612,
+    6.493099000939834
+  ],
+  "hot_trip_C": [
+    33.080693110080404,
+    37.826868952594126
+  ],
+  "minimum_TS_ratio_at_0C": 0.2646991115164442,
+  "maximum_TS_ratio_at_45C": 0.09994658014352571,
+  "TS_sink_leakage_allowance_nA": 378.64543760080664,
+  "TS_source_leakage_allowance_nA": 831.9021581683202,
+  "sensor_open_minimum_ratio": 0.42987407729049065,
+  "sensor_short_ratio": 0,
+  "limitations": [
+    "TI provides no maximum TS input leakage; allowances are requirements, not measured leakage bounds",
+    "Nominal primary R/T interpolation plus R25/B tolerance model does not bound all thermistor curve error/aging",
+    "Contact attachment and thermal lag require real-pack charging qualification"
+  ]
+}

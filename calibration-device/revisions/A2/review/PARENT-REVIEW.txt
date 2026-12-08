@@ -1,0 +1,33 @@
+A2 calibration source — parent CAD review, 2026-11-03
+
+The routed prototype CAD is ready for review. Native KiCad 9.0.2 and kicad-rs both report zero electrical/copper errors and zero open connections. Firmware, battery performance and speech at 1 m remain untested.
+
+What was checked
+
+The full hierarchy exports 53 components, 153 nodes and 52 net partitions. Native and Rust net memberships agree, and PCB netcheck matches every reference/pin. All 53 placed footprints were compared with library or primary-drawing pad definitions, including orientation, layers, drill, shape, size and corner radius. The Raytac no-paste exception is intentional.
+
+Independent circuit assertions cover converter SEL/CFG settings and current limit, LX pins, supply/ground pins, supervisor gating, I2S configuration A, gain, differential speaker polarity and the battery ADC. The KiCad 9 compatibility copy preserves 505 physical records, including every filled polygon, pad, via, track, outline, stackup and graphic. Only documented format metadata is translated.
+
+There are no dangling tracks/vias or redundant pad-only stubs. Twenty-seven clearance-checked shortcuts reduced 447 segments to 371, preserving footprint and via data; the final connectivity and clearance checks passed afterward. The parent reran enclosure verification after the final board edits: all 1,102 checks pass against the live component poses and 46 drills. The review also covered the open assembly, nut load paths, interlock release, seal support, rear clearance and antenna exclusion.
+
+Warnings retained
+
+Rust reports one text-height warning: probe number 14 is 0.7 mm high with a 0.15 mm stroke. The other probe numbers are 0.8 mm. Check its actual legibility on the prototype.
+
+Native PCB DRC reports that text warning plus 18 library-instance comparison warnings: 15 customized test points, S1 silk moved to F.Fab, U1's no-paste/keepout correction and BT1's closed courtyard. Independent pad geometry checks pass. No copper errors or open nets are waived.
+
+Native ERC reports 111 cached-symbol/library comparison warnings and zero electrical errors. Its full, nonempty netlist matches the Rust export.
+
+Material corrections
+
+TPS63900 SEL is HIGH for 3.2 V and a nominal 25 mA input limit. The 30.1 kΩ / 1.87 kΩ / 13.3 kΩ CFG values avoid an accidental 4 V fallback. MAX98360AEFB uses its exact asymmetric ten-land FC2QFN pattern. Raytac unused inner pads 40/41 have no paste. BT1's negative pressure contact has no paste and requires ENIG.
+
+S1's 270° rotation points its actuator outward; the reflected STEP model agrees with the locating holes. LS1 is fitted in the case and hand-wired. Its positive land is below its negative land in the current board view. Six crowded SMT ground pads use solid plane connections. TP11's via passes through a bare probe pad, not a component paste land. All vias are tented and clear the 22.4 mm acoustic exclusion.
+
+Prototype acceptance
+
+Implement BLE live audio transport, paced 31,250 Hz I2S playback, buffering, the limiter after resampling/EQ, and a latched stop on low power or underrun. Measure cell current and rail droop. One fresh high-drain CR2032R has a plausible paper operating window, with little margin in the high MCU-current case. Reservoir leakage requires switching OFF between sessions.
+
+Measure closed-case speech at 1 m and the 3–10 kHz sweep spectrum. PUI's sensitivity uses a large IEC baffle and does not establish this case's output. Check printed fits, seal leaks and grille buzz. See docs/assembly-and-bringup.md for the acceptance sequence.
+
+The persisted A2 schematic hierarchy and PCB are authoritative. A1 is preserved. The schematic generator does not replay the complete reviewed PCB routing. This package is for prototype CAD review, not a production-qualified manufacturing release.

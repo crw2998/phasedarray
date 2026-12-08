@@ -1,0 +1,8 @@
+U1 unused inner pads40/41 retain copper and mask but omit paste, following Raytac Rev.P p6 lift-risk note. Do not add paste to these pads.
+U1 small internal exclusion: own GPIO landing pads allowed; tracks/vias/pours remain excluded.
+BT1 malformed curved courtyard replaced with closed26.9x20.496mm rectangle; copper/body geometry unchanged.
+
+Final board: S1's four outboard actuator outline segments are retained on F.Fab instead of clipped F.SilkS. All pad geometry is unchanged.
+Six reflow SMT GND pads use solid zone connection where two relief spokes cannot fit: R3.2,R7.2,C4.2,U1.12,U1.39,U2.1.
+TP14 number14 uses 0.7mm text with0.15mm stroke. It is the sole current geometric DRC warning; all other probe numbers use0.8mm.
+TP11 includes a0.3mm drill through its bare test pad, not through any component paste land. All vias are tented front/back; none penetrate the acoustic baffle circle.

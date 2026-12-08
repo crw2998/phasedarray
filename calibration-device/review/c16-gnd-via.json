@@ -1,0 +1,51 @@
+{
+  "placed": false,
+  "status": "refused_conflict",
+  "reason": "a via on net 'GND' at (1.300, 16.500) would add 2 inter-net conflict(s) (0 short(s); clearance: Via [GND] F.Cu - B.Cu @ (1.300, 16.500) / Track [/BLE controller/AUDIO_EN] on F.Cu, length 0.8728 mm @ (1.750, 16.500); hole_clearance: Track [/BLE controller/AUDIO_EN] on F.Cu, length 0.8728 mm @ (1.750, 16.500) / Via [GND] F.Cu - B.Cu @ (1.300, 16.500)) — it lands on or too close to another net's copper; NOT placed. Move it clear of other nets' tracks/pads/vias (`pcbr locate --at 1.300,16.500` shows the occupant), or pass --allow-conflicts to place it anyway.",
+  "net": "GND",
+  "code": 2,
+  "at": [
+    1.3,
+    16.5
+  ],
+  "diameter_mm": 0.6,
+  "drill_mm": 0.3,
+  "conflicts_added": 2,
+  "shorts_added": 0,
+  "new_conflicts": [
+    {
+      "type": "clearance",
+      "severity": "Error",
+      "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0750 mm)",
+      "at": [
+        {
+          "what": "Via [GND] F.Cu - B.Cu",
+          "x": 1.3,
+          "y": 16.5
+        },
+        {
+          "what": "Track [/BLE controller/AUDIO_EN] on F.Cu, length 0.8728 mm",
+          "x": 1.75,
+          "y": 16.5
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "Error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2250 mm)",
+      "at": [
+        {
+          "what": "Track [/BLE controller/AUDIO_EN] on F.Cu, length 0.8728 mm",
+          "x": 1.75,
+          "y": 16.5
+        },
+        {
+          "what": "Via [GND] F.Cu - B.Cu",
+          "x": 1.3,
+          "y": 16.5
+        }
+      ]
+    }
+  ]
+}

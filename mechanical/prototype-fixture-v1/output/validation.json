@@ -1,0 +1,584 @@
+{
+  "revision": "prototype-fixture-v1",
+  "freecad": [
+    "1",
+    "0",
+    "0"
+  ],
+  "checks": [
+    {
+      "check": "positive seat heights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "locator fits nominal minimum hole/slot",
+      "passed": true,
+      "detail": 1.7
+    },
+    {
+      "check": "tray spacer stack",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame valid BRep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame single solid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "array-frame fits P2S with margin",
+      "passed": true,
+      "detail": [
+        220.0,
+        220.0,
+        34.0
+      ]
+    },
+    {
+      "check": "array-frame mesh closed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame mesh no self-intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame exported STL closed/manifold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame exported STL no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-tray valid BRep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-tray single solid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "controller-tray fits P2S with margin",
+      "passed": true,
+      "detail": [
+        171.00000000000006,
+        195.59738560230096,
+        10.0
+      ]
+    },
+    {
+      "check": "controller-tray mesh closed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-tray mesh no self-intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-tray exported STL closed/manifold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-tray exported STL no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-spacer-print-three valid BRep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-spacer-print-three single solid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "controller-spacer-print-three fits P2S with margin",
+      "passed": true,
+      "detail": [
+        8.0,
+        8.0,
+        42.0
+      ]
+    },
+    {
+      "check": "controller-spacer-print-three mesh closed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-spacer-print-three mesh no self-intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-spacer-print-three exported STL closed/manifold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-spacer-print-three exported STL no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bench-foot-print-three valid BRep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bench-foot-print-three single solid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "bench-foot-print-three fits P2S with margin",
+      "passed": true,
+      "detail": [
+        16.0,
+        16.0,
+        30.0
+      ]
+    },
+    {
+      "check": "bench-foot-print-three mesh closed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bench-foot-print-three mesh no self-intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bench-foot-print-three exported STL closed/manifold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bench-foot-print-three exported STL no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "locator-fit-coupon valid BRep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "locator-fit-coupon single solid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "locator-fit-coupon fits P2S with margin",
+      "passed": true,
+      "detail": [
+        205.0,
+        15.5,
+        5.6
+      ]
+    },
+    {
+      "check": "locator-fit-coupon mesh closed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "locator-fit-coupon mesh no self-intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "locator-fit-coupon exported STL closed/manifold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "locator-fit-coupon exported STL no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 1 PCB has no fixture penetration",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 1 acoustic R1.5 clear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 1 exactly prescribed support areas",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 1 RJ45 clear of frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 1 RJ45 clear of tray",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 2 PCB has no fixture penetration",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 2 acoustic R1.5 clear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 2 exactly prescribed support areas",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 2 RJ45 clear of frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 2 RJ45 clear of tray",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 3 PCB has no fixture penetration",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 3 acoustic R1.5 clear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 3 exactly prescribed support areas",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 3 RJ45 clear of frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 3 RJ45 clear of tray",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 4 PCB has no fixture penetration",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 4 acoustic R1.5 clear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 4 exactly prescribed support areas",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 4 RJ45 clear of frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 4 RJ45 clear of tray",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 5 PCB has no fixture penetration",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 5 acoustic R1.5 clear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 5 exactly prescribed support areas",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 5 RJ45 clear of frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 5 RJ45 clear of tray",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 6 PCB has no fixture penetration",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 6 acoustic R1.5 clear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 6 exactly prescribed support areas",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 6 RJ45 clear of frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 6 RJ45 clear of tray",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 7 PCB has no fixture penetration",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 7 acoustic R1.5 clear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 7 exactly prescribed support areas",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 7 RJ45 clear of frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 7 RJ45 clear of tray",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 8 PCB has no fixture penetration",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 8 acoustic R1.5 clear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 8 exactly prescribed support areas",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 8 RJ45 clear of frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 8 RJ45 clear of tray",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller PCB clear of tray",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller antenna 15mm expanded envelope clear of fixture",
+      "passed": true,
+      "detail": {
+        "Array_frame": 0.0,
+        "Controller_tray": 0.0,
+        "Controller_spacer_1": 0.0,
+        "Controller_spacer_2": 0.0,
+        "Controller_spacer_3": 0.0,
+        "Controller_bench_foot_1": 0.0,
+        "Controller_bench_foot_2": 0.0,
+        "Controller_bench_foot_3": 0.0
+      }
+    },
+    {
+      "check": "all nominal cable routing screens below 15.24cm",
+      "passed": true,
+      "detail": [
+        {
+          "station": 1,
+          "port": "4A",
+          "routing_screen_mm": 112.19,
+          "under_152_4_mm": true,
+          "qualification": "Approximate connector mouths; not a plug-envelope or bend-radius certification"
+        },
+        {
+          "station": 2,
+          "port": "4B",
+          "routing_screen_mm": 102.86,
+          "under_152_4_mm": true,
+          "qualification": "Approximate connector mouths; not a plug-envelope or bend-radius certification"
+        },
+        {
+          "station": 3,
+          "port": "2B",
+          "routing_screen_mm": 139.96,
+          "under_152_4_mm": true,
+          "qualification": "Approximate connector mouths; not a plug-envelope or bend-radius certification"
+        },
+        {
+          "station": 4,
+          "port": "2A",
+          "routing_screen_mm": 104.69,
+          "under_152_4_mm": true,
+          "qualification": "Approximate connector mouths; not a plug-envelope or bend-radius certification"
+        },
+        {
+          "station": 5,
+          "port": "1B",
+          "routing_screen_mm": 111.11,
+          "under_152_4_mm": true,
+          "qualification": "Approximate connector mouths; not a plug-envelope or bend-radius certification"
+        },
+        {
+          "station": 6,
+          "port": "1A",
+          "routing_screen_mm": 103.67,
+          "under_152_4_mm": true,
+          "qualification": "Approximate connector mouths; not a plug-envelope or bend-radius certification"
+        },
+        {
+          "station": 7,
+          "port": "3A",
+          "routing_screen_mm": 141.48,
+          "under_152_4_mm": true,
+          "qualification": "Approximate connector mouths; not a plug-envelope or bend-radius certification"
+        },
+        {
+          "station": 8,
+          "port": "3B",
+          "routing_screen_mm": 108.03,
+          "under_152_4_mm": true,
+          "qualification": "Approximate connector mouths; not a plug-envelope or bend-radius certification"
+        }
+      ]
+    },
+    {
+      "check": "actual coordinate set noncoplanar",
+      "passed": true,
+      "detail": 229102.596
+    },
+    {
+      "check": "bench feet clear conservative controller component height",
+      "passed": true,
+      "detail": 8.4
+    },
+    {
+      "check": "controller mechanical source snapshot unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "module mechanical source snapshot unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "parts": {
+    "array-frame": {
+      "bounds_mm": [
+        220.0,
+        220.0,
+        34.0
+      ],
+      "volume_mm3": 126817.868,
+      "triangles": 113350
+    },
+    "controller-tray": {
+      "bounds_mm": [
+        171.0,
+        195.5974,
+        10.0
+      ],
+      "volume_mm3": 29747.598,
+      "triangles": 5706
+    },
+    "controller-spacer-print-three": {
+      "bounds_mm": [
+        8.0,
+        8.0,
+        42.0
+      ],
+      "volume_mm3": 1729.824,
+      "triangles": 1008
+    },
+    "bench-foot-print-three": {
+      "bounds_mm": [
+        16.0,
+        16.0,
+        30.0
+      ],
+      "volume_mm3": 4309.766,
+      "triangles": 2544
+    },
+    "locator-fit-coupon": {
+      "bounds_mm": [
+        205.0,
+        15.5,
+        5.6
+      ],
+      "volume_mm3": 6626.71,
+      "triangles": 23028
+    }
+  },
+  "coupon_pin_diameters_mm": [
+    1.6,
+    1.65,
+    1.7,
+    1.75,
+    1.8,
+    1.85
+  ],
+  "source_board_hashes": {
+    "controller": "307445ee63ec15c6af99dbdbbd2c1143b541a5fb2a2964308d9126058bc689b1",
+    "module": "c93cde10f9fc0dfc9647c74d383bb54ede736c36f1c77c758b87a24aac60e962"
+  },
+  "source_board_hash_status": {
+    "controller": "verified against local PCB",
+    "module": "verified against local PCB"
+  }
+}

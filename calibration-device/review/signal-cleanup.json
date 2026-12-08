@@ -1,0 +1,385 @@
+{
+  "attempted": 6,
+  "connected": 3,
+  "unconnected": 3,
+  "no_path": 0,
+  "no_copper": 0,
+  "laid_not_connected": 0,
+  "refused_conflict": 3,
+  "refused_edge": 0,
+  "unroutable": 0,
+  "skipped_detour": 0,
+  "length_mm_total": 17.596298875745344,
+  "vias_total": 0,
+  "excessive_detours": 1,
+  "detour": {
+    "max": 3.0,
+    "default": 3.0,
+    "dip_try_ratio": 1.35,
+    "dip_try_excess_mm": 3.0,
+    "skipped": 0,
+    "excessive_kept": 1
+  },
+  "locked": 0,
+  "alt_pairs": {
+    "k": 3,
+    "used": 0,
+    "tried_rows": 0
+  },
+  "rip_up": {
+    "stuck": 4,
+    "not_eligible": 0,
+    "no_victims": 4,
+    "no_victims_in_scope": 3,
+    "out_of_scope": [
+      {
+        "connection": "BZ1.2-R7.2",
+        "net_name": "/Waveform output/PIEZO_B",
+        "blocking_nets": [
+          "/Waveform output/AMP_RUN",
+          "/Waveform output/AUDIO_LP",
+          "/Waveform output/BUF_A",
+          "/Waveform output/BUF_B",
+          "Net-(BT1-+)",
+          "Net-(C11-Pad1)",
+          "Net-(U5-IN2-)"
+        ],
+        "commands": [
+          "pcbr rip --net /Waveform output/AMP_RUN",
+          "pcbr rip --net /Waveform output/AUDIO_LP",
+          "pcbr rip --net /Waveform output/BUF_A",
+          "pcbr rip --net /Waveform output/BUF_B",
+          "pcbr rip --net Net-(BT1-+)",
+          "pcbr rip --net Net-(C11-Pad1)",
+          "pcbr rip --net Net-(U5-IN2-)"
+        ],
+        "why": "blocked by copper of other nets that THIS pass did not commit (/Waveform output/AMP_RUN, /Waveform output/AUDIO_LP, /Waveform output/BUF_A, /Waveform output/BUF_B, Net-(BT1-+), Net-(C11-Pad1), Net-(U5-IN2-)) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /Waveform output/AMP_RUN,/Waveform output/AUDIO_LP,/Waveform output/BUF_A,/Waveform output/BUF_B,Net-(BT1-+),Net-(C11-Pad1),Net-(U5-IN2-)) or free them first: pcbr rip --net /Waveform output/AMP_RUN ; pcbr rip --net /Waveform output/AUDIO_LP ; pcbr rip --net /Waveform output/BUF_A ; pcbr rip --net /Waveform output/BUF_B ; pcbr rip --net Net-(BT1-+) ; pcbr rip --net Net-(C11-Pad1) ; pcbr rip --net Net-(U5-IN2-) — --rip-up-any tried and restored the board (victim_lost)",
+        "rip_up_any": "victim_lost",
+        "locked_nets": [],
+        "too_big_nets": []
+      },
+      {
+        "connection": "BZ1.2-R8.2",
+        "net_name": "/Waveform output/PIEZO_B",
+        "blocking_nets": [
+          "/Waveform output/AMP_RUN",
+          "/Waveform output/AUDIO_LP",
+          "/Waveform output/BUF_A",
+          "/Waveform output/PIEZO_A",
+          "Net-(BT1-+)",
+          "Net-(C11-Pad1)"
+        ],
+        "commands": [
+          "pcbr rip --net /Waveform output/AMP_RUN",
+          "pcbr rip --net /Waveform output/AUDIO_LP",
+          "pcbr rip --net /Waveform output/BUF_A",
+          "pcbr rip --net /Waveform output/PIEZO_A",
+          "pcbr rip --net Net-(BT1-+)",
+          "pcbr rip --net Net-(C11-Pad1)"
+        ],
+        "why": "blocked by copper of other nets that THIS pass did not commit (/Waveform output/AMP_RUN, /Waveform output/AUDIO_LP, /Waveform output/BUF_A, /Waveform output/PIEZO_A, Net-(BT1-+), Net-(C11-Pad1)) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /Waveform output/AMP_RUN,/Waveform output/AUDIO_LP,/Waveform output/BUF_A,/Waveform output/PIEZO_A,Net-(BT1-+),Net-(C11-Pad1)) or free them first: pcbr rip --net /Waveform output/AMP_RUN ; pcbr rip --net /Waveform output/AUDIO_LP ; pcbr rip --net /Waveform output/BUF_A ; pcbr rip --net /Waveform output/PIEZO_A ; pcbr rip --net Net-(BT1-+) ; pcbr rip --net Net-(C11-Pad1) — --rip-up-any tried and restored the board (victim_lost)",
+        "rip_up_any": "victim_lost",
+        "locked_nets": [],
+        "too_big_nets": []
+      },
+      {
+        "connection": "C12.1-U5.7",
+        "net_name": "/Waveform output/VMID",
+        "blocking_nets": [
+          "/Waveform output/AMP_RUN",
+          "/Waveform output/AUDIO_LP",
+          "/Waveform output/BUF_A",
+          "/Waveform output/BUF_B",
+          "/Waveform output/PIEZO_A",
+          "Net-(BT1-+)",
+          "Net-(C11-Pad1)",
+          "Net-(Q1-D)",
+          "Net-(U5-IN2-)"
+        ],
+        "commands": [
+          "pcbr rip --net /Waveform output/AMP_RUN",
+          "pcbr rip --net /Waveform output/AUDIO_LP",
+          "pcbr rip --net /Waveform output/BUF_A",
+          "pcbr rip --net /Waveform output/BUF_B",
+          "pcbr rip --net /Waveform output/PIEZO_A",
+          "pcbr rip --net Net-(BT1-+)",
+          "pcbr rip --net Net-(C11-Pad1)",
+          "pcbr rip --net Net-(Q1-D)",
+          "pcbr rip --net Net-(U5-IN2-)"
+        ],
+        "why": "blocked by copper of other nets that THIS pass did not commit (/Waveform output/AMP_RUN, /Waveform output/AUDIO_LP, /Waveform output/BUF_A, /Waveform output/BUF_B, /Waveform output/PIEZO_A, Net-(BT1-+), Net-(C11-Pad1), Net-(Q1-D), Net-(U5-IN2-)) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /Waveform output/AMP_RUN,/Waveform output/AUDIO_LP,/Waveform output/BUF_A,/Waveform output/BUF_B,/Waveform output/PIEZO_A,Net-(BT1-+),Net-(C11-Pad1),Net-(Q1-D),Net-(U5-IN2-)) or free them first: pcbr rip --net /Waveform output/AMP_RUN ; pcbr rip --net /Waveform output/AUDIO_LP ; pcbr rip --net /Waveform output/BUF_A ; pcbr rip --net /Waveform output/BUF_B ; pcbr rip --net /Waveform output/PIEZO_A ; pcbr rip --net Net-(BT1-+) ; pcbr rip --net Net-(C11-Pad1) ; pcbr rip --net Net-(Q1-D) ; pcbr rip --net Net-(U5-IN2-) — --rip-up-any tried and restored the board (victim_lost)",
+        "rip_up_any": "victim_lost",
+        "locked_nets": [],
+        "too_big_nets": []
+      }
+    ],
+    "still_blocked": 0,
+    "victim_lost": 0,
+    "conflict": 0,
+    "no_gain": 0,
+    "recovered": 1,
+    "timed_out": 0,
+    "recovered_outside": [
+      {
+        "connection": "TP5.1-U1.35",
+        "net_name": "/BLE controller/RESET",
+        "ripped_nets": [
+          "/BLE controller/SWDIO"
+        ]
+      }
+    ],
+    "k": 3,
+    "enabled": true
+  },
+  "staging": {
+    "power_last": true,
+    "order": "short",
+    "stages": [
+      {
+        "stage": "first",
+        "connections": 0
+      },
+      {
+        "stage": "signal",
+        "connections": 6
+      },
+      {
+        "stage": "power",
+        "connections": 0
+      },
+      {
+        "stage": "last",
+        "connections": 0
+      }
+    ],
+    "power_nets": []
+  },
+  "timed_out": false,
+  "not_attempted": 0,
+  "failed": [
+    {
+      "connection": "BZ1.2-R7.2",
+      "planned_connection": "BZ1.2-R7.2",
+      "alt_pair": 0,
+      "net": 13,
+      "net_name": "/Waveform output/PIEZO_B",
+      "stage": "signal",
+      "attempt": 4,
+      "status": "refused_conflict",
+      "reason": "backed out: would add an inter-net conflict (clearance/short)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->In1.Cu->F.Cu",
+      "new_conflicts": [
+        {
+          "type": "shorting_items",
+          "severity": "Error",
+          "message": "Items shorting two nets (nets /Waveform output/BUF_B and /Waveform output/PIEZO_B)",
+          "at": [
+            {
+              "what": "Track [/Waveform output/BUF_B] on F.Cu, length 2.1500 mm",
+              "x": 24.0,
+              "y": 36.975
+            },
+            {
+              "what": "Via [/Waveform output/PIEZO_B] F.Cu - B.Cu",
+              "x": 24.053,
+              "y": 37.18
+            }
+          ]
+        },
+        {
+          "type": "hole_clearance",
+          "severity": "Error",
+          "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+          "at": [
+            {
+              "what": "Track [/Waveform output/BUF_B] on F.Cu, length 2.1500 mm",
+              "x": 24.0,
+              "y": 36.975
+            },
+            {
+              "what": "Via [/Waveform output/PIEZO_B] F.Cu - B.Cu",
+              "x": 24.053,
+              "y": 37.18
+            }
+          ]
+        },
+        {
+          "type": "clearance",
+          "severity": "Error",
+          "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0616 mm)",
+          "at": [
+            {
+              "what": "Track [/Waveform output/BUF_B] on F.Cu, length 2.1500 mm",
+              "x": 24.0,
+              "y": 36.975
+            },
+            {
+              "what": "Track [/Waveform output/PIEZO_B] on F.Cu, length 1.0000 mm",
+              "x": 24.053,
+              "y": 37.18
+            }
+          ]
+        }
+      ],
+      "new_conflicts_count": 10,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 4 of 6 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 8.780126707513965,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "BZ1.2-R8.2",
+      "planned_connection": "BZ1.2-R8.2",
+      "alt_pair": 0,
+      "net": 13,
+      "net_name": "/Waveform output/PIEZO_B",
+      "stage": "signal",
+      "attempt": 5,
+      "status": "refused_conflict",
+      "reason": "backed out: would add an inter-net conflict (clearance/short) (not every dip layer / alternative pad pair was tried: its --budget-per-connection 5s was spent)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->In1.Cu->F.Cu",
+      "new_conflicts": [
+        {
+          "type": "shorting_items",
+          "severity": "Error",
+          "message": "Items shorting two nets (nets /Waveform output/PIEZO_B and GND)",
+          "at": [
+            {
+              "what": "Via [/Waveform output/PIEZO_B] F.Cu - B.Cu",
+              "x": 19.455,
+              "y": 29.811
+            },
+            {
+              "what": "Pad 2 of BT1 on B.Cu",
+              "x": 14.0,
+              "y": 29.0
+            }
+          ]
+        },
+        {
+          "type": "hole_clearance",
+          "severity": "Error",
+          "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+          "at": [
+            {
+              "what": "Pad 2 of BT1 on B.Cu",
+              "x": 14.0,
+              "y": 29.0
+            },
+            {
+              "what": "Via [/Waveform output/PIEZO_B] F.Cu - B.Cu",
+              "x": 19.455,
+              "y": 29.811
+            }
+          ]
+        },
+        {
+          "type": "shorting_items",
+          "severity": "Error",
+          "message": "Items shorting two nets (nets GND and /Waveform output/PIEZO_B)",
+          "at": [
+            {
+              "what": "Pad 2 of BT1 on B.Cu",
+              "x": 14.0,
+              "y": 29.0
+            },
+            {
+              "what": "Via [/Waveform output/PIEZO_B] F.Cu - B.Cu",
+              "x": 18.47,
+              "y": 23.089
+            }
+          ]
+        }
+      ],
+      "new_conflicts_count": 8,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 5 of 6 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 8.792930398905701,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "C12.1-U5.7",
+      "planned_connection": "C12.1-U5.7",
+      "alt_pair": 0,
+      "net": 3,
+      "net_name": "/Waveform output/VMID",
+      "stage": "signal",
+      "attempt": 6,
+      "status": "refused_conflict",
+      "reason": "backed out: would add an inter-net conflict (clearance/short) (not every dip layer / alternative pad pair was tried: its --budget-per-connection 5s was spent)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->In1.Cu->F.Cu",
+      "new_conflicts": [
+        {
+          "type": "clearance",
+          "severity": "Error",
+          "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0796 mm)",
+          "at": [
+            {
+              "what": "Track [/Waveform output/BUF_B] on F.Cu, length 1.4007 mm",
+              "x": 24.679,
+              "y": 29.672
+            },
+            {
+              "what": "Via [/Waveform output/VMID] F.Cu - B.Cu",
+              "x": 25.0,
+              "y": 29.994
+            }
+          ]
+        },
+        {
+          "type": "hole_clearance",
+          "severity": "Error",
+          "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2296 mm)",
+          "at": [
+            {
+              "what": "Track [/Waveform output/BUF_B] on F.Cu, length 1.4007 mm",
+              "x": 24.679,
+              "y": 29.672
+            },
+            {
+              "what": "Via [/Waveform output/VMID] F.Cu - B.Cu",
+              "x": 25.0,
+              "y": 29.994
+            }
+          ]
+        },
+        {
+          "type": "clearance",
+          "severity": "Error",
+          "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0177 mm)",
+          "at": [
+            {
+              "what": "Track [Net-(U5-IN2-)] on F.Cu, length 2.2743 mm",
+              "x": 24.66,
+              "y": 30.19
+            },
+            {
+              "what": "Via [/Waveform output/VMID] F.Cu - B.Cu",
+              "x": 25.0,
+              "y": 29.994
+            }
+          ]
+        }
+      ],
+      "new_conflicts_count": 17,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 6 of 6 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 19.50040063691,
+      "detour_ratio": null,
+      "detour_excessive": false
+    }
+  ],
+  "tag": "happy-tamarin-47",
+  "parent": "dapper-ember-56"
+}

@@ -1,0 +1,16 @@
+{
+  "completed_at_utc": "2026-10-09T20:29:55.636324+00:00",
+  "kind": "Performance-only scheduling amendment; same frozen scientific inputs, loss, gradients and thresholds.",
+  "reason": "One static worker finished all four assigned candidates; three candidates remained on the other worker. Dispatch remaining candidates individually to both CPU cores.",
+  "old_supervisor_pid": 2079894,
+  "old_active_worker_pid": 2079899,
+  "remaining_candidates": [
+    "long-03",
+    "long-05",
+    "long-07"
+  ],
+  "checkpoint_archive": "long-03-pre-rebalance-checkpoint.json",
+  "checkpoint_sha256": "2dd4ffa7653e874faa86ddbc011618f196906db2cf39f80f1c02317b2babc46c",
+  "scheduler_sha256": "b69010304fee543d2f02ae66f6a59a99fe8e7eb0e7b37f115dfee535d5e419db",
+  "resumption": "Existing frozen interruption rule: completed rounds retained, active round resumes at its best feasible checkpoint; trace history remains, and interrupted stage can exceed its nominal iteration budget."
+}

@@ -1,0 +1,13 @@
+# Experimental performance options for 48 kHz capture (0.4.x; see README
+# "48 kHz"). Used on top of sdkconfig.defaults:
+#   ESP_IDF_SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.perf48"
+# Execute code and read constants from octal PSRAM (copied at boot) instead
+# of DIO flash: cheaper instruction-cache misses, and flash writes no longer
+# stall execution.
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+# Octal PSRAM at 80 MHz (the WROOM-1-N16R8 supports it; 40 MHz validated at
+# bring-up).
+CONFIG_SPIRAM_SPEED_80M=y
+# lwIP's tcpip thread on core 0 with Wi-Fi (it was unpinned and took core-1
+# time from capture during heavy uploads).
+CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU0=y

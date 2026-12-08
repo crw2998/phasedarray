@@ -1,0 +1,1331 @@
+{
+  "board": "/tmp/phasedarray-git/cad/kicad9-pcb/controller-E4/mic-controller.kicad_pcb",
+  "method": "Routing-efficiency screens for a completed KiCad9 board.\n\nThe unobstructed pad-tree lengths ignore packages, keepouts and preferred signal\ntopologies. High excess is a review prompt, not a DRC failure. Ground pours and\nthermal/return stitching are excluded from signal-via cleanup candidates.\n",
+  "net_efficiency": [
+    {
+      "net": "+1V8_MIC",
+      "track_mm": 448.798,
+      "unobstructed_pad_tree_45deg_mm": 318.492,
+      "excess_track_mm": 130.306,
+      "track_to_tree_ratio": 1.409,
+      "segments": 171,
+      "vias": 14,
+      "pad_locations": 44
+    },
+    {
+      "net": "+3V3",
+      "track_mm": 348.145,
+      "unobstructed_pad_tree_45deg_mm": 226.005,
+      "excess_track_mm": 122.139,
+      "track_to_tree_ratio": 1.54,
+      "segments": 144,
+      "vias": 24,
+      "pad_locations": 45
+    },
+    {
+      "net": "/ESP32-S3 MCU/PDM_CLK",
+      "track_mm": 119.35,
+      "unobstructed_pad_tree_45deg_mm": 79.203,
+      "excess_track_mm": 40.147,
+      "track_to_tree_ratio": 1.507,
+      "segments": 53,
+      "vias": 2,
+      "pad_locations": 13
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO18",
+      "track_mm": 74.778,
+      "unobstructed_pad_tree_45deg_mm": 46.239,
+      "excess_track_mm": 28.539,
+      "track_to_tree_ratio": 1.617,
+      "segments": 15,
+      "vias": 5,
+      "pad_locations": 2
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO14",
+      "track_mm": 57.972,
+      "unobstructed_pad_tree_45deg_mm": 29.896,
+      "excess_track_mm": 28.076,
+      "track_to_tree_ratio": 1.939,
+      "segments": 17,
+      "vias": 1,
+      "pad_locations": 2
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_PWR_FLT",
+      "track_mm": 96.059,
+      "unobstructed_pad_tree_45deg_mm": 68.958,
+      "excess_track_mm": 27.1,
+      "track_to_tree_ratio": 1.393,
+      "segments": 25,
+      "vias": 4,
+      "pad_locations": 3
+    },
+    {
+      "net": "/ESP32-S3 MCU/I2C_SCL",
+      "track_mm": 113.368,
+      "unobstructed_pad_tree_45deg_mm": 88.48,
+      "excess_track_mm": 24.888,
+      "track_to_tree_ratio": 1.281,
+      "segments": 28,
+      "vias": 4,
+      "pad_locations": 5
+    },
+    {
+      "net": "/Native PDM acquisition/Microphone ports/SHIELD",
+      "track_mm": 250.19,
+      "unobstructed_pad_tree_45deg_mm": 227.372,
+      "excess_track_mm": 22.818,
+      "track_to_tree_ratio": 1.1,
+      "segments": 57,
+      "vias": 0,
+      "pad_locations": 18
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO17",
+      "track_mm": 66.015,
+      "unobstructed_pad_tree_45deg_mm": 44.225,
+      "excess_track_mm": 21.79,
+      "track_to_tree_ratio": 1.493,
+      "segments": 10,
+      "vias": 1,
+      "pad_locations": 2
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_PWR_EN",
+      "track_mm": 96.977,
+      "unobstructed_pad_tree_45deg_mm": 75.219,
+      "excess_track_mm": 21.758,
+      "track_to_tree_ratio": 1.289,
+      "segments": 26,
+      "vias": 4,
+      "pad_locations": 4
+    },
+    {
+      "net": "/USB power/VBUS_RAW",
+      "track_mm": 39.337,
+      "unobstructed_pad_tree_45deg_mm": 18.729,
+      "excess_track_mm": 20.608,
+      "track_to_tree_ratio": 2.1,
+      "segments": 21,
+      "vias": 3,
+      "pad_locations": 5
+    },
+    {
+      "net": "/ESP32-S3 MCU/I2C_SDA",
+      "track_mm": 113.267,
+      "unobstructed_pad_tree_45deg_mm": 93.123,
+      "excess_track_mm": 20.144,
+      "track_to_tree_ratio": 1.216,
+      "segments": 33,
+      "vias": 6,
+      "pad_locations": 5
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO16",
+      "track_mm": 65.19,
+      "unobstructed_pad_tree_45deg_mm": 46.239,
+      "excess_track_mm": 18.951,
+      "track_to_tree_ratio": 1.41,
+      "segments": 18,
+      "vias": 4,
+      "pad_locations": 2
+    },
+    {
+      "net": "/Native PDM acquisition/Data translation/PAIR4_DATA",
+      "track_mm": 54.481,
+      "unobstructed_pad_tree_45deg_mm": 38.971,
+      "excess_track_mm": 15.51,
+      "track_to_tree_ratio": 1.398,
+      "segments": 8,
+      "vias": 1,
+      "pad_locations": 4
+    },
+    {
+      "net": "Net-(U5-EN)",
+      "track_mm": 57.367,
+      "unobstructed_pad_tree_45deg_mm": 42.726,
+      "excess_track_mm": 14.641,
+      "track_to_tree_ratio": 1.343,
+      "segments": 15,
+      "vias": 3,
+      "pad_locations": 5
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_CLK_OE_N",
+      "track_mm": 99.49,
+      "unobstructed_pad_tree_45deg_mm": 85.758,
+      "excess_track_mm": 13.732,
+      "track_to_tree_ratio": 1.16,
+      "segments": 44,
+      "vias": 7,
+      "pad_locations": 10
+    },
+    {
+      "net": "/ESP32-S3 MCU/SD_D3",
+      "track_mm": 31.415,
+      "unobstructed_pad_tree_45deg_mm": 17.883,
+      "excess_track_mm": 13.532,
+      "track_to_tree_ratio": 1.757,
+      "segments": 10,
+      "vias": 2,
+      "pad_locations": 3
+    },
+    {
+      "net": "/ESP32-S3 MCU/PDM_D2",
+      "track_mm": 42.287,
+      "unobstructed_pad_tree_45deg_mm": 30.132,
+      "excess_track_mm": 12.155,
+      "track_to_tree_ratio": 1.403,
+      "segments": 15,
+      "vias": 2,
+      "pad_locations": 3
+    },
+    {
+      "net": "/ESP32-S3 MCU/SD_CMD",
+      "track_mm": 30.265,
+      "unobstructed_pad_tree_45deg_mm": 19.491,
+      "excess_track_mm": 10.774,
+      "track_to_tree_ratio": 1.553,
+      "segments": 24,
+      "vias": 2,
+      "pad_locations": 3
+    },
+    {
+      "net": "/Native PDM acquisition/Data translation/PAIR2_DATA",
+      "track_mm": 47.498,
+      "unobstructed_pad_tree_45deg_mm": 37.201,
+      "excess_track_mm": 10.297,
+      "track_to_tree_ratio": 1.277,
+      "segments": 8,
+      "vias": 1,
+      "pad_locations": 4
+    },
+    {
+      "net": "/ESP32-S3 MCU/USB_CC_SENSE",
+      "track_mm": 43.355,
+      "unobstructed_pad_tree_45deg_mm": 33.129,
+      "excess_track_mm": 10.226,
+      "track_to_tree_ratio": 1.309,
+      "segments": 21,
+      "vias": 2,
+      "pad_locations": 4
+    },
+    {
+      "net": "Net-(J1-CC2)",
+      "track_mm": 24.274,
+      "unobstructed_pad_tree_45deg_mm": 16.126,
+      "excess_track_mm": 8.148,
+      "track_to_tree_ratio": 1.505,
+      "segments": 12,
+      "vias": 3,
+      "pad_locations": 3
+    },
+    {
+      "net": "/USB power/USB_CONN_DN",
+      "track_mm": 20.472,
+      "unobstructed_pad_tree_45deg_mm": 12.854,
+      "excess_track_mm": 7.618,
+      "track_to_tree_ratio": 1.593,
+      "segments": 15,
+      "vias": 2,
+      "pad_locations": 5
+    },
+    {
+      "net": "/ESP32-S3 MCU/SD_D2",
+      "track_mm": 30.38,
+      "unobstructed_pad_tree_45deg_mm": 23.66,
+      "excess_track_mm": 6.72,
+      "track_to_tree_ratio": 1.284,
+      "segments": 7,
+      "vias": 2,
+      "pad_locations": 3
+    },
+    {
+      "net": "/ESP32-S3 MCU/SD_CD",
+      "track_mm": 23.961,
+      "unobstructed_pad_tree_45deg_mm": 17.471,
+      "excess_track_mm": 6.49,
+      "track_to_tree_ratio": 1.371,
+      "segments": 15,
+      "vias": 4,
+      "pad_locations": 3
+    },
+    {
+      "net": "/ESP32-S3 MCU/PDM_D3",
+      "track_mm": 60.306,
+      "unobstructed_pad_tree_45deg_mm": 54.012,
+      "excess_track_mm": 6.295,
+      "track_to_tree_ratio": 1.117,
+      "segments": 10,
+      "vias": 4,
+      "pad_locations": 3
+    },
+    {
+      "net": "/USB power/USB_CONN_DP",
+      "track_mm": 19.901,
+      "unobstructed_pad_tree_45deg_mm": 14.141,
+      "excess_track_mm": 5.76,
+      "track_to_tree_ratio": 1.407,
+      "segments": 14,
+      "vias": 2,
+      "pad_locations": 5
+    },
+    {
+      "net": "/ESP32-S3 MCU/SD_D0",
+      "track_mm": 29.587,
+      "unobstructed_pad_tree_45deg_mm": 23.854,
+      "excess_track_mm": 5.733,
+      "track_to_tree_ratio": 1.24,
+      "segments": 9,
+      "vias": 2,
+      "pad_locations": 3
+    },
+    {
+      "net": "/Native PDM acquisition/Data translation/PAIR3_DATA",
+      "track_mm": 53.342,
+      "unobstructed_pad_tree_45deg_mm": 48.13,
+      "excess_track_mm": 5.212,
+      "track_to_tree_ratio": 1.108,
+      "segments": 16,
+      "vias": 1,
+      "pad_locations": 4
+    },
+    {
+      "net": "Net-(U5-IO46)",
+      "track_mm": 10.85,
+      "unobstructed_pad_tree_45deg_mm": 5.829,
+      "excess_track_mm": 5.02,
+      "track_to_tree_ratio": 1.861,
+      "segments": 7,
+      "vias": 2,
+      "pad_locations": 3
+    },
+    {
+      "net": "/ESP32-S3 MCU/SD_D1",
+      "track_mm": 30.112,
+      "unobstructed_pad_tree_45deg_mm": 25.579,
+      "excess_track_mm": 4.533,
+      "track_to_tree_ratio": 1.177,
+      "segments": 5,
+      "vias": 2,
+      "pad_locations": 3
+    },
+    {
+      "net": "/Native PDM acquisition/Clock distribution/CLK_2B",
+      "track_mm": 40.418,
+      "unobstructed_pad_tree_45deg_mm": 36.816,
+      "excess_track_mm": 3.602,
+      "track_to_tree_ratio": 1.098,
+      "segments": 9,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U5-IO0)",
+      "track_mm": 41.019,
+      "unobstructed_pad_tree_45deg_mm": 37.426,
+      "excess_track_mm": 3.593,
+      "track_to_tree_ratio": 1.096,
+      "segments": 9,
+      "vias": 0,
+      "pad_locations": 4
+    },
+    {
+      "net": "Net-(J1-CC1)",
+      "track_mm": 18.512,
+      "unobstructed_pad_tree_45deg_mm": 15.205,
+      "excess_track_mm": 3.307,
+      "track_to_tree_ratio": 1.217,
+      "segments": 11,
+      "vias": 3,
+      "pad_locations": 3
+    },
+    {
+      "net": "/Native PDM acquisition/Clock distribution/CLK_3B",
+      "track_mm": 27.892,
+      "unobstructed_pad_tree_45deg_mm": 24.597,
+      "excess_track_mm": 3.295,
+      "track_to_tree_ratio": 1.134,
+      "segments": 13,
+      "vias": 2,
+      "pad_locations": 2
+    },
+    {
+      "net": "/ESP32-S3 MCU/PDM_D1",
+      "track_mm": 56.957,
+      "unobstructed_pad_tree_45deg_mm": 54.068,
+      "excess_track_mm": 2.888,
+      "track_to_tree_ratio": 1.053,
+      "segments": 11,
+      "vias": 2,
+      "pad_locations": 3
+    },
+    {
+      "net": "Net-(U2-FB)",
+      "track_mm": 11.981,
+      "unobstructed_pad_tree_45deg_mm": 9.281,
+      "excess_track_mm": 2.7,
+      "track_to_tree_ratio": 1.291,
+      "segments": 4,
+      "vias": 2,
+      "pad_locations": 2
+    },
+    {
+      "net": "/Native PDM acquisition/Data translation/PAIR1_DATA",
+      "track_mm": 48.227,
+      "unobstructed_pad_tree_45deg_mm": 45.6,
+      "excess_track_mm": 2.627,
+      "track_to_tree_ratio": 1.058,
+      "segments": 8,
+      "vias": 1,
+      "pad_locations": 4
+    },
+    {
+      "net": "Net-(D2-A)",
+      "track_mm": 8.676,
+      "unobstructed_pad_tree_45deg_mm": 6.275,
+      "excess_track_mm": 2.401,
+      "track_to_tree_ratio": 1.383,
+      "segments": 6,
+      "vias": 2,
+      "pad_locations": 2
+    },
+    {
+      "net": "/ESP32-S3 MCU/PDM_D0",
+      "track_mm": 28.381,
+      "unobstructed_pad_tree_45deg_mm": 26.321,
+      "excess_track_mm": 2.061,
+      "track_to_tree_ratio": 1.078,
+      "segments": 9,
+      "vias": 2,
+      "pad_locations": 3
+    },
+    {
+      "net": "Net-(J12-CLK)",
+      "track_mm": 24.823,
+      "unobstructed_pad_tree_45deg_mm": 22.816,
+      "excess_track_mm": 2.007,
+      "track_to_tree_ratio": 1.088,
+      "segments": 16,
+      "vias": 2,
+      "pad_locations": 2
+    },
+    {
+      "net": "+5V_MIC",
+      "track_mm": 21.47,
+      "unobstructed_pad_tree_45deg_mm": 19.845,
+      "excess_track_mm": 1.625,
+      "track_to_tree_ratio": 1.082,
+      "segments": 12,
+      "vias": 0,
+      "pad_locations": 6
+    },
+    {
+      "net": "/Native PDM acquisition/Clock distribution/CLK_4B",
+      "track_mm": 26.279,
+      "unobstructed_pad_tree_45deg_mm": 24.688,
+      "excess_track_mm": 1.591,
+      "track_to_tree_ratio": 1.064,
+      "segments": 6,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "/USB power/VBUS_FUSED",
+      "track_mm": 15.627,
+      "unobstructed_pad_tree_45deg_mm": 14.217,
+      "excess_track_mm": 1.411,
+      "track_to_tree_ratio": 1.099,
+      "segments": 8,
+      "vias": 0,
+      "pad_locations": 5
+    },
+    {
+      "net": "+5V",
+      "track_mm": 74.037,
+      "unobstructed_pad_tree_45deg_mm": 72.699,
+      "excess_track_mm": 1.339,
+      "track_to_tree_ratio": 1.018,
+      "segments": 21,
+      "vias": 2,
+      "pad_locations": 11
+    },
+    {
+      "net": "/Native PDM acquisition/Clock distribution/CLK_3A",
+      "track_mm": 40.678,
+      "unobstructed_pad_tree_45deg_mm": 39.402,
+      "excess_track_mm": 1.276,
+      "track_to_tree_ratio": 1.032,
+      "segments": 8,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U2-SW)",
+      "track_mm": 7.36,
+      "unobstructed_pad_tree_45deg_mm": 6.571,
+      "excess_track_mm": 0.789,
+      "track_to_tree_ratio": 1.12,
+      "segments": 4,
+      "vias": 0,
+      "pad_locations": 3
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO43",
+      "track_mm": 45.809,
+      "unobstructed_pad_tree_45deg_mm": 45.18,
+      "excess_track_mm": 0.629,
+      "track_to_tree_ratio": 1.014,
+      "segments": 14,
+      "vias": 3,
+      "pad_locations": 2
+    },
+    {
+      "net": "/Native PDM acquisition/Clock distribution/CLK_4A",
+      "track_mm": 18.334,
+      "unobstructed_pad_tree_45deg_mm": 18.011,
+      "excess_track_mm": 0.323,
+      "track_to_tree_ratio": 1.018,
+      "segments": 7,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO44",
+      "track_mm": 45.235,
+      "unobstructed_pad_tree_45deg_mm": 44.962,
+      "excess_track_mm": 0.273,
+      "track_to_tree_ratio": 1.006,
+      "segments": 12,
+      "vias": 5,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U39-Y)",
+      "track_mm": 1.655,
+      "unobstructed_pad_tree_45deg_mm": 1.465,
+      "excess_track_mm": 0.19,
+      "track_to_tree_ratio": 1.13,
+      "segments": 2,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U37-Y)",
+      "track_mm": 1.655,
+      "unobstructed_pad_tree_45deg_mm": 1.514,
+      "excess_track_mm": 0.141,
+      "track_to_tree_ratio": 1.093,
+      "segments": 2,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U38-Y)",
+      "track_mm": 1.655,
+      "unobstructed_pad_tree_45deg_mm": 1.514,
+      "excess_track_mm": 0.141,
+      "track_to_tree_ratio": 1.093,
+      "segments": 2,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U33-Y)",
+      "track_mm": 1.655,
+      "unobstructed_pad_tree_45deg_mm": 1.514,
+      "excess_track_mm": 0.141,
+      "track_to_tree_ratio": 1.093,
+      "segments": 2,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U36-Y)",
+      "track_mm": 1.655,
+      "unobstructed_pad_tree_45deg_mm": 1.514,
+      "excess_track_mm": 0.141,
+      "track_to_tree_ratio": 1.093,
+      "segments": 2,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U32-Y)",
+      "track_mm": 1.655,
+      "unobstructed_pad_tree_45deg_mm": 1.514,
+      "excess_track_mm": 0.141,
+      "track_to_tree_ratio": 1.093,
+      "segments": 2,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U34-Y)",
+      "track_mm": 1.655,
+      "unobstructed_pad_tree_45deg_mm": 1.514,
+      "excess_track_mm": 0.141,
+      "track_to_tree_ratio": 1.093,
+      "segments": 2,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U35-Y)",
+      "track_mm": 1.655,
+      "unobstructed_pad_tree_45deg_mm": 1.514,
+      "excess_track_mm": 0.141,
+      "track_to_tree_ratio": 1.093,
+      "segments": 2,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U26-CT)",
+      "track_mm": 1.81,
+      "unobstructed_pad_tree_45deg_mm": 1.81,
+      "excess_track_mm": 0.0,
+      "track_to_tree_ratio": 1.0,
+      "segments": 2,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U40-B)",
+      "track_mm": 1.353,
+      "unobstructed_pad_tree_45deg_mm": 1.352,
+      "excess_track_mm": 0.0,
+      "track_to_tree_ratio": 1.0,
+      "segments": 1,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "/ESP32-S3 MCU/USB_DP",
+      "track_mm": 13.971,
+      "unobstructed_pad_tree_45deg_mm": 13.971,
+      "excess_track_mm": 0.0,
+      "track_to_tree_ratio": 1.0,
+      "segments": 3,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "/ESP32-S3 MCU/USB_DN",
+      "track_mm": 14.232,
+      "unobstructed_pad_tree_45deg_mm": 14.232,
+      "excess_track_mm": 0.0,
+      "track_to_tree_ratio": 1.0,
+      "segments": 3,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "/ESP32-S3 MCU/SD_CLK",
+      "track_mm": 1.74,
+      "unobstructed_pad_tree_45deg_mm": 1.74,
+      "excess_track_mm": -0.0,
+      "track_to_tree_ratio": 1.0,
+      "segments": 1,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U41-B)",
+      "track_mm": 1.353,
+      "unobstructed_pad_tree_45deg_mm": 1.352,
+      "excess_track_mm": 0.0,
+      "track_to_tree_ratio": 1.0,
+      "segments": 1,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "/Native PDM acquisition/Clock distribution/CLK_2A",
+      "track_mm": 24.354,
+      "unobstructed_pad_tree_45deg_mm": 24.354,
+      "excess_track_mm": 0.0,
+      "track_to_tree_ratio": 1.0,
+      "segments": 3,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U4-ILIM)",
+      "track_mm": 3.074,
+      "unobstructed_pad_tree_45deg_mm": 3.074,
+      "excess_track_mm": 0.0,
+      "track_to_tree_ratio": 1.0,
+      "segments": 2,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U42-B)",
+      "track_mm": 1.353,
+      "unobstructed_pad_tree_45deg_mm": 1.352,
+      "excess_track_mm": 0.0,
+      "track_to_tree_ratio": 1.0,
+      "segments": 1,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "/Native PDM acquisition/Clock distribution/CLK_1B",
+      "track_mm": 20.253,
+      "unobstructed_pad_tree_45deg_mm": 20.253,
+      "excess_track_mm": 0.0,
+      "track_to_tree_ratio": 1.0,
+      "segments": 5,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U43-B)",
+      "track_mm": 1.423,
+      "unobstructed_pad_tree_45deg_mm": 1.479,
+      "excess_track_mm": -0.057,
+      "track_to_tree_ratio": 0.962,
+      "segments": 1,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "/Native PDM acquisition/Clock distribution/CLK_1A",
+      "track_mm": 26.856,
+      "unobstructed_pad_tree_45deg_mm": 26.916,
+      "excess_track_mm": -0.06,
+      "track_to_tree_ratio": 0.998,
+      "segments": 1,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U26-ON)",
+      "track_mm": 1.302,
+      "unobstructed_pad_tree_45deg_mm": 1.373,
+      "excess_track_mm": -0.071,
+      "track_to_tree_ratio": 0.949,
+      "segments": 1,
+      "vias": 0,
+      "pad_locations": 2
+    },
+    {
+      "net": "Net-(U2-BST)",
+      "track_mm": 1.383,
+      "unobstructed_pad_tree_45deg_mm": 1.665,
+      "excess_track_mm": -0.283,
+      "track_to_tree_ratio": 0.83,
+      "segments": 1,
+      "vias": 0,
+      "pad_locations": 2
+    }
+  ],
+  "close_same_net_signal_vias_review": [
+    {
+      "net": "/USB power/VBUS_RAW",
+      "a_mm": [
+        20.913,
+        10.35
+      ],
+      "b_mm": [
+        20.65,
+        12.15
+      ],
+      "distance_mm": 1.819
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        50.55,
+        57.75
+      ],
+      "b_mm": [
+        50.55,
+        53.1
+      ],
+      "distance_mm": 4.65
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        46.95,
+        22.65
+      ],
+      "b_mm": [
+        49.94,
+        25.65
+      ],
+      "distance_mm": 4.236
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        46.95,
+        22.65
+      ],
+      "b_mm": [
+        46.4,
+        25.225
+      ],
+      "distance_mm": 2.633
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        66.388,
+        61.75
+      ],
+      "b_mm": [
+        66.388,
+        63.25
+      ],
+      "distance_mm": 1.5
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        49.94,
+        25.65
+      ],
+      "b_mm": [
+        46.4,
+        25.225
+      ],
+      "distance_mm": 3.565
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        56.2,
+        60.513
+      ],
+      "b_mm": [
+        56.74,
+        64.55
+      ],
+      "distance_mm": 4.073
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        56.74,
+        64.55
+      ],
+      "b_mm": [
+        56.67869,
+        66.073207
+      ],
+      "distance_mm": 1.524
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        56.74,
+        64.55
+      ],
+      "b_mm": [
+        60.94,
+        64.25
+      ],
+      "distance_mm": 4.211
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        40.65,
+        56.1
+      ],
+      "b_mm": [
+        40.65,
+        58.2
+      ],
+      "distance_mm": 2.1
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        56.67869,
+        66.073207
+      ],
+      "b_mm": [
+        60.94,
+        64.25
+      ],
+      "distance_mm": 4.635
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        56.67869,
+        66.073207
+      ],
+      "b_mm": [
+        57.017887,
+        70.030515
+      ],
+      "distance_mm": 3.972
+    },
+    {
+      "net": "+3V3",
+      "a_mm": [
+        46.4,
+        25.225
+      ],
+      "b_mm": [
+        43.825,
+        28.4
+      ],
+      "distance_mm": 4.088
+    },
+    {
+      "net": "+1V8_MIC",
+      "a_mm": [
+        65.05,
+        29.63
+      ],
+      "b_mm": [
+        63.188,
+        32.0
+      ],
+      "distance_mm": 3.014
+    },
+    {
+      "net": "+1V8_MIC",
+      "a_mm": [
+        65.05,
+        29.63
+      ],
+      "b_mm": [
+        63.85,
+        30.53
+      ],
+      "distance_mm": 1.5
+    },
+    {
+      "net": "+1V8_MIC",
+      "a_mm": [
+        65.05,
+        29.63
+      ],
+      "b_mm": [
+        61.088,
+        31.4
+      ],
+      "distance_mm": 4.339
+    },
+    {
+      "net": "+1V8_MIC",
+      "a_mm": [
+        63.188,
+        32.0
+      ],
+      "b_mm": [
+        63.85,
+        30.53
+      ],
+      "distance_mm": 1.612
+    },
+    {
+      "net": "+1V8_MIC",
+      "a_mm": [
+        63.188,
+        32.0
+      ],
+      "b_mm": [
+        61.088,
+        31.4
+      ],
+      "distance_mm": 2.184
+    },
+    {
+      "net": "+1V8_MIC",
+      "a_mm": [
+        63.85,
+        30.53
+      ],
+      "b_mm": [
+        61.088,
+        31.4
+      ],
+      "distance_mm": 2.896
+    },
+    {
+      "net": "+1V8_MIC",
+      "a_mm": [
+        64.05,
+        50.13
+      ],
+      "b_mm": [
+        62.25,
+        46.13
+      ],
+      "distance_mm": 4.386
+    },
+    {
+      "net": "+1V8_MIC",
+      "a_mm": [
+        22.313,
+        55.8
+      ],
+      "b_mm": [
+        25.2,
+        57.5
+      ],
+      "distance_mm": 3.35
+    },
+    {
+      "net": "+1V8_MIC",
+      "a_mm": [
+        60.688,
+        46.3
+      ],
+      "b_mm": [
+        62.25,
+        46.13
+      ],
+      "distance_mm": 1.571
+    },
+    {
+      "net": "+1V8_MIC",
+      "a_mm": [
+        25.2,
+        57.5
+      ],
+      "b_mm": [
+        27.018661,
+        57.67228
+      ],
+      "distance_mm": 1.827
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO16",
+      "a_mm": [
+        67.95,
+        31.65
+      ],
+      "b_mm": [
+        66.75,
+        30.45
+      ],
+      "distance_mm": 1.697
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_CLK_OE_N",
+      "a_mm": [
+        52.8,
+        57.15
+      ],
+      "b_mm": [
+        56.988,
+        54.925
+      ],
+      "distance_mm": 4.742
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_CLK_OE_N",
+      "a_mm": [
+        56.988,
+        54.925
+      ],
+      "b_mm": [
+        58.238,
+        58.4
+      ],
+      "distance_mm": 3.693
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_CLK_OE_N",
+      "a_mm": [
+        51.56,
+        25.05
+      ],
+      "b_mm": [
+        52.135,
+        24.375
+      ],
+      "distance_mm": 0.887
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_CLK_OE_N",
+      "a_mm": [
+        51.56,
+        25.05
+      ],
+      "b_mm": [
+        53.5,
+        23.0
+      ],
+      "distance_mm": 2.822
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_CLK_OE_N",
+      "a_mm": [
+        52.135,
+        24.375
+      ],
+      "b_mm": [
+        53.5,
+        23.0
+      ],
+      "distance_mm": 1.937
+    },
+    {
+      "net": "/ESP32-S3 MCU/SD_CD",
+      "a_mm": [
+        44.25,
+        19.05
+      ],
+      "b_mm": [
+        41.85,
+        19.2
+      ],
+      "distance_mm": 2.405
+    },
+    {
+      "net": "/ESP32-S3 MCU/SD_CD",
+      "a_mm": [
+        44.25,
+        19.05
+      ],
+      "b_mm": [
+        47.25,
+        17.25
+      ],
+      "distance_mm": 3.499
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO44",
+      "a_mm": [
+        66.15,
+        30.75
+      ],
+      "b_mm": [
+        67.95,
+        32.55
+      ],
+      "distance_mm": 2.546
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO43",
+      "a_mm": [
+        58.2,
+        31.65
+      ],
+      "b_mm": [
+        59.4,
+        32.85
+      ],
+      "distance_mm": 1.697
+    },
+    {
+      "net": "/ESP32-S3 MCU/I2C_SCL",
+      "a_mm": [
+        67.35,
+        28.2
+      ],
+      "b_mm": [
+        68.1,
+        28.95
+      ],
+      "distance_mm": 1.061
+    }
+  ],
+  "segments_under_0_15mm_review": [
+    {
+      "net": "+3V3",
+      "at_mm": [
+        46.4,
+        25.15
+      ],
+      "length_mm": 0.075
+    },
+    {
+      "net": "+3V3",
+      "at_mm": [
+        44.1,
+        28.5
+      ],
+      "length_mm": 0.141421
+    },
+    {
+      "net": "+3V3",
+      "at_mm": [
+        49.05,
+        11.4
+      ],
+      "length_mm": 0.035355
+    },
+    {
+      "net": "+3V3",
+      "at_mm": [
+        49.025,
+        17.575
+      ],
+      "length_mm": 0.05
+    },
+    {
+      "net": "+3V3",
+      "at_mm": [
+        46.325,
+        25.225
+      ],
+      "length_mm": 0.075
+    },
+    {
+      "net": "/Native PDM acquisition/Data translation/PAIR1_DATA",
+      "at_mm": [
+        27.8125,
+        32.0
+      ],
+      "length_mm": 0.070711
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_PWR_EN",
+      "at_mm": [
+        40.95,
+        83.7
+      ],
+      "length_mm": 0.05
+    },
+    {
+      "net": "/Native PDM acquisition/Clock distribution/CLK_4A",
+      "at_mm": [
+        69.112082,
+        56.44
+      ],
+      "length_mm": 0.014143
+    },
+    {
+      "net": "/ESP32-S3 MCU/PDM_D3",
+      "at_mm": [
+        37.5,
+        12.0
+      ],
+      "length_mm": 0.035355
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO17",
+      "at_mm": [
+        36.4,
+        14.02
+      ],
+      "length_mm": 0.035355
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO17",
+      "at_mm": [
+        37.325,
+        13.995
+      ],
+      "length_mm": 0.05
+    },
+    {
+      "net": "/ESP32-S3 MCU/PDM_CLK",
+      "at_mm": [
+        59.760471,
+        52.0
+      ],
+      "length_mm": 0.010274
+    },
+    {
+      "net": "/ESP32-S3 MCU/PDM_CLK",
+      "at_mm": [
+        59.760471,
+        56.0
+      ],
+      "length_mm": 0.010274
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_CLK_OE_N",
+      "at_mm": [
+        58.238,
+        58.4255
+      ],
+      "length_mm": 0.0255
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_CLK_OE_N",
+      "at_mm": [
+        53.5,
+        23.0
+      ],
+      "length_mm": 0.01
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_CLK_OE_N",
+      "at_mm": [
+        58.213,
+        58.4
+      ],
+      "length_mm": 0.025
+    },
+    {
+      "net": "/ESP32-S3 MCU/MIC_PWR_FLT",
+      "at_mm": [
+        44.0,
+        84.55
+      ],
+      "length_mm": 0.025
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO44",
+      "at_mm": [
+        54.45,
+        7.95
+      ],
+      "length_mm": 0.070711
+    },
+    {
+      "net": "/ESP32-S3 MCU/SPARE_IO44",
+      "at_mm": [
+        55.35,
+        7.95
+      ],
+      "length_mm": 0.070711
+    },
+    {
+      "net": "/ESP32-S3 MCU/I2C_SDA",
+      "at_mm": [
+        64.559314,
+        65.25
+      ],
+      "length_mm": 0.044974
+    },
+    {
+      "net": "/ESP32-S3 MCU/I2C_SDA",
+      "at_mm": [
+        54.6,
+        4.5
+      ],
+      "length_mm": 0.070711
+    },
+    {
+      "net": "/ESP32-S3 MCU/I2C_SDA",
+      "at_mm": [
+        64.025,
+        64.3
+      ],
+      "length_mm": 0.070711
+    },
+    {
+      "net": "/Native PDM acquisition/Data translation/PAIR3_DATA",
+      "at_mm": [
+        62.1875,
+        29.0
+      ],
+      "length_mm": 0.070711
+    },
+    {
+      "net": "Net-(J12-CLK)",
+      "at_mm": [
+        56.935,
+        12.475
+      ],
+      "length_mm": 0.14
+    }
+  ],
+  "long_non_45degree_segments_review": []
+}

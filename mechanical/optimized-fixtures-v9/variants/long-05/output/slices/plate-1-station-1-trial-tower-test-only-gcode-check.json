@@ -1,0 +1,621 @@
+{
+ "file": "/mnt/agent/scratch/phasedarray-v9-2026-11-30/v9-plate-1-trial-towers-petg.gcode.3mf",
+ "object": "station-1-trial-tower-test-only",
+ "plate_centre_xy": [
+  105.0,
+  128.0
+ ],
+ "extrusion_bounds_bed_xy": [
+  92.91,
+  106.18,
+  158.54,
+  149.82
+ ],
+ "expected_part_bounds_bed_xy": [
+  97.35,
+  110.62,
+  112.65,
+  145.38
+ ],
+ "extrusion_mm_by_feature": {
+  "Bottom surface": 263.7,
+  "Bridge": 152.2,
+  "Brim": 1078.5,
+  "Floating vertical shell": 507.6,
+  "Gap infill": 5612.1,
+  "Inner wall": 98322.2,
+  "Internal solid infill": 13333.0,
+  "Outer wall": 36940.2,
+  "Overhang wall": 433.7,
+  "Sparse infill": 10498.1,
+  "Top surface": 2149.9
+ },
+ "watched_mm_by_design_feature": {
+  "X-brace (as v8)": {
+   "Bridge": 45.7
+  },
+  "frame member": {
+   "Bridge": 49.2,
+   "Overhang wall": 216.9
+  },
+  "rear bar bridge between posts (16 mm, as v8)": {
+   "Overhang wall": 156.0
+  },
+  "rear edge-stop arm (2.4 mm overhang, as v8)": {
+   "Overhang wall": 38.1
+  },
+  "side edge-stop arm (2.4 mm overhang, as v8)": {
+   "Overhang wall": 22.8
+  },
+  "tower other": {
+   "Bridge": 57.2
+  }
+ },
+ "clusters": [
+  {
+   "label": "frame member",
+   "bed_xyz_centre": [
+    150.66,
+    138.56,
+    11.2
+   ],
+   "assembly_xyz_centre": [
+    100.91,
+    -30.39,
+    -12.8
+   ],
+   "bed_z_range": [
+    11.2,
+    11.2
+   ],
+   "xy_extent_mm": [
+    4.24,
+    3.48
+   ],
+   "mm_by_feature": {
+    "Bridge": 24.7
+   },
+   "mm": 24.7
+  },
+  {
+   "label": "frame member",
+   "bed_xyz_centre": [
+    151.48,
+    116.97,
+    11.2
+   ],
+   "assembly_xyz_centre": [
+    101.73,
+    -51.98,
+    -12.8
+   ],
+   "bed_z_range": [
+    11.2,
+    11.2
+   ],
+   "xy_extent_mm": [
+    4.18,
+    3.48
+   ],
+   "mm_by_feature": {
+    "Bridge": 24.5
+   },
+   "mm": 24.5
+  },
+  {
+   "label": "frame member",
+   "bed_xyz_centre": [
+    150.67,
+    128.13,
+    16.2
+   ],
+   "assembly_xyz_centre": [
+    100.93,
+    -40.82,
+    -7.8
+   ],
+   "bed_z_range": [
+    16.2,
+    16.2
+   ],
+   "xy_extent_mm": [
+    3.57,
+    0.22
+   ],
+   "mm_by_feature": {
+    "Overhang wall": 156.0
+   },
+   "mm": 156.0
+  },
+  {
+   "label": "frame member",
+   "bed_xyz_centre": [
+    147.22,
+    116.9,
+    18.0
+   ],
+   "assembly_xyz_centre": [
+    97.48,
+    -52.05,
+    -6.0
+   ],
+   "bed_z_range": [
+    18.0,
+    18.0
+   ],
+   "xy_extent_mm": [
+    1.62,
+    3.17
+   ],
+   "mm_by_feature": {
+    "Overhang wall": 19.0
+   },
+   "mm": 19.0
+  },
+  {
+   "label": "frame member",
+   "bed_xyz_centre": [
+    145.89,
+    138.86,
+    18.0
+   ],
+   "assembly_xyz_centre": [
+    96.14,
+    -30.09,
+    -6.0
+   ],
+   "bed_z_range": [
+    18.0,
+    18.0
+   ],
+   "xy_extent_mm": [
+    1.62,
+    3.17
+   ],
+   "mm_by_feature": {
+    "Overhang wall": 19.1
+   },
+   "mm": 19.1
+  },
+  {
+   "label": "frame member",
+   "bed_xyz_centre": [
+    154.65,
+    143.39,
+    18.0
+   ],
+   "assembly_xyz_centre": [
+    104.9,
+    -25.55,
+    -6.0
+   ],
+   "bed_z_range": [
+    18.0,
+    18.0
+   ],
+   "xy_extent_mm": [
+    3.77,
+    1.81
+   ],
+   "mm_by_feature": {
+    "Overhang wall": 22.8
+   },
+   "mm": 22.8
+  },
+  {
+   "label": "station 1: X-brace (as v8)",
+   "bed_xyz_centre": [
+    106.07,
+    117.01,
+    15.2
+   ],
+   "assembly_xyz_centre": [
+    56.32,
+    -51.94,
+    -8.8
+   ],
+   "bed_z_range": [
+    15.2,
+    15.2
+   ],
+   "xy_extent_mm": [
+    4.35,
+    5.16
+   ],
+   "mm_by_feature": {
+    "Bridge": 45.7
+   },
+   "mm": 45.7
+  },
+  {
+   "label": "station 1: rear bar bridge between posts (16 mm, as v8)",
+   "bed_xyz_centre": [
+    105.4,
+    127.81,
+    48.2
+   ],
+   "assembly_xyz_centre": [
+    55.65,
+    -41.14,
+    24.2
+   ],
+   "bed_z_range": [
+    48.2,
+    48.2
+   ],
+   "xy_extent_mm": [
+    3.57,
+    0.32
+   ],
+   "mm_by_feature": {
+    "Overhang wall": 156.0
+   },
+   "mm": 156.0
+  },
+  {
+   "label": "station 1: rear edge-stop arm (2.4 mm overhang, as v8)",
+   "bed_xyz_centre": [
+    102.28,
+    116.48,
+    50.0
+   ],
+   "assembly_xyz_centre": [
+    52.53,
+    -52.46,
+    26.0
+   ],
+   "bed_z_range": [
+    50.0,
+    50.0
+   ],
+   "xy_extent_mm": [
+    1.63,
+    3.17
+   ],
+   "mm_by_feature": {
+    "Overhang wall": 19.1
+   },
+   "mm": 19.1
+  },
+  {
+   "label": "station 1: rear edge-stop arm (2.4 mm overhang, as v8)",
+   "bed_xyz_centre": [
+    100.3,
+    138.39,
+    50.0
+   ],
+   "assembly_xyz_centre": [
+    50.55,
+    -30.55,
+    26.0
+   ],
+   "bed_z_range": [
+    50.0,
+    50.0
+   ],
+   "xy_extent_mm": [
+    1.63,
+    3.17
+   ],
+   "mm_by_feature": {
+    "Overhang wall": 19.0
+   },
+   "mm": 19.0
+  },
+  {
+   "label": "station 1: side edge-stop arm (2.4 mm overhang, as v8)",
+   "bed_xyz_centre": [
+    108.93,
+    143.18,
+    50.0
+   ],
+   "assembly_xyz_centre": [
+    59.18,
+    -25.76,
+    26.0
+   ],
+   "bed_z_range": [
+    50.0,
+    50.0
+   ],
+   "xy_extent_mm": [
+    3.77,
+    1.82
+   ],
+   "mm_by_feature": {
+    "Overhang wall": 22.8
+   },
+   "mm": 22.8
+  },
+  {
+   "label": "station 1: tower other",
+   "bed_xyz_centre": [
+    105.28,
+    138.64,
+    15.2
+   ],
+   "assembly_xyz_centre": [
+    55.53,
+    -30.3,
+    -8.8
+   ],
+   "bed_z_range": [
+    15.2,
+    15.2
+   ],
+   "xy_extent_mm": [
+    6.44,
+    4.8
+   ],
+   "mm_by_feature": {
+    "Bridge": 57.2
+   },
+   "mm": 57.2
+  }
+ ],
+ "pilots": [
+  {
+   "station": 1,
+   "post": "H3",
+   "bed_xy": [
+    104.41068880189118,
+    138.76579086366868
+   ],
+   "thread_bed_z": [
+    46.0,
+    54.4
+   ],
+   "features_within_column_mm": {
+    "Inner wall": 1309.4,
+    "Outer wall": 689.0,
+    "Gap infill": 291.5,
+    "Top surface": 76.2
+   },
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": 1.903
+  },
+  {
+   "station": 1,
+   "post": "H4",
+   "bed_xy": [
+    106.3924451891394,
+    116.85523081556401
+   ],
+   "thread_bed_z": [
+    46.0,
+    54.4
+   ],
+   "features_within_column_mm": {
+    "Inner wall": 1499.4,
+    "Outer wall": 829.8,
+    "Gap infill": 348.4,
+    "Top surface": 74.7
+   },
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": 1.903
+  },
+  {
+   "station": 2,
+   "post": "H3",
+   "bed_xy": [
+    51.44594054494773,
+    159.97494441534653
+   ],
+   "thread_bed_z": [
+    14.0,
+    22.4
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 2,
+   "post": "H4",
+   "bed_xy": [
+    54.48702454155367,
+    138.18614435371882
+   ],
+   "thread_bed_z": [
+    14.0,
+    22.4
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 3,
+   "post": "H3",
+   "bed_xy": [
+    84.18518416956726,
+    195.7750874422967
+   ],
+   "thread_bed_z": [
+    14.0,
+    22.4
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 3,
+   "post": "H4",
+   "bed_xy": [
+    85.52422782618461,
+    173.81587611571047
+   ],
+   "thread_bed_z": [
+    14.0,
+    22.4
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 4,
+   "post": "H3",
+   "bed_xy": [
+    74.12768079127002,
+    220.7652458126777
+   ],
+   "thread_bed_z": [
+    46.0,
+    54.4
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 4,
+   "post": "H4",
+   "bed_xy": [
+    73.82669418947272,
+    198.7673048393607
+   ],
+   "thread_bed_z": [
+    46.0,
+    54.4
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 5,
+   "post": "H3",
+   "bed_xy": [
+    42.455121496394106,
+    100.50651484324088
+   ],
+   "thread_bed_z": [
+    45.99,
+    54.39
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 5,
+   "post": "H4",
+   "bed_xy": [
+    41.92283405842297,
+    122.50007458429639
+   ],
+   "thread_bed_z": [
+    45.99,
+    54.39
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 6,
+   "post": "H3",
+   "bed_xy": [
+    19.56906030343332,
+    142.0606216278747
+   ],
+   "thread_bed_z": [
+    46.0,
+    54.4
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 6,
+   "post": "H4",
+   "bed_xy": [
+    23.391513398910217,
+    163.72600536167639
+   ],
+   "thread_bed_z": [
+    46.0,
+    54.4
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 7,
+   "post": "H3",
+   "bed_xy": [
+    -3.6937310482736265,
+    170.21108820486177
+   ],
+   "thread_bed_z": [
+    14.001129682310244,
+    22.401129682310245
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 7,
+   "post": "H4",
+   "bed_xy": [
+    -4.8910947321134515,
+    192.17848040804833
+   ],
+   "thread_bed_z": [
+    14.001129682310244,
+    22.401129682310245
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 8,
+   "post": "H3",
+   "bed_xy": [
+    3.5920023316545766,
+    208.76925010792675
+   ],
+   "thread_bed_z": [
+    46.0,
+    54.4
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  },
+  {
+   "station": 8,
+   "post": "H4",
+   "bed_xy": [
+    0.9295902777560912,
+    230.60755503425418
+   ],
+   "thread_bed_z": [
+    46.0,
+    54.4
+   ],
+   "features_within_column_mm": {},
+   "forbidden_mm": {},
+   "hole_diameter_from_path_mm": null
+  }
+ ],
+ "wall_probe_crossings": {},
+ "config": {
+  "wall_loops": "2",
+  "sparse_infill_density": "15%",
+  "filament_settings_id": "\"Generic PETG @BBL P2S\"",
+  "print_settings_id": "0.20mm Standard @BBL P2S",
+  "curr_bed_type": "Textured PEI Plate",
+  "nozzle_temperature": "255",
+  "hot_plate_temp": "70",
+  "textured_plate_temp": "70",
+  "detect_overhang_wall": "1",
+  "elefant_foot_compensation": "0.15"
+ }
+}

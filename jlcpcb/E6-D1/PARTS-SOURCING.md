@@ -1,0 +1,19 @@
+# Direct JLCPCB catalog matching — E4-D1, checked 2026-09-30 UTC
+
+The exact JLCPCB public stock-search API was checked for the original and replacement parts on 2026-09-30. This inventory snapshot is not a reservation and may change before order placement; confirm the exact manufacturer and required quantity in the live PCBA quote.
+
+| Ref(s) | Exact release MPN | JLC code and snapshot | Fit / assembly decision |
+|---|---|---|---|
+| D1 | Littelfuse SMF5.0A | C151296; stock 35,866 | Exact Littelfuse SOD-123FL; retain unidirectional polarity, cathode/pad 1 to fused VBUS. |
+| D2 | Venkel CTL0603FGR3T | C5579781; stock 1,620, available 1,619; leastPatchNumber 5; lossNumber 2 | Green 0603. Venkel data: 1.6×0.8×0.4 mm, InGaN, peak 518 nm, dominant 525 nm typical, Vf 2.8–3.6 V at 20 mA and 20 mA DC maximum. The marked cathode goes to footprint pad 1; pad 2 is the anode. D2 topology is unchanged: cathode to GND and anode through R11=1 kΩ to ESP32-S3 IO46. One placement with the listed loss factor requires seven parts, above the five-piece batch. The 20 mA luminous-intensity rating is not the operating current here; verify status visibility at prototype voltage. |
+| U24 | Bosch BMP388 | C779278; stock 5,878, available 5,698; leastPatchNumber 0; lossNumber 0 | Bosch 10-pin LGA, 2.0×2.0×0.75 mm. Bosch's BMP388 package pin map, I²C selection pins and 0x76/0x77 addressing match the prior BMP390, so the copper needs no reroute. BMP388 typical absolute accuracy is ±0.50 hPa (300–1100 hPa, −20…+65°C), relative accuracy ±0.082 hPa (900–1100 hPa, 25–40°C); the prior BMP390's typical relative accuracy was ±0.03 hPa over its stated range. The substitution therefore reduces short-term relative pressure precision. |
+| U32–U39 | TI SN74AUC1G125DCKR | C2675511; stock 1,564; leastPatchNumber 5; lossNumber 0 | Exact TI part; eight required per controller. Do not choose similarly named third-party `-TP` substitute. |
+| C25, C49 | Samsung CL05A475MO5NUNC | C318563; stock 1,068,539 | Exact Samsung part. Part-specific typical DC-bias data and conservative screen are in `review/E4-CAPACITOR-DERATING.md`. |
+
+The previous green LED, Everlight 19-217/GHC-YR1S2/3T (C72043), showed only one available part, leastPatchNumber 20 and lossNumber 6. That cannot cover a one-piece prototype order. The chosen Venkel replacement keeps the same standard 0603 body and polarity orientation while reducing the small-order batch/loss burden to five plus two. The prior pressure sensor BMP390 (C5124834) returned no stock-search result; the exact Bosch BMP388 C779278 is available with no patch minimum or attrition allowance.
+
+The BMP388 footprint, pinout and assembly requirements follow [Bosch BMP388 DS001](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp388-ds001.pdf); [BMP390 DS002](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp390-ds002.pdf) is retained only for comparison. The included generic `Bosch_BMP3xx_LGA-10_2x2mm` footprint uses Bosch's recommended BMP388 land pattern. Bosch's minimum solder height is 20 µm; E4 retains a separate 50 µm measured assembly target.
+
+The included `firmware/` implements ESP32-S3 microphone capture only; it contains no BMP3-family pressure driver. Application firmware must initialize/read the sensor, accept BMP388 CHIP_ID `0x50` (BMP390 is `0x60`), configure the device and compensate/read the measurements before pressure readings are available. Both use I²C addresses `0x76`/`0x77` and the Bosch BMP3 Sensor API family; see [Bosch's sensor API definitions](https://github.com/boschsensortec/BMP3_SensorAPI/blob/master/bmp3_defs.h). No firmware implementation or sensor bench result is claimed here.
+
+`catalog-check-2026-09-30.json` contains the raw public API matches, including the two unavailable original parts. Stock is mutable; confirm at checkout.

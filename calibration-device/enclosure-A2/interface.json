@@ -1,0 +1,864 @@
+{
+  "status": "reviewed A2 physical placement",
+  "pcb": {
+    "width": 33,
+    "length": 40,
+    "thickness": 1.6,
+    "front_z": 0
+  },
+  "speaker": {
+    "center": [
+      15,
+      29
+    ],
+    "front_z": 8.25,
+    "rear_z": 3.85,
+    "diameter": 15,
+    "diameter_tolerance": 0.2,
+    "depth": 4.4,
+    "depth_tolerance": 0.2,
+    "magnet_diameter": 11,
+    "rim_depth": 3.6,
+    "magnet_depth": 0.8,
+    "contacts_facing": "+X",
+    "section_note": "Illustrative section derived from drawing proportions; only15/11diameters and4.4/3.6depth callouts are dimensioned. Conservative fullbody is the design bound."
+  },
+  "holder": {
+    "center": [
+      14,
+      29
+    ],
+    "width": 25.4,
+    "length": 9.53,
+    "height": 3.56,
+    "height_tolerance": 0.5
+  },
+  "antenna": {
+    "xmin": 0,
+    "xmax": 33,
+    "ymin": 0,
+    "ymax": 4.8
+  },
+  "switch": {
+    "center": [
+      3,
+      35.3
+    ],
+    "rotation_deg": 270
+  },
+  "cup": {
+    "inner_diameter": 17.6,
+    "outer_diameter": 21.2,
+    "gasket_compressed": 0.6,
+    "gasket_free": 1.0,
+    "gasket_outer_diameter": 21.6,
+    "gasket_inner_diameter": 17.2
+  },
+  "case": {
+    "xmin": -2,
+    "xmax": 35,
+    "ymin": -2,
+    "ymax": 46.5,
+    "bottom": -7.4,
+    "floor_top": -6.2,
+    "front": 9.45,
+    "front_ledge": 8.25,
+    "grille_back": 8.85,
+    "seam": 0.9,
+    "wall": 1.6
+  },
+  "screws": {
+    "centers": [
+      [
+        2,
+        43.3
+      ],
+      [
+        31,
+        43.3
+      ]
+    ],
+    "diameter": 2,
+    "length": 10,
+    "clearance": 2.4,
+    "head_diameter": 3.8,
+    "head_height": 2,
+    "head_base": 6.4,
+    "nut_bottom": -2.55,
+    "nut_height": 1.6,
+    "nut_af": 4
+  },
+  "components": [
+    {
+      "ref": "C13",
+      "min": [
+        22.5,
+        12.9,
+        0
+      ],
+      "max": [
+        23.5,
+        14.7,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "U3",
+      "min": [
+        27.5,
+        10.5,
+        0
+      ],
+      "max": [
+        30.1,
+        13.1,
+        0.8
+      ],
+      "side": "front",
+      "footprint": "CalSource:WSON-10-1EP_TI_DSK"
+    },
+    {
+      "ref": "R3",
+      "min": [
+        27.85,
+        14.1,
+        0
+      ],
+      "max": [
+        28.55,
+        15.3,
+        0.8
+      ],
+      "side": "front",
+      "footprint": "Resistor_SMD:R_0402_1005Metric"
+    },
+    {
+      "ref": "R1",
+      "min": [
+        22.3,
+        7.1,
+        0
+      ],
+      "max": [
+        23.3,
+        8.9,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R7",
+      "min": [
+        1.0,
+        25.1,
+        0
+      ],
+      "max": [
+        2.0,
+        26.9,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "U5",
+      "min": [
+        20.3,
+        15.85,
+        0
+      ],
+      "max": [
+        22.7,
+        18.15,
+        1.1
+      ],
+      "side": "front",
+      "footprint": "Package_TO_SOT_SMD:SOT-353_SC-70-5"
+    },
+    {
+      "ref": "R2",
+      "min": [
+        26.6,
+        20.0,
+        0
+      ],
+      "max": [
+        28.4,
+        21.0,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "C6",
+      "min": [
+        5.8,
+        14.3,
+        0
+      ],
+      "max": [
+        7.6,
+        15.3,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "R5",
+      "min": [
+        30.65,
+        14.1,
+        0
+      ],
+      "max": [
+        31.35,
+        15.3,
+        0.8
+      ],
+      "side": "front",
+      "footprint": "Resistor_SMD:R_0402_1005Metric"
+    },
+    {
+      "ref": "C9",
+      "min": [
+        30.6,
+        9.9,
+        0
+      ],
+      "max": [
+        31.6,
+        11.7,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "C14",
+      "min": [
+        24.75,
+        12.9,
+        0
+      ],
+      "max": [
+        25.75,
+        14.7,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "C16",
+      "min": [
+        22.9,
+        19.2,
+        0
+      ],
+      "max": [
+        24.7,
+        20.2,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "U4",
+      "min": [
+        23.95,
+        15.95,
+        0
+      ],
+      "max": [
+        26.05,
+        18.05,
+        0.6
+      ],
+      "side": "front",
+      "footprint": "CalSource:FC2QFN-10_2x2mm_P0.5mm"
+    },
+    {
+      "ref": "L3",
+      "min": [
+        25.85,
+        5.35,
+        0
+      ],
+      "max": [
+        30.15,
+        9.65,
+        2.1
+      ],
+      "side": "front",
+      "footprint": "Inductor_SMD:L_Coilcraft_XxL4020"
+    },
+    {
+      "ref": "L1",
+      "min": [
+        5.7,
+        12.7,
+        0
+      ],
+      "max": [
+        7.5,
+        13.7,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Inductor_SMD:L_0603_1608Metric"
+    },
+    {
+      "ref": "C18",
+      "min": [
+        24.8,
+        10.3,
+        0
+      ],
+      "max": [
+        26.6,
+        11.3,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "C4",
+      "min": [
+        5.7,
+        10.1,
+        0
+      ],
+      "max": [
+        7.5,
+        11.1,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "R4",
+      "min": [
+        29.25,
+        14.1,
+        0
+      ],
+      "max": [
+        29.95,
+        15.3,
+        0.8
+      ],
+      "side": "front",
+      "footprint": "Resistor_SMD:R_0402_1005Metric"
+    },
+    {
+      "ref": "R6",
+      "min": [
+        1.0,
+        22.1,
+        0
+      ],
+      "max": [
+        2.0,
+        23.9,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "L2",
+      "min": [
+        6.0,
+        11.45,
+        0
+      ],
+      "max": [
+        7.2,
+        12.15,
+        0.8
+      ],
+      "side": "front",
+      "footprint": "Inductor_SMD:L_0402_1005Metric"
+    },
+    {
+      "ref": "C17",
+      "min": [
+        1.0,
+        28.1,
+        0
+      ],
+      "max": [
+        2.0,
+        29.9,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "U1",
+      "min": [
+        8.9,
+        0.9,
+        0
+      ],
+      "max": [
+        19.1,
+        17.1,
+        2.4
+      ],
+      "side": "front",
+      "footprint": "RF_Module:Raytac_MDBT42Q"
+    },
+    {
+      "ref": "C5",
+      "min": [
+        6.0,
+        16.3,
+        0
+      ],
+      "max": [
+        7.8,
+        17.3,
+        1.0
+      ],
+      "side": "front",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "U2",
+      "min": [
+        17.45,
+        14.55,
+        -2.8
+      ],
+      "max": [
+        20.55,
+        17.05,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Package_TO_SOT_SMD:SOT-23"
+    },
+    {
+      "ref": "C3",
+      "min": [
+        11.2,
+        11.65,
+        -4.4
+      ],
+      "max": [
+        14.6,
+        14.35,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric"
+    },
+    {
+      "ref": "C10",
+      "min": [
+        3.2,
+        5.75,
+        -4.7
+      ],
+      "max": [
+        10.8,
+        10.25,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D"
+    },
+    {
+      "ref": "C2",
+      "min": [
+        6.5,
+        11.65,
+        -4.4
+      ],
+      "max": [
+        9.9,
+        14.35,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric"
+    },
+    {
+      "ref": "C11",
+      "min": [
+        12.2,
+        5.75,
+        -4.7
+      ],
+      "max": [
+        19.8,
+        10.25,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D"
+    },
+    {
+      "ref": "Y1",
+      "min": [
+        11.75,
+        16.15,
+        -2.25
+      ],
+      "max": [
+        13.85,
+        17.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm"
+    },
+    {
+      "ref": "C1",
+      "min": [
+        1.8,
+        11.65,
+        -4.4
+      ],
+      "max": [
+        5.2,
+        14.35,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric"
+    },
+    {
+      "ref": "Q1",
+      "min": [
+        1.95,
+        15.75,
+        -2.8
+      ],
+      "max": [
+        5.05,
+        18.25,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Package_TO_SOT_SMD:SOT-23"
+    },
+    {
+      "ref": "C7",
+      "min": [
+        9.7,
+        16.45,
+        -2.4
+      ],
+      "max": [
+        10.9,
+        17.15,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric"
+    },
+    {
+      "ref": "C8",
+      "min": [
+        14.7,
+        16.45,
+        -2.4
+      ],
+      "max": [
+        15.9,
+        17.15,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric"
+    },
+    {
+      "ref": "C15",
+      "min": [
+        21.6,
+        15.3,
+        -2.6
+      ],
+      "max": [
+        23.4,
+        16.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "C12",
+      "min": [
+        21.2,
+        5.75,
+        -4.7
+      ],
+      "max": [
+        28.8,
+        10.25,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D"
+    }
+  ],
+  "probes": [
+    {
+      "ref": "TP7",
+      "xy": [
+        20.7,
+        14.2
+      ],
+      "diameter_mm": 1,
+      "net": "/BLE controller/LRCK"
+    },
+    {
+      "ref": "TP14",
+      "xy": [
+        3.0,
+        26.5
+      ],
+      "diameter_mm": 1,
+      "net": "/Speaker output/AMP_RUN"
+    },
+    {
+      "ref": "TP9",
+      "xy": [
+        27.5,
+        26.0
+      ],
+      "diameter_mm": 1,
+      "net": "/Speaker output/SPK_N"
+    },
+    {
+      "ref": "TP8",
+      "xy": [
+        30.0,
+        30.0
+      ],
+      "diameter_mm": 1,
+      "net": "/Speaker output/SPK_P"
+    },
+    {
+      "ref": "TP4",
+      "xy": [
+        20.7,
+        12.0
+      ],
+      "diameter_mm": 1,
+      "net": "/BLE controller/SWDIO"
+    },
+    {
+      "ref": "TP10",
+      "xy": [
+        31.0,
+        19.5
+      ],
+      "diameter_mm": 1,
+      "net": "/BLE controller/POWER_OK"
+    },
+    {
+      "ref": "TP11",
+      "xy": [
+        6.5,
+        8.5
+      ],
+      "diameter_mm": 1,
+      "net": "+BATT"
+    },
+    {
+      "ref": "TP5",
+      "xy": [
+        21.0,
+        6.0
+      ],
+      "diameter_mm": 1,
+      "net": "/BLE controller/RESET"
+    },
+    {
+      "ref": "TP2",
+      "xy": [
+        6.5,
+        6.3
+      ],
+      "diameter_mm": 1,
+      "net": "GND"
+    },
+    {
+      "ref": "TP1",
+      "xy": [
+        3.0,
+        6.3
+      ],
+      "diameter_mm": 1,
+      "net": "VDD"
+    },
+    {
+      "ref": "TP3",
+      "xy": [
+        20.7,
+        9.5
+      ],
+      "diameter_mm": 1,
+      "net": "/BLE controller/SWDCLK"
+    },
+    {
+      "ref": "TP12",
+      "xy": [
+        3.5,
+        24.5
+      ],
+      "diameter_mm": 1,
+      "net": "/BLE controller/VBAT_ADC"
+    },
+    {
+      "ref": "TP13",
+      "xy": [
+        3.0,
+        21.0
+      ],
+      "diameter_mm": 1,
+      "net": "/BLE controller/SDOUT"
+    },
+    {
+      "ref": "TP15",
+      "xy": [
+        3.0,
+        29.0
+      ],
+      "diameter_mm": 1,
+      "net": "/BLE controller/AUDIO_EN"
+    },
+    {
+      "ref": "TP6",
+      "xy": [
+        22.8,
+        10.5
+      ],
+      "diameter_mm": 1,
+      "net": "/BLE controller/SCK"
+    }
+  ],
+  "special_envelopes": [
+    {
+      "ref": "S1",
+      "min": [
+        -0.1499999999999999,
+        31.949999999999996,
+        -0.5
+      ],
+      "max": [
+        4.0,
+        38.65,
+        1.5
+      ],
+      "side": "front",
+      "model": "PCM12.step; actual solid controls cup clearance, box combines noncoincident features"
+    },
+    {
+      "ref": "LS1",
+      "min": [
+        7.4,
+        21.4,
+        3.65
+      ],
+      "max": [
+        22.6,
+        36.6,
+        8.25
+      ],
+      "side": "front",
+      "footprint": "CalSource:AS01508MR_CaseMounted_2Wire"
+    },
+    {
+      "ref": "BT1",
+      "min": [
+        1.3,
+        19.0,
+        -5.82
+      ],
+      "max": [
+        26.7,
+        39.0,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Battery:BatteryHolder_MPD_BC2003_1x2032"
+    }
+  ],
+  "electronics_source": {
+    "board_relative": "../revisions/A2/hardware/cal-source-a2.kicad_pcb",
+    "placement_map_relative": "../revisions/A2/review/mechanical-placements.json",
+    "board_sha256_at_snapshot": "2bfcdb2ab18844dcd33d06777c94346736d4de9e820ddb9ef43a837e5e2d786d",
+    "placement_map_sha256": "ab6f8e31b4659759677742dd1a201ca5be35fe3dda03a1d48ba4e22f5b156a6f",
+    "physical_refs": [
+      "BT1",
+      "C1",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "L1",
+      "L2",
+      "L3",
+      "LS1",
+      "Q1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "S1",
+      "TP1",
+      "TP10",
+      "TP11",
+      "TP12",
+      "TP13",
+      "TP14",
+      "TP15",
+      "TP2",
+      "TP3",
+      "TP4",
+      "TP5",
+      "TP6",
+      "TP7",
+      "TP8",
+      "TP9",
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "Y1"
+    ],
+    "binding": "all footprint poses and hole-free baffle checked independently; copper may be rerouted without changing mechanical poses"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "date": "2026-11-06",
+  "selected_pack": {
+    "supplier": "JLCPCB assembly catalog",
+    "manufacturer": "FLYOUNG",
+    "sku": "C5154896",
+    "native_cell": "FLY.502728.390",
+    "capacity_typ_mAh": 390,
+    "capacity_min_mAh": 380,
+    "nominal_voltage_V": 3.7,
+    "charge_voltage_V": 4.2,
+    "charge_max_mA": 390,
+    "charge_target_mA": 303,
+    "charge_max_design_worstcase_mA": 335,
+    "charge_temperature_C": [
+      0,
+      45
+    ],
+    "discharge_temperature_C": [
+      -20,
+      55
+    ],
+    "discharge_max_continuous_mA": 390,
+    "separate_pulse_rating_published": false,
+    "A4_battery_current_target_mA": 350,
+    "current_target_is_hardware_limiter": false,
+    "factory_protected": true,
+    "accessible_ntc": false,
+    "body_max_mm": {
+      "length": 30.5,
+      "width": 28.0,
+      "thickness": 5.3
+    },
+    "body_dimensions_include_pcm_and_tape": true,
+    "wire": {
+      "length_mm": 33,
+      "tolerance_mm": 5,
+      "awg": 28,
+      "type": "UL1571",
+      "factory_termination": "Tinned wire ends,2.0mm",
+      "factory_insulation_OD_mm": "Not specified; measure incoming lot",
+      "prepared_free_length_min_mm": 25,
+      "prepared_length_status": "A4 assembly acceptance requirement, not a factory pack specification",
+      "prep": "Cut past all solder-wicked material and strip fresh wire; qualify crimp; reject if remaining service length is insufficient"
+    },
+    "factory_plug": null,
+    "added_plug": {
+      "housing": "JST PHR-2",
+      "housing_jlc": "C157955",
+      "contacts_baseline": "SPH-002T-P0.5S",
+      "contacts_baseline_jlc": "C111515",
+      "contact_quantity": 2,
+      "baseline_wire_range_AWG": [
+        30,
+        24
+      ],
+      "baseline_insulation_OD_mm": [
+        0.9,
+        1.5
+      ],
+      "thin_insulation_alternative": "SPH-004T-P0.5S",
+      "thin_insulation_alternative_jlc": "C160351",
+      "alternative_wire_range_AWG": [
+        32,
+        28
+      ],
+      "alternative_insulation_OD_mm": [
+        0.5,
+        0.9
+      ],
+      "contact_selection": "Measure actual wire OD and approve exact wire/tool/crimp combination; select only one contact variant. Same housing and case envelope.",
+      "contact_catalog_revision_note": "Archived PH catalog specifies 0.9–1.5 mm; newer current web catalog shows 0.8–1.5 mm. Use the conservative range until wire/tool qualification."
+    },
+    "red_wire": "BAT+",
+    "black_wire": "GND",
+    "intended_pcb_pin_assignment": {
+      "1": "BAT+",
+      "2": "GND"
+    },
+    "header_pad_number_check": "Trace actual keyed contact to PCB pad/net; no generic left/right polarity assumption",
+    "url": "https://jlcpcb.com/partdetail/FLYOUNG-FLY_502728390/C5154896",
+    "usb_default_input_limit_mA": 100,
+    "charger": "BQ24072TRGTR",
+    "ISET_ohm": 2940,
+    "ISET_tolerance_pct": 1,
+    "charge_note": "303mA nominal/335mA modeled maximum is below cell390mA max. USB100 and system load can reduce actual charge.",
+    "low_voltage_shutdown": {
+      "hardware_monitor": "TPS3839G33",
+      "monitored_node": "SYS",
+      "falling_threshold_V": [
+        3.003,
+        3.126
+      ],
+      "prototype_validation": "Validate ADC/divider error, RF noise, filter lag and transient droop against a meter/scope. The indicated threshold is not a guaranteed true-voltage cutoff.",
+      "software_stop_indicated_V": 3.65,
+      "required_true_loaded_battery_min_V": 3.4
+    }
+  },
+  "case_allocation": {
+    "status": "Final enclosure-A4 interface is authoritative",
+    "suggested_clear_cell_cavity_mm": [
+      32.0,
+      29.5,
+      7.0
+    ],
+    "allowance_origin": "A4 initial engineering allowance, not manufacturer dimensions or final case verification",
+    "wire_bend_radius_min_mm": 3,
+    "prepared_free_wire_minimum_mm": 25,
+    "no_rigid_cell_compression": true,
+    "swollen_cell": "Remove and replace; clearance is not swelling acceptance"
+  },
+  "ntc": {
+    "mechanical_candidate": "Semitec 103JT-025",
+    "resistance_ohm": 10000,
+    "resistance_tolerance_pct": 1,
+    "beta25_85_K": 3435,
+    "beta_tolerance_pct": 1,
+    "max_thickness_mm": 0.5,
+    "nominal_length_mm": 25,
+    "nominal_width_mm": 3.6,
+    "electrical_selection_status": "Final BQ24072T network: VBUS through 49.9k to NTC node, parallel 100k to ground, series 100k to TS. Modeled cold trips 6.19–9.14 C and hot trips 30.17–34.30 C; see ../review/ts-window.json. TS leakage, attachment, curve error and lag require bench verification.",
+    "attachment": "insulated film tip taped to broad cell face, without squeezing; leads strain relieved",
+    "insulated_film_length_nominal_mm": 25,
+    "bare_termination_length_nominal_mm": 5,
+    "total_length_maximum_mm": 32,
+    "voltage_TS_network_ohm": {
+      "VBUS_top": 49900,
+      "parallel_to_ground": 100000,
+      "series_to_TS": 100000
+    },
+    "modeled_cold_trip_C": [
+      6.187334196622215,
+      9.141647775716617
+    ],
+    "modeled_hot_trip_C": [
+      30.17466981482316,
+      34.29706246330343
+    ],
+    "modeled_nominal_cold_hot_C": [
+      7.680663733805915,
+      32.195902352451
+    ]
+  },
+  "release_gates": [
+    "Exact pack and post-reflow process accepted by JLC; PCBA catalog is not loose battery supply",
+    "Actual wire insulation OD/conductor/appropriate JST tooling and crimp qualification",
+    "Battery-side coincident radio/audio/startup peak remains below390mA;350mA target is conditional, not guaranteed silicon maximum",
+    "Native/Rust schematic and PCB checks plus final enclosure binding",
+    "Thermal sensor contact, open/short response and charger trip thresholds",
+    "Software earlier cutoff and reset/USB transitions; case/RF/acoustic current qualification",
+    "Physical pack, prepared wire and PH plug fit; shipping acceptance and battery transport documents"
+  ],
+  "inventory_ECO_status": "Final approved source BOM: 68 procurement references, 65 SMT placements and 29 SMT MPNs; ISET, TS and ADC values below match this BOM.",
+  "source_bom_sha256": "77b63f3a02666fb2f2e700850912333bf37efb6f5163621431ed428665ae214b",
+  "battery_ADC": {
+    "top_resistor_ohm": 1000000,
+    "bottom_series_resistors_ohm": [
+      100000,
+      100000
+    ],
+    "nominal_ratio": "1/6",
+    "reconstruction_multiplier": 6,
+    "attenuation": "0 dB calibrated ADC1",
+    "filter_nF": 100,
+    "nominal_time_constant_ms": 16.6666667,
+    "initial_settling_ms": 250,
+    "source": "../docs/firmware-interface.md"
+  },
+  "manual_process": {
+    "battery_post_reflow": true,
+    "usb_connector": "HRO TYPE-C-31-M-12 / C165948",
+    "usb_shell_through_hole_joints": 4,
+    "usb_shell_soldering": "Quote selective/hand solder; complete and cool all hot work before battery fitting. SMT signal contacts do not establish shell soldering."
+  }
+}

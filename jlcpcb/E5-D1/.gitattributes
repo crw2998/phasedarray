@@ -1,0 +1,8 @@
+# Preserve exact supplier CSV bytes, including the conventional CRLF endings.
+*.csv whitespace=cr-at-eol
+# Generated plots and documents are reviewed as artifacts, not source diffs.
+*.svg binary
+*.pdf binary
+*.png binary
+*.xlsx binary
+*.zip binary

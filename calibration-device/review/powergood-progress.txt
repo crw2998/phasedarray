@@ -1,0 +1,6 @@
+autoroute: starting pass (progress) — one `progress k/N net NAME pair A-B STATUS` line per connection follows, then the summary
+progress stage signal: 3 connection(s)
+progress 1/3 net /BLE controller/POWER_OK pair U1.2-U2.2 refused_conflict
+progress 2/3 net /BLE controller/POWER_OK pair TP10.1-U2.2 connected
+progress 3/3 net /BLE controller/POWER_OK pair TP10.1-U6.2 connected (alternative pair 1 for planned U2.2-U6.2)
+progress rip-up 1/1 net /BLE controller/POWER_OK pair U1.2-U2.2: blocked by copper of other nets that THIS pass did not commit (/BLE controller/AUDIO_EN, /BLE controller/DCC, /BLE controller/DEC4, GND, Net-(L1-Pad2), VDD) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /BLE controller/AUDIO_EN,/BLE controller/DCC,/BLE controller/DEC4,GND,Net-(L1-Pad2),VDD) or free them first: pcbr rip --net /BLE controller/AUDIO_EN ; pcbr rip --net /BLE controller/DCC ; pcbr rip --net /BLE controller/DEC4 ; pcbr rip --net GND ; pcbr rip --net Net-(L1-Pad2) ; pcbr rip --net VDD — or pass --rip-up-any to let rip-up try it

@@ -1,0 +1,36 @@
+Microphone D2 final production-file and placement review — 19 October 2026
+Order W2026101503097481 / PCB Y5-6756809A / PCBA SMT026101464468.
+Scope: 10 fabricated, 8 assembled, 2 bare spares; 7 SMT references per assembly. J1 RJ45 remains customer-installed.
+
+Recommendation: DO NOT CONFIRM THE PCB PRODUCTION FILES AS SUPPLIED. Component positions/orientations pass, but leave both confirmations pending until the fabrication mask changes are resolved and the updated files are rechecked. No supplier confirmation, message, payment, setting or source-design change was performed. JLCONE and its temporary loopback inspection port were closed after review.
+
+PCB findings requiring supplier correction or explicit engineering disposition:
+
+1. The four MK1 signal-pad solder-mask openings have grown from 0.450 x 0.750 mm in the upload to approximately 0.565 x 0.865 mm. The original copper pads are 0.550 x 0.850 mm, so the final openings expose the entire pads and eliminate the intended solder-mask-defined boundaries. These are not routine aperture-compensation differences. Infineon's footprint/stencil recommendation is based on solder-mask-defined pads, although the datasheet permits adaptations for fabrication rules. This does not prove the microphones would fail, but it is an unapproved joint-geometry change and contradicts our request to preserve the footprint.
+
+2. The mask opening at the acoustic hole has grown from nominal diameter 0.8 mm (plotted polygon span 0.793156 mm) to 1.053998 mm. Minimum mask web between this opening and the exposed ground-ring opening is now 0.062824 mm, compared with 0.193287 mm in the upload and our requested minimum of 0.10 mm. Both final Gerbers and independently parsed ODB show this. The reduced web increases sensitivity to mask registration/loss and solder intrusion toward the acoustic opening; it is not proof of an existing electrical short or a guaranteed blocked port.
+
+The source signal-mask overlap is only 0.05 mm per edge. If JLC cannot fabricate that reliably, it should propose a manufacturable solder-mask-defined footprint for review rather than silently enlarging the openings. Likewise, if NPTH clearance rules require a larger port-mask opening, its proposed diameter must retain the requested web or be accompanied by a reviewed footprint adaptation. Do not blindly demand an impossible exact process. No alternative geometry is approved by this review.
+
+Positive fabrication checks:
+
+- All 11 manufacturing Gerber/drill entries in each of the supplier's two archived input ZIPs byte-match corrected D2. The twelfth file, the Gerber-job metadata, differs only by the D2 filename prefix; it matches after that normalization. This closes the earlier upload-provenance gap and verifies the corrected LR route was submitted.
+- Source Gerbers, final CAM Gerbers and final ODB all pass independent painted-copper connectivity: 46 pad/layer observations, 7 nets, no missing pad copper, opens or shorts. The D1 LR-to-ground short has not returned.
+- All 23 original hole/slot features retain their centers within 0.000079 mm of export rounding. The locating slot is routed in KO rather than listed as a circular drill; it is not missing. Nominal acoustic NPTH remains 0.80 mm finished metadata with a 0.85 mm drill tool; it is non-plated and is not selected for via plugging.
+- Final panel is approximately 74 x 70 mm, one 30 x 34 mm unit at offset (22,18) mm. The final set includes four perforated tab groups as proposed on October 18. Local copper pullback and etch compensation occur. Final CAM/ODB geometries are not claimed byte-identical; localized mask changes above require correction.
+- ODB paste is close to the uploaded reference, but imported ODB paste is not proof of the actual stencil manufacturing file or process. The latest agreed instructions allow suitable datasheet-based stencil/reflow processing and supported machine depaneling. No renewed exact-thickness or V-cut prohibition is being imposed.
+
+Placement review:
+
+- All seven exact supplier codes, reference names, top-side assignments, mount flags and angles match the corrected release. Common panel translation removed is approximately (21.999956,51.999642) mm in the supplier/CPL frame. Maximum residual center difference is 0.001420 mm, consistent with export/library rounding.
+- MK1 is C5563886 / IM73D122V01XTMA1 at supplier angle 90 degrees, using the previously checked package UUID. Its pin 1 agrees with the board marker. The four numbered signal pads fit the correct CAD pins. Supplier ground-sector geometry predicts acoustic center (14.679752,23.000127) mm versus CAD (14.68,23), a 0.000279 mm modeled difference. This is a geometry comparison, not physical placement accuracy; the underside port is not visible through the top model.
+- Inspected MK1 and all six passive bodies/axes against their lands in the live viewer. C1/C2 are also visible together in the saved placement region. Screenshot filenames were selected by actual rendered component rather than trusting fast row-click timing.
+- JLC's results filters classify all 7 parts as Correct and 0 as Warning. These placement checks do not detect the fabrication-mask issue.
+
+Recommended next action: send reply-draft.txt with microphone-D2-mask-clarification.zip, ask for revised CAM, then compare its microphone mask and copper again. No cancellation, component move or replacement BOM/CPL is currently justified. If JLC says the submitted SMD geometry is outside its process capability, review a proposed footprint/process change before authorizing manufacture.
+
+Sources used:
+- Frozen D2 source/manufacturing outputs: jlcpcb/module-D2/ and cad/kicad9-pcb/module-D2/.
+- Exact supplier archive: supplier/microphone-production-Y5.zip.
+- Infineon IM73D122 datasheet page 12: https://www.infineon.com/assets/row/public/documents/24/49/infineon-im73d122-datasheet-en.pdf (local copy inspected; rendered page archived).
+- October 14 fabrication clarification and October 18 panel proposal review. Some older READMEs retain superseded exact-stencil/no-V-cut requests; they do not override these later instructions.

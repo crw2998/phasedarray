@@ -1,0 +1,763 @@
+{
+  "connections": 102,
+  "routed": 102,
+  "unconnected": 0,
+  "track_len_mm": 477.10901296911703,
+  "vias": 44,
+  "drc_errors": 6,
+  "drc_warnings": 77,
+  "drc_by_type": {
+    "silk_edge_clearance": 7,
+    "silk_over_copper": 25,
+    "silk_overlap": 45,
+    "starved_thermal": 6
+  },
+  "clean": false,
+  "clean_blockers": [
+    {
+      "what": "drc_errors",
+      "count": 6,
+      "detail": "starved_thermal \u2014 see `drc`"
+    }
+  ],
+  "by_net": {
+    "VDD": {
+      "net": 1,
+      "name": "VDD",
+      "pads": 16,
+      "unconnected": 0,
+      "total": 15,
+      "routed": 15,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "C10.1",
+          "C11.1",
+          "C12.1",
+          "C13.1",
+          "C14.1",
+          "C15.1",
+          "C16.1",
+          "C5.1",
+          "C6.1",
+          "C9.1",
+          "TP1.1",
+          "U1.11",
+          "U2.3",
+          "U3.6",
+          "U4.4",
+          "U5.5"
+        ]
+      ]
+    },
+    "GND": {
+      "net": 2,
+      "name": "GND",
+      "pads": 37,
+      "unconnected": 0,
+      "total": 36,
+      "routed": 36,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "BT1.2",
+          "C1.2",
+          "C10.2",
+          "C11.2",
+          "C12.2",
+          "C13.2",
+          "C14.2",
+          "C15.2",
+          "C16.2",
+          "C17.2",
+          "C18.2",
+          "C2.2",
+          "C3.2",
+          "C4.2",
+          "C5.2",
+          "C6.2",
+          "C7.2",
+          "C8.2",
+          "C9.2",
+          "Q1.1",
+          "R1.2",
+          "R2.2",
+          "R3.2",
+          "R4.2",
+          "R5.2",
+          "R7.2",
+          "TP2.1",
+          "U1.1",
+          "U1.12",
+          "U1.24",
+          "U1.39",
+          "U2.1",
+          "U3.11",
+          "U3.8",
+          "U4.1",
+          "U4.5",
+          "U5.3"
+        ]
+      ]
+    },
+    "+BATT": {
+      "net": 3,
+      "name": "+BATT",
+      "pads": 10,
+      "unconnected": 0,
+      "total": 9,
+      "routed": 9,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "C1.1",
+          "C18.1",
+          "C2.1",
+          "C3.1",
+          "Q1.2",
+          "R6.1",
+          "TP11.1",
+          "U3.1",
+          "U3.10",
+          "U3.2"
+        ]
+      ]
+    },
+    "Net-(U3-CFG1)": {
+      "net": 4,
+      "name": "Net-(U3-CFG1)",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "R3.1",
+          "U3.3"
+        ]
+      ]
+    },
+    "Net-(U3-CFG2)": {
+      "net": 5,
+      "name": "Net-(U3-CFG2)",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "R4.1",
+          "U3.4"
+        ]
+      ]
+    },
+    "Net-(U3-CFG3)": {
+      "net": 6,
+      "name": "Net-(U3-CFG3)",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "R5.1",
+          "U3.5"
+        ]
+      ]
+    },
+    "Net-(U3-LX2)": {
+      "net": 7,
+      "name": "Net-(U3-LX2)",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "L3.2",
+          "U3.7"
+        ]
+      ]
+    },
+    "Net-(U3-LX1)": {
+      "net": 8,
+      "name": "Net-(U3-LX1)",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "L3.1",
+          "U3.9"
+        ]
+      ]
+    },
+    "/BLE controller/AUDIO_EN": {
+      "net": 9,
+      "name": "/BLE controller/AUDIO_EN",
+      "pads": 4,
+      "unconnected": 0,
+      "total": 3,
+      "routed": 3,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "R1.1",
+          "TP15.1",
+          "U1.28",
+          "U5.1"
+        ]
+      ]
+    },
+    "/BLE controller/VBAT_ADC": {
+      "net": 10,
+      "name": "/BLE controller/VBAT_ADC",
+      "pads": 5,
+      "unconnected": 0,
+      "total": 4,
+      "routed": 4,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "C17.1",
+          "R6.2",
+          "R7.1",
+          "TP12.1",
+          "U1.7"
+        ]
+      ]
+    },
+    "/BLE controller/LRCK": {
+      "net": 11,
+      "name": "/BLE controller/LRCK",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "TP7.1",
+          "U1.25",
+          "U4.10"
+        ]
+      ]
+    },
+    "Net-(Q1-D)": {
+      "net": 12,
+      "name": "Net-(Q1-D)",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "Q1.3",
+          "S1.1"
+        ]
+      ]
+    },
+    "Net-(BT1-+)": {
+      "net": 13,
+      "name": "Net-(BT1-+)",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "BT1.1#1",
+          "BT1.1#2",
+          "S1.2"
+        ]
+      ]
+    },
+    "unconnected-(S1-C-Pad3)": {
+      "net": 14,
+      "name": "unconnected-(S1-C-Pad3)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "/Speaker output/AMP_RUN": {
+      "net": 15,
+      "name": "/Speaker output/AMP_RUN",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "TP14.1",
+          "U4.6",
+          "U5.4"
+        ]
+      ]
+    },
+    "/Speaker output/SPK_N": {
+      "net": 16,
+      "name": "/Speaker output/SPK_N",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "LS1.2",
+          "TP9.1",
+          "U4.2"
+        ]
+      ]
+    },
+    "/BLE controller/POWER_OK": {
+      "net": 17,
+      "name": "/BLE controller/POWER_OK",
+      "pads": 4,
+      "unconnected": 0,
+      "total": 3,
+      "routed": 3,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "TP10.1",
+          "U1.2",
+          "U2.2",
+          "U5.2"
+        ]
+      ]
+    },
+    "/Speaker output/SPK_P": {
+      "net": 18,
+      "name": "/Speaker output/SPK_P",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "LS1.1",
+          "TP8.1",
+          "U4.3"
+        ]
+      ]
+    },
+    "Net-(U4-GAIN_SLOT)": {
+      "net": 19,
+      "name": "Net-(U4-GAIN_SLOT)",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "R2.1",
+          "U4.7"
+        ]
+      ]
+    },
+    "/BLE controller/SWDIO": {
+      "net": 20,
+      "name": "/BLE controller/SWDIO",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "TP4.1",
+          "U1.37"
+        ]
+      ]
+    },
+    "/BLE controller/RESET": {
+      "net": 21,
+      "name": "/BLE controller/RESET",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "TP5.1",
+          "U1.35"
+        ]
+      ]
+    },
+    "/BLE controller/SDOUT": {
+      "net": 22,
+      "name": "/BLE controller/SDOUT",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "TP13.1",
+          "U1.27",
+          "U4.8"
+        ]
+      ]
+    },
+    "/BLE controller/SCK": {
+      "net": 23,
+      "name": "/BLE controller/SCK",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "TP6.1",
+          "U1.26",
+          "U4.9"
+        ]
+      ]
+    },
+    "/BLE controller/DCC": {
+      "net": 24,
+      "name": "/BLE controller/DCC",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "L1.1",
+          "U1.10"
+        ]
+      ]
+    },
+    "Net-(L1-Pad2)": {
+      "net": 25,
+      "name": "Net-(L1-Pad2)",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "L1.2",
+          "L2.1"
+        ]
+      ]
+    },
+    "/BLE controller/SWDCLK": {
+      "net": 26,
+      "name": "/BLE controller/SWDCLK",
+      "pads": 2,
+      "unconnected": 0,
+      "total": 1,
+      "routed": 1,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "TP3.1",
+          "U1.36"
+        ]
+      ]
+    },
+    "/BLE controller/DEC4": {
+      "net": 27,
+      "name": "/BLE controller/DEC4",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "C4.1",
+          "L2.2",
+          "U1.9"
+        ]
+      ]
+    },
+    "unconnected-(U1-P0.26-Pad3)": {
+      "net": 28,
+      "name": "unconnected-(U1-P0.26-Pad3)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-P0.27-Pad4)": {
+      "net": 29,
+      "name": "unconnected-(U1-P0.27-Pad4)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-AIN4{slash}P0.28-Pad5)": {
+      "net": 30,
+      "name": "unconnected-(U1-AIN4{slash}P0.28-Pad5)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-AIN5{slash}P0.29-Pad6)": {
+      "net": 31,
+      "name": "unconnected-(U1-AIN5{slash}P0.29-Pad6)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-AIN7{slash}P0.31-Pad8)": {
+      "net": 32,
+      "name": "unconnected-(U1-AIN7{slash}P0.31-Pad8)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "/BLE controller/XL1": {
+      "net": 33,
+      "name": "/BLE controller/XL1",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "C7.1",
+          "U1.13",
+          "Y1.1"
+        ]
+      ]
+    },
+    "/BLE controller/XL2": {
+      "net": 34,
+      "name": "/BLE controller/XL2",
+      "pads": 3,
+      "unconnected": 0,
+      "total": 2,
+      "routed": 2,
+      "clusters": 1,
+      "cluster_pads": [
+        [
+          "C8.1",
+          "U1.14",
+          "Y1.2"
+        ]
+      ]
+    },
+    "unconnected-(U1-AIN0{slash}P0.02-Pad15)": {
+      "net": 35,
+      "name": "unconnected-(U1-AIN0{slash}P0.02-Pad15)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-AIN1{slash}P0.03-Pad16)": {
+      "net": 36,
+      "name": "unconnected-(U1-AIN1{slash}P0.03-Pad16)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-AIN2{slash}P0.04-Pad17)": {
+      "net": 37,
+      "name": "unconnected-(U1-AIN2{slash}P0.04-Pad17)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-AIN3{slash}P0.05-Pad18)": {
+      "net": 38,
+      "name": "unconnected-(U1-AIN3{slash}P0.05-Pad18)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-P0.06-Pad19)": {
+      "net": 39,
+      "name": "unconnected-(U1-P0.06-Pad19)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-P0.07-Pad20)": {
+      "net": 40,
+      "name": "unconnected-(U1-P0.07-Pad20)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-P0.08-Pad21)": {
+      "net": 41,
+      "name": "unconnected-(U1-P0.08-Pad21)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-NFC1{slash}P0.09-Pad22)": {
+      "net": 42,
+      "name": "unconnected-(U1-NFC1{slash}P0.09-Pad22)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-NFC2{slash}P0.10-Pad23)": {
+      "net": 43,
+      "name": "unconnected-(U1-NFC2{slash}P0.10-Pad23)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-TRACEDATA2{slash}P0.15-Pad29)": {
+      "net": 44,
+      "name": "unconnected-(U1-TRACEDATA2{slash}P0.15-Pad29)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-TRACEDATA1{slash}P0.16-Pad30)": {
+      "net": 45,
+      "name": "unconnected-(U1-TRACEDATA1{slash}P0.16-Pad30)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-P0.17-Pad31)": {
+      "net": 46,
+      "name": "unconnected-(U1-P0.17-Pad31)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-TRACEDATA0{slash}P0.18-Pad32)": {
+      "net": 47,
+      "name": "unconnected-(U1-TRACEDATA0{slash}P0.18-Pad32)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-P0.19-Pad33)": {
+      "net": 48,
+      "name": "unconnected-(U1-P0.19-Pad33)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-TRACECLK{slash}P0.20-Pad34)": {
+      "net": 49,
+      "name": "unconnected-(U1-TRACECLK{slash}P0.20-Pad34)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-P0.22-Pad38)": {
+      "net": 50,
+      "name": "unconnected-(U1-P0.22-Pad38)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-P0.24-Pad40)": {
+      "net": 51,
+      "name": "unconnected-(U1-P0.24-Pad40)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    },
+    "unconnected-(U1-P0.23-Pad41)": {
+      "net": 52,
+      "name": "unconnected-(U1-P0.23-Pad41)",
+      "pads": 1,
+      "unconnected": 0,
+      "total": 0,
+      "routed": 0,
+      "clusters": 1,
+      "cluster_pads": []
+    }
+  },
+  "split_nets": [],
+  "offboard_decisions": [],
+  "drc_errors_on_declared_offboard": 0,
+  "tag": "solar-falcon-77"
+}

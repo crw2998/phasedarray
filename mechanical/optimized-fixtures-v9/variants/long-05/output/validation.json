@@ -1,0 +1,1217 @@
+{
+  "revision": "optimized-fixture-v9-long-05",
+  "checks": [
+    {
+      "check": "controller reviewed PCB unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "module reviewed PCB unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "M2 pilot not below the qualified 1.9 mm",
+      "passed": true,
+      "detail": 1.9
+    },
+    {
+      "check": "M2 seat column at least 6 mm",
+      "passed": true,
+      "detail": 6.0
+    },
+    {
+      "check": "station 1 pilot bottom >=5 mm above the bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "station 2 pilot bottom >=5 mm above the bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "station 3 pilot bottom >=5 mm above the bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "station 4 pilot bottom >=5 mm above the bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "station 5 pilot bottom >=5 mm above the bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 43.99
+    },
+    {
+      "check": "station 6 pilot bottom >=5 mm above the bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "station 7 pilot bottom >=5 mm above the bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 12.001129682310244
+    },
+    {
+      "check": "station 8 pilot bottom >=5 mm above the bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "station 2 H4 stub short and inside frame",
+      "passed": true,
+      "detail": [
+        [
+          4.649677811758521,
+          -30.12614934284376
+        ],
+        [
+          -3.0,
+          -30.12614934284376
+        ]
+      ]
+    },
+    {
+      "check": "station 5 H3 stub short and inside frame",
+      "passed": true,
+      "detail": [
+        [
+          -7.2782726098497115,
+          -69.07944750212704
+        ],
+        [
+          -3.0,
+          -69.07944750212704
+        ]
+      ]
+    },
+    {
+      "check": "station 5 H4 stub short and inside frame",
+      "passed": true,
+      "detail": [
+        [
+          -7.810560047820847,
+          -47.08588776107152
+        ],
+        [
+          -3.0,
+          -47.08588776107152
+        ]
+      ]
+    },
+    {
+      "check": "real acoustic port is the MK1 NPTH mirrored into the seat frame (15.32, 23)",
+      "passed": true,
+      "detail": [
+        15.32,
+        23
+      ]
+    },
+    {
+      "check": "the real port is the seat-frame point placed on the assessed coordinate",
+      "passed": true,
+      "detail": [
+        [
+          15.32,
+          23.0
+        ],
+        [
+          15.32,
+          23
+        ]
+      ]
+    },
+    {
+      "check": "station -> controller port plan uses each real port once",
+      "passed": true,
+      "detail": [
+        "2B",
+        "2A",
+        "1B",
+        "1A",
+        "4B",
+        "4A",
+        "3B",
+        "3A"
+      ]
+    },
+    {
+      "check": "cable routes use the station -> port plan",
+      "passed": true,
+      "detail": [
+        "2B",
+        "2A",
+        "1B",
+        "1A",
+        "4B",
+        "4A",
+        "3B",
+        "3A"
+      ]
+    },
+    {
+      "check": "inputs/connector-endpoints.json is current (rerun route_harness.py if not)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "cable routes end at the real connector mouths",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller H1 screw on the real hole (KiCad (4, 5))",
+      "passed": true,
+      "detail": [
+        41,
+        42
+      ]
+    },
+    {
+      "check": "controller H2 screw on the real hole (KiCad (85.5, 5))",
+      "passed": true,
+      "detail": [
+        -40.5,
+        42
+      ]
+    },
+    {
+      "check": "controller H3 screw on the real hole (KiCad (25, 89))",
+      "passed": true,
+      "detail": [
+        20,
+        -42
+      ]
+    },
+    {
+      "check": "controller H4 screw on the real hole (KiCad (60.5, 89))",
+      "passed": true,
+      "detail": [
+        -15.5,
+        -42
+      ]
+    },
+    {
+      "check": "station 1 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 2 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 3 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 4 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 5 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 6 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 7 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 8 mark reads unmirrored from above",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame-one-piece valid single solid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "array-frame-one-piece bed at Z0",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "array-frame-one-piece fits print envelope",
+      "passed": true,
+      "detail": [
+        148.0,
+        184.0,
+        55.750000000000014
+      ]
+    },
+    {
+      "check": "array-frame-one-piece manifold and no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-carrier valid single solid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "controller-carrier bed at Z0",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller-carrier fits print envelope",
+      "passed": true,
+      "detail": [
+        146.0,
+        182.0,
+        4.8155
+      ]
+    },
+    {
+      "check": "controller-carrier manifold and no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bench-foot-print-three valid single solid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "bench-foot-print-three bed at Z0",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "bench-foot-print-three fits print envelope",
+      "passed": true,
+      "detail": [
+        24.0,
+        24.0,
+        20.0
+      ]
+    },
+    {
+      "check": "bench-foot-print-three manifold and no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station-1-trial-tower-test-only valid single solid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "station-1-trial-tower-test-only bed at Z0",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station-1-trial-tower-test-only fits print envelope",
+      "passed": true,
+      "detail": [
+        15.29680938074436,
+        34.763806743808004,
+        55.75
+      ]
+    },
+    {
+      "check": "station-1-trial-tower-test-only manifold and no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station-3-trial-tower-test-only valid single solid",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "station-3-trial-tower-test-only bed at Z0",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station-3-trial-tower-test-only fits print envelope",
+      "passed": true,
+      "detail": [
+        15.75382639334612,
+        34.47360402228145,
+        23.75
+      ]
+    },
+    {
+      "check": "station-3-trial-tower-test-only manifold and no intersections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame clear Microphone_board_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_RJ45_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear MEMS_body_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_other_components_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Microphone_board_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_RJ45_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear MEMS_body_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_other_components_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Microphone_board_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_RJ45_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear MEMS_body_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_other_components_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Microphone_board_4",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_RJ45_4",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear MEMS_body_4",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_other_components_4",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Microphone_board_5",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_RJ45_5",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear MEMS_body_5",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_other_components_5",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Microphone_board_6",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_RJ45_6",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear MEMS_body_6",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_other_components_6",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Microphone_board_7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_RJ45_7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear MEMS_body_7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_other_components_7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Microphone_board_8",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_RJ45_8",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear MEMS_body_8",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear Module_other_components_8",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier clear Controller_board",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier antenna exclusion",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame only three component-face contacts 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 1: all three seats touch the real component face",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "check": "Array_frame acoustic column 2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame no acoustic face contact 2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame only three component-face contacts 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 2: all three seats touch the real component face",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "check": "Array_frame acoustic column 3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame no acoustic face contact 3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame only three component-face contacts 3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 3: all three seats touch the real component face",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "check": "Array_frame only three component-face contacts 4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 4: all three seats touch the real component face",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "check": "Array_frame only three component-face contacts 5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 5: all three seats touch the real component face",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "check": "Array_frame only three component-face contacts 6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 6: all three seats touch the real component face",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "check": "Array_frame acoustic column 7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame no acoustic face contact 7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame only three component-face contacts 7",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 7: all three seats touch the real component face",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "check": "Array_frame only three component-face contacts 8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 8: all three seats touch the real component face",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "check": "Array_frame cable 1 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier cable 1 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "cable 1 screened length within limit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame cable 2 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier cable 2 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame cable 2 segment 2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame cable 2 segment 3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "cable 2 screened length within limit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame cable 3 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier cable 3 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame cable 3 segment 2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "cable 3 screened length within limit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame cable 4 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier cable 4 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame cable 4 segment 2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "cable 4 screened length within limit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame cable 5 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier cable 5 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame cable 5 segment 2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame cable 5 segment 3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "cable 5 screened length within limit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame cable 6 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier cable 6 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame cable 6 segment 2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame cable 6 segment 3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "cable 6 screened length within limit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame cable 7 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier cable 7 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "cable 7 screened length within limit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame cable 8 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier cable 8 segment 1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame cable 8 segment 2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "cable 8 screened length within limit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "carrier touches the controller only on the four \u00d86.4 hole pads",
+      "passed": true,
+      "detail": [
+        4,
+        0.0
+      ]
+    },
+    {
+      "check": "carrier plate clears the controller back face by >=1.5 mm off the seats",
+      "passed": true,
+      "detail": 1.8155000000000001
+    },
+    {
+      "check": "carrier: no plastic over the RJ45 J14-J17 (ports 1A-2B) through-hole field",
+      "passed": true,
+      "detail": 0.8400000000000105
+    },
+    {
+      "check": "carrier: no plastic over the RJ45 J18-J21 (ports 3A-4B) through-hole field",
+      "passed": true,
+      "detail": 0.8299999999999841
+    },
+    {
+      "check": "carrier: no plastic over the USB-C J1 shell legs through-hole field",
+      "passed": true,
+      "detail": 0.21999999999999886
+    },
+    {
+      "check": "carrier: no plastic over the 2x4 header J3 through-hole field",
+      "passed": true,
+      "detail": 14.609999999999992
+    },
+    {
+      "check": "carrier clear of a 13 x 8 USB-C plug envelope behind the rear edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "USB-C grip zone (18 wide, 30 deep from the rear edge) free of carrier",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "carrier clear of the RJ45 plug envelope at port 1A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "carrier clear of the RJ45 plug envelope at port 1B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "carrier clear of the RJ45 plug envelope at port 2A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "carrier clear of the RJ45 plug envelope at port 2B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "carrier clear of the RJ45 plug envelope at port 3A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "carrier clear of the RJ45 plug envelope at port 3B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "carrier clear of the RJ45 plug envelope at port 4A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "carrier clear of the RJ45 plug envelope at port 4B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station 1 real RJ45 plug body (12 x 8 x 25 mm) clear of the frame",
+      "passed": true,
+      "detail": 21.954
+    },
+    {
+      "check": "station 1 real RJ45 jack body clear of the frame",
+      "passed": true,
+      "detail": 6.151
+    },
+    {
+      "check": "station 2 real RJ45 plug body (12 x 8 x 25 mm) clear of the frame",
+      "passed": true,
+      "detail": 0.5
+    },
+    {
+      "check": "station 2 real RJ45 jack body clear of the frame",
+      "passed": true,
+      "detail": 4.386
+    },
+    {
+      "check": "station 3 real RJ45 plug body (12 x 8 x 25 mm) clear of the frame",
+      "passed": true,
+      "detail": 21.954
+    },
+    {
+      "check": "station 3 real RJ45 jack body clear of the frame",
+      "passed": true,
+      "detail": 6.151
+    },
+    {
+      "check": "station 4 real RJ45 plug body (12 x 8 x 25 mm) clear of the frame",
+      "passed": true,
+      "detail": 21.954
+    },
+    {
+      "check": "station 4 real RJ45 jack body clear of the frame",
+      "passed": true,
+      "detail": 6.151
+    },
+    {
+      "check": "station 5 real RJ45 plug body (12 x 8 x 25 mm) clear of the frame",
+      "passed": true,
+      "detail": 18.303
+    },
+    {
+      "check": "station 5 real RJ45 jack body clear of the frame",
+      "passed": true,
+      "detail": 6.151
+    },
+    {
+      "check": "station 6 real RJ45 plug body (12 x 8 x 25 mm) clear of the frame",
+      "passed": true,
+      "detail": 21.249
+    },
+    {
+      "check": "station 6 real RJ45 jack body clear of the frame",
+      "passed": true,
+      "detail": 6.151
+    },
+    {
+      "check": "station 7 real RJ45 plug body (12 x 8 x 25 mm) clear of the frame",
+      "passed": true,
+      "detail": 13.877
+    },
+    {
+      "check": "station 7 real RJ45 jack body clear of the frame",
+      "passed": true,
+      "detail": 0.401
+    },
+    {
+      "check": "station 8 real RJ45 plug body (12 x 8 x 25 mm) clear of the frame",
+      "passed": true,
+      "detail": 21.954
+    },
+    {
+      "check": "station 8 real RJ45 jack body clear of the frame",
+      "passed": true,
+      "detail": 6.151
+    },
+    {
+      "check": "station 1 real port on the assessed position (this build)",
+      "passed": true,
+      "detail": 7.105427357601002e-15
+    },
+    {
+      "check": "station 1 as-built port offset is the 0.64 mm mirror shift along the board",
+      "passed": true,
+      "detail": 0.6399999999999985
+    },
+    {
+      "check": "station 2 real port on the assessed position (this build)",
+      "passed": true,
+      "detail": 3.330040971394388e-15
+    },
+    {
+      "check": "station 2 as-built port offset is the 0.64 mm mirror shift along the board",
+      "passed": true,
+      "detail": 0.6400000000000012
+    },
+    {
+      "check": "station 3 real port on the assessed position (this build)",
+      "passed": true,
+      "detail": 2.8166876380389124e-15
+    },
+    {
+      "check": "station 3 as-built port offset is the 0.64 mm mirror shift along the board",
+      "passed": true,
+      "detail": 0.6400000000000012
+    },
+    {
+      "check": "station 4 real port on the assessed position (this build)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 4 as-built port offset is the 0.64 mm mirror shift along the board",
+      "passed": true,
+      "detail": 0.6400000000000022
+    },
+    {
+      "check": "station 5 real port on the assessed position (this build)",
+      "passed": true,
+      "detail": 3.972054645195637e-15
+    },
+    {
+      "check": "station 5 as-built port offset is the 0.64 mm mirror shift along the board",
+      "passed": true,
+      "detail": 0.6400000000000092
+    },
+    {
+      "check": "station 6 real port on the assessed position (this build)",
+      "passed": true,
+      "detail": 7.105427357601002e-15
+    },
+    {
+      "check": "station 6 as-built port offset is the 0.64 mm mirror shift along the board",
+      "passed": true,
+      "detail": 0.64
+    },
+    {
+      "check": "station 7 real port on the assessed position (this build)",
+      "passed": true,
+      "detail": 7.643377480304913e-15
+    },
+    {
+      "check": "station 7 as-built port offset is the 0.64 mm mirror shift along the board",
+      "passed": true,
+      "detail": 0.6400000000000011
+    },
+    {
+      "check": "station 8 real port on the assessed position (this build)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "station 8 as-built port offset is the 0.64 mm mirror shift along the board",
+      "passed": true,
+      "detail": 0.6400000000000005
+    }
+  ],
+  "parts": {
+    "array-frame-one-piece": {
+      "quantity": 1,
+      "test_only": false,
+      "volume_cm3_each": 149.26398962568732,
+      "mass_g_full_solid_each": 189.56526682462288,
+      "bounds_mm": [
+        148.0,
+        184.0,
+        55.750000000000014
+      ],
+      "triangles": 50276,
+      "print_offset_mm": [
+        74.0,
+        92.0,
+        24.000000000000014
+      ]
+    },
+    "controller-carrier": {
+      "quantity": 1,
+      "test_only": false,
+      "volume_cm3_each": 9.595982194253063,
+      "mass_g_full_solid_each": 12.18689738670139,
+      "bounds_mm": [
+        146.0,
+        182.0,
+        4.8155
+      ],
+      "triangles": 8724,
+      "print_offset_mm": [
+        72.0315,
+        88.8944,
+        -0.0
+      ]
+    },
+    "bench-foot-print-three": {
+      "quantity": 3,
+      "test_only": false,
+      "volume_cm3_each": 5.567080047230467,
+      "mass_g_full_solid_each": 7.070191659982694,
+      "bounds_mm": [
+        24.0,
+        24.0,
+        20.0
+      ],
+      "triangles": 1910,
+      "print_offset_mm": [
+        12.0,
+        12.0,
+        -0.0
+      ]
+    },
+    "station-1-trial-tower-test-only": {
+      "quantity": 1,
+      "test_only": true,
+      "volume_cm3_each": 9.25153055592229,
+      "mass_g_full_solid_each": 11.74944380602131,
+      "bounds_mm": [
+        15.29680938074436,
+        34.763806743808004,
+        55.75
+      ],
+      "triangles": 5762,
+      "print_offset_mm": [
+        -47.545065383014,
+        57.69143764887249,
+        24.0
+      ]
+    },
+    "station-3-trial-tower-test-only": {
+      "quantity": 1,
+      "test_only": true,
+      "volume_cm3_each": 5.194258717021876,
+      "mass_g_full_solid_each": 6.596708570617783,
+      "bounds_mm": [
+        15.75382639334612,
+        34.47360402228145,
+        23.75
+      ],
+      "triangles": 5702,
+      "print_offset_mm": [
+        -27.51377600462527,
+        0.8759625134865132,
+        24.0
+      ]
+    }
+  },
+  "controller_carrier": {
+    "plate_gap_to_back_face_mm": 1.8155000000000001,
+    "seat_diameter_mm": 6.0,
+    "screws": 4,
+    "tht_field_plan_clearance_mm": {
+      "RJ45 J14-J17 (ports 1A-2B)": 0.8400000000000105,
+      "RJ45 J18-J21 (ports 3A-4B)": 0.8299999999999841,
+      "USB-C J1 shell legs": 0.21999999999999886,
+      "2x4 header J3": 14.609999999999992
+    }
+  },
+  "module_plug_clearance_mm": {
+    "1": 21.95366939716455,
+    "2": 0.49999999999999983,
+    "3": 21.95366939716457,
+    "4": 21.953669397164557,
+    "5": 18.303022463260394,
+    "6": 21.248870317689754,
+    "7": 13.877345364211884,
+    "8": 21.953669397164564
+  },
+  "parameters_sha256": "d711b5d70cbbb99419bf1d60d806ec0e328100846ed6314f0b749bbde754af58",
+  "builder_sha256": "b8540ac18e4bf31212e69ad0202840666102b4a641d9d138712a8ecc10a2ed6b",
+  "shared_source_sha256": {
+    "fixture_config.py": "f62099f67adbdaa44eddabfe2d5320d5308523de03ebaa67f7136ec3e73dc896",
+    "frame_layout.py": "336fc90744bc03a8c7e7848bf330206d793b360c2f245b3d879e1a985057a0f8",
+    "board-compatibility.json": "6a62fc9f12ed66df97712975945e18057c1b52fdc1536635fe7b5fce677879cb"
+  },
+  "source_board_sha256": {
+    "controller": "364307e33fc007aa36418acc8b6bf958a1db51c36a82d9edc0e1bad65df0c681",
+    "module": "ded1b596aab767d13a2dfcb709a50b6cf72007a70df2baf36b0dca63fd5db723"
+  },
+  "input_sha256": {
+    "geometry_file": "6ddeccfb4b8b7f35217a671ddb481a8b2a035f4826c74b66050d80011a5de297",
+    "cables_file": "6a54f1d7e924379ae4b6fb8d6071ebd1fddbc802616bdc1d9a02a472f6ad01c5",
+    "hardware_file": "1337d14d744c069b633ee6360be8f5854fe9763e3d2760fdcfa7c9f19e4410c9",
+    "component_courtyards_file": "de681c1e140df75744f0adb8f68fd9d30c9da2e6a3a13e11974d9cda560636ff",
+    "assessed_geometry_file": "66cc518c3c6d5e866a2d1dbf7eeb95bb552af37f58b9183fca1acf998e1b506e",
+    "connector_endpoints": "f709c5b191234e45b8b009fb0b2843fcd8d1b8b0103379493a528ee63ebf6517"
+  },
+  "frame_stubs": [
+    {
+      "station": 2,
+      "post": "H4",
+      "from_xy": [
+        4.649677811758521,
+        -30.12614934284376
+      ],
+      "to_xy": [
+        -3.0,
+        -30.12614934284376
+      ],
+      "length_mm": 7.649677811758521
+    },
+    {
+      "station": 5,
+      "post": "H3",
+      "from_xy": [
+        -7.2782726098497115,
+        -69.07944750212704
+      ],
+      "to_xy": [
+        -3.0,
+        -69.07944750212704
+      ],
+      "length_mm": 4.2782726098497115
+    },
+    {
+      "station": 5,
+      "post": "H4",
+      "from_xy": [
+        -7.810560047820847,
+        -47.08588776107152
+      ],
+      "to_xy": [
+        -3.0,
+        -47.08588776107152
+      ],
+      "length_mm": 4.810560047820847
+    }
+  ],
+  "total_installed_full_solid_volume_cm3": 175.56121196163178,
+  "total_installed_full_solid_mass_g": 222.96273919127236
+}

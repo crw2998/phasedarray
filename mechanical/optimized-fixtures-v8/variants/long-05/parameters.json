@@ -1,0 +1,137 @@
+{
+  "revision": "optimized-fixture-v8-long-05",
+  "geometry_file": "inputs/operating-pose.json",
+  "cables_file": "inputs/underboard-cables.json",
+  "hardware_file": "inputs/hardware_constraints.json",
+  "frame_bottom_z_mm": -24,
+  "frame_thickness_mm": 8.0,
+  "crossbar_y_mm": 84.0,
+  "crossbar_thickness_mm": 5.0,
+  "m3_clearance_mm": 3.4,
+  "controller_carrier_top_z_mm": -33.5,
+  "controller_carrier_thickness_mm": 3.0,
+  "ground_z_mm": -90.0,
+  "foot_height_mm": 20.0,
+  "m3_rod_length_mm": 90,
+  "mesh_tolerance_mm": 0.06,
+  "printer_max_part_bounds_mm": 240.0,
+  "assumed_process": "0.4 mm nozzle, 0.20 mm layers, calibrated indoor PLA; qualify coupons before full prints",
+  "component_courtyards_file": "inputs/module-component-courtyards.json",
+  "brace_outer_x_mm": 66.0,
+  "brace_width_mm": 10.0,
+  "tower_base_thickness_mm": 4.0,
+  "cable_screen_limit_mm": 145.0,
+  "tower_bolt_local_xy_by_station": [
+    [
+      [
+        -3,
+        30
+      ],
+      [
+        33,
+        30
+      ]
+    ],
+    [
+      [
+        -3,
+        30
+      ],
+      [
+        33,
+        30
+      ]
+    ],
+    [
+      [
+        -3,
+        30
+      ],
+      [
+        33,
+        30
+      ]
+    ],
+    [
+      [
+        4,
+        18
+      ],
+      [
+        33,
+        30
+      ]
+    ],
+    [
+      [
+        4,
+        18
+      ],
+      [
+        33,
+        30
+      ]
+    ],
+    [
+      [
+        -3,
+        30
+      ],
+      [
+        33,
+        30
+      ]
+    ],
+    [
+      [
+        -3,
+        30
+      ],
+      [
+        33,
+        30
+      ]
+    ],
+    [
+      [
+        4,
+        41
+      ],
+      [
+        33,
+        30
+      ]
+    ]
+  ],
+  "assessed_geometry_file": "inputs/optimized-pose.json",
+  "brace_inner_x_by_side_mm": {
+    "-1": -8.2,
+    "1": 0.2
+  },
+  "frame_split_x_mm": -4,
+  "inner_rail_width_mm": 8,
+  "native_filename": "optimized-fixture-v8-long-05.FCStd",
+  "source_board_paths": {
+    "controller": "cad/kicad9-pcb/controller-E7/mic-controller.kicad_pcb",
+    "module": "cad/kicad9-pcb/module-D2/mic-module.kicad_pcb"
+  },
+  "beam_slope_by_station": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "probe_access_bore_diameter_mm": 2,
+  "probe_access_max_mic_z_mm": 15,
+  "registration_key_diameter_mm": 5.0,
+  "registration_key_height_mm": 1.8,
+  "registration_receiver_diameter_mm": 5.15,
+  "registration_receiver_depth_mm": 2.2,
+  "registration_coupon_diameters_mm": [4.95, 5.0, 5.05, 5.1, 5.15, 5.2],
+  "pcb_edge_stop_height_below_acoustic_mm": 0.25,
+  "min_frame_opening_mm": 8.0
+}

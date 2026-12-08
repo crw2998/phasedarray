@@ -1,0 +1,12 @@
+A1 archive errata — 2026-11-03
+
+The statement in docs/sources-and-footprints.md that S1 at 270 degrees
+points its actuator toward the board interior is incorrect. At that
+orientation the stock PCM12 footprint's actuator points toward -X,
+toward the left board edge. The earlier interpretation omitted the
+Y-axis conversion from the native KiCad STEP model to PCB coordinates.
+The locating-post depth and opposite-side holder clearance conclusions
+are unaffected. The A1 CAD files remain unchanged.
+
+A1 is superseded by A2 for the requirement to stream clearly audible
+speech at 1 m. Use revisions/A2 and enclosure-A2 for the current design.

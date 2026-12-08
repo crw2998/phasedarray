@@ -1,0 +1,8207 @@
+{
+  "board": "/tmp/phasedarray-git/calibration-device/revisions/A3/hardware/cal-source-a3.kicad_pcb",
+  "board_sha256": "b3fc221e9456d449a818e42696b794627fd458413fd4c3f9182eb1ac268cf4d2",
+  "board_mm": [
+    33,
+    48,
+    1.6
+  ],
+  "front_z": 0,
+  "back_z": -1.6,
+  "speaker_center": [
+    16.5,
+    34
+  ],
+  "baffle_keepout": {
+    "center": [
+      16.5,
+      34
+    ],
+    "diameter_mm": 28,
+    "front_components_forbidden": true,
+    "open_drills_allowed": true,
+    "note": "Independent sealed printed rear cap; PCB is not acoustic baffle."
+  },
+  "antenna_exclusion": {
+    "min": [
+      9.9,
+      -5.4
+    ],
+    "max": [
+      23.1,
+      0
+    ],
+    "all_layers": true
+  },
+  "housing_metal_clearance_recommendation_mm": 15,
+  "components": [
+    {
+      "ref": "S3",
+      "min": [
+        22.9,
+        15.6,
+        -3.15
+      ],
+      "max": [
+        28.1,
+        20.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:TS-1187A-B-A-B",
+      "local_top_view_body": [
+        -2.6,
+        -2.6,
+        2.6,
+        2.6,
+        1.55
+      ]
+    },
+    {
+      "ref": "C13",
+      "min": [
+        24.9,
+        10.0,
+        -2.6
+      ],
+      "max": [
+        26.7,
+        11.0,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "ref": "U2",
+      "min": [
+        16.4,
+        25.4,
+        -2.6
+      ],
+      "max": [
+        19.6,
+        28.6,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:VQFN-16_TI_RGT",
+      "local_top_view_body": [
+        -1.6,
+        -1.6,
+        1.6,
+        1.6,
+        1.0
+      ]
+    },
+    {
+      "ref": "R9",
+      "min": [
+        27.9,
+        44.9,
+        -2.4
+      ],
+      "max": [
+        29.7,
+        45.9,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "U3",
+      "min": [
+        18.95,
+        33.15,
+        -2.2
+      ],
+      "max": [
+        21.05,
+        34.85,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:SOT-583_TI_DRL",
+      "local_top_view_body": [
+        -0.85,
+        -1.05,
+        0.85,
+        1.05,
+        0.6
+      ]
+    },
+    {
+      "ref": "J1",
+      "min": [
+        26.975,
+        24.18,
+        -4.96
+      ],
+      "max": [
+        34.625,
+        33.42,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:USB_C_GCT_USB4110_rounded_GND",
+      "local_top_view_body": [
+        -4.62,
+        -3.825,
+        4.62,
+        3.825,
+        3.36
+      ]
+    },
+    {
+      "ref": "U6",
+      "min": [
+        22.1,
+        41.95,
+        -2.8
+      ],
+      "max": [
+        23.9,
+        45.05,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "local_top_view_body": [
+        -0.9,
+        -1.55,
+        0.9,
+        1.55,
+        1.2
+      ]
+    },
+    {
+      "ref": "R16",
+      "min": [
+        20.3,
+        31.2,
+        -2.4
+      ],
+      "max": [
+        22.1,
+        32.2,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R3",
+      "min": [
+        12.1,
+        30.5,
+        -2.4
+      ],
+      "max": [
+        13.9,
+        31.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R31",
+      "min": [
+        29.1,
+        15.3,
+        -2.4
+      ],
+      "max": [
+        30.9,
+        16.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R12",
+      "min": [
+        28.6,
+        4.8,
+        -2.4
+      ],
+      "max": [
+        30.4,
+        5.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R1",
+      "min": [
+        12.1,
+        28.5,
+        -2.4
+      ],
+      "max": [
+        13.9,
+        29.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R7",
+      "min": [
+        29.1,
+        18.8,
+        -2.4
+      ],
+      "max": [
+        30.9,
+        19.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "J2",
+      "min": [
+        5.95,
+        15.15,
+        -7.3
+      ],
+      "max": [
+        13.75,
+        23.25,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+      "local_top_view_body": [
+        -4.05,
+        -3.3,
+        4.05,
+        4.5,
+        5.7
+      ]
+    },
+    {
+      "ref": "S1",
+      "min": [
+        29.375,
+        36.55,
+        -3.2
+      ],
+      "max": [
+        34.925,
+        43.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:MK-12C02-G025",
+      "local_top_view_body": [
+        -3.45,
+        -1.525,
+        3.45,
+        4.025,
+        1.6
+      ]
+    },
+    {
+      "ref": "C3",
+      "min": [
+        20.55,
+        22.85,
+        -3.4
+      ],
+      "max": [
+        24.05,
+        24.75,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "local_top_view_body": [
+        -1.75,
+        -0.95,
+        1.75,
+        0.95,
+        1.8
+      ]
+    },
+    {
+      "ref": "C10",
+      "min": [
+        25.3,
+        7.0,
+        -2.6
+      ],
+      "max": [
+        26.3,
+        8.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "ref": "J3",
+      "min": [
+        2.4,
+        30.1,
+        -3.1
+      ],
+      "max": [
+        6.6,
+        31.9,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:NTC_2Wire_Pads",
+      "local_top_view_body": [
+        -2.1,
+        -0.9,
+        2.1,
+        0.9,
+        1.5
+      ]
+    },
+    {
+      "ref": "R2",
+      "min": [
+        13.3,
+        24.075,
+        -2.4
+      ],
+      "max": [
+        15.1,
+        25.075,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "C32",
+      "min": [
+        22.5,
+        12.0,
+        -2.6
+      ],
+      "max": [
+        23.5,
+        13.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "ref": "C6",
+      "min": [
+        22.55,
+        38.55,
+        -3.4
+      ],
+      "max": [
+        26.05,
+        40.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "local_top_view_body": [
+        -1.75,
+        -0.95,
+        1.75,
+        0.95,
+        1.8
+      ]
+    },
+    {
+      "ref": "S2",
+      "min": [
+        15.9,
+        15.6,
+        -3.15
+      ],
+      "max": [
+        21.1,
+        20.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:TS-1187A-B-A-B",
+      "local_top_view_body": [
+        -2.6,
+        -2.6,
+        2.6,
+        2.6,
+        1.55
+      ]
+    },
+    {
+      "ref": "R5",
+      "min": [
+        5.1,
+        27.8,
+        -2.4
+      ],
+      "max": [
+        6.9,
+        28.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "C9",
+      "min": [
+        18.6,
+        45.5,
+        -2.6
+      ],
+      "max": [
+        20.4,
+        46.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "ref": "C2",
+      "min": [
+        11.25,
+        25.55,
+        -3.4
+      ],
+      "max": [
+        14.75,
+        27.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "local_top_view_body": [
+        -1.75,
+        -0.95,
+        1.75,
+        0.95,
+        1.8
+      ]
+    },
+    {
+      "ref": "R33",
+      "min": [
+        17.1,
+        12.0,
+        -2.4
+      ],
+      "max": [
+        18.1,
+        13.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R22",
+      "min": [
+        2.5,
+        37.1,
+        -2.4
+      ],
+      "max": [
+        3.5,
+        38.9,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R10",
+      "min": [
+        20.3,
+        29.5,
+        -2.4
+      ],
+      "max": [
+        22.1,
+        30.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "C31",
+      "min": [
+        20.8,
+        12.0,
+        -2.6
+      ],
+      "max": [
+        21.8,
+        13.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "ref": "LS1",
+      "min": [
+        8.9,
+        26.4,
+        3.85
+      ],
+      "max": [
+        24.1,
+        41.6,
+        8.45
+      ],
+      "side": "external",
+      "external_case_mounted": true,
+      "footprint": "CalSource:AS01508MR_CaseMounted_2Wire",
+      "note": "XYcenter16.5,34 fixed; enclosure owns final speakerZ after independent rear cap. Wire pads are actual PCB records."
+    },
+    {
+      "ref": "R21",
+      "min": [
+        8.1,
+        35.5,
+        -2.4
+      ],
+      "max": [
+        9.9,
+        36.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "D1",
+      "min": [
+        22.6,
+        25.75,
+        -3.05
+      ],
+      "max": [
+        24.4,
+        28.85,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "local_top_view_body": [
+        -0.9,
+        -1.55,
+        0.9,
+        1.55,
+        1.45
+      ]
+    },
+    {
+      "ref": "C11",
+      "min": [
+        24.65,
+        4.5,
+        -3.2
+      ],
+      "max": [
+        26.95,
+        6.1,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "local_top_view_body": [
+        -1.15,
+        -0.8,
+        1.15,
+        0.8,
+        1.6
+      ]
+    },
+    {
+      "ref": "U4",
+      "min": [
+        10.45,
+        38.45,
+        -2.4
+      ],
+      "max": [
+        13.55,
+        41.55,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:MAX98357A_T1633",
+      "local_top_view_body": [
+        -1.55,
+        -1.55,
+        1.55,
+        1.55,
+        0.8
+      ]
+    },
+    {
+      "ref": "R38",
+      "min": [
+        6.6,
+        9.3,
+        -2.4
+      ],
+      "max": [
+        8.4,
+        10.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R24",
+      "min": [
+        13.4,
+        35.4,
+        -2.4
+      ],
+      "max": [
+        14.4,
+        37.2,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R13",
+      "min": [
+        3.1,
+        3.5,
+        -2.4
+      ],
+      "max": [
+        4.9,
+        4.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R34",
+      "min": [
+        26.1,
+        12.0,
+        -2.4
+      ],
+      "max": [
+        27.1,
+        13.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R18",
+      "min": [
+        27.1,
+        7.0,
+        -2.4
+      ],
+      "max": [
+        28.1,
+        8.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "C1",
+      "min": [
+        16.9,
+        29.2,
+        -2.6
+      ],
+      "max": [
+        18.7,
+        30.2,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "ref": "L1",
+      "min": [
+        18.65,
+        35.7,
+        -2.8
+      ],
+      "max": [
+        21.35,
+        37.9,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:DFE252012P",
+      "local_top_view_body": [
+        -1.35,
+        -1.1,
+        1.35,
+        1.1,
+        1.2
+      ]
+    },
+    {
+      "ref": "R23",
+      "min": [
+        11.25,
+        35.5,
+        -2.4
+      ],
+      "max": [
+        12.25,
+        37.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R37",
+      "min": [
+        6.6,
+        7.5,
+        -2.4
+      ],
+      "max": [
+        8.4,
+        8.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R14",
+      "min": [
+        3.1,
+        5.5,
+        -2.4
+      ],
+      "max": [
+        4.9,
+        6.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R32",
+      "min": [
+        29.1,
+        17.1,
+        -2.4
+      ],
+      "max": [
+        30.9,
+        18.1,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R11",
+      "min": [
+        28.6,
+        2.6,
+        -2.4
+      ],
+      "max": [
+        30.4,
+        3.6,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R8",
+      "min": [
+        26.0,
+        43.1,
+        -2.4
+      ],
+      "max": [
+        27.0,
+        44.9,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "D2",
+      "min": [
+        29.0,
+        20.3,
+        -2.8
+      ],
+      "max": [
+        31.2,
+        21.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "LED_SMD:LED_0805_2012Metric",
+      "local_top_view_body": [
+        -1.1,
+        -0.75,
+        1.1,
+        0.75,
+        1.2
+      ]
+    },
+    {
+      "ref": "C4",
+      "min": [
+        16.55,
+        31.05,
+        -3.4
+      ],
+      "max": [
+        18.45,
+        34.55,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "local_top_view_body": [
+        -1.75,
+        -0.95,
+        1.75,
+        0.95,
+        1.8
+      ]
+    },
+    {
+      "ref": "R15",
+      "min": [
+        3.1,
+        7.5,
+        -2.4
+      ],
+      "max": [
+        4.9,
+        8.5,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "C21",
+      "min": [
+        14.25,
+        42.55,
+        -3.4
+      ],
+      "max": [
+        17.75,
+        44.45,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "local_top_view_body": [
+        -1.75,
+        -0.95,
+        1.75,
+        0.95,
+        1.8
+      ]
+    },
+    {
+      "ref": "R4",
+      "min": [
+        5.1,
+        26.0,
+        -2.4
+      ],
+      "max": [
+        6.9,
+        27.0,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "C23",
+      "min": [
+        8.4,
+        39.6,
+        -2.6
+      ],
+      "max": [
+        9.4,
+        41.4,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "ref": "C22",
+      "min": [
+        14.7,
+        40.3,
+        -2.6
+      ],
+      "max": [
+        16.5,
+        41.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "ref": "U7",
+      "min": [
+        5.1,
+        37.45,
+        -3.05
+      ],
+      "max": [
+        6.9,
+        40.55,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "local_top_view_body": [
+        -0.9,
+        -1.55,
+        0.9,
+        1.55,
+        1.45
+      ]
+    },
+    {
+      "ref": "R17",
+      "min": [
+        28.6,
+        10.3,
+        -2.4
+      ],
+      "max": [
+        30.4,
+        11.3,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R6",
+      "min": [
+        9.1,
+        29.0,
+        -2.4
+      ],
+      "max": [
+        10.9,
+        30.0,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "U1",
+      "min": [
+        9.75,
+        -5.55,
+        -4.15
+      ],
+      "max": [
+        23.25,
+        11.35,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "CalSource:ESP32-C3-MINI-1",
+      "local_top_view_body": [
+        -6.75,
+        -8.45,
+        6.75,
+        8.45,
+        2.55
+      ]
+    },
+    {
+      "ref": "C5",
+      "min": [
+        22.55,
+        35.75,
+        -3.4
+      ],
+      "max": [
+        26.05,
+        37.65,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "local_top_view_body": [
+        -1.75,
+        -0.95,
+        1.75,
+        0.95,
+        1.8
+      ]
+    },
+    {
+      "ref": "R35",
+      "min": [
+        19.0,
+        12.0,
+        -2.4
+      ],
+      "max": [
+        20.0,
+        13.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "R36",
+      "min": [
+        24.3,
+        12.0,
+        -2.4
+      ],
+      "max": [
+        25.3,
+        13.8,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "C12",
+      "min": [
+        24.9,
+        2.6,
+        -2.6
+      ],
+      "max": [
+        26.7,
+        3.6,
+        -1.6
+      ],
+      "side": "back",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "local_top_view_body": [
+        -0.9,
+        -0.5,
+        0.9,
+        0.5,
+        1.0
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "ref": "TP31",
+      "xy": [
+        6.8,
+        12.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/USB-C input and data/USB_DN"
+    },
+    {
+      "ref": "TP30",
+      "xy": [
+        9.0,
+        12.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/USB-C input and data/USB_DP"
+    },
+    {
+      "ref": "TP32",
+      "xy": [
+        4.6,
+        12.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP7",
+      "xy": [
+        22.0,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Charge and system power/CHG_N"
+    },
+    {
+      "ref": "TP14",
+      "xy": [
+        13.2,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP9",
+      "xy": [
+        8.8,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP8",
+      "xy": [
+        24.2,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/3.3V and undervoltage cutoff/BUCK_EN"
+    },
+    {
+      "ref": "TP25",
+      "xy": [
+        13.0,
+        44.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/SPK_P"
+    },
+    {
+      "ref": "TP4",
+      "xy": [
+        15.4,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "+3V3"
+    },
+    {
+      "ref": "TP27",
+      "xy": [
+        26.4,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "VSYS"
+    },
+    {
+      "ref": "TP10",
+      "xy": [
+        2.2,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Wi-Fi {slash} BLE controller/MCU_EN"
+    },
+    {
+      "ref": "TP11",
+      "xy": [
+        4.4,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Wi-Fi {slash} BLE controller/BOOT"
+    },
+    {
+      "ref": "TP22",
+      "xy": [
+        15.4,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/DIN"
+    },
+    {
+      "ref": "TP5",
+      "xy": [
+        4.4,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP2",
+      "xy": [
+        6.6,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "+BATT"
+    },
+    {
+      "ref": "TP24",
+      "xy": [
+        11.0,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP1",
+      "xy": [
+        2.2,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "VBUS"
+    },
+    {
+      "ref": "TP23",
+      "xy": [
+        17.6,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/AMP_SD"
+    },
+    {
+      "ref": "TP20",
+      "xy": [
+        8.8,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/BCLK"
+    },
+    {
+      "ref": "TP28",
+      "xy": [
+        15.2,
+        44.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP3",
+      "xy": [
+        11.0,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "VSYS"
+    },
+    {
+      "ref": "TP12",
+      "xy": [
+        6.6,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Wi-Fi {slash} BLE controller/UART_TX"
+    },
+    {
+      "ref": "TP26",
+      "xy": [
+        10.8,
+        44.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/SPK_N"
+    },
+    {
+      "ref": "TP21",
+      "xy": [
+        13.2,
+        18.0
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Speaker output/LRCLK"
+    },
+    {
+      "ref": "TP13",
+      "xy": [
+        26.4,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Charge and system power/PGOOD_N"
+    },
+    {
+      "ref": "TP16",
+      "xy": [
+        28.6,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/3.3V and undervoltage cutoff/VBAT_ADC"
+    },
+    {
+      "ref": "TP17",
+      "xy": [
+        17.6,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "GND"
+    },
+    {
+      "ref": "TP6",
+      "xy": [
+        19.8,
+        15.8
+      ],
+      "diameter_mm": 1,
+      "side": "front",
+      "net": "/Charge and system power/NTC_NODE"
+    }
+  ],
+  "footprint_poses": [
+    {
+      "ref": "TP31",
+      "xy": [
+        6.8,
+        12.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP30",
+      "xy": [
+        9.0,
+        12.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP32",
+      "xy": [
+        4.6,
+        12.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP7",
+      "xy": [
+        22.0,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP14",
+      "xy": [
+        13.2,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP9",
+      "xy": [
+        8.8,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP8",
+      "xy": [
+        24.2,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP25",
+      "xy": [
+        13.0,
+        44.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP4",
+      "xy": [
+        15.4,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP27",
+      "xy": [
+        26.4,
+        18.0
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP10",
+      "xy": [
+        2.2,
+        18.0
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP11",
+      "xy": [
+        4.4,
+        18.0
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP22",
+      "xy": [
+        15.4,
+        18.0
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP5",
+      "xy": [
+        4.4,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP2",
+      "xy": [
+        6.6,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP24",
+      "xy": [
+        11.0,
+        18.0
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP1",
+      "xy": [
+        2.2,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP23",
+      "xy": [
+        17.6,
+        18.0
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP20",
+      "xy": [
+        8.8,
+        18.0
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP28",
+      "xy": [
+        15.2,
+        44.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP3",
+      "xy": [
+        11.0,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP12",
+      "xy": [
+        6.6,
+        18.0
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP26",
+      "xy": [
+        10.8,
+        44.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP21",
+      "xy": [
+        13.2,
+        18.0
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP13",
+      "xy": [
+        26.4,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP16",
+      "xy": [
+        28.6,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP17",
+      "xy": [
+        17.6,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "TP6",
+      "xy": [
+        19.8,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "F.Cu",
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm"
+    },
+    {
+      "ref": "S3",
+      "xy": [
+        25.5,
+        18.2
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "CalSource:TS-1187A-B-A-B"
+    },
+    {
+      "ref": "C13",
+      "xy": [
+        25.8,
+        10.5
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "U2",
+      "xy": [
+        18.0,
+        27.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "CalSource:VQFN-16_TI_RGT"
+    },
+    {
+      "ref": "R9",
+      "xy": [
+        28.8,
+        45.4
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "U3",
+      "xy": [
+        20.0,
+        34.0
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "CalSource:SOT-583_TI_DRL"
+    },
+    {
+      "ref": "J1",
+      "xy": [
+        30.8,
+        28.8
+      ],
+      "rotation_deg": 270.0,
+      "side": "B.Cu",
+      "footprint": "CalSource:USB_C_GCT_USB4110_rounded_GND"
+    },
+    {
+      "ref": "U6",
+      "xy": [
+        23.0,
+        43.5
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "Package_TO_SOT_SMD:SOT-23"
+    },
+    {
+      "ref": "R16",
+      "xy": [
+        21.2,
+        31.7
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R3",
+      "xy": [
+        13.0,
+        31.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R31",
+      "xy": [
+        30.0,
+        15.8
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R12",
+      "xy": [
+        29.5,
+        5.3
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R1",
+      "xy": [
+        13.0,
+        29.0
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R7",
+      "xy": [
+        30.0,
+        19.3
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "J2",
+      "xy": [
+        10.45,
+        19.2
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal"
+    },
+    {
+      "ref": "S1",
+      "xy": [
+        30.9,
+        40.0
+      ],
+      "rotation_deg": 270.0,
+      "side": "B.Cu",
+      "footprint": "CalSource:MK-12C02-G025"
+    },
+    {
+      "ref": "C3",
+      "xy": [
+        22.3,
+        23.8
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric"
+    },
+    {
+      "ref": "C10",
+      "xy": [
+        25.8,
+        7.9
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "J3",
+      "xy": [
+        4.5,
+        31.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "CalSource:NTC_2Wire_Pads"
+    },
+    {
+      "ref": "R2",
+      "xy": [
+        14.2,
+        24.575
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "C32",
+      "xy": [
+        23.0,
+        12.9
+      ],
+      "rotation_deg": 270.0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "C6",
+      "xy": [
+        24.3,
+        39.5
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric"
+    },
+    {
+      "ref": "S2",
+      "xy": [
+        18.5,
+        18.2
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "CalSource:TS-1187A-B-A-B"
+    },
+    {
+      "ref": "R5",
+      "xy": [
+        6.0,
+        28.3
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "C9",
+      "xy": [
+        19.5,
+        46.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "C2",
+      "xy": [
+        13.0,
+        26.5
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric"
+    },
+    {
+      "ref": "R33",
+      "xy": [
+        17.6,
+        12.9
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R22",
+      "xy": [
+        3.0,
+        38.0
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R10",
+      "xy": [
+        21.2,
+        30.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "C31",
+      "xy": [
+        21.3,
+        12.9
+      ],
+      "rotation_deg": 270.0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "LS1",
+      "xy": [
+        16.5,
+        34.0
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "CalSource:AS01508MR_CaseMounted_2Wire"
+    },
+    {
+      "ref": "R21",
+      "xy": [
+        9.0,
+        36.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "D1",
+      "xy": [
+        23.5,
+        27.3
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6"
+    },
+    {
+      "ref": "C11",
+      "xy": [
+        25.8,
+        5.3
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric"
+    },
+    {
+      "ref": "U4",
+      "xy": [
+        12.0,
+        40.0
+      ],
+      "rotation_deg": 270.0,
+      "side": "B.Cu",
+      "footprint": "CalSource:MAX98357A_T1633"
+    },
+    {
+      "ref": "R38",
+      "xy": [
+        7.5,
+        9.8
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R24",
+      "xy": [
+        13.9,
+        36.3
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R13",
+      "xy": [
+        4.0,
+        4.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R34",
+      "xy": [
+        26.6,
+        12.9
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R18",
+      "xy": [
+        27.6,
+        7.9
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "C1",
+      "xy": [
+        17.8,
+        29.7
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "L1",
+      "xy": [
+        20.0,
+        36.8
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "CalSource:DFE252012P"
+    },
+    {
+      "ref": "R23",
+      "xy": [
+        11.75,
+        36.4
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R37",
+      "xy": [
+        7.5,
+        8.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R14",
+      "xy": [
+        4.0,
+        6.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R32",
+      "xy": [
+        30.0,
+        17.6
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R11",
+      "xy": [
+        29.5,
+        3.1
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R8",
+      "xy": [
+        26.5,
+        44.0
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "D2",
+      "xy": [
+        30.1,
+        21.05
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "LED_SMD:LED_0805_2012Metric"
+    },
+    {
+      "ref": "C4",
+      "xy": [
+        17.5,
+        32.8
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric"
+    },
+    {
+      "ref": "R15",
+      "xy": [
+        4.0,
+        8.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "C21",
+      "xy": [
+        16.0,
+        43.5
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric"
+    },
+    {
+      "ref": "R4",
+      "xy": [
+        6.0,
+        26.5
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "C23",
+      "xy": [
+        8.9,
+        40.5
+      ],
+      "rotation_deg": 270.0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "C22",
+      "xy": [
+        15.6,
+        40.8
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    },
+    {
+      "ref": "U7",
+      "xy": [
+        6.0,
+        39.0
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6"
+    },
+    {
+      "ref": "R17",
+      "xy": [
+        29.5,
+        10.8
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R6",
+      "xy": [
+        10.0,
+        29.5
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "U1",
+      "xy": [
+        16.5,
+        2.9
+      ],
+      "rotation_deg": 180.0,
+      "side": "B.Cu",
+      "footprint": "CalSource:ESP32-C3-MINI-1"
+    },
+    {
+      "ref": "C5",
+      "xy": [
+        24.3,
+        36.7
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric"
+    },
+    {
+      "ref": "R35",
+      "xy": [
+        19.5,
+        12.9
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "R36",
+      "xy": [
+        24.8,
+        12.9
+      ],
+      "rotation_deg": 90.0,
+      "side": "B.Cu",
+      "footprint": "Resistor_SMD:R_0603_1608Metric"
+    },
+    {
+      "ref": "C12",
+      "xy": [
+        25.8,
+        3.1
+      ],
+      "rotation_deg": 0,
+      "side": "B.Cu",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric"
+    }
+  ],
+  "pads": [
+    {
+      "ref": "TP31",
+      "pin": "1",
+      "xy": [
+        6.8,
+        12.8
+      ],
+      "net": "/USB-C input and data/USB_DN",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP30",
+      "pin": "1",
+      "xy": [
+        9.0,
+        12.8
+      ],
+      "net": "/USB-C input and data/USB_DP",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP32",
+      "pin": "1",
+      "xy": [
+        4.6,
+        12.8
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP7",
+      "pin": "1",
+      "xy": [
+        22.0,
+        15.8
+      ],
+      "net": "/Charge and system power/CHG_N",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP14",
+      "pin": "1",
+      "xy": [
+        13.2,
+        15.8
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP9",
+      "pin": "1",
+      "xy": [
+        8.8,
+        15.8
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP8",
+      "pin": "1",
+      "xy": [
+        24.2,
+        15.8
+      ],
+      "net": "/3.3V and undervoltage cutoff/BUCK_EN",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP25",
+      "pin": "1",
+      "xy": [
+        13.0,
+        44.8
+      ],
+      "net": "/Speaker output/SPK_P",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP4",
+      "pin": "1",
+      "xy": [
+        15.4,
+        15.8
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP27",
+      "pin": "1",
+      "xy": [
+        26.4,
+        18.0
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP10",
+      "pin": "1",
+      "xy": [
+        2.2,
+        18.0
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/MCU_EN",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP11",
+      "pin": "1",
+      "xy": [
+        4.4,
+        18.0
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/BOOT",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP22",
+      "pin": "1",
+      "xy": [
+        15.4,
+        18.0
+      ],
+      "net": "/Speaker output/DIN",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP5",
+      "pin": "1",
+      "xy": [
+        4.4,
+        15.8
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP2",
+      "pin": "1",
+      "xy": [
+        6.6,
+        15.8
+      ],
+      "net": "+BATT",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP24",
+      "pin": "1",
+      "xy": [
+        11.0,
+        18.0
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP1",
+      "pin": "1",
+      "xy": [
+        2.2,
+        15.8
+      ],
+      "net": "VBUS",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP23",
+      "pin": "1",
+      "xy": [
+        17.6,
+        18.0
+      ],
+      "net": "/Speaker output/AMP_SD",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP20",
+      "pin": "1",
+      "xy": [
+        8.8,
+        18.0
+      ],
+      "net": "/Speaker output/BCLK",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP28",
+      "pin": "1",
+      "xy": [
+        15.2,
+        44.8
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP3",
+      "pin": "1",
+      "xy": [
+        11.0,
+        15.8
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP12",
+      "pin": "1",
+      "xy": [
+        6.6,
+        18.0
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/UART_TX",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP26",
+      "pin": "1",
+      "xy": [
+        10.8,
+        44.8
+      ],
+      "net": "/Speaker output/SPK_N",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP21",
+      "pin": "1",
+      "xy": [
+        13.2,
+        18.0
+      ],
+      "net": "/Speaker output/LRCLK",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP13",
+      "pin": "1",
+      "xy": [
+        26.4,
+        15.8
+      ],
+      "net": "/Charge and system power/PGOOD_N",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP16",
+      "pin": "1",
+      "xy": [
+        28.6,
+        15.8
+      ],
+      "net": "/3.3V and undervoltage cutoff/VBAT_ADC",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP17",
+      "pin": "1",
+      "xy": [
+        17.6,
+        15.8
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "TP6",
+      "pin": "1",
+      "xy": [
+        19.8,
+        15.8
+      ],
+      "net": "/Charge and system power/NTC_NODE",
+      "type": "smd",
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "ref": "S3",
+      "pin": "1",
+      "xy": [
+        27.375,
+        21.2
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/BOOT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S3",
+      "pin": "1",
+      "xy": [
+        27.375,
+        15.2
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/BOOT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S3",
+      "pin": "2",
+      "xy": [
+        23.625,
+        21.2
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S3",
+      "pin": "2",
+      "xy": [
+        23.625,
+        15.2
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C13",
+      "pin": "1",
+      "xy": [
+        25.025,
+        10.5
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/MCU_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C13",
+      "pin": "2",
+      "xy": [
+        26.575,
+        10.5
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "",
+      "xy": [
+        18.0,
+        27.0
+      ],
+      "net": "",
+      "type": "smd",
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "1",
+      "xy": [
+        16.6,
+        27.75
+      ],
+      "net": "/Charge and system power/TS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "2",
+      "xy": [
+        16.6,
+        27.25
+      ],
+      "net": "+BATT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "3",
+      "xy": [
+        16.6,
+        26.75
+      ],
+      "net": "+BATT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "4",
+      "xy": [
+        16.6,
+        26.25
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "5",
+      "xy": [
+        17.25,
+        25.6
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "6",
+      "xy": [
+        17.75,
+        25.6
+      ],
+      "net": "/Charge and system power/USB_500",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "7",
+      "xy": [
+        18.25,
+        25.6
+      ],
+      "net": "/Charge and system power/PGOOD_N",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "8",
+      "xy": [
+        18.75,
+        25.6
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "9",
+      "xy": [
+        19.4,
+        26.25
+      ],
+      "net": "/Charge and system power/CHG_N",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "10",
+      "xy": [
+        19.4,
+        26.75
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "11",
+      "xy": [
+        19.4,
+        27.25
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "12",
+      "xy": [
+        19.4,
+        27.75
+      ],
+      "net": "Net-(U2-ILIM)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "13",
+      "xy": [
+        18.75,
+        28.4
+      ],
+      "net": "VBUS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "14",
+      "xy": [
+        18.25,
+        28.4
+      ],
+      "net": "unconnected-(U2-TMR-Pad14)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "15",
+      "xy": [
+        17.75,
+        28.4
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "16",
+      "xy": [
+        17.25,
+        28.4
+      ],
+      "net": "Net-(U2-ISET)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U2",
+      "pin": "17",
+      "xy": [
+        18.0,
+        27.0
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "ref": "R9",
+      "pin": "1",
+      "xy": [
+        27.975,
+        45.4
+      ],
+      "net": "/3.3V and undervoltage cutoff/BUCK_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R9",
+      "pin": "2",
+      "xy": [
+        29.625,
+        45.4
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U3",
+      "pin": "1",
+      "xy": [
+        20.75,
+        34.74
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U3",
+      "pin": "2",
+      "xy": [
+        20.25,
+        34.74
+      ],
+      "net": "Net-(U3-LX2)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U3",
+      "pin": "3",
+      "xy": [
+        19.75,
+        34.74
+      ],
+      "net": "Net-(U3-LX1)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U3",
+      "pin": "4",
+      "xy": [
+        19.25,
+        34.74
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U3",
+      "pin": "5",
+      "xy": [
+        19.25,
+        33.26
+      ],
+      "net": "/3.3V and undervoltage cutoff/BUCK_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U3",
+      "pin": "6",
+      "xy": [
+        19.75,
+        33.26
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U3",
+      "pin": "7",
+      "xy": [
+        20.25,
+        33.26
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U3",
+      "pin": "8",
+      "xy": [
+        20.75,
+        33.26
+      ],
+      "net": "Net-(U3-FB)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "",
+      "xy": [
+        28.195,
+        25.91
+      ],
+      "net": "",
+      "type": "np_thru_hole",
+      "layers": [
+        "*.Cu",
+        "*.Mask"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "",
+      "xy": [
+        28.195,
+        31.69
+      ],
+      "net": "",
+      "type": "np_thru_hole",
+      "layers": [
+        "*.Cu",
+        "*.Mask"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "A1",
+      "xy": [
+        27.12,
+        25.6
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "A4",
+      "xy": [
+        27.12,
+        26.4
+      ],
+      "net": "VBUS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "A5",
+      "xy": [
+        27.12,
+        27.55
+      ],
+      "net": "/USB-C input and data/CC1",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "A6",
+      "xy": [
+        27.12,
+        28.55
+      ],
+      "net": "/USB-C input and data/USB_DP_CONN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "A7",
+      "xy": [
+        27.12,
+        29.05
+      ],
+      "net": "/USB-C input and data/USB_DN_CONN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "A8",
+      "xy": [
+        27.12,
+        30.05
+      ],
+      "net": "unconnected-(J1-SBU1-PadA8)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "A9",
+      "xy": [
+        27.12,
+        31.2
+      ],
+      "net": "VBUS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "A12",
+      "xy": [
+        27.12,
+        32.0
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "B1",
+      "xy": [
+        27.12,
+        32.0
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "B4",
+      "xy": [
+        27.12,
+        31.2
+      ],
+      "net": "VBUS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "B5",
+      "xy": [
+        27.12,
+        30.55
+      ],
+      "net": "/USB-C input and data/CC2",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "B6",
+      "xy": [
+        27.12,
+        29.55
+      ],
+      "net": "/USB-C input and data/USB_DP_CONN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "B7",
+      "xy": [
+        27.12,
+        28.05
+      ],
+      "net": "/USB-C input and data/USB_DN_CONN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "B8",
+      "xy": [
+        27.12,
+        27.05
+      ],
+      "net": "unconnected-(J1-SBU2-PadB8)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "B9",
+      "xy": [
+        27.12,
+        26.4
+      ],
+      "net": "VBUS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "B12",
+      "xy": [
+        27.12,
+        25.6
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "S1",
+      "xy": [
+        31.625,
+        23.69
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "S1",
+      "xy": [
+        27.695,
+        23.69
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "S1",
+      "xy": [
+        31.625,
+        33.91
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J1",
+      "pin": "S1",
+      "xy": [
+        27.695,
+        33.91
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U6",
+      "pin": "1",
+      "xy": [
+        23.9375,
+        42.55
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U6",
+      "pin": "2",
+      "xy": [
+        23.9375,
+        44.45
+      ],
+      "net": "/3.3V and undervoltage cutoff/UV_OK",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U6",
+      "pin": "3",
+      "xy": [
+        22.0625,
+        43.5
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R16",
+      "pin": "1",
+      "xy": [
+        22.025,
+        31.7
+      ],
+      "net": "Net-(U3-FB)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R16",
+      "pin": "2",
+      "xy": [
+        20.375,
+        31.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R3",
+      "pin": "1",
+      "xy": [
+        12.175,
+        31.0
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R3",
+      "pin": "2",
+      "xy": [
+        13.825,
+        31.0
+      ],
+      "net": "/Charge and system power/PGOOD_N",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R31",
+      "pin": "1",
+      "xy": [
+        29.175,
+        15.8
+      ],
+      "net": "/USB-C input and data/CC1",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R31",
+      "pin": "2",
+      "xy": [
+        30.825,
+        15.8
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R12",
+      "pin": "1",
+      "xy": [
+        30.325,
+        5.3
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R12",
+      "pin": "2",
+      "xy": [
+        28.675,
+        5.3
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/STRAP2",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R1",
+      "pin": "1",
+      "xy": [
+        13.825,
+        29.0
+      ],
+      "net": "Net-(U2-ISET)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R1",
+      "pin": "2",
+      "xy": [
+        12.175,
+        29.0
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R7",
+      "pin": "1",
+      "xy": [
+        29.175,
+        19.3
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R7",
+      "pin": "2",
+      "xy": [
+        30.825,
+        19.3
+      ],
+      "net": "Net-(D2-A)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J2",
+      "pin": "1",
+      "xy": [
+        13.3,
+        20.2
+      ],
+      "net": "+BATT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J2",
+      "pin": "2",
+      "xy": [
+        13.3,
+        18.2
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J2",
+      "pin": "MP",
+      "xy": [
+        7.55,
+        22.55
+      ],
+      "net": "",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J2",
+      "pin": "MP",
+      "xy": [
+        7.55,
+        15.85
+      ],
+      "net": "",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S1",
+      "pin": "",
+      "xy": [
+        30.9,
+        38.5
+      ],
+      "net": "",
+      "type": "np_thru_hole",
+      "layers": [
+        "*.Cu",
+        "*.Mask"
+      ]
+    },
+    {
+      "ref": "S1",
+      "pin": "",
+      "xy": [
+        30.9,
+        41.5
+      ],
+      "net": "",
+      "type": "np_thru_hole",
+      "layers": [
+        "*.Cu",
+        "*.Mask"
+      ]
+    },
+    {
+      "ref": "S1",
+      "pin": "1",
+      "xy": [
+        29.15,
+        37.75
+      ],
+      "net": "Net-(S1-A)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S1",
+      "pin": "2",
+      "xy": [
+        29.15,
+        40.75
+      ],
+      "net": "/3.3V and undervoltage cutoff/BUCK_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S1",
+      "pin": "3",
+      "xy": [
+        29.15,
+        42.25
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S1",
+      "pin": "MP",
+      "xy": [
+        32.0,
+        36.35
+      ],
+      "net": "",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S1",
+      "pin": "MP",
+      "xy": [
+        29.8,
+        36.35
+      ],
+      "net": "",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S1",
+      "pin": "MP",
+      "xy": [
+        32.0,
+        43.65
+      ],
+      "net": "",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S1",
+      "pin": "MP",
+      "xy": [
+        29.8,
+        43.65
+      ],
+      "net": "",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C3",
+      "pin": "1",
+      "xy": [
+        20.825,
+        23.8
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C3",
+      "pin": "2",
+      "xy": [
+        23.775,
+        23.8
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C10",
+      "pin": "1",
+      "xy": [
+        25.8,
+        8.675
+      ],
+      "net": "/3.3V and undervoltage cutoff/VBAT_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C10",
+      "pin": "2",
+      "xy": [
+        25.8,
+        7.125
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "J3",
+      "pin": "1",
+      "xy": [
+        3.25,
+        31.0
+      ],
+      "net": "/Charge and system power/NTC_NODE",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "ref": "J3",
+      "pin": "2",
+      "xy": [
+        5.75,
+        31.0
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "ref": "R2",
+      "pin": "1",
+      "xy": [
+        15.025,
+        24.575
+      ],
+      "net": "Net-(U2-ILIM)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R2",
+      "pin": "2",
+      "xy": [
+        13.375,
+        24.575
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C32",
+      "pin": "1",
+      "xy": [
+        23.0,
+        12.125
+      ],
+      "net": "/USB-C input and data/CC2_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C32",
+      "pin": "2",
+      "xy": [
+        23.0,
+        13.675
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C6",
+      "pin": "1",
+      "xy": [
+        22.825,
+        39.5
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C6",
+      "pin": "2",
+      "xy": [
+        25.775,
+        39.5
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S2",
+      "pin": "1",
+      "xy": [
+        20.375,
+        21.2
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/MCU_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S2",
+      "pin": "1",
+      "xy": [
+        20.375,
+        15.2
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/MCU_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S2",
+      "pin": "2",
+      "xy": [
+        16.625,
+        21.2
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "S2",
+      "pin": "2",
+      "xy": [
+        16.625,
+        15.2
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R5",
+      "pin": "1",
+      "xy": [
+        6.825,
+        28.3
+      ],
+      "net": "/Charge and system power/NTC_NODE",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R5",
+      "pin": "2",
+      "xy": [
+        5.175,
+        28.3
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C9",
+      "pin": "1",
+      "xy": [
+        18.725,
+        46.0
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C9",
+      "pin": "2",
+      "xy": [
+        20.275,
+        46.0
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C2",
+      "pin": "1",
+      "xy": [
+        14.475,
+        26.5
+      ],
+      "net": "+BATT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C2",
+      "pin": "2",
+      "xy": [
+        11.525,
+        26.5
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R33",
+      "pin": "1",
+      "xy": [
+        17.6,
+        13.725
+      ],
+      "net": "/USB-C input and data/CC1",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R33",
+      "pin": "2",
+      "xy": [
+        17.6,
+        12.075
+      ],
+      "net": "/USB-C input and data/CC1_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R22",
+      "pin": "1",
+      "xy": [
+        3.0,
+        38.825
+      ],
+      "net": "/Speaker output/AMP_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R22",
+      "pin": "2",
+      "xy": [
+        3.0,
+        37.175
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R10",
+      "pin": "1",
+      "xy": [
+        20.375,
+        30.0
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R10",
+      "pin": "2",
+      "xy": [
+        22.025,
+        30.0
+      ],
+      "net": "Net-(U3-FB)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C31",
+      "pin": "1",
+      "xy": [
+        21.3,
+        12.125
+      ],
+      "net": "/USB-C input and data/CC1_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C31",
+      "pin": "2",
+      "xy": [
+        21.3,
+        13.675
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "LS1",
+      "pin": "1",
+      "xy": [
+        4.0,
+        33.0
+      ],
+      "net": "/Speaker output/SPK_P",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "ref": "LS1",
+      "pin": "2",
+      "xy": [
+        4.0,
+        35.0
+      ],
+      "net": "/Speaker output/SPK_N",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "ref": "R21",
+      "pin": "1",
+      "xy": [
+        8.175,
+        36.0
+      ],
+      "net": "/Speaker output/GATE_OUT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R21",
+      "pin": "2",
+      "xy": [
+        9.825,
+        36.0
+      ],
+      "net": "/Speaker output/AMP_SD",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "D1",
+      "pin": "1",
+      "xy": [
+        24.6375,
+        26.35
+      ],
+      "net": "/USB-C input and data/USB_DP_CONN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "D1",
+      "pin": "2",
+      "xy": [
+        24.6375,
+        27.3
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "D1",
+      "pin": "3",
+      "xy": [
+        24.6375,
+        28.25
+      ],
+      "net": "/USB-C input and data/USB_DN_CONN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "D1",
+      "pin": "4",
+      "xy": [
+        22.3625,
+        28.25
+      ],
+      "net": "/USB-C input and data/CC1",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "D1",
+      "pin": "5",
+      "xy": [
+        22.3625,
+        27.3
+      ],
+      "net": "VBUS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "D1",
+      "pin": "6",
+      "xy": [
+        22.3625,
+        26.35
+      ],
+      "net": "/USB-C input and data/CC2",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C11",
+      "pin": "1",
+      "xy": [
+        24.85,
+        5.3
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C11",
+      "pin": "2",
+      "xy": [
+        26.75,
+        5.3
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "",
+      "xy": [
+        12.0,
+        40.0
+      ],
+      "net": "",
+      "type": "smd",
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "1",
+      "xy": [
+        11.25,
+        38.575
+      ],
+      "net": "/Speaker output/DIN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "2",
+      "xy": [
+        11.75,
+        38.575
+      ],
+      "net": "Net-(U4-GAIN_SLOT)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "3",
+      "xy": [
+        12.25,
+        38.575
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "4",
+      "xy": [
+        12.75,
+        38.575
+      ],
+      "net": "/Speaker output/AMP_SD",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "5",
+      "xy": [
+        13.425,
+        39.25
+      ],
+      "net": "unconnected-(U4-NC-Pad5)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "6",
+      "xy": [
+        13.425,
+        39.75
+      ],
+      "net": "unconnected-(U4-NC-Pad6)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "7",
+      "xy": [
+        13.425,
+        40.25
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "8",
+      "xy": [
+        13.425,
+        40.75
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "9",
+      "xy": [
+        12.75,
+        41.425
+      ],
+      "net": "/Speaker output/SPK_P",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "10",
+      "xy": [
+        12.25,
+        41.425
+      ],
+      "net": "/Speaker output/SPK_N",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "11",
+      "xy": [
+        11.75,
+        41.425
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "12",
+      "xy": [
+        11.25,
+        41.425
+      ],
+      "net": "unconnected-(U4-NC-Pad12)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "13",
+      "xy": [
+        10.575,
+        40.75
+      ],
+      "net": "unconnected-(U4-NC-Pad13)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "14",
+      "xy": [
+        10.575,
+        40.25
+      ],
+      "net": "/Speaker output/LRCLK",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "15",
+      "xy": [
+        10.575,
+        39.75
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "16",
+      "xy": [
+        10.575,
+        39.25
+      ],
+      "net": "/Speaker output/BCLK",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U4",
+      "pin": "17",
+      "xy": [
+        12.0,
+        40.0
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "ref": "R38",
+      "pin": "1",
+      "xy": [
+        6.675,
+        9.8
+      ],
+      "net": "/USB-C input and data/USB_DN_CONN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R38",
+      "pin": "2",
+      "xy": [
+        8.325,
+        9.8
+      ],
+      "net": "/USB-C input and data/USB_DN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R24",
+      "pin": "1",
+      "xy": [
+        13.9,
+        37.125
+      ],
+      "net": "/Speaker output/AMP_SD",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R24",
+      "pin": "2",
+      "xy": [
+        13.9,
+        35.475
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R13",
+      "pin": "1",
+      "xy": [
+        3.175,
+        4.0
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R13",
+      "pin": "2",
+      "xy": [
+        4.825,
+        4.0
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/STRAP8",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R34",
+      "pin": "1",
+      "xy": [
+        26.6,
+        13.725
+      ],
+      "net": "/USB-C input and data/CC2",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R34",
+      "pin": "2",
+      "xy": [
+        26.6,
+        12.075
+      ],
+      "net": "/USB-C input and data/CC2_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R18",
+      "pin": "1",
+      "xy": [
+        27.6,
+        8.725
+      ],
+      "net": "/3.3V and undervoltage cutoff/VBAT_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R18",
+      "pin": "2",
+      "xy": [
+        27.6,
+        7.075
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C1",
+      "pin": "1",
+      "xy": [
+        18.575,
+        29.7
+      ],
+      "net": "VBUS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C1",
+      "pin": "2",
+      "xy": [
+        17.025,
+        29.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "L1",
+      "pin": "1",
+      "xy": [
+        18.925,
+        36.8
+      ],
+      "net": "Net-(U3-LX1)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "L1",
+      "pin": "2",
+      "xy": [
+        21.075,
+        36.8
+      ],
+      "net": "Net-(U3-LX2)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R23",
+      "pin": "1",
+      "xy": [
+        11.75,
+        37.225
+      ],
+      "net": "Net-(U4-GAIN_SLOT)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R23",
+      "pin": "2",
+      "xy": [
+        11.75,
+        35.575
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R37",
+      "pin": "1",
+      "xy": [
+        6.675,
+        8.0
+      ],
+      "net": "/USB-C input and data/USB_DP_CONN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R37",
+      "pin": "2",
+      "xy": [
+        8.325,
+        8.0
+      ],
+      "net": "/USB-C input and data/USB_DP",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R14",
+      "pin": "1",
+      "xy": [
+        3.175,
+        6.0
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R14",
+      "pin": "2",
+      "xy": [
+        4.825,
+        6.0
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/BOOT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R32",
+      "pin": "1",
+      "xy": [
+        29.175,
+        17.6
+      ],
+      "net": "/USB-C input and data/CC2",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R32",
+      "pin": "2",
+      "xy": [
+        30.825,
+        17.6
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R11",
+      "pin": "1",
+      "xy": [
+        28.675,
+        3.1
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R11",
+      "pin": "2",
+      "xy": [
+        30.325,
+        3.1
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/MCU_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R8",
+      "pin": "1",
+      "xy": [
+        26.5,
+        44.825
+      ],
+      "net": "/3.3V and undervoltage cutoff/UV_OK",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R8",
+      "pin": "2",
+      "xy": [
+        26.5,
+        43.175
+      ],
+      "net": "Net-(S1-A)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "D2",
+      "pin": "1",
+      "xy": [
+        31.0375,
+        21.05
+      ],
+      "net": "/Charge and system power/CHG_N",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "D2",
+      "pin": "2",
+      "xy": [
+        29.1625,
+        21.05
+      ],
+      "net": "Net-(D2-A)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C4",
+      "pin": "1",
+      "xy": [
+        17.5,
+        34.275
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C4",
+      "pin": "2",
+      "xy": [
+        17.5,
+        31.325
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R15",
+      "pin": "1",
+      "xy": [
+        3.175,
+        8.0
+      ],
+      "net": "/Charge and system power/USB_500",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R15",
+      "pin": "2",
+      "xy": [
+        4.825,
+        8.0
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C21",
+      "pin": "1",
+      "xy": [
+        14.525,
+        43.5
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C21",
+      "pin": "2",
+      "xy": [
+        17.475,
+        43.5
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R4",
+      "pin": "1",
+      "xy": [
+        5.175,
+        26.5
+      ],
+      "net": "VBUS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R4",
+      "pin": "2",
+      "xy": [
+        6.825,
+        26.5
+      ],
+      "net": "/Charge and system power/NTC_NODE",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C23",
+      "pin": "1",
+      "xy": [
+        8.9,
+        39.725
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C23",
+      "pin": "2",
+      "xy": [
+        8.9,
+        41.275
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C22",
+      "pin": "1",
+      "xy": [
+        14.825,
+        40.8
+      ],
+      "net": "VSYS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C22",
+      "pin": "2",
+      "xy": [
+        16.375,
+        40.8
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U7",
+      "pin": "1",
+      "xy": [
+        4.8625,
+        39.95
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U7",
+      "pin": "2",
+      "xy": [
+        4.8625,
+        39.0
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U7",
+      "pin": "3",
+      "xy": [
+        4.8625,
+        38.05
+      ],
+      "net": "/Speaker output/AMP_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U7",
+      "pin": "4",
+      "xy": [
+        7.1375,
+        38.05
+      ],
+      "net": "/Speaker output/GATE_OUT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U7",
+      "pin": "5",
+      "xy": [
+        7.1375,
+        39.0
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U7",
+      "pin": "6",
+      "xy": [
+        7.1375,
+        39.95
+      ],
+      "net": "/3.3V and undervoltage cutoff/BUCK_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R17",
+      "pin": "1",
+      "xy": [
+        30.325,
+        10.8
+      ],
+      "net": "+BATT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R17",
+      "pin": "2",
+      "xy": [
+        28.675,
+        10.8
+      ],
+      "net": "/3.3V and undervoltage cutoff/VBAT_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R6",
+      "pin": "1",
+      "xy": [
+        9.175,
+        29.5
+      ],
+      "net": "/Charge and system power/NTC_NODE",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R6",
+      "pin": "2",
+      "xy": [
+        10.825,
+        29.5
+      ],
+      "net": "/Charge and system power/TS",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "1",
+      "xy": [
+        22.4,
+        1.6
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "2",
+      "xy": [
+        22.4,
+        2.4
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "3",
+      "xy": [
+        22.4,
+        3.2
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "4",
+      "xy": [
+        22.4,
+        4.0
+      ],
+      "net": "unconnected-(U1-NC-Pad4)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "5",
+      "xy": [
+        22.4,
+        4.8
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/STRAP2",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "6",
+      "xy": [
+        22.4,
+        5.6
+      ],
+      "net": "/3.3V and undervoltage cutoff/VBAT_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "7",
+      "xy": [
+        22.4,
+        6.4
+      ],
+      "net": "unconnected-(U1-NC-Pad7)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "8",
+      "xy": [
+        22.4,
+        7.2
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/MCU_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "9",
+      "xy": [
+        22.4,
+        8.0
+      ],
+      "net": "unconnected-(U1-NC-Pad9)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "10",
+      "xy": [
+        22.4,
+        8.8
+      ],
+      "net": "unconnected-(U1-NC-Pad10)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "11",
+      "xy": [
+        22.4,
+        9.6
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "12",
+      "xy": [
+        21.3,
+        10.5
+      ],
+      "net": "/USB-C input and data/CC1_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "13",
+      "xy": [
+        20.5,
+        10.5
+      ],
+      "net": "/USB-C input and data/CC2_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "14",
+      "xy": [
+        19.7,
+        10.5
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "15",
+      "xy": [
+        18.9,
+        10.5
+      ],
+      "net": "unconnected-(U1-NC-Pad15)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "16",
+      "xy": [
+        18.1,
+        10.5
+      ],
+      "net": "/Speaker output/AMP_EN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "17",
+      "xy": [
+        17.3,
+        10.5
+      ],
+      "net": "unconnected-(U1-NC-Pad17)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "18",
+      "xy": [
+        16.5,
+        10.5
+      ],
+      "net": "/Charge and system power/USB_500",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "19",
+      "xy": [
+        15.7,
+        10.5
+      ],
+      "net": "/Speaker output/BCLK",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "20",
+      "xy": [
+        14.9,
+        10.5
+      ],
+      "net": "/Speaker output/LRCLK",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "21",
+      "xy": [
+        14.1,
+        10.5
+      ],
+      "net": "/Speaker output/DIN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "22",
+      "xy": [
+        13.3,
+        10.5
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/STRAP8",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "23",
+      "xy": [
+        12.5,
+        10.5
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/BOOT",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "24",
+      "xy": [
+        11.7,
+        10.5
+      ],
+      "net": "unconnected-(U1-NC-Pad24)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "25",
+      "xy": [
+        10.6,
+        9.6
+      ],
+      "net": "unconnected-(U1-NC-Pad25)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "26",
+      "xy": [
+        10.6,
+        8.8
+      ],
+      "net": "/USB-C input and data/USB_DN",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "27",
+      "xy": [
+        10.6,
+        8.0
+      ],
+      "net": "/USB-C input and data/USB_DP",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "28",
+      "xy": [
+        10.6,
+        7.2
+      ],
+      "net": "unconnected-(U1-NC-Pad28)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "29",
+      "xy": [
+        10.6,
+        6.4
+      ],
+      "net": "unconnected-(U1-NC-Pad29)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "30",
+      "xy": [
+        10.6,
+        5.6
+      ],
+      "net": "/Charge and system power/PGOOD_N",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "31",
+      "xy": [
+        10.6,
+        4.8
+      ],
+      "net": "/Wi-Fi {slash} BLE controller/UART_TX",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "32",
+      "xy": [
+        10.6,
+        4.0
+      ],
+      "net": "unconnected-(U1-NC-Pad32)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "33",
+      "xy": [
+        10.6,
+        3.2
+      ],
+      "net": "unconnected-(U1-NC-Pad33)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "34",
+      "xy": [
+        10.6,
+        2.4
+      ],
+      "net": "unconnected-(U1-NC-Pad34)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "35",
+      "xy": [
+        10.6,
+        1.6
+      ],
+      "net": "unconnected-(U1-NC-Pad35)",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "36",
+      "xy": [
+        11.7,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "37",
+      "xy": [
+        12.5,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "38",
+      "xy": [
+        13.3,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "39",
+      "xy": [
+        14.1,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "40",
+      "xy": [
+        14.9,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "41",
+      "xy": [
+        15.7,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "42",
+      "xy": [
+        16.5,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "43",
+      "xy": [
+        17.3,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "44",
+      "xy": [
+        18.1,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "45",
+      "xy": [
+        18.9,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "46",
+      "xy": [
+        19.7,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "47",
+      "xy": [
+        20.5,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "48",
+      "xy": [
+        21.3,
+        0.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "49",
+      "xy": [
+        18.475,
+        7.575
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "49",
+      "xy": [
+        18.475,
+        5.6
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "49",
+      "xy": [
+        18.475,
+        3.625
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "49",
+      "xy": [
+        16.5,
+        7.575
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "49",
+      "xy": [
+        16.5,
+        5.6
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "49",
+      "xy": [
+        16.5,
+        3.625
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "49",
+      "xy": [
+        14.525,
+        7.575
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "49",
+      "xy": [
+        14.525,
+        5.6
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "49",
+      "xy": [
+        14.525,
+        3.625
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "50",
+      "xy": [
+        10.55,
+        0.65
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "51",
+      "xy": [
+        10.55,
+        10.55
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "52",
+      "xy": [
+        22.45,
+        10.55
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "U1",
+      "pin": "53",
+      "xy": [
+        22.45,
+        0.65
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C5",
+      "pin": "1",
+      "xy": [
+        22.825,
+        36.7
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C5",
+      "pin": "2",
+      "xy": [
+        25.775,
+        36.7
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R35",
+      "pin": "1",
+      "xy": [
+        19.5,
+        13.725
+      ],
+      "net": "/USB-C input and data/CC1_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R35",
+      "pin": "2",
+      "xy": [
+        19.5,
+        12.075
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R36",
+      "pin": "1",
+      "xy": [
+        24.8,
+        13.725
+      ],
+      "net": "/USB-C input and data/CC2_ADC",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "R36",
+      "pin": "2",
+      "xy": [
+        24.8,
+        12.075
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C12",
+      "pin": "1",
+      "xy": [
+        25.025,
+        3.1
+      ],
+      "net": "+3V3",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    },
+    {
+      "ref": "C12",
+      "pin": "2",
+      "xy": [
+        26.575,
+        3.1
+      ],
+      "net": "GND",
+      "type": "smd",
+      "layers": [
+        "B.Cu",
+        "B.Mask",
+        "B.Paste"
+      ]
+    }
+  ],
+  "drills": [
+    {
+      "owner": "J1",
+      "pin": "",
+      "xy": [
+        28.195,
+        25.91
+      ],
+      "drill": [
+        "0.65"
+      ],
+      "type": "np_thru_hole"
+    },
+    {
+      "owner": "J1",
+      "pin": "",
+      "xy": [
+        28.195,
+        31.69
+      ],
+      "drill": [
+        "0.65"
+      ],
+      "type": "np_thru_hole"
+    },
+    {
+      "owner": "S1",
+      "pin": "",
+      "xy": [
+        30.9,
+        38.5
+      ],
+      "drill": [
+        "0.9"
+      ],
+      "type": "np_thru_hole"
+    },
+    {
+      "owner": "S1",
+      "pin": "",
+      "xy": [
+        30.9,
+        41.5
+      ],
+      "drill": [
+        "0.9"
+      ],
+      "type": "np_thru_hole"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        7.2,
+        12.8
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        9.075,
+        7.95
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        8.9,
+        12.85
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        27.2,
+        36.7
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        15.5125,
+        4.6125
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        10.0,
+        37.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        29.5,
+        24.8
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        8.9,
+        6.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        15.8,
+        29.7
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        7.2,
+        31.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        25.8,
+        29.6
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        15.5125,
+        6.5875
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        29.5,
+        33.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        20.0,
+        1.6
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        22.0,
+        21.7
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        26.893413,
+        39.193413
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        27.6,
+        11.6
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        27.5,
+        4.2
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        17.5,
+        22.8
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        12.0,
+        1.6
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        19.4,
+        22.8
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        17.4875,
+        6.5875
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        26.7,
+        7.1
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        23.5,
+        16.9
+      ],
+      "drill": [
+        "0.2"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        15.975,
+        19.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        16.0,
+        1.6
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        4.0,
+        28.3
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        6.5,
+        11.3
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        19.5,
+        31.8
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        17.4875,
+        4.6125
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        8.9,
+        42.4
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        25.5,
+        24.1
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        31.9,
+        25.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        10.0,
+        26.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        16.3,
+        13.8
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        16.1,
+        31.3
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        25.7,
+        24.6
+      ],
+      "drill": [
+        "0.2"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        22.864688,
+        16.302308
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        21.758558,
+        16.770415
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        18.7,
+        33.21
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        24.45,
+        15.85
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        29.1,
+        40.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        7.2,
+        41.2
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        2.5,
+        33.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        13.0,
+        43.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        15.15,
+        15.85
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        23.5,
+        35.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        23.7,
+        3.1
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        2.0,
+        4.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        10.2,
+        15.8
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        26.4,
+        18.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        16.0,
+        34.3
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        29.925,
+        19.25
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        19.875,
+        23.8
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        30.3,
+        2.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        22.245592,
+        14.588948
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        24.321685,
+        11.210877
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        4.4,
+        16.9
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        5.9,
+        6.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        25.706316,
+        14.672752
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        12.9,
+        11.65
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        15.229214,
+        17.014692
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        9.8,
+        14.2
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        10.8,
+        37.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        6.6,
+        14.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        29.884587,
+        12.071234
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        15.6,
+        20.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        15.425,
+        26.85
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        26.1,
+        25.2
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        3.8,
+        26.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        2.2,
+        15.8
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        21.0,
+        28.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        19.6,
+        28.4
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        25.9,
+        31.2
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        26.2,
+        20.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        13.025,
+        37.25
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        23.0,
+        20.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        12.6,
+        5.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        8.425,
+        18.125
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        9.75,
+        38.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        14.8,
+        12.2
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        4.4,
+        10.4
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        7.751329,
+        17.303983
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        11.7,
+        43.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        2.5,
+        35.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        13.85,
+        17.02474
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        9.9,
+        42.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        10.2,
+        22.2
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        17.9,
+        24.3
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        9.65,
+        5.75
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        14.8,
+        31.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        28.6,
+        12.4
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        19.0285,
+        16.436228
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        3.991891,
+        9.068966
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        15.683109,
+        9.431034
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        16.3,
+        12.7
+      ],
+      "drill": [
+        "0.2"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        18.25,
+        22.75
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        16.65,
+        22.225
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        21.4,
+        22.3
+      ],
+      "drill": [
+        "0.2"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        19.8,
+        17.2
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        24.9,
+        31.1
+      ],
+      "drill": [
+        "0.2"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        29.2,
+        27.55
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        27.8,
+        13.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        29.05,
+        16.675
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        28.5,
+        28.55
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        24.6,
+        25.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        7.5,
+        6.5
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        24.6,
+        29.6
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        7.5,
+        11.3
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        4.0,
+        37.0
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        17.725,
+        9.125
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        5.9,
+        4.8
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    },
+    {
+      "owner": "via",
+      "xy": [
+        13.55,
+        12.35
+      ],
+      "drill": [
+        "0.3"
+      ],
+      "type": "via"
+    }
+  ],
+  "notes": [
+    "Bodies include conservative manufacturer tolerances; cavity rules must use worst-case bounds.",
+    "Actual board pad local positions already contain the KiCad flip; source body bounds use explicit bottom reflection separately.",
+    "Battery/connectors/screws/harness/switching nodes follow the 15 mm radio-metal clearance recommendation. Quiet MCU support components and nearby USB test pads are documented practical exceptions; actual all-layer antenna keepout remains clear.",
+    "LS1 is hand-mounted in the case, not atPCBsurface; caseownsZ.",
+    "J3 is two hand-wired insulated thermistor leads; external film sensor is bonded to battery."
+  ]
+}

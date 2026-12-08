@@ -1,0 +1,816 @@
+{
+  "attempted": 35,
+  "connected": 25,
+  "unconnected": 10,
+  "no_path": 0,
+  "no_copper": 1,
+  "laid_not_connected": 5,
+  "refused_conflict": 3,
+  "refused_edge": 0,
+  "unroutable": 0,
+  "skipped_detour": 1,
+  "length_mm_total": 197.19708437265257,
+  "vias_total": 5,
+  "excessive_detours": 0,
+  "detour": {
+    "max": 3.0,
+    "default": 3.0,
+    "dip_try_ratio": 1.35,
+    "dip_try_excess_mm": 3.0,
+    "skipped": 1,
+    "excessive_kept": 0
+  },
+  "locked": 0,
+  "alt_pairs": {
+    "k": 3,
+    "used": 0,
+    "tried_rows": 5
+  },
+  "rip_up": {
+    "stuck": 10,
+    "not_eligible": 1,
+    "no_victims": 4,
+    "no_victims_in_scope": 3,
+    "out_of_scope": [
+      {
+        "connection": "U1.11-U2.3",
+        "net_name": "VDD",
+        "blocking_nets": [
+          "/BLE controller/DCC",
+          "/BLE controller/DEC4",
+          "/BLE controller/POWER_OK",
+          "/BLE controller/XL1",
+          "/BLE controller/XL2"
+        ],
+        "commands": [
+          "pcbr rip --net /BLE controller/DCC",
+          "pcbr rip --net /BLE controller/DEC4",
+          "pcbr rip --net /BLE controller/POWER_OK",
+          "pcbr rip --net /BLE controller/XL1",
+          "pcbr rip --net /BLE controller/XL2"
+        ],
+        "why": "blocked by copper of other nets that THIS pass did not commit (/BLE controller/DCC, /BLE controller/DEC4, /BLE controller/POWER_OK, /BLE controller/XL1, /BLE controller/XL2) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /BLE controller/DCC,/BLE controller/DEC4,/BLE controller/POWER_OK,/BLE controller/XL1,/BLE controller/XL2) or free them first: pcbr rip --net /BLE controller/DCC ; pcbr rip --net /BLE controller/DEC4 ; pcbr rip --net /BLE controller/POWER_OK ; pcbr rip --net /BLE controller/XL1 ; pcbr rip --net /BLE controller/XL2 — --rip-up-any tried and restored the board (victim_lost)",
+        "rip_up_any": "victim_lost",
+        "locked_nets": [],
+        "too_big_nets": []
+      },
+      {
+        "connection": "C16.1-Q1.2",
+        "net_name": "VDD",
+        "blocking_nets": [
+          "/BLE controller/POWER_OK",
+          "Net-(Q1-D)"
+        ],
+        "commands": [
+          "pcbr rip --net /BLE controller/POWER_OK",
+          "pcbr rip --net Net-(Q1-D)"
+        ],
+        "why": "blocked by copper of other nets that THIS pass did not commit (/BLE controller/POWER_OK, Net-(Q1-D)) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /BLE controller/POWER_OK,Net-(Q1-D)) or free them first: pcbr rip --net /BLE controller/POWER_OK ; pcbr rip --net Net-(Q1-D) — --rip-up-any tried and restored the board (victim_lost)",
+        "rip_up_any": "victim_lost",
+        "locked_nets": [],
+        "too_big_nets": []
+      },
+      {
+        "connection": "C5.1-U1.11",
+        "net_name": "VDD",
+        "blocking_nets": [
+          "/BLE controller/DCC",
+          "/BLE controller/DEC4",
+          "/BLE controller/POWER_OK",
+          "/BLE controller/XL1",
+          "Net-(L1-Pad2)",
+          "Net-(Q1-D)"
+        ],
+        "commands": [
+          "pcbr rip --net /BLE controller/DCC",
+          "pcbr rip --net /BLE controller/DEC4",
+          "pcbr rip --net /BLE controller/POWER_OK",
+          "pcbr rip --net /BLE controller/XL1",
+          "pcbr rip --net Net-(L1-Pad2)",
+          "pcbr rip --net Net-(Q1-D)"
+        ],
+        "why": "blocked by copper of other nets that THIS pass did not commit (/BLE controller/DCC, /BLE controller/DEC4, /BLE controller/POWER_OK, /BLE controller/XL1, Net-(L1-Pad2), Net-(Q1-D)) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /BLE controller/DCC,/BLE controller/DEC4,/BLE controller/POWER_OK,/BLE controller/XL1,Net-(L1-Pad2),Net-(Q1-D)) or free them first: pcbr rip --net /BLE controller/DCC ; pcbr rip --net /BLE controller/DEC4 ; pcbr rip --net /BLE controller/POWER_OK ; pcbr rip --net /BLE controller/XL1 ; pcbr rip --net Net-(L1-Pad2) ; pcbr rip --net Net-(Q1-D) — --rip-up-any tried and restored the board (victim_lost)",
+        "rip_up_any": "victim_lost",
+        "locked_nets": [],
+        "too_big_nets": []
+      }
+    ],
+    "still_blocked": 4,
+    "victim_lost": 0,
+    "conflict": 0,
+    "no_gain": 1,
+    "recovered": 0,
+    "timed_out": 0,
+    "recovered_outside": [],
+    "k": 2,
+    "enabled": true
+  },
+  "staging": {
+    "power_last": true,
+    "order": "short",
+    "stages": [
+      {
+        "stage": "first",
+        "connections": 0
+      },
+      {
+        "stage": "signal",
+        "connections": 17
+      },
+      {
+        "stage": "power",
+        "connections": 18
+      },
+      {
+        "stage": "last",
+        "connections": 0
+      }
+    ],
+    "power_nets": [
+      {
+        "net": "VDD",
+        "why": "name reads as a supply rail",
+        "deferred": true
+      }
+    ]
+  },
+  "timed_out": false,
+  "not_attempted": 0,
+  "failed": [
+    {
+      "connection": "U5.5-U5.6",
+      "planned_connection": "U5.5-U5.6",
+      "alt_pair": 0,
+      "net": 9,
+      "net_name": "/Waveform output/AMP_RUN",
+      "stage": "signal",
+      "attempt": 8,
+      "status": "skipped_detour",
+      "reason": "skipped_detour on F.Cu: the only route found is 15.4 mm for pads 4.4 mm apart (3.50x, +11.0 mm), over the --max-detour 3.00x budget; nothing was committed. A wrap-around this long eats the corridor later connections need, so the pass leaves it as a gap instead. Ways out: route it deliberately (`pcbr route --from U5.5 --to U5.6`, which applies the same 3.00x budget unless you steer it with --waypoints/--via-at or lift it with --max-detour off); place a via and route it in two legs; move the parts closer; or re-run the pass with --max-detour off to accept wrap-arounds everywhere",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu",
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 8 of 35 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 4.4,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "C11.1-R6.2",
+      "planned_connection": "C11.1-R6.2",
+      "alt_pair": 0,
+      "net": 24,
+      "net_name": "Net-(C11-Pad1)",
+      "stage": "signal",
+      "attempt": 14,
+      "status": "refused_conflict",
+      "reason": "backed out: would add an inter-net conflict (clearance/short)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->In1.Cu->F.Cu",
+      "new_conflicts": [
+        {
+          "type": "clearance",
+          "severity": "Error",
+          "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1177 mm)",
+          "at": [
+            {
+              "what": "Track [/Waveform output/BUF_B] on F.Cu, length 0.9899 mm",
+              "x": 28.425,
+              "y": 34.9
+            },
+            {
+              "what": "Via [Net-(C11-Pad1)] F.Cu - B.Cu",
+              "x": 28.563,
+              "y": 35.373
+            }
+          ]
+        },
+        {
+          "type": "clearance",
+          "severity": "Error",
+          "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1177 mm)",
+          "at": [
+            {
+              "what": "Track [/Waveform output/BUF_B] on F.Cu, length 1.3260 mm",
+              "x": 28.425,
+              "y": 34.9
+            },
+            {
+              "what": "Via [Net-(C11-Pad1)] F.Cu - B.Cu",
+              "x": 28.563,
+              "y": 35.373
+            }
+          ]
+        },
+        {
+          "type": "shorting_items",
+          "severity": "Error",
+          "message": "Items shorting two nets (nets /Waveform output/BUF_B and Net-(C11-Pad1))",
+          "at": [
+            {
+              "what": "Track [/Waveform output/BUF_B] on F.Cu, length 2.1257 mm",
+              "x": 28.5,
+              "y": 35.373
+            },
+            {
+              "what": "Via [Net-(C11-Pad1)] F.Cu - B.Cu",
+              "x": 28.563,
+              "y": 35.373
+            }
+          ]
+        }
+      ],
+      "new_conflicts_count": 5,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 14 of 35 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 15.872027280722524,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "C12.1-U5.7",
+      "planned_connection": "C12.1-U5.7",
+      "alt_pair": 0,
+      "net": 3,
+      "net_name": "/Waveform output/VMID",
+      "stage": "signal",
+      "attempt": 17,
+      "status": "no_copper",
+      "reason": "PNS reached the target but laid 0 mm — existing copper is in the way, at a pad or along the corridor (the verdict below says which). Route from the less-congested pad, rip an adjacent net, or open a corridor. This attempt ran on F.Cu only (no via). The failure is AT U5.7: a 0.150 mm track can start on it (145 of 189 points) but cannot get 2.0 mm away on F.Cu — it is walled in by F.Cu pad U5.6 [/Waveform output/AMP_RUN] (netclass 'Default' 0.150 mm, 0.200 mm from the pad); F.Cu pad U5.8 [Net-(U5-IN2-)] (netclass 'Default' 0.150 mm, 0.200 mm from the pad); board edge [<board edge>] (board setup constraints edge 0.500 mm, 0.775 mm from the pad). Blocked by: U5.7 blocked by F.Cu track [Net-(U5-IN2-)] on the northwest side, 0.150 mm away at (29.851, 29.500), netclass 'Default' needs 0.150 mm; U5.7 blocked by F.Cu pad U5.6 [/Waveform output/AMP_RUN] on the south side, 0.200 mm away at (30.500, 30.500), netclass 'Default' needs 0.150 mm; U5.7 blocked by F.Cu pad U5.8 [Net-(U5-IN2-)] on the north side, 0.200 mm away at (30.500, 29.500), netclass 'Default' needs 0.150 mm; … 5 more in --json `blockers` (north = smaller y, i.e. up in `render`). Rip one of those nets (`pcbr rip --net Net-(U5-IN2-)`), route a different pad pair on the same net, or open a corridor with --waypoints. Before nudging a coordinate, ask where copper actually fits: `pcbr locate --region 28.500,28.000,32.500,32.000 --grid 0.25 --net /Waveform output/VMID --width 0.150 --layer F.Cu` prints a cell-by-cell legality map of that box — `.` = the probe (a via of this net's class, or a track of --width W) may be centred here, `#` other-net clearance, `h` hole, `E` board edge, `K` keepout — judged by this same DRC engine, and lists the free points nearest the centre. Feed one straight into --via-at x,y or --waypoints. (not every dip layer / alternative pad pair was tried: its --budget-per-connection 5s was spent)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu",
+      "blockers": [
+        {
+          "pad": "U5.7",
+          "net": "Net-(U5-IN2-)",
+          "layer": "F.Cu",
+          "kind": "track",
+          "ref": "",
+          "x": 29.850736,
+          "y": 29.5,
+          "gap_mm": 0.149999,
+          "side": "northwest",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": true
+        },
+        {
+          "pad": "U5.7",
+          "net": "/Waveform output/AMP_RUN",
+          "layer": "F.Cu",
+          "kind": "pad",
+          "ref": "U5.6",
+          "x": 30.5,
+          "y": 30.5,
+          "gap_mm": 0.2,
+          "side": "south",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": true
+        },
+        {
+          "pad": "U5.7",
+          "net": "Net-(U5-IN2-)",
+          "layer": "F.Cu",
+          "kind": "pad",
+          "ref": "U5.8",
+          "x": 30.5,
+          "y": 29.5,
+          "gap_mm": 0.2,
+          "side": "north",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": true
+        }
+      ],
+      "blockers_count": 8,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 17 of 35 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 24.000325518625782,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "U1.11-U2.3",
+      "planned_connection": "U1.11-U2.3",
+      "alt_pair": 0,
+      "net": 1,
+      "net_name": "VDD",
+      "stage": "power",
+      "attempt": 18,
+      "status": "refused_conflict",
+      "reason": "backed out: would add an inter-net conflict (clearance/short)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->B.Cu",
+      "new_conflicts": [
+        {
+          "type": "shorting_items",
+          "severity": "Error",
+          "message": "Items shorting two nets (nets /BLE controller/AUDIO_EN and VDD)",
+          "at": [
+            {
+              "what": "Track [/BLE controller/AUDIO_EN] on F.Cu, length 0.8174 mm",
+              "x": 9.399,
+              "y": 14.925
+            },
+            {
+              "what": "Via [VDD] F.Cu - B.Cu",
+              "x": 9.669,
+              "y": 14.75
+            }
+          ]
+        },
+        {
+          "type": "hole_clearance",
+          "severity": "Error",
+          "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0963 mm)",
+          "at": [
+            {
+              "what": "Track [/BLE controller/AUDIO_EN] on F.Cu, length 0.8174 mm",
+              "x": 9.399,
+              "y": 14.925
+            },
+            {
+              "what": "Via [VDD] F.Cu - B.Cu",
+              "x": 9.669,
+              "y": 14.75
+            }
+          ]
+        },
+        {
+          "type": "shorting_items",
+          "severity": "Error",
+          "message": "Items shorting two nets (nets /BLE controller/AUDIO_EN and VDD)",
+          "at": [
+            {
+              "what": "Track [/BLE controller/AUDIO_EN] on F.Cu, length 6.6757 mm",
+              "x": 9.669,
+              "y": 14.925
+            },
+            {
+              "what": "Via [VDD] F.Cu - B.Cu",
+              "x": 9.669,
+              "y": 14.75
+            }
+          ]
+        }
+      ],
+      "new_conflicts_count": 4,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 18 of 35 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 0.7341023430013011,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "C16.1-Q1.2",
+      "planned_connection": "C16.1-Q1.2",
+      "alt_pair": 0,
+      "net": 1,
+      "net_name": "VDD",
+      "stage": "power",
+      "attempt": 24,
+      "status": "laid_not_connected",
+      "reason": "the route reached the target but did not join the pads (a missing via, or a shove that broke an existing trace); the attempt was discarded and nothing was committed",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->B.Cu",
+      "alt_pairs_tried": [
+        {
+          "connection": "C5.1-Q1.2",
+          "status": "laid_not_connected"
+        },
+        {
+          "connection": "Q1.2-U6.5",
+          "status": "laid_not_connected"
+        },
+        {
+          "connection": "C6.1-Q1.2",
+          "status": "laid_not_connected"
+        }
+      ],
+      "blockers": [
+        {
+          "pad": "C16.1",
+          "net": "/BLE controller/AUDIO_EN",
+          "layer": "F.Cu",
+          "kind": "track",
+          "ref": "",
+          "x": 1.869302,
+          "y": 15.944302,
+          "gap_mm": 0.149999,
+          "side": "northwest",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": true
+        },
+        {
+          "pad": "C16.1",
+          "net": "/BLE controller/AUDIO_EN",
+          "layer": "F.Cu",
+          "kind": "track",
+          "ref": "",
+          "x": 1.869302,
+          "y": 17.055698,
+          "gap_mm": 0.149999,
+          "side": "southwest",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": true
+        },
+        {
+          "pad": "C16.1",
+          "net": "/BLE controller/AUDIO_EN",
+          "layer": "F.Cu",
+          "kind": "track",
+          "ref": "",
+          "x": 1.75,
+          "y": 16.5,
+          "gap_mm": 0.15,
+          "side": "west",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": true
+        }
+      ],
+      "blockers_count": 8,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 24 of 35 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 3.508405086360468,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "C6.1-R9.1",
+      "planned_connection": "C6.1-R9.1",
+      "alt_pair": 0,
+      "net": 1,
+      "net_name": "VDD",
+      "stage": "power",
+      "attempt": 25,
+      "status": "laid_not_connected",
+      "reason": "the route reached the target but did not join the pads (a missing via, or a shove that broke an existing trace); the attempt was discarded and nothing was committed (not every dip layer / alternative pad pair was tried: its --budget-per-connection 5s was spent)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->In1.Cu->F.Cu",
+      "blockers": [
+        {
+          "pad": "C6.1",
+          "net": "/BLE controller/POWER_OK",
+          "layer": "F.Cu",
+          "kind": "track",
+          "ref": "",
+          "x": 7.655698,
+          "y": 20.130698,
+          "gap_mm": 0.149999,
+          "side": "southeast",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": true
+        },
+        {
+          "pad": "C6.1",
+          "net": "/BLE controller/POWER_OK",
+          "layer": "F.Cu",
+          "kind": "track",
+          "ref": "",
+          "x": 7.655698,
+          "y": 19.019302,
+          "gap_mm": 0.149999,
+          "side": "northeast",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": true
+        },
+        {
+          "pad": "C6.1",
+          "net": "/BLE controller/POWER_OK",
+          "layer": "F.Cu",
+          "kind": "track",
+          "ref": "",
+          "x": 7.1,
+          "y": 18.9,
+          "gap_mm": 0.15,
+          "side": "north",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": true
+        }
+      ],
+      "blockers_count": 8,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 25 of 35 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 3.7976966703516486,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "C5.1-U1.11",
+      "planned_connection": "C5.1-U1.11",
+      "alt_pair": 0,
+      "net": 1,
+      "net_name": "VDD",
+      "stage": "power",
+      "attempt": 26,
+      "status": "refused_conflict",
+      "reason": "backed out: would add an inter-net conflict (clearance/short) (not every dip layer / alternative pad pair was tried: its --budget-per-connection 5s was spent)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->In1.Cu->F.Cu",
+      "alt_pairs_tried": [
+        {
+          "connection": "C6.1-U1.11",
+          "status": "no_copper"
+        }
+      ],
+      "new_conflicts": [
+        {
+          "type": "clearance",
+          "severity": "Error",
+          "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1177 mm)",
+          "at": [
+            {
+              "what": "Via [/BLE controller/POWER_OK] F.Cu - B.Cu",
+              "x": 7.002,
+              "y": 15.425
+            },
+            {
+              "what": "Via [VDD] F.Cu - B.Cu",
+              "x": 6.603,
+              "y": 16.022
+            }
+          ]
+        },
+        {
+          "type": "clearance",
+          "severity": "Error",
+          "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1177 mm)",
+          "at": [
+            {
+              "what": "Via [/BLE controller/POWER_OK] F.Cu - B.Cu",
+              "x": 7.002,
+              "y": 15.425
+            },
+            {
+              "what": "Via [VDD] F.Cu - B.Cu",
+              "x": 6.603,
+              "y": 16.022
+            }
+          ]
+        },
+        {
+          "type": "clearance",
+          "severity": "Error",
+          "message": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1177 mm)",
+          "at": [
+            {
+              "what": "Via [/BLE controller/POWER_OK] F.Cu - B.Cu",
+              "x": 7.002,
+              "y": 15.425
+            },
+            {
+              "what": "Via [VDD] F.Cu - B.Cu",
+              "x": 6.603,
+              "y": 16.022
+            }
+          ]
+        }
+      ],
+      "new_conflicts_count": 9,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 26 of 35 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 4.183972394746409,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "C3.1-U3.5",
+      "planned_connection": "C3.1-U3.5",
+      "alt_pair": 0,
+      "net": 1,
+      "net_name": "VDD",
+      "stage": "power",
+      "attempt": 33,
+      "status": "laid_not_connected",
+      "reason": "the route reached the target but did not join the pads (a missing via, or a shove that broke an existing trace); the attempt was discarded and nothing was committed (not every dip layer / alternative pad pair was tried: its --budget-per-connection 5s was spent)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "B.Cu->F.Cu",
+      "alt_pairs_tried": [
+        {
+          "connection": "C3.1-U4.4",
+          "status": "laid_not_connected"
+        }
+      ],
+      "blockers": [
+        {
+          "pad": "C3.1",
+          "net": "GND",
+          "layer": "B.Cu",
+          "kind": "pad",
+          "ref": "C3.2",
+          "x": 13.775,
+          "y": 15.0,
+          "gap_mm": 0.65,
+          "side": "east",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": false
+        },
+        {
+          "pad": "U3.5",
+          "net": "/Waveform output/DAC_SCLK",
+          "layer": "F.Cu",
+          "kind": "track",
+          "ref": "",
+          "x": 24.8,
+          "y": 13.0,
+          "gap_mm": 0.875,
+          "side": "south",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": false
+        },
+        {
+          "pad": "U3.5",
+          "net": "/Waveform output/DAC_SCLK",
+          "layer": "F.Cu",
+          "kind": "pad",
+          "ref": "U3.4",
+          "x": 24.65,
+          "y": 13.15,
+          "gap_mm": 0.9,
+          "side": "south",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": false
+        }
+      ],
+      "blockers_count": 5,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 33 of 35 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 12.818078054060992,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "C13.1-C17.1",
+      "planned_connection": "C13.1-C17.1",
+      "alt_pair": 0,
+      "net": 1,
+      "net_name": "VDD",
+      "stage": "power",
+      "attempt": 34,
+      "status": "laid_not_connected",
+      "reason": "the route reached the target but did not join the pads (a missing via, or a shove that broke an existing trace); the attempt was discarded and nothing was committed (not every dip layer / alternative pad pair was tried: its --budget-per-connection 5s was spent)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->In2.Cu->F.Cu",
+      "alt_pairs_tried": [
+        {
+          "connection": "C17.1-U5.10",
+          "status": "laid_not_connected"
+        }
+      ],
+      "blockers": [
+        {
+          "pad": "C13.1",
+          "net": "GND",
+          "layer": "F.Cu",
+          "kind": "pad",
+          "ref": "C13.2",
+          "x": 20.7,
+          "y": 33.82,
+          "gap_mm": 0.4,
+          "side": "north",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": false
+        },
+        {
+          "pad": "C17.1",
+          "net": "GND",
+          "layer": "F.Cu",
+          "kind": "pad",
+          "ref": "C17.2",
+          "x": 9.5,
+          "y": 43.52,
+          "gap_mm": 0.4,
+          "side": "north",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": false
+        },
+        {
+          "pad": "C13.1",
+          "net": "/Waveform output/PIEZO_B",
+          "layer": "F.Cu",
+          "kind": "track",
+          "ref": "",
+          "x": 22.14,
+          "y": 33.34,
+          "gap_mm": 1.602264,
+          "side": "northeast",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": false
+        }
+      ],
+      "blockers_count": 4,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 34 of 35 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 14.816544806398014,
+      "detour_ratio": null,
+      "detour_excessive": false
+    },
+    {
+      "connection": "C14.1-TP1.1",
+      "planned_connection": "C14.1-TP1.1",
+      "alt_pair": 0,
+      "net": 1,
+      "net_name": "VDD",
+      "stage": "power",
+      "attempt": 35,
+      "status": "laid_not_connected",
+      "reason": "the route reached the target but did not join the pads (a missing via, or a shove that broke an existing trace); the attempt was discarded and nothing was committed (not every dip layer / alternative pad pair was tried: its --budget-per-connection 5s was spent)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->In2.Cu->F.Cu",
+      "alt_pairs_tried": [
+        {
+          "connection": "C14.1-U3.5",
+          "status": "laid_not_connected"
+        }
+      ],
+      "blockers": [
+        {
+          "pad": "C14.1",
+          "net": "GND",
+          "layer": "F.Cu",
+          "kind": "pad",
+          "ref": "C14.2",
+          "x": 41.0,
+          "y": -4.32,
+          "gap_mm": 0.4,
+          "side": "south",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": false
+        },
+        {
+          "pad": "TP1.1",
+          "net": "GND",
+          "layer": "F.Cu",
+          "kind": "pad",
+          "ref": "TP2.1",
+          "x": 26.0,
+          "y": 8.7,
+          "gap_mm": 1.2,
+          "side": "south",
+          "via_landing": false,
+          "required_mm": 0.15,
+          "rule": "netclass 'Default'",
+          "binding": false
+        }
+      ],
+      "blockers_count": 2,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 35 of 35 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 19.07271349336533,
+      "detour_ratio": null,
+      "detour_excessive": false
+    }
+  ],
+  "tag": "azure-comet-50",
+  "parent": "happy-quartz-33"
+}

@@ -1,0 +1,3162 @@
+{
+  "count": 155,
+  "errors": 99,
+  "warnings": 56,
+  "unrouted": 92,
+  "unconnected": 92,
+  "complete": false,
+  "shown": 155,
+  "truncated": false,
+  "limit": 200,
+  "by_type": {
+    "courtyards_overlap": 2,
+    "items_not_allowed": 2,
+    "malformed_courtyard": 1,
+    "shorting_items": 1,
+    "silk_edge_clearance": 2,
+    "silk_over_copper": 25,
+    "silk_overlap": 29,
+    "solder_mask_bridge": 1,
+    "unconnected_items": 92
+  },
+  "by_rule": {
+    "courtyards_overlap: board setup constraints courtyard": 2,
+    "items_not_allowed: keepout area of U1": 2,
+    "silk_edge_clearance: board setup constraints silk": 2,
+    "silk_overlap: board setup constraints silk": 29,
+    "solder_mask_bridge: board setup solder mask min width": 1
+  },
+  "rules": {
+    "project": "hardware/cal-source-a1.kicad_pro",
+    "rule_file": null
+  },
+  "scope": {
+    "counts": "all_violations",
+    "types": null,
+    "includes_unconnected": true,
+    "quick": false,
+    "region": null
+  },
+  "violations": [
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "shorting_items",
+      "message": "Items shorting two nets (nets GND and VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of C1 on F.Cu",
+          "x": 3.7,
+          "y": 24.475,
+          "uuid": "0fe2c411-9cdc-4d33-b9ff-950d29763ba7"
+        },
+        {
+          "what": "Pad 2 of C2 on F.Cu",
+          "x": 3.7,
+          "y": 25.525,
+          "uuid": "3842c113-c0ce-4753-8bde-08291d99687e"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "solder_mask_bridge",
+      "message": "Front solder mask aperture bridges items with different nets",
+      "at": [
+        {
+          "what": "Pad 2 of C2 on F.Cu",
+          "x": 3.7,
+          "y": 25.525,
+          "uuid": "3842c113-c0ce-4753-8bde-08291d99687e"
+        },
+        {
+          "what": "Pad 1 of C1 on F.Cu",
+          "x": 3.7,
+          "y": 24.475,
+          "uuid": "0fe2c411-9cdc-4d33-b9ff-950d29763ba7"
+        }
+      ],
+      "rule": "board setup solder mask min width"
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "items_not_allowed",
+      "message": "Items not allowed (keepout area of U1)",
+      "at": [
+        {
+          "what": "Pad 40 of U1 on F.Cu",
+          "x": 16.9,
+          "y": 5.75,
+          "uuid": "a0dff03c-360a-4e7d-8f1f-79b2e5e8d6a1"
+        }
+      ],
+      "rule": "keepout area of U1"
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "items_not_allowed",
+      "message": "Items not allowed (keepout area of U1)",
+      "at": [
+        {
+          "what": "Pad 41 of U1 on F.Cu",
+          "x": 16.9,
+          "y": 7.15,
+          "uuid": "0b53de22-428f-4841-a774-f28d0906cfd1"
+        }
+      ],
+      "rule": "keepout area of U1"
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "malformed_courtyard",
+      "message": "(not a closed shape)",
+      "at": [
+        {
+          "what": "Footprint BT1",
+          "x": 14.0,
+          "y": 29.0,
+          "uuid": "5bed8db2-f0a9-4f63-ab1e-872f98fc86a8"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "courtyards_overlap",
+      "message": "Courtyards overlap",
+      "at": [
+        {
+          "what": "Footprint U2",
+          "x": 9.0,
+          "y": 15.0,
+          "uuid": "0704b5fa-3b27-4a30-b16e-cc3326bdada6"
+        },
+        {
+          "what": "Footprint C3",
+          "x": 12.0,
+          "y": 15.0,
+          "uuid": "206f3737-ef58-492c-92e2-3d194c8663ef"
+        }
+      ],
+      "rule": "board setup constraints courtyard"
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "courtyards_overlap",
+      "message": "Courtyards overlap",
+      "at": [
+        {
+          "what": "Footprint C2",
+          "x": 3.7,
+          "y": 27.0,
+          "uuid": "4c005310-9270-453c-bd2d-a8cfec4a08c5"
+        },
+        {
+          "what": "Footprint C1",
+          "x": 3.7,
+          "y": 23.0,
+          "uuid": "793486c0-b6c6-43de-8778-2cf16d89cc96"
+        }
+      ],
+      "rule": "board setup constraints courtyard"
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 11 of U1 [VDD]",
+          "x": 9.4,
+          "y": 14.5,
+          "uuid": "f14339e7-2f3d-475a-92df-d15e49d7740a"
+        },
+        {
+          "what": "Pad 3 of U2 [VDD]",
+          "x": 9.938,
+          "y": 15.0,
+          "uuid": "24c535cd-806a-4105-9b48-b133aa965fb9"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 3 of U2 [VDD]",
+          "x": 9.938,
+          "y": 15.0,
+          "uuid": "24c535cd-806a-4105-9b48-b133aa965fb9"
+        },
+        {
+          "what": "Pad 1 of C3 [VDD]",
+          "x": 11.225,
+          "y": 15.0,
+          "uuid": "58b812bd-d09c-41e5-8e48-a7eb4375eb0c"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of C5 [VDD]",
+          "x": 5.725,
+          "y": 16.5,
+          "uuid": "8479d91a-a210-4292-81a5-a1bd8ccf7f60"
+        },
+        {
+          "what": "Pad 5 of U6 [VDD]",
+          "x": 4.95,
+          "y": 18.35,
+          "uuid": "f88e1c67-4e16-4440-8fd7-c8d2c18ecf2a"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 5 of U6 [VDD]",
+          "x": 4.95,
+          "y": 18.35,
+          "uuid": "f88e1c67-4e16-4440-8fd7-c8d2c18ecf2a"
+        },
+        {
+          "what": "Pad 1 of C6 [VDD]",
+          "x": 7.1,
+          "y": 19.575,
+          "uuid": "36c27d99-13f9-4257-9be6-899b29782cd4"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of C1 [VDD]",
+          "x": 3.7,
+          "y": 24.475,
+          "uuid": "0fe2c411-9cdc-4d33-b9ff-950d29763ba7"
+        },
+        {
+          "what": "Pad 1 of R9 [VDD]",
+          "x": 6.5,
+          "y": 23.325,
+          "uuid": "2c2d7403-5fc6-4333-a087-d8cdb70b7e06"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of C16 [VDD]",
+          "x": 2.425,
+          "y": 16.5,
+          "uuid": "57183aad-bab5-47cc-ab57-3caec41460a7"
+        },
+        {
+          "what": "Pad 5 of U6 [VDD]",
+          "x": 4.95,
+          "y": 18.35,
+          "uuid": "f88e1c67-4e16-4440-8fd7-c8d2c18ecf2a"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 4 of U4 [VDD]",
+          "x": 24.65,
+          "y": 20.15,
+          "uuid": "cfb3cc3a-966e-4500-9332-f1d57d0924a2"
+        },
+        {
+          "what": "Pad 1 of C14 [VDD]",
+          "x": 26.0,
+          "y": 17.275,
+          "uuid": "6458711f-f3e7-4129-aa93-4f893b221626"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 10 of U5 [VDD]",
+          "x": 26.0,
+          "y": 28.5,
+          "uuid": "2191c1c6-9c40-4f73-b777-83f4f6974d75"
+        },
+        {
+          "what": "Pad 1 of C15 [VDD]",
+          "x": 23.025,
+          "y": 26.8,
+          "uuid": "7c8e05c0-ace6-4569-b964-89d7e24323d6"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 2 of Q1 [VDD]",
+          "x": 3.063,
+          "y": 13.05,
+          "uuid": "42272cf1-6016-4f93-b59f-276067f039df"
+        },
+        {
+          "what": "Pad 1 of C16 [VDD]",
+          "x": 2.425,
+          "y": 16.5,
+          "uuid": "57183aad-bab5-47cc-ab57-3caec41460a7"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of R9 [VDD]",
+          "x": 6.5,
+          "y": 23.325,
+          "uuid": "2c2d7403-5fc6-4333-a087-d8cdb70b7e06"
+        },
+        {
+          "what": "Pad 1 of C6 [VDD]",
+          "x": 7.1,
+          "y": 19.575,
+          "uuid": "36c27d99-13f9-4257-9be6-899b29782cd4"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of TP1 [VDD]",
+          "x": 26.0,
+          "y": 6.5,
+          "uuid": "6e9355d7-52d4-48bb-b2bd-5731bad4445f"
+        },
+        {
+          "what": "Pad 1 of C13 [VDD]",
+          "x": 22.225,
+          "y": 5.8,
+          "uuid": "fdd75cb9-dc19-47c0-9667-9bc6a571bb95"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of C2 [VDD]",
+          "x": 3.7,
+          "y": 28.475,
+          "uuid": "cd38f073-db0b-4101-bbb6-6e3abe3f8505"
+        },
+        {
+          "what": "Pad 1 of C1 [VDD]",
+          "x": 3.7,
+          "y": 24.475,
+          "uuid": "0fe2c411-9cdc-4d33-b9ff-950d29763ba7"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 11 of U1 [VDD]",
+          "x": 9.4,
+          "y": 14.5,
+          "uuid": "f14339e7-2f3d-475a-92df-d15e49d7740a"
+        },
+        {
+          "what": "Pad 1 of C5 [VDD]",
+          "x": 5.725,
+          "y": 16.5,
+          "uuid": "8479d91a-a210-4292-81a5-a1bd8ccf7f60"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of TP1 [VDD]",
+          "x": 26.0,
+          "y": 6.5,
+          "uuid": "6e9355d7-52d4-48bb-b2bd-5731bad4445f"
+        },
+        {
+          "what": "Pad 5 of U3 [VDD]",
+          "x": 24.65,
+          "y": 11.85,
+          "uuid": "4dc7a26a-e14e-49d3-9a0f-7395e8620128"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of C14 [VDD]",
+          "x": 26.0,
+          "y": 17.275,
+          "uuid": "6458711f-f3e7-4129-aa93-4f893b221626"
+        },
+        {
+          "what": "Pad 5 of U3 [VDD]",
+          "x": 24.65,
+          "y": 11.85,
+          "uuid": "4dc7a26a-e14e-49d3-9a0f-7395e8620128"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of C15 [VDD]",
+          "x": 23.025,
+          "y": 26.8,
+          "uuid": "7c8e05c0-ace6-4569-b964-89d7e24323d6"
+        },
+        {
+          "what": "Pad 4 of U4 [VDD]",
+          "x": 24.65,
+          "y": 20.15,
+          "uuid": "cfb3cc3a-966e-4500-9332-f1d57d0924a2"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net VDD)",
+      "at": [
+        {
+          "what": "Pad 1 of C3 [VDD]",
+          "x": 11.225,
+          "y": 15.0,
+          "uuid": "58b812bd-d09c-41e5-8e48-a7eb4375eb0c"
+        },
+        {
+          "what": "Pad 5 of U3 [VDD]",
+          "x": 24.65,
+          "y": 11.85,
+          "uuid": "4dc7a26a-e14e-49d3-9a0f-7395e8620128"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 1 of U2 [GND]",
+          "x": 8.063,
+          "y": 15.95,
+          "uuid": "3d91821a-afca-47db-9785-d10e4fd82c5c"
+        },
+        {
+          "what": "Pad 2 of C5 [GND]",
+          "x": 7.275,
+          "y": 16.5,
+          "uuid": "5b3f1cd8-6278-48ea-97bf-815353bdc9bc"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C5 [GND]",
+          "x": 7.275,
+          "y": 16.5,
+          "uuid": "5b3f1cd8-6278-48ea-97bf-815353bdc9bc"
+        },
+        {
+          "what": "Pad 2 of C6 [GND]",
+          "x": 7.1,
+          "y": 18.025,
+          "uuid": "d130abd3-2a50-4132-b4bf-54676e745621"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 1 of Q1 [GND]",
+          "x": 3.063,
+          "y": 14.95,
+          "uuid": "ae50592b-8d51-4409-95d0-91ac1b228cec"
+        },
+        {
+          "what": "Pad 2 of C16 [GND]",
+          "x": 3.975,
+          "y": 16.5,
+          "uuid": "b839323d-959c-41d8-9869-82e17281e7d1"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 1 of U2 [GND]",
+          "x": 8.063,
+          "y": 15.95,
+          "uuid": "3d91821a-afca-47db-9785-d10e4fd82c5c"
+        },
+        {
+          "what": "Pad 12 of U1 [GND]",
+          "x": 9.8,
+          "y": 16.6,
+          "uuid": "02ee74ca-968f-4299-8d63-ed7d43d0eae4"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 3 of U6 [GND]",
+          "x": 3.05,
+          "y": 19.65,
+          "uuid": "165b1a30-0598-4ccc-a124-ef8be1f59833"
+        },
+        {
+          "what": "Pad 2 of C1 [GND]",
+          "x": 3.7,
+          "y": 21.525,
+          "uuid": "b510695e-bda7-4054-9f89-a40bea524ed5"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C10 [GND]",
+          "x": 26.48,
+          "y": 24.5,
+          "uuid": "bc2dae99-ca6d-41ea-87f1-d241b43ed158"
+        },
+        {
+          "what": "Pad 2 of C9 [GND]",
+          "x": 26.48,
+          "y": 22.5,
+          "uuid": "d868f96e-a9c6-4631-93f1-bed43198e91a"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of R1 [GND]",
+          "x": 23.0,
+          "y": 7.675,
+          "uuid": "f5d53330-adab-4b71-9f4a-46eb93ce4f01"
+        },
+        {
+          "what": "Pad 2 of C13 [GND]",
+          "x": 23.775,
+          "y": 5.8,
+          "uuid": "84b3ba85-974f-466f-b52f-8e6a3283d05a"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C6 [GND]",
+          "x": 7.1,
+          "y": 18.025,
+          "uuid": "d130abd3-2a50-4132-b4bf-54676e745621"
+        },
+        {
+          "what": "Pad 2 of C7 [GND]",
+          "x": 9.0,
+          "y": 19.225,
+          "uuid": "8864182b-a197-43fe-8ba3-77a8defc54d4"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C2 [GND]",
+          "x": 3.7,
+          "y": 25.525,
+          "uuid": "3842c113-c0ce-4753-8bde-08291d99687e"
+        },
+        {
+          "what": "Pad 2 of R10 [GND]",
+          "x": 6.5,
+          "y": 24.975,
+          "uuid": "cbed4e28-e402-44a7-a450-0f0e3920ac79"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C15 [GND]",
+          "x": 24.575,
+          "y": 26.8,
+          "uuid": "5426f534-b7c8-46c9-88da-b01de1d26491"
+        },
+        {
+          "what": "Pad 2 of C10 [GND]",
+          "x": 26.48,
+          "y": 24.5,
+          "uuid": "bc2dae99-ca6d-41ea-87f1-d241b43ed158"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 1 of TP2 [GND]",
+          "x": 26.0,
+          "y": 8.7,
+          "uuid": "66d5ce9e-718a-4439-bdff-170edd556e70"
+        },
+        {
+          "what": "Pad 2 of R1 [GND]",
+          "x": 23.0,
+          "y": 7.675,
+          "uuid": "f5d53330-adab-4b71-9f4a-46eb93ce4f01"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C16 [GND]",
+          "x": 3.975,
+          "y": 16.5,
+          "uuid": "b839323d-959c-41d8-9869-82e17281e7d1"
+        },
+        {
+          "what": "Pad 3 of U6 [GND]",
+          "x": 3.05,
+          "y": 19.65,
+          "uuid": "165b1a30-0598-4ccc-a124-ef8be1f59833"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C16 [GND]",
+          "x": 3.975,
+          "y": 16.5,
+          "uuid": "b839323d-959c-41d8-9869-82e17281e7d1"
+        },
+        {
+          "what": "Pad 2 of C5 [GND]",
+          "x": 7.275,
+          "y": 16.5,
+          "uuid": "5b3f1cd8-6278-48ea-97bf-815353bdc9bc"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of R10 [GND]",
+          "x": 6.5,
+          "y": 24.975,
+          "uuid": "cbed4e28-e402-44a7-a450-0f0e3920ac79"
+        },
+        {
+          "what": "Pad 2 of C12 [GND]",
+          "x": 6.5,
+          "y": 28.325,
+          "uuid": "03293b5e-aa90-43c8-876d-09266b17155f"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C3 [GND]",
+          "x": 12.775,
+          "y": 15.0,
+          "uuid": "b0aaa5fb-bffc-457e-9104-79769326373c"
+        },
+        {
+          "what": "Pad 12 of U1 [GND]",
+          "x": 9.8,
+          "y": 16.6,
+          "uuid": "02ee74ca-968f-4299-8d63-ed7d43d0eae4"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 5 of U4 [GND]",
+          "x": 24.65,
+          "y": 19.5,
+          "uuid": "47ece08a-0c42-4ee7-9bac-05d38f1adb2a"
+        },
+        {
+          "what": "Pad 2 of C9 [GND]",
+          "x": 26.48,
+          "y": 22.5,
+          "uuid": "d868f96e-a9c6-4631-93f1-bed43198e91a"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C1 [GND]",
+          "x": 3.7,
+          "y": 21.525,
+          "uuid": "b510695e-bda7-4054-9f89-a40bea524ed5"
+        },
+        {
+          "what": "Pad 2 of C2 [GND]",
+          "x": 3.7,
+          "y": 25.525,
+          "uuid": "3842c113-c0ce-4753-8bde-08291d99687e"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 5 of U4 [GND]",
+          "x": 24.65,
+          "y": 19.5,
+          "uuid": "47ece08a-0c42-4ee7-9bac-05d38f1adb2a"
+        },
+        {
+          "what": "Pad 2 of C14 [GND]",
+          "x": 26.0,
+          "y": 15.725,
+          "uuid": "6b6e3fd7-bb4b-4afd-be3a-5c21e3847c5c"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C14 [GND]",
+          "x": 26.0,
+          "y": 15.725,
+          "uuid": "6b6e3fd7-bb4b-4afd-be3a-5c21e3847c5c"
+        },
+        {
+          "what": "Pad 3 of U3 [GND]",
+          "x": 22.75,
+          "y": 13.15,
+          "uuid": "4927355b-ef42-40f9-9359-e602611d4b2d"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 4 of U5 [GND]",
+          "x": 21.6,
+          "y": 30.0,
+          "uuid": "1d7ceca3-3399-4ee0-a88a-7cb16fc9e02b"
+        },
+        {
+          "what": "Pad 2 of C15 [GND]",
+          "x": 24.575,
+          "y": 26.8,
+          "uuid": "5426f534-b7c8-46c9-88da-b01de1d26491"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C8 [GND]",
+          "x": 14.0,
+          "y": 19.225,
+          "uuid": "c127b9c0-9a51-4375-9924-3b6567edf614"
+        },
+        {
+          "what": "Pad 2 of C3 [GND]",
+          "x": 12.775,
+          "y": 15.0,
+          "uuid": "b0aaa5fb-bffc-457e-9104-79769326373c"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C8 [GND]",
+          "x": 14.0,
+          "y": 19.225,
+          "uuid": "c127b9c0-9a51-4375-9924-3b6567edf614"
+        },
+        {
+          "what": "Pad 24 of U1 [GND]",
+          "x": 18.2,
+          "y": 16.6,
+          "uuid": "44e56083-fcdd-42f6-9cc4-92297ac51c3d"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of R1 [GND]",
+          "x": 23.0,
+          "y": 7.675,
+          "uuid": "f5d53330-adab-4b71-9f4a-46eb93ce4f01"
+        },
+        {
+          "what": "Pad 39 of U1 [GND]",
+          "x": 18.6,
+          "y": 5.2,
+          "uuid": "84fe079a-1d69-401e-8527-cca3e6f930e9"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C4 [GND]",
+          "x": 7.375,
+          "y": 10.6,
+          "uuid": "2474f636-cc31-4351-a32d-0d3dea793cfc"
+        },
+        {
+          "what": "Pad 1 of U2 [GND]",
+          "x": 8.063,
+          "y": 15.95,
+          "uuid": "3d91821a-afca-47db-9785-d10e4fd82c5c"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 3 of U3 [GND]",
+          "x": 22.75,
+          "y": 13.15,
+          "uuid": "4927355b-ef42-40f9-9359-e602611d4b2d"
+        },
+        {
+          "what": "Pad 2 of R1 [GND]",
+          "x": 23.0,
+          "y": 7.675,
+          "uuid": "f5d53330-adab-4b71-9f4a-46eb93ce4f01"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 3 of U3 [GND]",
+          "x": 22.75,
+          "y": 13.15,
+          "uuid": "4927355b-ef42-40f9-9359-e602611d4b2d"
+        },
+        {
+          "what": "Pad 24 of U1 [GND]",
+          "x": 18.2,
+          "y": 16.6,
+          "uuid": "44e56083-fcdd-42f6-9cc4-92297ac51c3d"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 1 of U1 [GND]",
+          "x": 9.4,
+          "y": 5.2,
+          "uuid": "40e2316c-d889-40e5-ba7c-d31dcf099eaf"
+        },
+        {
+          "what": "Pad 2 of C4 [GND]",
+          "x": 7.375,
+          "y": 10.6,
+          "uuid": "2474f636-cc31-4351-a32d-0d3dea793cfc"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net GND)",
+      "at": [
+        {
+          "what": "Pad 2 of C12 [GND]",
+          "x": 6.5,
+          "y": 28.325,
+          "uuid": "03293b5e-aa90-43c8-876d-09266b17155f"
+        },
+        {
+          "what": "Pad 2 of BT1 [GND]",
+          "x": 14.0,
+          "y": 29.0,
+          "uuid": "a006d9ef-9a9f-4c51-8262-17a45a051601"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/VMID)",
+      "at": [
+        {
+          "what": "Pad 1 of R10 [/Waveform output/VMID]",
+          "x": 6.5,
+          "y": 26.625,
+          "uuid": "cb166bda-ccce-425f-945c-93ec5e55369f"
+        },
+        {
+          "what": "Pad 1 of C12 [/Waveform output/VMID]",
+          "x": 6.5,
+          "y": 29.875,
+          "uuid": "88bcb61f-cd96-494b-817e-d4ec8b57114e"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/VMID)",
+      "at": [
+        {
+          "what": "Pad 2 of R9 [/Waveform output/VMID]",
+          "x": 6.5,
+          "y": 21.675,
+          "uuid": "a9480479-3ca2-4b96-a26a-b72bb89a6c5c"
+        },
+        {
+          "what": "Pad 1 of R10 [/Waveform output/VMID]",
+          "x": 6.5,
+          "y": 26.625,
+          "uuid": "cb166bda-ccce-425f-945c-93ec5e55369f"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/VMID)",
+      "at": [
+        {
+          "what": "Pad 1 of C12 [/Waveform output/VMID]",
+          "x": 6.5,
+          "y": 29.875,
+          "uuid": "88bcb61f-cd96-494b-817e-d4ec8b57114e"
+        },
+        {
+          "what": "Pad 7 of U5 [/Waveform output/VMID]",
+          "x": 26.0,
+          "y": 30.0,
+          "uuid": "0cbef1f6-212a-41aa-9788-55de562fa687"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/SCK)",
+      "at": [
+        {
+          "what": "Pad 2 of U3 [/BLE controller/SCK]",
+          "x": 22.75,
+          "y": 12.5,
+          "uuid": "15b670b5-dca7-46e7-b0dc-4535b3dae155"
+        },
+        {
+          "what": "Pad 26 of U1 [/BLE controller/SCK]",
+          "x": 18.6,
+          "y": 14.5,
+          "uuid": "0f0f2a61-7214-4689-9ef7-1d5a05bb5866"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/DAC_SCLK)",
+      "at": [
+        {
+          "what": "Pad 1 of TP6 [/Waveform output/DAC_SCLK]",
+          "x": 26.5,
+          "y": 13.0,
+          "uuid": "29e48eff-2f15-4dcf-bf82-264a78553154"
+        },
+        {
+          "what": "Pad 4 of U3 [/Waveform output/DAC_SCLK]",
+          "x": 24.65,
+          "y": 13.15,
+          "uuid": "37951cff-2f46-4d6b-9e07-a8e889779b8d"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/DAC_SCLK)",
+      "at": [
+        {
+          "what": "Pad 4 of U3 [/Waveform output/DAC_SCLK]",
+          "x": 24.65,
+          "y": 13.15,
+          "uuid": "37951cff-2f46-4d6b-9e07-a8e889779b8d"
+        },
+        {
+          "what": "Pad 2 of U4 [/Waveform output/DAC_SCLK]",
+          "x": 22.75,
+          "y": 19.5,
+          "uuid": "f96663c4-7b13-45d3-ac06-c05cb6959b51"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/AUDIO_EN)",
+      "at": [
+        {
+          "what": "Pad 28 of U1 [/BLE controller/AUDIO_EN]",
+          "x": 18.6,
+          "y": 13.1,
+          "uuid": "a4fa3b9c-b399-4914-913b-871ff3abc3ba"
+        },
+        {
+          "what": "Pad 1 of R1 [/BLE controller/AUDIO_EN]",
+          "x": 23.0,
+          "y": 9.325,
+          "uuid": "c97c92c4-b433-4221-a9cb-f4525883c90f"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/AUDIO_EN)",
+      "at": [
+        {
+          "what": "Pad 1 of U6 [/BLE controller/AUDIO_EN]",
+          "x": 3.05,
+          "y": 18.35,
+          "uuid": "6c51474f-350d-47cb-b746-04269e6ec519"
+        },
+        {
+          "what": "Pad 28 of U1 [/BLE controller/AUDIO_EN]",
+          "x": 18.6,
+          "y": 13.1,
+          "uuid": "a4fa3b9c-b399-4914-913b-871ff3abc3ba"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/POWER_OK)",
+      "at": [
+        {
+          "what": "Pad 2 of U6 [/Waveform output/POWER_OK]",
+          "x": 3.05,
+          "y": 19.0,
+          "uuid": "2e0096f9-4683-40e1-a20d-573d393e1ed6"
+        },
+        {
+          "what": "Pad 2 of U2 [/Waveform output/POWER_OK]",
+          "x": 8.063,
+          "y": 14.05,
+          "uuid": "6a19c7c6-0ec0-468e-928e-cd699f56dbe1"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/AMP_RUN)",
+      "at": [
+        {
+          "what": "Pad 5 of U5 [/Waveform output/AMP_RUN]",
+          "x": 21.6,
+          "y": 30.5,
+          "uuid": "b2974a16-c3ac-4776-bd1c-f089d910b210"
+        },
+        {
+          "what": "Pad 6 of U5 [/Waveform output/AMP_RUN]",
+          "x": 26.0,
+          "y": 30.5,
+          "uuid": "317e29d1-3685-463e-97ff-a1049eaf3821"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/AMP_RUN)",
+      "at": [
+        {
+          "what": "Pad 4 of U6 [/Waveform output/AMP_RUN]",
+          "x": 4.95,
+          "y": 19.65,
+          "uuid": "8f5e02c4-fcb8-4753-ba7b-63c943a4a25d"
+        },
+        {
+          "what": "Pad 5 of U5 [/Waveform output/AMP_RUN]",
+          "x": 21.6,
+          "y": 30.5,
+          "uuid": "b2974a16-c3ac-4776-bd1c-f089d910b210"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net Net-(C9-Pad1))",
+      "at": [
+        {
+          "what": "Pad 1 of C9 [Net-(C9-Pad1)]",
+          "x": 25.52,
+          "y": 22.5,
+          "uuid": "be927828-7803-444c-881c-6e9c4fa3d389"
+        },
+        {
+          "what": "Pad 2 of R2 [Net-(C9-Pad1)]",
+          "x": 23.51,
+          "y": 22.5,
+          "uuid": "1eb21ae2-c709-4a17-a032-14ccce5b5ea0"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net Net-(C9-Pad1))",
+      "at": [
+        {
+          "what": "Pad 2 of R2 [Net-(C9-Pad1)]",
+          "x": 23.51,
+          "y": 22.5,
+          "uuid": "1eb21ae2-c709-4a17-a032-14ccce5b5ea0"
+        },
+        {
+          "what": "Pad 1 of R3 [Net-(C9-Pad1)]",
+          "x": 22.49,
+          "y": 24.5,
+          "uuid": "ddd520e0-d932-48ef-9c8c-852482465e2f"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/AUDIO_LP)",
+      "at": [
+        {
+          "what": "Pad 1 of C10 [/Waveform output/AUDIO_LP]",
+          "x": 25.52,
+          "y": 24.5,
+          "uuid": "4306c2a4-de22-47ab-9bef-91a7f2cdaf1b"
+        },
+        {
+          "what": "Pad 2 of R3 [/Waveform output/AUDIO_LP]",
+          "x": 23.51,
+          "y": 24.5,
+          "uuid": "b06888bd-0792-4a9d-86d0-1fa0b17cdf07"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/AUDIO_LP)",
+      "at": [
+        {
+          "what": "Pad 2 of R3 [/Waveform output/AUDIO_LP]",
+          "x": 23.51,
+          "y": 24.5,
+          "uuid": "b06888bd-0792-4a9d-86d0-1fa0b17cdf07"
+        },
+        {
+          "what": "Pad 3 of U5 [/Waveform output/AUDIO_LP]",
+          "x": 21.6,
+          "y": 29.5,
+          "uuid": "3b9aaa1a-71a7-4022-90a3-cfbb9362e65a"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/BUF_B)",
+      "at": [
+        {
+          "what": "Pad 1 of R7 [/Waveform output/BUF_B]",
+          "x": 22.975,
+          "y": 38.0,
+          "uuid": "ca4297bb-a7fc-461f-b4ff-3fe8a29a6e4d"
+        },
+        {
+          "what": "Pad 2 of R5 [/Waveform output/BUF_B]",
+          "x": 24.625,
+          "y": 34.2,
+          "uuid": "0b135e38-14f2-41e7-afb8-5697571f3eb3"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/BUF_B)",
+      "at": [
+        {
+          "what": "Pad 2 of R5 [/Waveform output/BUF_B]",
+          "x": 24.625,
+          "y": 34.2,
+          "uuid": "0b135e38-14f2-41e7-afb8-5697571f3eb3"
+        },
+        {
+          "what": "Pad 9 of U5 [/Waveform output/BUF_B]",
+          "x": 26.0,
+          "y": 29.0,
+          "uuid": "ba3fa755-7fcf-453f-a937-7310e92bbe7b"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/PIEZO_B)",
+      "at": [
+        {
+          "what": "Pad 1 of TP9 [/Waveform output/PIEZO_B]",
+          "x": 20.0,
+          "y": 19.2,
+          "uuid": "099f37b7-3726-4c3f-8de2-873d1978d173"
+        },
+        {
+          "what": "Pad 2 of R8 [/Waveform output/PIEZO_B]",
+          "x": 18.325,
+          "y": 22.1,
+          "uuid": "70f77d5f-402e-452e-9a51-27d0b3b6962b"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/PIEZO_B)",
+      "at": [
+        {
+          "what": "Pad 2 of BZ1 [/Waveform output/PIEZO_B]",
+          "x": 19.6,
+          "y": 30.8,
+          "uuid": "ab83e533-fd7b-4802-8884-5796caaec88a"
+        },
+        {
+          "what": "Pad 2 of R7 [/Waveform output/PIEZO_B]",
+          "x": 24.625,
+          "y": 38.0,
+          "uuid": "20c53a56-e993-47a4-a6da-3ca12f7dcca4"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/PIEZO_B)",
+      "at": [
+        {
+          "what": "Pad 2 of R8 [/Waveform output/PIEZO_B]",
+          "x": 18.325,
+          "y": 22.1,
+          "uuid": "70f77d5f-402e-452e-9a51-27d0b3b6962b"
+        },
+        {
+          "what": "Pad 2 of BZ1 [/Waveform output/PIEZO_B]",
+          "x": 19.6,
+          "y": 30.8,
+          "uuid": "ab83e533-fd7b-4802-8884-5796caaec88a"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/LRCK)",
+      "at": [
+        {
+          "what": "Pad 1 of U4 [/BLE controller/LRCK]",
+          "x": 22.75,
+          "y": 18.85,
+          "uuid": "e86b067d-f9c8-4dd3-81cb-e8ca45c46ba6"
+        },
+        {
+          "what": "Pad 1 of TP7 [/BLE controller/LRCK]",
+          "x": 26.5,
+          "y": 19.0,
+          "uuid": "17cf543e-0870-41a4-8fac-f5c23efce77a"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/LRCK)",
+      "at": [
+        {
+          "what": "Pad 25 of U1 [/BLE controller/LRCK]",
+          "x": 18.6,
+          "y": 15.2,
+          "uuid": "12944c7d-6e37-4682-a5a2-b4a549459c93"
+        },
+        {
+          "what": "Pad 1 of U4 [/BLE controller/LRCK]",
+          "x": 22.75,
+          "y": 18.85,
+          "uuid": "e86b067d-f9c8-4dd3-81cb-e8ca45c46ba6"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Cell supply/BAT_SWITCHED)",
+      "at": [
+        {
+          "what": "Pad 1 of S1 [/Cell supply/BAT_SWITCHED]",
+          "x": 4.93,
+          "y": 33.05,
+          "uuid": "aeb34e79-84fa-470a-875a-7a740ba27214"
+        },
+        {
+          "what": "Pad 3 of Q1 [/Cell supply/BAT_SWITCHED]",
+          "x": 4.938,
+          "y": 14.0,
+          "uuid": "cfd61bcc-25cf-446c-87b5-3a45104ebaba"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net Net-(BT1-+))",
+      "at": [
+        {
+          "what": "Pad 1 of BT1 [Net-(BT1-+)]",
+          "x": 2.095,
+          "y": 29.0,
+          "uuid": "0a8704b4-43f2-434e-b292-7ed466d9475e"
+        },
+        {
+          "what": "Pad 2 of S1 [Net-(BT1-+)]",
+          "x": 4.93,
+          "y": 36.05,
+          "uuid": "97742209-23b9-4173-a5d4-aac00a29bb62"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net Net-(BT1-+))",
+      "at": [
+        {
+          "what": "Pad 2 of S1 [Net-(BT1-+)]",
+          "x": 4.93,
+          "y": 36.05,
+          "uuid": "97742209-23b9-4173-a5d4-aac00a29bb62"
+        },
+        {
+          "what": "Pad 1 of BT1 [Net-(BT1-+)]",
+          "x": 25.905,
+          "y": 29.0,
+          "uuid": "237a22d9-7fbf-4c4b-9699-71ba4b291449"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/BUF_A)",
+      "at": [
+        {
+          "what": "Pad 1 of U5 [/Waveform output/BUF_A]",
+          "x": 21.6,
+          "y": 28.5,
+          "uuid": "2bbd9414-54ed-4f3c-8ab4-bb8e58b1bba8"
+        },
+        {
+          "what": "Pad 2 of U5 [/Waveform output/BUF_A]",
+          "x": 21.6,
+          "y": 29.0,
+          "uuid": "d12e5c7b-c90c-489d-b84a-ce47cd6d4f69"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/BUF_A)",
+      "at": [
+        {
+          "what": "Pad 1 of R6 [/Waveform output/BUF_A]",
+          "x": 22.975,
+          "y": 36.2,
+          "uuid": "7459e287-6d9d-4879-aab0-c5279bff7dad"
+        },
+        {
+          "what": "Pad 1 of R4 [/Waveform output/BUF_A]",
+          "x": 22.975,
+          "y": 32.5,
+          "uuid": "b2f04534-81cd-4c48-b615-9f4b47353ce3"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/BUF_A)",
+      "at": [
+        {
+          "what": "Pad 1 of R4 [/Waveform output/BUF_A]",
+          "x": 22.975,
+          "y": 32.5,
+          "uuid": "b2f04534-81cd-4c48-b615-9f4b47353ce3"
+        },
+        {
+          "what": "Pad 2 of U5 [/Waveform output/BUF_A]",
+          "x": 21.6,
+          "y": 29.0,
+          "uuid": "d12e5c7b-c90c-489d-b84a-ce47cd6d4f69"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/INV_SUM)",
+      "at": [
+        {
+          "what": "Pad 1 of R5 [/Waveform output/INV_SUM]",
+          "x": 22.975,
+          "y": 34.2,
+          "uuid": "dbab0187-5e90-4244-920f-ca50d2de24ce"
+        },
+        {
+          "what": "Pad 2 of R4 [/Waveform output/INV_SUM]",
+          "x": 24.625,
+          "y": 32.5,
+          "uuid": "478a3586-796b-45d9-9cb3-699114301853"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/INV_SUM)",
+      "at": [
+        {
+          "what": "Pad 2 of R4 [/Waveform output/INV_SUM]",
+          "x": 24.625,
+          "y": 32.5,
+          "uuid": "478a3586-796b-45d9-9cb3-699114301853"
+        },
+        {
+          "what": "Pad 8 of U5 [/Waveform output/INV_SUM]",
+          "x": 26.0,
+          "y": 29.5,
+          "uuid": "7c43d152-869d-4767-8ac1-847e481fabdb"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/PIEZO_A)",
+      "at": [
+        {
+          "what": "Pad 1 of TP8 [/Waveform output/PIEZO_A]",
+          "x": 17.0,
+          "y": 19.2,
+          "uuid": "891ef939-c8c5-428f-9f40-82c4f0cc0218"
+        },
+        {
+          "what": "Pad 1 of R8 [/Waveform output/PIEZO_A]",
+          "x": 16.675,
+          "y": 22.1,
+          "uuid": "95415088-d795-4231-9255-c7c79a158439"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/PIEZO_A)",
+      "at": [
+        {
+          "what": "Pad 1 of R8 [/Waveform output/PIEZO_A]",
+          "x": 16.675,
+          "y": 22.1,
+          "uuid": "95415088-d795-4231-9255-c7c79a158439"
+        },
+        {
+          "what": "Pad 2 of C11 [/Waveform output/PIEZO_A]",
+          "x": 20.2,
+          "y": 21.525,
+          "uuid": "c3dbf13e-9ace-4ea2-8a78-c596319e99b0"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/PIEZO_A)",
+      "at": [
+        {
+          "what": "Pad 1 of R8 [/Waveform output/PIEZO_A]",
+          "x": 16.675,
+          "y": 22.1,
+          "uuid": "95415088-d795-4231-9255-c7c79a158439"
+        },
+        {
+          "what": "Pad 1 of BZ1 [/Waveform output/PIEZO_A]",
+          "x": 8.4,
+          "y": 30.8,
+          "uuid": "fe7d0094-9f04-42fd-999f-35d8df032ffe"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net Net-(U4-VOUT))",
+      "at": [
+        {
+          "what": "Pad 1 of R2 [Net-(U4-VOUT)]",
+          "x": 22.49,
+          "y": 22.5,
+          "uuid": "220b3d43-84fc-40b7-b3df-52bcfb5f1890"
+        },
+        {
+          "what": "Pad 6 of U4 [Net-(U4-VOUT)]",
+          "x": 24.65,
+          "y": 18.85,
+          "uuid": "fab1df10-6826-4bd5-ad05-2bd8faad2782"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/SWDIO)",
+      "at": [
+        {
+          "what": "Pad 1 of TP4 [/BLE controller/SWDIO]",
+          "x": 20.7,
+          "y": 12.0,
+          "uuid": "d8cbbacf-4140-4866-9138-d81fa9a9d57c"
+        },
+        {
+          "what": "Pad 37 of U1 [/BLE controller/SWDIO]",
+          "x": 18.6,
+          "y": 6.8,
+          "uuid": "4fe71752-3876-4f3a-acf0-e304bb0b673f"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/RESET)",
+      "at": [
+        {
+          "what": "Pad 1 of TP5 [/BLE controller/RESET]",
+          "x": 20.7,
+          "y": 14.5,
+          "uuid": "60e813d7-869c-49b3-a8f0-3c090514735f"
+        },
+        {
+          "what": "Pad 35 of U1 [/BLE controller/RESET]",
+          "x": 18.6,
+          "y": 8.2,
+          "uuid": "98706b04-efc3-4748-8d89-ff1fc479faab"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /Waveform output/PIEZO_AC)",
+      "at": [
+        {
+          "what": "Pad 1 of C11 [/Waveform output/PIEZO_AC]",
+          "x": 20.2,
+          "y": 23.075,
+          "uuid": "2e96e042-1d35-4732-b2e1-36933e5ccfe8"
+        },
+        {
+          "what": "Pad 2 of R6 [/Waveform output/PIEZO_AC]",
+          "x": 24.625,
+          "y": 36.2,
+          "uuid": "8bc14914-3410-43ed-b79c-4215b0da4f54"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/SDOUT)",
+      "at": [
+        {
+          "what": "Pad 3 of U4 [/BLE controller/SDOUT]",
+          "x": 22.75,
+          "y": 20.15,
+          "uuid": "dbdad062-74dd-4eaf-abda-877124d95f89"
+        },
+        {
+          "what": "Pad 27 of U1 [/BLE controller/SDOUT]",
+          "x": 18.6,
+          "y": 13.8,
+          "uuid": "a463116f-9c00-4c21-9d91-04bda99668a7"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/XL1)",
+      "at": [
+        {
+          "what": "Pad 1 of C7 [/BLE controller/XL1]",
+          "x": 9.0,
+          "y": 20.775,
+          "uuid": "2369234f-de00-42b3-b5e7-8a2eb1d98b17"
+        },
+        {
+          "what": "Pad 1 of Y1 [/BLE controller/XL1]",
+          "x": 10.8,
+          "y": 20.0,
+          "uuid": "9140a460-b428-4ecb-8a2f-e5832e05ada4"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/XL1)",
+      "at": [
+        {
+          "what": "Pad 1 of Y1 [/BLE controller/XL1]",
+          "x": 10.8,
+          "y": 20.0,
+          "uuid": "9140a460-b428-4ecb-8a2f-e5832e05ada4"
+        },
+        {
+          "what": "Pad 13 of U1 [/BLE controller/XL1]",
+          "x": 10.5,
+          "y": 16.6,
+          "uuid": "c59e5195-de66-4d94-9d78-57024164ab5e"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/XL2)",
+      "at": [
+        {
+          "what": "Pad 2 of Y1 [/BLE controller/XL2]",
+          "x": 12.2,
+          "y": 20.0,
+          "uuid": "1d017417-11b2-473f-96be-cca10afff5eb"
+        },
+        {
+          "what": "Pad 1 of C8 [/BLE controller/XL2]",
+          "x": 14.0,
+          "y": 20.775,
+          "uuid": "39e8c6ee-7a92-4e9c-9938-ccfab713327d"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/XL2)",
+      "at": [
+        {
+          "what": "Pad 14 of U1 [/BLE controller/XL2]",
+          "x": 11.2,
+          "y": 16.6,
+          "uuid": "0414a0d8-ff55-4d8f-94c9-c0aff3483fd8"
+        },
+        {
+          "what": "Pad 2 of Y1 [/BLE controller/XL2]",
+          "x": 12.2,
+          "y": 20.0,
+          "uuid": "1d017417-11b2-473f-96be-cca10afff5eb"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/DCC)",
+      "at": [
+        {
+          "what": "Pad 1 of L1 [/BLE controller/DCC]",
+          "x": 7.388,
+          "y": 13.8,
+          "uuid": "af786a07-d7bf-4d6d-9537-95e77e57a921"
+        },
+        {
+          "what": "Pad 10 of U1 [/BLE controller/DCC]",
+          "x": 9.4,
+          "y": 13.8,
+          "uuid": "3bc6db0a-4b79-4061-84b2-29d055c3e3f0"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net Net-(L1-Pad2))",
+      "at": [
+        {
+          "what": "Pad 2 of L1 [Net-(L1-Pad2)]",
+          "x": 5.813,
+          "y": 13.8,
+          "uuid": "145e032b-4646-4462-9e6c-6e2f3ad895a4"
+        },
+        {
+          "what": "Pad 1 of L2 [Net-(L1-Pad2)]",
+          "x": 6.115,
+          "y": 12.2,
+          "uuid": "a6c51aa6-7fce-4e79-8354-3b216c02e102"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/SWDCLK)",
+      "at": [
+        {
+          "what": "Pad 1 of TP3 [/BLE controller/SWDCLK]",
+          "x": 20.7,
+          "y": 9.5,
+          "uuid": "083bed9c-5ed6-4321-870e-6ea091d3f6f1"
+        },
+        {
+          "what": "Pad 36 of U1 [/BLE controller/SWDCLK]",
+          "x": 18.6,
+          "y": 7.5,
+          "uuid": "175a0d38-18ad-45ba-ad9b-7fd58984b425"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/DEC4)",
+      "at": [
+        {
+          "what": "Pad 1 of C4 [/BLE controller/DEC4]",
+          "x": 5.825,
+          "y": 10.6,
+          "uuid": "60cca77c-8d5e-4e18-9d1c-555edd97a396"
+        },
+        {
+          "what": "Pad 2 of L2 [/BLE controller/DEC4]",
+          "x": 7.085,
+          "y": 12.2,
+          "uuid": "6b27786d-de72-4624-8b4c-55c64bf08334"
+        }
+      ]
+    },
+    {
+      "severity": "Error",
+      "comment": "",
+      "type": "unconnected_items",
+      "message": "Missing connection between items (net /BLE controller/DEC4)",
+      "at": [
+        {
+          "what": "Pad 2 of L2 [/BLE controller/DEC4]",
+          "x": 7.085,
+          "y": 12.2,
+          "uuid": "6b27786d-de72-4624-8b4c-55c64bf08334"
+        },
+        {
+          "what": "Pad 9 of U1 [/BLE controller/DEC4]",
+          "x": 9.4,
+          "y": 13.1,
+          "uuid": "764a8152-6b55-4752-944e-324f5fc1c9a8"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_edge_clearance",
+      "message": "Silkscreen clipped by board edge",
+      "at": [
+        {
+          "what": "Graphic on Edge.Cuts",
+          "x": 0.0,
+          "y": 0.0,
+          "uuid": "72ab1f5d-841b-41c9-bc40-1e8028a9a881"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [U1 reference]",
+          "x": 14.0,
+          "y": -0.3,
+          "uuid": "b626f530-aeb5-4225-854e-2638f131c2dd"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_edge_clearance",
+      "message": "Silkscreen clipped by board edge",
+      "at": [
+        {
+          "what": "Graphic on Edge.Cuts",
+          "x": 28.0,
+          "y": 40.0,
+          "uuid": "684cbe33-bf73-433b-a0a6-c0ce99be9fc4"
+        },
+        {
+          "what": "Graphic on B.Silkscreen [BT1 reference]",
+          "x": 14.0,
+          "y": 40.2,
+          "uuid": "4a066e66-4c08-4e0a-ad39-e431a2254340"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R9 reference]",
+          "x": 5.07,
+          "y": 22.5,
+          "uuid": "358b25df-025f-4d31-8d4f-e300c6d76fbd"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [R9 graphic]",
+          "x": 5.978,
+          "y": 22.737,
+          "uuid": "3cd0dfb3-e0c5-4bd8-bfcb-ea250ee77a8c"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [U6 reference]",
+          "x": 4.0,
+          "y": 16.75,
+          "uuid": "ae789b5a-7ce8-48b0-af39-3c67c5652777"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C16 graphic]",
+          "x": 3.059,
+          "y": 17.01,
+          "uuid": "c62370a3-19c4-4a87-aae5-8befb1926e8e"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R2 graphic]",
+          "x": 22.846,
+          "y": 22.88,
+          "uuid": "b42c0c2c-2bca-48e3-b3e2-15dbf7c0b1ba"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [R3 reference]",
+          "x": 23.0,
+          "y": 23.33,
+          "uuid": "be341d79-03c1-4af8-9e54-efa6cca0c5b2"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R3 graphic]",
+          "x": 22.846,
+          "y": 24.88,
+          "uuid": "35242872-1365-4f3a-a21d-ed93f0017642"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C15 reference]",
+          "x": 23.8,
+          "y": 25.37,
+          "uuid": "99be6809-2564-47eb-a60e-3a683669ec65"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [TP3 reference]",
+          "x": 20.7,
+          "y": 8.052,
+          "uuid": "30e5bae2-8e68-4396-a132-6d95bc0909c8"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [R1 reference]",
+          "x": 21.57,
+          "y": 8.5,
+          "uuid": "da795aea-83d9-4843-9b67-381c7564526f"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R1 reference]",
+          "x": 21.57,
+          "y": 8.5,
+          "uuid": "da795aea-83d9-4843-9b67-381c7564526f"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [TP3 graphic]",
+          "x": 20.7,
+          "y": 9.5,
+          "uuid": "efe1875d-2116-4eed-baf7-66f71601e91e"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R7 reference]",
+          "x": 23.8,
+          "y": 36.57,
+          "uuid": "5fb8337c-2ded-4031-b77e-afe68698ac7e"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [R6 graphic]",
+          "x": 23.563,
+          "y": 36.723,
+          "uuid": "e50f025f-8a96-46c8-9ca1-700e8c6df852"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [TP7 reference]",
+          "x": 26.5,
+          "y": 17.552,
+          "uuid": "193b79f8-04ea-4f96-bf4f-512a13990590"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C14 reference]",
+          "x": 24.57,
+          "y": 16.5,
+          "uuid": "67077ded-e020-4ff5-9043-f44f19277f03"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C10 reference]",
+          "x": 26.0,
+          "y": 23.34,
+          "uuid": "4aa02af9-7b1a-4808-a5dd-beeae0907635"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C9 graphic]",
+          "x": 25.892,
+          "y": 22.86,
+          "uuid": "9e67a3ac-1f91-4b70-aa9c-1e42c86d01f0"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [U1 graphic]",
+          "x": 18.8,
+          "y": 17.1,
+          "uuid": "507feb3e-a6bf-4aa6-a7a2-04d8920de28a"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [TP9 reference]",
+          "x": 20.0,
+          "y": 17.752,
+          "uuid": "76d73aac-4453-40c1-958d-b596c9b84124"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [U1 graphic]",
+          "x": 19.1,
+          "y": 17.1,
+          "uuid": "4a5200a8-c7f2-4ece-8034-2e940956fc8d"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [TP9 reference]",
+          "x": 20.0,
+          "y": 17.752,
+          "uuid": "76d73aac-4453-40c1-958d-b596c9b84124"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [U5 reference]",
+          "x": 23.8,
+          "y": 27.05,
+          "uuid": "04688567-a59d-42b4-ab15-1b40554b6f36"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C15 graphic]",
+          "x": 23.659,
+          "y": 27.31,
+          "uuid": "4da3e258-e275-4dd8-805a-41d70f047c7f"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [U5 graphic]",
+          "x": 23.8,
+          "y": 31.11,
+          "uuid": "136f40aa-a55f-41aa-a667-c90ca548959a"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [R4 reference]",
+          "x": 23.8,
+          "y": 31.07,
+          "uuid": "4029ad24-65ed-4c57-b08f-aec8d26ae02c"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R4 reference]",
+          "x": 23.8,
+          "y": 31.07,
+          "uuid": "4029ad24-65ed-4c57-b08f-aec8d26ae02c"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [U5 graphic]",
+          "x": 23.8,
+          "y": 31.11,
+          "uuid": "7af2f157-28fb-487a-8ced-73bccc418aa1"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R2 reference]",
+          "x": 23.0,
+          "y": 21.33,
+          "uuid": "1277bcc3-4131-4025-b8de-63e9aa58f9c7"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [U4 graphic]",
+          "x": 23.0,
+          "y": 20.66,
+          "uuid": "bea84301-26dc-4277-aae4-40bb64690709"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [TP4 reference]",
+          "x": 20.7,
+          "y": 10.552,
+          "uuid": "87944035-1cd7-472f-af8d-26658ed0ff4d"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [TP3 graphic]",
+          "x": 20.7,
+          "y": 9.5,
+          "uuid": "efe1875d-2116-4eed-baf7-66f71601e91e"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [TP5 reference]",
+          "x": 20.7,
+          "y": 13.052,
+          "uuid": "2823b7fe-2174-44bc-82f1-76388a3dc580"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [TP4 graphic]",
+          "x": 20.7,
+          "y": 12.0,
+          "uuid": "c4bcb4e7-2c0e-4738-95de-cccd35e868a7"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C6 graphic]",
+          "x": 6.59,
+          "y": 18.941,
+          "uuid": "0a1107d4-61be-4005-82c8-18a3901e73c8"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C6 reference]",
+          "x": 5.67,
+          "y": 18.8,
+          "uuid": "b29ab414-fe06-407f-b151-0abb1b564777"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R5 reference]",
+          "x": 23.8,
+          "y": 32.77,
+          "uuid": "23b89b93-0e22-4837-ab66-50548e1d3a65"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [R4 graphic]",
+          "x": 23.563,
+          "y": 33.023,
+          "uuid": "95d69366-4a38-4cf7-9848-b2714049884a"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R6 reference]",
+          "x": 23.8,
+          "y": 34.77,
+          "uuid": "1245e4a6-b862-49c5-9647-cb3c29ba1fd1"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [R5 graphic]",
+          "x": 23.563,
+          "y": 34.723,
+          "uuid": "24fcde15-21de-45b8-b56b-1c17fbe0a9ef"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C2 graphic]",
+          "x": 5.06,
+          "y": 27.711,
+          "uuid": "1d7a5439-e94a-4710-9f35-a649f8738350"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [R10 reference]",
+          "x": 5.07,
+          "y": 25.8,
+          "uuid": "497fe115-ea70-4a31-a424-b84957617664"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C14 graphic]",
+          "x": 25.49,
+          "y": 16.641,
+          "uuid": "1f478ce6-bf6d-44ee-8b23-083177c349ca"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C14 reference]",
+          "x": 24.57,
+          "y": 16.5,
+          "uuid": "67077ded-e020-4ff5-9043-f44f19277f03"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C14 reference]",
+          "x": 24.57,
+          "y": 16.5,
+          "uuid": "67077ded-e020-4ff5-9043-f44f19277f03"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [U4 reference]",
+          "x": 23.7,
+          "y": 17.25,
+          "uuid": "6a07261d-194d-40e6-b6b2-5406fd42a9d5"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [TP1 graphic]",
+          "x": 26.0,
+          "y": 6.5,
+          "uuid": "460860fb-4002-40be-9dba-81e2e2021b19"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [TP2 reference]",
+          "x": 26.0,
+          "y": 7.252,
+          "uuid": "b03459ba-3032-494d-893a-f10a61c5fce4"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C11 reference]",
+          "x": 18.77,
+          "y": 22.3,
+          "uuid": "6a1eff1a-28a5-4e64-bb42-e9c2b83daae3"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C11 graphic]",
+          "x": 19.69,
+          "y": 22.441,
+          "uuid": "9254f6b8-0e65-4f76-b0ec-82ad11154029"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R8 graphic]",
+          "x": 17.263,
+          "y": 22.623,
+          "uuid": "44121e51-abf9-4835-8f47-985935549e0d"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C11 reference]",
+          "x": 18.77,
+          "y": 22.3,
+          "uuid": "6a1eff1a-28a5-4e64-bb42-e9c2b83daae3"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [L1 reference]",
+          "x": 6.6,
+          "y": 15.23,
+          "uuid": "3945685f-e764-4ed8-b941-84df1531e50c"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C5 reference]",
+          "x": 6.5,
+          "y": 15.07,
+          "uuid": "7558ca57-d7cf-45b9-86cf-6a66f56972ed"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C8 reference]",
+          "x": 12.57,
+          "y": 20.0,
+          "uuid": "655d911d-cc02-4ec8-beea-267562297998"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C8 graphic]",
+          "x": 13.49,
+          "y": 20.141,
+          "uuid": "fe0ef9ba-c3c1-4281-8fa9-c6c5064535fb"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_overlap",
+      "message": "Silkscreen clearance",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C12 graphic]",
+          "x": 5.99,
+          "y": 29.241,
+          "uuid": "3a4e210a-06d5-4945-afda-0ad606d0eaf2"
+        },
+        {
+          "what": "Graphic on F.Silkscreen [C12 reference]",
+          "x": 5.07,
+          "y": 29.1,
+          "uuid": "e65dfc55-626f-4fc2-be28-d7fa3a6b2c77"
+        }
+      ],
+      "rule": "board setup constraints silk"
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R9 reference]",
+          "x": 5.07,
+          "y": 22.5,
+          "uuid": "358b25df-025f-4d31-8d4f-e300c6d76fbd"
+        },
+        {
+          "what": "Pad 2 of C1 on F.Cu",
+          "x": 3.7,
+          "y": 21.525,
+          "uuid": "b510695e-bda7-4054-9f89-a40bea524ed5"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [U3 reference]",
+          "x": 23.7,
+          "y": 10.25,
+          "uuid": "9f6b9b59-c9ab-41f4-b94a-98e96a4152b9"
+        },
+        {
+          "what": "Pad 1 of R1 on F.Cu",
+          "x": 23.0,
+          "y": 9.325,
+          "uuid": "c97c92c4-b433-4221-a9cb-f4525883c90f"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [U6 reference]",
+          "x": 4.0,
+          "y": 16.75,
+          "uuid": "ae789b5a-7ce8-48b0-af39-3c67c5652777"
+        },
+        {
+          "what": "Pad 2 of C16 on F.Cu",
+          "x": 3.975,
+          "y": 16.5,
+          "uuid": "b839323d-959c-41d8-9869-82e17281e7d1"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R3 reference]",
+          "x": 23.0,
+          "y": 23.33,
+          "uuid": "be341d79-03c1-4af8-9e54-efa6cca0c5b2"
+        },
+        {
+          "what": "Pad 1 of R2 on F.Cu",
+          "x": 22.49,
+          "y": 22.5,
+          "uuid": "220b3d43-84fc-40b7-b3df-52bcfb5f1890"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R1 reference]",
+          "x": 21.57,
+          "y": 8.5,
+          "uuid": "da795aea-83d9-4843-9b67-381c7564526f"
+        },
+        {
+          "what": "Pad 1 of TP3 on F.Cu",
+          "x": 20.7,
+          "y": 9.5,
+          "uuid": "083bed9c-5ed6-4321-870e-6ea091d3f6f1"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R7 reference]",
+          "x": 23.8,
+          "y": 36.57,
+          "uuid": "5fb8337c-2ded-4031-b77e-afe68698ac7e"
+        },
+        {
+          "what": "Pad 1 of R6 on F.Cu",
+          "x": 22.975,
+          "y": 36.2,
+          "uuid": "7459e287-6d9d-4879-aab0-c5279bff7dad"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [TP7 reference]",
+          "x": 26.5,
+          "y": 17.552,
+          "uuid": "193b79f8-04ea-4f96-bf4f-512a13990590"
+        },
+        {
+          "what": "Pad 1 of C14 on F.Cu",
+          "x": 26.0,
+          "y": 17.275,
+          "uuid": "6458711f-f3e7-4129-aa93-4f893b221626"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C10 reference]",
+          "x": 26.0,
+          "y": 23.34,
+          "uuid": "4aa02af9-7b1a-4808-a5dd-beeae0907635"
+        },
+        {
+          "what": "Pad 1 of C9 on F.Cu",
+          "x": 25.52,
+          "y": 22.5,
+          "uuid": "be927828-7803-444c-881c-6e9c4fa3d389"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [U5 reference]",
+          "x": 23.8,
+          "y": 27.05,
+          "uuid": "04688567-a59d-42b4-ab15-1b40554b6f36"
+        },
+        {
+          "what": "Pad 1 of C15 on F.Cu",
+          "x": 23.025,
+          "y": 26.8,
+          "uuid": "7c8e05c0-ace6-4569-b964-89d7e24323d6"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [TP8 reference]",
+          "x": 17.0,
+          "y": 17.752,
+          "uuid": "9e65c66b-5f7d-4e3b-87b9-2ae3c40c5919"
+        },
+        {
+          "what": "Pad 21 of U1 on F.Cu",
+          "x": 16.1,
+          "y": 16.6,
+          "uuid": "86326ce4-f628-4d67-b591-681537a6aacc"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [TP4 reference]",
+          "x": 20.7,
+          "y": 10.552,
+          "uuid": "87944035-1cd7-472f-af8d-26658ed0ff4d"
+        },
+        {
+          "what": "Pad 1 of TP3 on F.Cu",
+          "x": 20.7,
+          "y": 9.5,
+          "uuid": "083bed9c-5ed6-4321-870e-6ea091d3f6f1"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C6 reference]",
+          "x": 5.67,
+          "y": 18.8,
+          "uuid": "b29ab414-fe06-407f-b151-0abb1b564777"
+        },
+        {
+          "what": "Pad 5 of U6 on F.Cu",
+          "x": 4.95,
+          "y": 18.35,
+          "uuid": "f88e1c67-4e16-4440-8fd7-c8d2c18ecf2a"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R5 reference]",
+          "x": 23.8,
+          "y": 32.77,
+          "uuid": "23b89b93-0e22-4837-ab66-50548e1d3a65"
+        },
+        {
+          "what": "Pad 1 of R4 on F.Cu",
+          "x": 22.975,
+          "y": 32.5,
+          "uuid": "b2f04534-81cd-4c48-b615-9f4b47353ce3"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R10 reference]",
+          "x": 5.07,
+          "y": 25.8,
+          "uuid": "497fe115-ea70-4a31-a424-b84957617664"
+        },
+        {
+          "what": "Pad 2 of C2 on F.Cu",
+          "x": 3.7,
+          "y": 25.525,
+          "uuid": "3842c113-c0ce-4753-8bde-08291d99687e"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C14 reference]",
+          "x": 24.57,
+          "y": 16.5,
+          "uuid": "67077ded-e020-4ff5-9043-f44f19277f03"
+        },
+        {
+          "what": "Pad 1 of C14 on F.Cu",
+          "x": 26.0,
+          "y": 17.275,
+          "uuid": "6458711f-f3e7-4129-aa93-4f893b221626"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [TP5 reference]",
+          "x": 20.7,
+          "y": 13.052,
+          "uuid": "2823b7fe-2174-44bc-82f1-76388a3dc580"
+        },
+        {
+          "what": "Pad 1 of TP4 on F.Cu",
+          "x": 20.7,
+          "y": 12.0,
+          "uuid": "d8cbbacf-4140-4866-9138-d81fa9a9d57c"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [TP2 reference]",
+          "x": 26.0,
+          "y": 7.252,
+          "uuid": "b03459ba-3032-494d-893a-f10a61c5fce4"
+        },
+        {
+          "what": "Pad 1 of TP1 on F.Cu",
+          "x": 26.0,
+          "y": 6.5,
+          "uuid": "6e9355d7-52d4-48bb-b2bd-5731bad4445f"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C11 reference]",
+          "x": 18.77,
+          "y": 22.3,
+          "uuid": "6a1eff1a-28a5-4e64-bb42-e9c2b83daae3"
+        },
+        {
+          "what": "Pad 1 of C11 on F.Cu",
+          "x": 20.2,
+          "y": 23.075,
+          "uuid": "2e96e042-1d35-4732-b2e1-36933e5ccfe8"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C7 reference]",
+          "x": 7.57,
+          "y": 20.0,
+          "uuid": "f5b7ed90-bb49-453b-a046-4a4e96b763a0"
+        },
+        {
+          "what": "Pad 1 of C6 on F.Cu",
+          "x": 7.1,
+          "y": 19.575,
+          "uuid": "36c27d99-13f9-4257-9be6-899b29782cd4"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C8 reference]",
+          "x": 12.57,
+          "y": 20.0,
+          "uuid": "655d911d-cc02-4ec8-beea-267562297998"
+        },
+        {
+          "what": "Pad 2 of Y1 on F.Cu",
+          "x": 12.2,
+          "y": 20.0,
+          "uuid": "1d017417-11b2-473f-96be-cca10afff5eb"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [R6 reference]",
+          "x": 23.8,
+          "y": 34.77,
+          "uuid": "1245e4a6-b862-49c5-9647-cb3c29ba1fd1"
+        },
+        {
+          "what": "Pad 1 of R5 on F.Cu",
+          "x": 22.975,
+          "y": 34.2,
+          "uuid": "dbab0187-5e90-4244-920f-ca50d2de24ce"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [L2 reference]",
+          "x": 6.6,
+          "y": 11.03,
+          "uuid": "2c787086-8799-41b1-99a4-7a815f9d0c7b"
+        },
+        {
+          "what": "Pad 1 of C4 on F.Cu",
+          "x": 5.825,
+          "y": 10.6,
+          "uuid": "60cca77c-8d5e-4e18-9d1c-555edd97a396"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen [C12 reference]",
+          "x": 5.07,
+          "y": 29.1,
+          "uuid": "e65dfc55-626f-4fc2-be28-d7fa3a6b2c77"
+        },
+        {
+          "what": "Pad 1 of C2 on F.Cu",
+          "x": 3.7,
+          "y": 28.475,
+          "uuid": "cd38f073-db0b-4101-bbb6-6e3abe3f8505"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on B.Silkscreen [BT1 graphic]",
+          "x": 3.53,
+          "y": 32.0,
+          "uuid": "13b5e68f-0d48-443e-90d7-93530e7eaf7e"
+        },
+        {
+          "what": "NPTH pad of S1",
+          "x": 3.17,
+          "y": 33.8,
+          "uuid": "c60623bc-0119-4fd4-946f-27f51388bb27"
+        }
+      ]
+    },
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "silk_over_copper",
+      "message": "Silkscreen clipped by solder mask",
+      "at": [
+        {
+          "what": "Graphic on B.Silkscreen [BT1 graphic]",
+          "x": 3.53,
+          "y": 33.885,
+          "uuid": "01d29e70-4f6e-4dca-b80b-d678e73c0062"
+        },
+        {
+          "what": "NPTH pad of S1",
+          "x": 3.17,
+          "y": 33.8,
+          "uuid": "c60623bc-0119-4fd4-946f-27f51388bb27"
+        }
+      ]
+    }
+  ],
+  "clearance_overrides": [],
+  "tag": "snug-finch-77"
+}

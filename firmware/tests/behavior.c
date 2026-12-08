@@ -15,7 +15,9 @@ esp_err_t gpio_set_drive_capability(int pin,int value) {assert(pin==10&&value==3
 int gpio_get_level(int p) {(void)p;return 1;}
 void vTaskDelay(int t) {(void)t;}
 esp_err_t i2s_new_channel(const i2s_chan_config_t *cfg,void *tx,i2s_chan_handle_t *handle) {
- assert(cfg->id==I2S_NUM_0&&cfg->role==I2S_ROLE_MASTER&&!tx);*handle=(void *)1;byte_position=0;callbacks.on_recv_q_ovf=NULL;return ESP_OK;
+ assert(cfg->id==I2S_NUM_0&&cfg->role==I2S_ROLE_MASTER&&!tx);
+ assert(cfg->dma_desc_num==32&&cfg->dma_frame_num==512);
+ *handle=(void *)1;byte_position=0;callbacks.on_recv_q_ovf=NULL;return ESP_OK;
 }
 esp_err_t i2s_channel_init_pdm_rx_mode(i2s_chan_handle_t handle,const i2s_pdm_rx_config_t *cfg) {
  assert(handle&&cfg->clk_cfg.sample_rate_hz==48000&&cfg->clk_cfg.bclk_div==16&&cfg->slot_cfg.slot_mask==255);return ESP_OK;

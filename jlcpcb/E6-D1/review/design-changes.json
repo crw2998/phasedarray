@@ -1,0 +1,91 @@
+{
+  "revision": "Controller E6 / unchanged microphone D1",
+  "baseline_board_sha256": "374acf1254b576f6f9d265ec79d8045c388db4554f9bb5506a8d851df27e7aad",
+  "board_sha256": "5e109b439c1f0b7bce010c81432ef6c5937dec33e8c6750b4a6024ae7dece547",
+  "supplier_widths_status": "Unchanged E5 proposed widths; fresh manufacturer calculation/acceptance required",
+  "trace_centerlines_and_vias": "All existing centerlines, widths and vias unchanged; one short 0.50 mm GND bond added",
+  "main_top_usb_normal_center_pitch_mm": 1.27,
+  "main_top_usb_edge_gap_mm": 1.08712,
+  "main_bottom_usb_normal_center_pitch_mm": 0.565685424949238,
+  "main_bottom_usb_edge_gap_mm": 0.39042542494923804,
+  "spacing_note": "Narrowing alone gives 42.8 mil top / 15.37108 mil bottom, within 0.03 / 0.00108 mil of supplier proposal. No sub-micron centerline edits; report actual geometry for fresh calculation.",
+  "top_copper_pour_keepout_polygon_mm": [
+    [
+      24.918560000000003,
+      8.95856
+    ],
+    [
+      24.918560000000003,
+      12.04144
+    ],
+    [
+      26.108966530670056,
+      12.04144
+    ],
+    [
+      33.90896653067005,
+      19.84144
+    ],
+    [
+      36.84144,
+      19.84144
+    ],
+    [
+      36.84144,
+      17.388560000000002
+    ],
+    [
+      34.92498246932995,
+      17.388560000000002
+    ],
+    [
+      26.494982469329944,
+      8.95856
+    ],
+    [
+      24.918560000000003,
+      8.95856
+    ]
+  ],
+  "keepout_scope": "Main E5 corridor retained; additional U1-to-resistor pour-only keepout. Explicit ESD ground bond, pads, vias and both inner reference planes retained.",
+  "trace_width_changes": [],
+  "launch_pour_keepout_polygon_mm": [
+    [
+      25.51,
+      8.95856
+    ],
+    [
+      25.51,
+      12.04144
+    ],
+    [
+      22.85,
+      12.04144
+    ],
+    [
+      22.85,
+      8.95856
+    ],
+    [
+      25.51,
+      8.95856
+    ]
+  ],
+  "added_ground_bond": {
+    "uuid": "a404b5f3-5df3-466d-9603-f251ff312b0a",
+    "net": "GND",
+    "layer": "F.Cu",
+    "from": "U1.2",
+    "start_mm": [
+      22.1375,
+      10.5
+    ],
+    "end_mm": [
+      23.237,
+      10.4
+    ],
+    "width_mm": 0.5,
+    "ground_via_uuid": "df4cbbf4-aa8d-4a83-a340-f2e14e805bc1"
+  },
+  "inherited_width_revision": "E5"
+}

@@ -1,0 +1,77 @@
+{
+  "status": "Prototype CAD complete; qualification and software remain open",
+  "revision": "A1",
+  "board_mm": [
+    33,
+    40
+  ],
+  "layers": 4,
+  "nominal_thickness_mm": 1.6,
+  "nominal_assembly_stack_mm": 8.16,
+  "bare_assembly_envelope_mm": [
+    33,
+    40,
+    9
+  ],
+  "board_sha256": "0bdc8bf6ae546a3c7702c8a4790bc2f4825e802be98ea0248917e17b1a7ba8c7",
+  "components": 40,
+  "test_pads": 10,
+  "schematic_nodes": 150,
+  "rust_drc": {
+    "errors": 0,
+    "warnings": 0,
+    "unconnected": 0
+  },
+  "rust_erc": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "native_drc": {
+    "errors": 0,
+    "unconnected": 0,
+    "warning_types": {
+      "lib_footprint_mismatch": 12
+    }
+  },
+  "native_erc": {
+    "errors": 0,
+    "warning_types": {
+      "lib_symbol_mismatch": 94
+    }
+  },
+  "native_netcheck": {
+    "ok": true,
+    "native_components": 50,
+    "source_components": 50,
+    "native_nodes": 150,
+    "source_nodes": 150,
+    "net_partitions": 55,
+    "partitions_equal": true
+  },
+  "copper_conversion": {
+    "equal": true,
+    "compared_items": 573,
+    "transformations": [
+      "version9",
+      "numbered nets",
+      "drop unsupported tenting/covering/plugging/capping/filling/jumpers",
+      "drop knockout/spec_frequency/dielectric_model"
+    ]
+  },
+  "open_qualification": [
+    "Firmware and BLE host sender are specified, not implemented",
+    "Speech intelligibility and acoustic SNR at 2.5\u201310 kHz require prototype measurement",
+    "Fresh/aged/cold CR2032 droop, runtime and real BLE streaming throughput require measurement",
+    "Piezo capacitive-drive stability, reconstruction images and radio-correlated audio spurs require measurement",
+    "Murata sounder scheduled EOL; no supplier stock or assembly-house inventory allocation reserved"
+  ],
+  "trace_style_cleanup": {
+    "footprints_unchanged": 50,
+    "vias_unchanged": 45,
+    "segments_before": 521,
+    "segments_after": 316,
+    "track_mm_before": 469.2366840071548,
+    "track_mm_after": 465.37819606526705,
+    "clearance_guard": "Every accepted shortcut passed zero-conflict check; stop captured a zero-conflict snapshot"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "revision": "controller E4 / microphone module D1",
+  "status": "PREORDER_PLACEMENT_PREVIEW_PASSES_FINAL_SUPPLIER_DFM_AND_PROCESS_ACCEPTANCE_PENDING",
+  "order_placed": false,
+  "controller": {
+    "board_sha256": "307445ee63ec15c6af99dbdbbd2c1143b541a5fb2a2964308d9126058bc689b1",
+    "drc_violations": 0,
+    "unconnected_items": 0,
+    "SMT_placements": 111,
+    "component_sourcing_updates": [
+      {
+        "ref": "D2",
+        "mpn": "CTL0603FGR3T",
+        "lcsc": "C5579781",
+        "stock_snapshot": 1620,
+        "available": 1619,
+        "leastPatchNumber": 5,
+        "lossNumber": 2
+      },
+      {
+        "ref": "U24",
+        "mpn": "BMP388",
+        "lcsc": "C779278",
+        "stock_snapshot": 5878,
+        "available": 5698,
+        "leastPatchNumber": 0,
+        "lossNumber": 0
+      }
+    ],
+    "pressure_firmware": "not implemented; BMP388 CHIP_ID 0x50 driver support required"
+  },
+  "module": {
+    "revision": "D1 unchanged from E3 handoff",
+    "SMT_placements": 7
+  },
+  "placement_review": {
+    "ready_for_order": false,
+    "candidate_bundle": "review/jlc-placement/JLC-placement-candidate-BLOCKED.zip",
+    "candidate_manifest": "review/jlc-placement/candidate/candidate-manifest.json",
+    "pin1_checks": "review/jlc-placement/candidate/pin1-checks.csv",
+    "controller_candidate_placements": 111,
+    "module_candidate_placements": 7,
+    "supplier_mapped_references": 30,
+    "remaining_gate": "Live preorder visual checks pass. Final supplier production placement/DFM, fabrication-profile and assembly-process acceptance remain pending.",
+    "raw_cpl_policy": "Existing jlc-smt-cpl.csv files and outer handoff ZIP are historical raw-origin exports and are intentionally preserved.",
+    "historical_outer_handoff_zip_sha256": "b5f334569299c3d77c8c74cdd14440424cecb625d1206072b8fa348777b43286",
+    "differential_geometry": "kicad-rs and official KiCad match for 23 controller components (U* plus J1/J12/J13) (213 pads), all 7 module SMT parts (28 pads), F.Cu/F.Paste/F.Silkscreen, and 154 component-tagged F.Fab outline primitives; see review/jlc-placement/parent-*.json.",
+    "candidate_bundle_sha256": "f068b55b260734f509204f3498510fbc0e8af9841978fa80a4b430d0dcd47f0f",
+    "candidate_manifest_sha256": "e27665cffd136d3742a75720e3e4238654c2f3f3a0ca7a5d17903d0248c5aab6",
+    "pin1_checks_sha256": "8656264f2208682b98557ccc92db161780fd5dc1a083bcc16998a8a2be5ccd36",
+    "supplier_mappings": "review/jlc-placement/supplier-mappings.json",
+    "supplier_mappings_sha256": "d9228dd7b89c89738407b1cf165947a25f4abad805012d7bfc93f1b74ae6c9d8",
+    "historical_outer_handoff_zip": "jlcpcb/E4-D1-handoff.zip",
+    "controller_candidate_cpl": "review/jlc-placement/candidate/controller/jlc-smt-cpl.csv",
+    "controller_candidate_cpl_sha256": "2dbf8c0f1203d17490201863dc099e291deb55887d8ad68db19140ea80a9e3e6",
+    "module_candidate_cpl": "review/jlc-placement/candidate/module/jlc-smt-cpl.csv",
+    "module_candidate_cpl_sha256": "57319ed42f1b0829f81cefaaa5848d158d4e1e86941d25e791cc367f9bad5131",
+    "live_preview_review": "review/jlc-placement/live-preview/review.json",
+    "current_upload_bundle": "jlcpcb/E4-D1-placement-reviewed.zip"
+  },
+  "ready_for_order": false
+}

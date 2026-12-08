@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "board_sha256": "b3fc221e9456d449a818e42696b794627fd458413fd4c3f9182eb1ac268cf4d2",
+  "native_board_sha256": "51423101bbd634217f85c1eee310a9ca6e33e65c64f5629a58d9350582a5f0b2",
+  "reports": {
+    "pcb-drc.json": "08bd9e3247e4bb7a148144eb2bc09439ad0b32526d95f5ca33ca375113711a1b",
+    "native9/pcb-drc.json": "8de7f53b130171e50c2f88b900e01e4787e4b89ff1367d18c34fadee91cff337",
+    "native9/board-equivalence.json": "7d1600aff6a32a5c00b3dba27af0c95dae0a9f393a76d105f8b0babd0a9d214b",
+    "pcb-pad-check.json": "201712f160ca5fc6b0510107dfe03b96c8de25a20fa2941ad079bd29bcf075a1",
+    "pcb-netlist-check.json": "8cbee5d9445d247a24144dda4ae23447f65e5f148ad272c147f5a4cb55769fa8",
+    "drill-paste-check.json": "f94235106c757591824ef17298690bddd36776741581a9494ea19e3573c56a67",
+    "footprint-overrides.json": "eef99e22f998812a0a83119b1c7dcc5623a8547505a1519a71779d17aad23f24",
+    "usb-reference-check.json": "b2f618733b56668c628f40ed9d72c544876f97717a762e2935adcf782aa80342",
+    "ground-islands.json": "d1903dda71738bddb86973868178546e9fc99d651d85708e5012ff54c65923c9",
+    "library-consistency.json": "f5a33ddbdb9f863b846d2d1df46e7441454165d7c5e25efa2959655051685088"
+  },
+  "fabrication_manifest_sha256": "ef2525111ed5e6a999ca9860d2186cfee9f2cc5adf61ddce496069807066dce7",
+  "rust_drc": {
+    "errors": 0,
+    "warnings": 0,
+    "opens": 0
+  },
+  "native_drc": {
+    "errors": 0,
+    "opens": 0,
+    "warnings": 0,
+    "warning_types": [],
+    "library_parity_report": "library-consistency.json"
+  },
+  "proof_scope": [
+    "90 footprints; complete pad and custom-polygon geometry",
+    "264 schematic nodes and 63 exact net partitions",
+    "All 113 via drills against actual paste geometry, including same-net pads",
+    "113 vias tented on both faces; four NPTH locating holes",
+    "Filled In1 GND beneath the complete coupled USB main pair and a wider sampled reference band",
+    "One connected GND region with all 95 pads; zero islands or stranded pads",
+    "Complete native physical AST equivalence and independent in-memory readback",
+    "Four-layer bare-PCB Gerbers and separated PTH/NPTH drills bound to the authoritative PCB hash",
+    "Native comparator: all 90 footprints match their resolved libraries; no library-warning waivers"
+  ],
+  "remaining_prototype_work": [
+    "USB in both plug orientations and sustained data transfer",
+    "Radio throughput with the battery and case installed",
+    "Power transients, charger temperature, NTC cutoffs and immediate amplifier mute",
+    "Acoustic output and calibration performance across 3\u201310 kHz"
+  ],
+  "assembly_status": "No supplier-verified CPL or assembly order package. Supplier origins, rotations and assembled-model preview need separate review."
+}

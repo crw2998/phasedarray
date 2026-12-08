@@ -1,0 +1,93 @@
+"""Create portable previews from FreeCAD-exported meshes; no CAD edits."""
+from pathlib import Path
+import csv
+import json
+import math
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT=Path(__file__).resolve().parent
+OUT=ROOT/'output'
+
+HTML='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight-microphone prototype fixture</title><style>
+body{margin:0;background:#edf1f5;color:#17212e;font:15px system-ui}header{padding:18px 24px;background:white;border-bottom:1px solid #cbd4df;display:flex;gap:24px;align-items:center;flex-wrap:wrap}h1{font-size:19px;margin:0}small{color:#536173}label{white-space:nowrap}button{border:1px solid #a4b1bf;background:white;border-radius:5px;padding:7px 12px;color:#17212e}canvas{display:block;width:100vw;height:calc(100vh - 135px);touch-action:none}footer{padding:10px 24px}#labels{position:absolute;pointer-events:none;inset:0}.label{position:absolute;background:#fffdf1;color:#513800;font-weight:700;padding:3px 7px;border-radius:4px;transform:translate(-50%,-50%)}
+</style><header><div><h1>Eight-microphone prototype fixture</h1><small>180 mm aperture · 20 mm vertical extent · operating orientation</small></div><label><input id="boards" type="checkbox" checked> Microphone boards</label><label><input id="controller" type="checkbox" checked> Controller carrier</label><label><input id="ports" type="checkbox" checked> Acoustic openings</label><button id="reset">Reset view</button><button id="top">Top view</button><button id="bottom">Underside</button></header><div style="position:relative"><canvas id="c"></canvas><div id="labels"></div></div><footer>Drag to orbit · scroll to zoom. Blue: printed fixture; green/gray: simplified electronics. Use measured assembled coordinates for calibration.</footer>
+<script id="meshdata" type="application/json">__DATA__</script><script id="coorddata" type="application/json">__COORDS__</script><script>
+const data=JSON.parse(document.querySelector('#meshdata').textContent),coords=JSON.parse(document.querySelector('#coorddata').textContent),canvas=document.querySelector('#c'),gl=canvas.getContext('webgl');
+if(!gl)throw Error('WebGL is required for the preview');
+function shader(type,s){const a=gl.createShader(type);gl.shaderSource(a,s);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));return a}
+const vs=shader(gl.VERTEX_SHADER,`attribute vec3 position;attribute vec3 normal;uniform vec3 color;uniform float yaw;uniform float pitch;uniform float scale;uniform float aspect;varying vec3 lit;void main(){vec3 p=position-vec3(0.,0.,-6.);float x=cos(yaw)*p.x+sin(yaw)*p.y;float y=-sin(yaw)*p.x+cos(yaw)*p.y;float up=sin(pitch)*y+cos(pitch)*p.z;float depth=-cos(pitch)*y+sin(pitch)*p.z;gl_Position=vec4(x/(scale*aspect),up/scale,-depth/500.,1.);float shade=.40+.60*max(0.,dot(normalize(normal),normalize(vec3(.35,-.45,1.))));lit=color*shade;}`);
+const fs=shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 lit;void main(){gl_FragColor=vec4(lit,1.);}`),prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);gl.useProgram(prog);
+const loc={};for(const n of ['yaw','pitch','scale','aspect','color'])loc[n]=gl.getUniformLocation(prog,n);const pos=gl.getAttribLocation(prog,'position'),nor=gl.getAttribLocation(prog,'normal');gl.enableVertexAttribArray(pos);gl.enableVertexAttribArray(nor);gl.enable(gl.DEPTH_TEST);
+const models=Object.entries(data).map(([name,m])=>{const a=[];for(const f of m.faces){const p=f.map(i=>m.vertices[i]),u=p[1].map((v,i)=>v-p[0][i]),v=p[2].map((v,i)=>v-p[0][i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;for(const q of p)a.push(...q,...n.map(v=>v/l))}const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{name,b,count:a.length/6,color:m.color}});
+const labs=coords.map(r=>{const e=document.createElement('div');e.className='label';e.textContent=r.station+' · '+r.controller_port;document.querySelector('#labels').append(e);return{r,e}});
+let yaw=.65,pitch=.90,scale=145,drag=null;
+function draw(){const w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;canvas.width=w*d;canvas.height=h*d;gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.929,.945,.965,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(loc.yaw,yaw);gl.uniform1f(loc.pitch,pitch);gl.uniform1f(loc.scale,scale);gl.uniform1f(loc.aspect,w/h);
+for(const m of models){if(!document.querySelector('#controller').checked&&m.name.startsWith('Controller_'))continue;if(!document.querySelector('#boards').checked&&(/Microphone_board|Module_RJ45|MEMS_body/.test(m.name)))continue;gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(nor,3,gl.FLOAT,false,24,12);gl.uniform3fv(loc.color,m.color);gl.drawArrays(gl.TRIANGLES,0,m.count)}
+for(const {r,e} of labs){e.style.display=document.querySelector('#ports').checked?'block':'none';let x=Math.cos(yaw)*r.port_x_mm+Math.sin(yaw)*r.port_y_mm,y=-Math.sin(yaw)*r.port_x_mm+Math.cos(yaw)*r.port_y_mm,z=r.port_z_mm+6,up=Math.sin(pitch)*y+Math.cos(pitch)*z;e.style.left=(w/2+x*h/(2*scale))+'px';e.style.top=(h/2-up*h/(2*scale))+'px'}}
+canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(-1.55,Math.min(1.57,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw()});canvas.addEventListener('wheel',e=>{e.preventDefault();scale=Math.max(40,Math.min(350,scale*Math.exp(e.deltaY*.001)));draw()},{passive:false});
+document.querySelector('#reset').onclick=()=>{yaw=.65;pitch=.90;scale=145;draw()};document.querySelector('#top').onclick=()=>{yaw=0;pitch=Math.PI/2;scale=125;draw()};document.querySelector('#bottom').onclick=()=>{yaw=.65;pitch=-.9;scale=145;draw()};for(const e of document.querySelectorAll('input'))e.onchange=draw;window.onresize=draw;draw();
+</script></html>'''
+
+def font(size):
+    for name in ('DejaVuSans.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+                 'C:/Windows/Fonts/segoeui.ttf','/System/Library/Fonts/Supplemental/Arial.ttf'):
+        try:return ImageFont.truetype(name,size)
+        except OSError:pass
+    try:return ImageFont.load_default(size=size)
+    except TypeError:return ImageFont.load_default()
+
+def render(meshes,coords,filename,boards=True,controller=True,yaw=.65,pitch=.90,title='Prototype fixture / operating orientation'):
+    W,H=1600,1250
+    image=Image.new('RGB',(W,H),(237,241,246));draw=ImageDraw.Draw(image)
+    scale=4.5
+    def project(p):
+        x,y,z=p;z+=6
+        a=math.cos(yaw)*x+math.sin(yaw)*y
+        b=-math.sin(yaw)*x+math.cos(yaw)*y
+        return (W/2+a*scale,H/2-(math.sin(pitch)*b+math.cos(pitch)*z)*scale,
+                -math.cos(pitch)*b+math.sin(pitch)*z)
+    tris=[]
+    light=(.35,-.45,1)
+    lightnorm=math.sqrt(sum(v*v for v in light))
+    for name,m in meshes.items():
+        if not controller and name.startswith('Controller_'):continue
+        if not boards and name.startswith(('Microphone_board','Module_RJ45','MEMS_body')):continue
+        projected=[project(p) for p in m['vertices']]
+        for f in m['faces']:
+            p=[m['vertices'][i] for i in f]
+            u=[p[1][i]-p[0][i] for i in range(3)];v=[p[2][i]-p[0][i] for i in range(3)]
+            normal=(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+            norm=math.sqrt(sum(a*a for a in normal)) or 1
+            shade=.4+.6*max(0,sum(a*b for a,b in zip(normal,light))/(norm*lightnorm))
+            color=tuple(int(255*c*shade) for c in m['color'])
+            q=[projected[i] for i in f]
+            tris.append((sum(p[2] for p in q)/3,[(p[0],p[1]) for p in q],color))
+    for _,p,c in sorted(tris,key=lambda t:t[0]):draw.polygon(p,fill=c)
+    draw.text((50,35),title,font=font(30),fill=(22,35,50))
+    draw.text((50,83),'180 mm aperture | alternate heights 20 mm apart | nominal coordinates, not measurements',font=font(19),fill=(75,90,107))
+    if boards:
+        for r in coords:
+            x,y,_=project((float(r['port_x_mm']),float(r['port_y_mm']),float(r['port_z_mm'])))
+            draw.ellipse((x-4,y-4,x+4,y+4),fill=(255,189,30))
+            label=f"{r['station']} / {r['controller_port']}"
+            draw.rectangle((x+8,y-12,x+95,y+17),fill=(255,249,220))
+            draw.text((x+12,y-9),label,font=font(17),fill=(65,47,0))
+    draw.text((50,H-70),'Blue: printed parts. Green/gray: simplified electronics. View is shown with acoustic openings facing up.',font=font(19),fill=(75,90,107))
+    image.save(OUT/filename)
+
+def main():
+    meshes=json.loads((OUT/'preview-meshes.json').read_text())
+    with (OUT/'nominal-microphone-coordinates.csv').open() as f:coords=list(csv.DictReader(f))
+    for r in coords:
+        for k in list(r):
+            if k.endswith('_mm'):r[k]=float(r[k])
+    (OUT/'preview.html').write_text(HTML.replace('__DATA__',json.dumps(meshes,separators=(',',':'))).replace('__COORDS__',json.dumps(coords)))
+    render(meshes,coords,'assembly-preview.png')
+    render(meshes,coords,'printed-frame-preview.png',boards=False,controller=False,
+           pitch=-.9,title='Printed microphone frame / component-side view')
+    render(meshes,coords,'top-view.png',controller=False,yaw=0,pitch=math.pi/2,
+           title='Microphone openings / listening-side top view')
+    print('Created three PNG previews and standalone interactive HTML')
+
+if __name__=='__main__':main()

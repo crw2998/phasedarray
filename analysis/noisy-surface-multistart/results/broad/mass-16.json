@@ -1,0 +1,1557 @@
+{
+  "positions_mm": [
+    [
+      -80.0777216200214,
+      -10.511183107984149,
+      2.4251802456824567
+    ],
+    [
+      -36.45650467648242,
+      -59.51576073975993,
+      10.909972748727885
+    ],
+    [
+      36.23390226670266,
+      -60.84333736227788,
+      0.8151802456824564
+    ],
+    [
+      84.91421066892957,
+      -15.549849314563474,
+      31.990000000000002
+    ],
+    [
+      81.7012150729643,
+      20.509304494601047,
+      0.8251802456824566
+    ],
+    [
+      66.11565544186381,
+      59.59936972226698,
+      2.415180245682456
+    ],
+    [
+      -32.35754675749811,
+      50.45580035339794,
+      10.92986570350379
+    ],
+    [
+      -87.03100314009838,
+      34.52083403147153,
+      32.0
+    ]
+  ],
+  "module_yaw_deg": [
+    -78.2212,
+    -42.8636,
+    32.4275,
+    81.2725,
+    103.0329,
+    138.3516,
+    211.0062,
+    254.388
+  ],
+  "controller_bottom_face_xyz_mm": [
+    -0.9685,
+    2.1056,
+    -41.3155
+  ],
+  "id": "mass-16",
+  "start_id": "perturb-wide-irregular-ellipse-12",
+  "family": "randomized-reference-perturbation",
+  "execution_sha256": "641a33030b2d9f6bf366d64df6402287e425c4f25603327f214e5ecc2e952b00",
+  "phase": "broad",
+  "temperature": 0.03,
+  "tail_penalty_rad2": 1.0,
+  "stages": [
+    {
+      "stage": 0,
+      "directions": 1024,
+      "unique_calls": 150,
+      "initial_objective": 1.579920819888186,
+      "retained_objective": 0.49661746956467906,
+      "initial_per_snr_loss_rad2": [
+        0.12013055772049264,
+        0.5986144797937243,
+        0.009660148678080516
+      ],
+      "retained_per_snr_loss_rad2": [
+        0.0207890857259344,
+        0.40299224872523154,
+        0.0061807337162598334
+      ],
+      "reference_denominators_rad2": [
+        0.0588768498972962,
+        0.5227063482106155,
+        0.011271264177221482
+      ],
+      "solver_success": false,
+      "execution_sha256": "641a33030b2d9f6bf366d64df6402287e425c4f25603327f214e5ecc2e952b00",
+      "solver_message": "Iteration limit reached",
+      "solver_iterations": 25,
+      "evaluations": 33
+    },
+    {
+      "stage": 1,
+      "directions": 2048,
+      "unique_calls": 150,
+      "initial_objective": 0.4845943122151315,
+      "retained_objective": 0.41315617309548125,
+      "initial_per_snr_loss_rad2": [
+        0.02048178121586602,
+        0.3899029744451799,
+        0.006036917079278176
+      ],
+      "retained_per_snr_loss_rad2": [
+        0.016584222838046545,
+        0.3372437379146019,
+        0.0054756113004516506
+      ],
+      "reference_denominators_rad2": [
+        0.05926246410287891,
+        0.5203222816051154,
+        0.01126597226041166
+      ],
+      "solver_success": false,
+      "execution_sha256": "641a33030b2d9f6bf366d64df6402287e425c4f25603327f214e5ecc2e952b00",
+      "solver_message": "Iteration limit reached",
+      "solver_iterations": 25,
+      "evaluations": 27
+    }
+  ],
+  "trace": [
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 0,
+      "objective": 1.2710167629583617,
+      "per_snr_loss_rad2": [
+        0.09161303481463984,
+        0.5415291080262611,
+        0.008803312769990404
+      ],
+      "per_snr_tail_mass": [
+        0.02545411873367234,
+        0.18453364174941642,
+        0.001620588284566138
+      ],
+      "linear_margin_mm": 1.1102230246251565e-15,
+      "cable_margin_mm": 3.1899767718090146,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 1,
+      "objective": 1.0358198049814864,
+      "per_snr_loss_rad2": [
+        0.06616713924022448,
+        0.5887372020780244,
+        0.0076721293538851995
+      ],
+      "per_snr_tail_mass": [
+        0.023468305328606415,
+        0.19395674546530364,
+        0.0012765809369799054
+      ],
+      "linear_margin_mm": -1.3322676295501878e-15,
+      "cable_margin_mm": 2.8603292202216153,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 2,
+      "objective": 1.1592251050656468,
+      "per_snr_loss_rad2": [
+        0.0792552802701616,
+        0.6082313531689231,
+        0.007211041318976569
+      ],
+      "per_snr_tail_mass": [
+        0.024565345703746008,
+        0.18782556861318128,
+        0.0010693881878009047
+      ],
+      "linear_margin_mm": -1.7763568394002505e-15,
+      "cable_margin_mm": 1.4714338179007598,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": false
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 3,
+      "objective": 0.8639964325965679,
+      "per_snr_loss_rad2": [
+        0.052854913140884675,
+        0.5155075089408055,
+        0.006970916820439801
+      ],
+      "per_snr_tail_mass": [
+        0.016232405874838884,
+        0.16653104701680368,
+        0.0009543133675703501
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 2.8478001700170807,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 4,
+      "objective": 0.819324468039007,
+      "per_snr_loss_rad2": [
+        0.049928831477681616,
+        0.4757971592451604,
+        0.007064174623506946
+      ],
+      "per_snr_tail_mass": [
+        0.01711281303029691,
+        0.16946127278777798,
+        0.0010180777389340776
+      ],
+      "linear_margin_mm": -5.551115123125783e-17,
+      "cable_margin_mm": 4.318729087025702,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 5,
+      "objective": 1.0236471734218366,
+      "per_snr_loss_rad2": [
+        0.06395395167810748,
+        0.5645289488337399,
+        0.008803778673288822
+      ],
+      "per_snr_tail_mass": [
+        0.018811160184081476,
+        0.19486285408736337,
+        0.001707614528709032
+      ],
+      "linear_margin_mm": -2.4980018054066022e-15,
+      "cable_margin_mm": 5.800057872887777,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": false
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 6,
+      "objective": 0.7079270946542977,
+      "per_snr_loss_rad2": [
+        0.03618872353066411,
+        0.4974700818561172,
+        0.007435594575340793
+      ],
+      "per_snr_tail_mass": [
+        0.014885275022202578,
+        0.17448372713209528,
+        0.0011991848662184265
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 4.0239142120627065,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 7,
+      "objective": 0.6706439119676181,
+      "per_snr_loss_rad2": [
+        0.03350967238689717,
+        0.4754104876263596,
+        0.0073394463743620495
+      ],
+      "per_snr_tail_mass": [
+        0.013829431929184092,
+        0.1756416256873229,
+        0.0011599781396623785
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 4.048468780799183,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 8,
+      "objective": 0.6499700140339824,
+      "per_snr_loss_rad2": [
+        0.03275744257507735,
+        0.4538296323884739,
+        0.007152048813302199
+      ],
+      "per_snr_tail_mass": [
+        0.013219079045584154,
+        0.17893429668435493,
+        0.0010672909941843265
+      ],
+      "linear_margin_mm": -5.551115123125783e-16,
+      "cable_margin_mm": 3.7608053590541317,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 9,
+      "objective": 0.6355476848719884,
+      "per_snr_loss_rad2": [
+        0.032003563216270334,
+        0.4376188410040638,
+        0.007173089830432338
+      ],
+      "per_snr_tail_mass": [
+        0.013094830732815168,
+        0.1727496533545965,
+        0.0010834866263282048
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 3.779266841937101,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 10,
+      "objective": 0.6042046952738271,
+      "per_snr_loss_rad2": [
+        0.03120260032848918,
+        0.3885421761793195,
+        0.007151202114020047
+      ],
+      "per_snr_tail_mass": [
+        0.012796931866804783,
+        0.15509498840481528,
+        0.0010870376068357365
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 3.542781656198642,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 11,
+      "objective": 0.5795982733729895,
+      "per_snr_loss_rad2": [
+        0.02893389704984129,
+        0.3837516200151112,
+        0.007087968660628269
+      ],
+      "per_snr_tail_mass": [
+        0.011602503182974053,
+        0.1506170203706116,
+        0.0010585796804264943
+      ],
+      "linear_margin_mm": -1.2212453270876722e-15,
+      "cable_margin_mm": 3.3546071513243874,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 12,
+      "objective": 0.6553466360300747,
+      "per_snr_loss_rad2": [
+        0.03399978284002667,
+        0.44990528212961534,
+        0.006906797290350596
+      ],
+      "per_snr_tail_mass": [
+        0.012997218844857985,
+        0.15705806068975206,
+        0.0009689945534705063
+      ],
+      "linear_margin_mm": -2.26929586233382e-13,
+      "cable_margin_mm": 2.1992143103812367,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": false
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 13,
+      "objective": 0.5767331525481705,
+      "per_snr_loss_rad2": [
+        0.026021492295638684,
+        0.4559880895464455,
+        0.006512680112335454
+      ],
+      "per_snr_tail_mass": [
+        0.010186447570479954,
+        0.16528263061412113,
+        0.0007754722279092586
+      ],
+      "linear_margin_mm": -1.2212453270876722e-15,
+      "cable_margin_mm": 3.0855022380137314,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 14,
+      "objective": 0.5327518775127378,
+      "per_snr_loss_rad2": [
+        0.024279864198254533,
+        0.3968471669109557,
+        0.006545035493214196
+      ],
+      "per_snr_tail_mass": [
+        0.009570736518437747,
+        0.15950908934185445,
+        0.0008028118849115376
+      ],
+      "linear_margin_mm": -1.2212453270876722e-15,
+      "cable_margin_mm": 4.358420079520727,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 15,
+      "objective": 0.524870471235497,
+      "per_snr_loss_rad2": [
+        0.023349561287262604,
+        0.4029888858238444,
+        0.006425085971712924
+      ],
+      "per_snr_tail_mass": [
+        0.0091722301795588,
+        0.16117313454117796,
+        0.000748471091534912
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 4.576583884886517,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 16,
+      "objective": 0.519790273262754,
+      "per_snr_loss_rad2": [
+        0.02293646081934369,
+        0.4041423797630975,
+        0.0063251718688905265
+      ],
+      "per_snr_tail_mass": [
+        0.00889952501672034,
+        0.1609812950812394,
+        0.0007044523523297328
+      ],
+      "linear_margin_mm": -2.6645352591003757e-15,
+      "cable_margin_mm": 4.797473408205093,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 17,
+      "objective": 0.516655031872999,
+      "per_snr_loss_rad2": [
+        0.022754712004062087,
+        0.4051182169403591,
+        0.006217860847155443
+      ],
+      "per_snr_tail_mass": [
+        0.008605864892653525,
+        0.15978806468414966,
+        0.0006584719042565278
+      ],
+      "linear_margin_mm": -3.3306690738754696e-16,
+      "cable_margin_mm": 4.878571021907561,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 18,
+      "objective": 0.5137760282512988,
+      "per_snr_loss_rad2": [
+        0.022437833234855972,
+        0.4058643862562214,
+        0.006202320692618569
+      ],
+      "per_snr_tail_mass": [
+        0.008394687349523667,
+        0.15952242095411898,
+        0.0006523857907006403
+      ],
+      "linear_margin_mm": -2.6645352591003757e-15,
+      "cable_margin_mm": 4.9708643223814875,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 19,
+      "objective": 0.5067964853465826,
+      "per_snr_loss_rad2": [
+        0.021242498436949517,
+        0.4144832560142035,
+        0.006205954698316256
+      ],
+      "per_snr_tail_mass": [
+        0.007415337036160238,
+        0.16104370502527857,
+        0.0006526742448450879
+      ],
+      "linear_margin_mm": -1.3322676295501878e-15,
+      "cable_margin_mm": 5.714925261115496,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 20,
+      "objective": 0.5065204053392115,
+      "per_snr_loss_rad2": [
+        0.021901676784340164,
+        0.3976127571245352,
+        0.006298097653420214
+      ],
+      "per_snr_tail_mass": [
+        0.008091905691443302,
+        0.15707313222909883,
+        0.0006941358999447535
+      ],
+      "linear_margin_mm": -1.7763568394002505e-15,
+      "cable_margin_mm": 5.686877652962153,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 21,
+      "objective": 0.5012663574232126,
+      "per_snr_loss_rad2": [
+        0.021348873866407072,
+        0.40104317880343854,
+        0.006200560433914804
+      ],
+      "per_snr_tail_mass": [
+        0.007639145576188954,
+        0.1580821169302254,
+        0.0006516082782060329
+      ],
+      "linear_margin_mm": -1.7763568394002505e-15,
+      "cable_margin_mm": 5.648459812131733,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 22,
+      "objective": 0.5000084068860026,
+      "per_snr_loss_rad2": [
+        0.02110718091065042,
+        0.4031753552149725,
+        0.006199436388508874
+      ],
+      "per_snr_tail_mass": [
+        0.007422231251825204,
+        0.15816850333305243,
+        0.0006507132984862715
+      ],
+      "linear_margin_mm": -1.1102230246251565e-15,
+      "cable_margin_mm": 5.8669036348801455,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 23,
+      "objective": 0.4984663330028042,
+      "per_snr_loss_rad2": [
+        0.020964294884102504,
+        0.40302964724298146,
+        0.006191681182346558
+      ],
+      "per_snr_tail_mass": [
+        0.007367889241568326,
+        0.15844070032845028,
+        0.0006480687305063049
+      ],
+      "linear_margin_mm": -1.2212453270876722e-15,
+      "cable_margin_mm": 5.871400555203394,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 24,
+      "objective": 0.49661746956467906,
+      "per_snr_loss_rad2": [
+        0.0207890857259344,
+        0.40299224872523154,
+        0.0061807337162598334
+      ],
+      "per_snr_tail_mass": [
+        0.007310581085948056,
+        0.1588201077053778,
+        0.0006435346529788242
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 5.808437792567503,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 0,
+      "iteration": 25,
+      "objective": 0.49661746956467906,
+      "per_snr_loss_rad2": [
+        0.0207890857259344,
+        0.40299224872523154,
+        0.0061807337162598334
+      ],
+      "per_snr_tail_mass": [
+        0.007310581085948056,
+        0.1588201077053778,
+        0.0006435346529788242
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 5.808437792567503,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": false
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 0,
+      "objective": 0.4770057696910278,
+      "per_snr_loss_rad2": [
+        0.019088371094547987,
+        0.3970678745116809,
+        0.006143989773969966
+      ],
+      "per_snr_tail_mass": [
+        0.006468648158348529,
+        0.15661594659378925,
+        0.0006764383322171393
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 5.683804009512443,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 1,
+      "objective": 0.4612384775824868,
+      "per_snr_loss_rad2": [
+        0.018431696616192556,
+        0.37839799071774444,
+        0.0061044171673378025
+      ],
+      "per_snr_tail_mass": [
+        0.006220795577206622,
+        0.1508707550089573,
+        0.0006612973618461965
+      ],
+      "linear_margin_mm": -9.088609310720353e-16,
+      "cable_margin_mm": 5.350016653793205,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 2,
+      "objective": 0.4550608617639695,
+      "per_snr_loss_rad2": [
+        0.01840600740242036,
+        0.36880463864661717,
+        0.006029505834533417
+      ],
+      "per_snr_tail_mass": [
+        0.006212123176654677,
+        0.1477974539624731,
+        0.0006326040115647225
+      ],
+      "linear_margin_mm": -3.0694542749303616e-16,
+      "cable_margin_mm": 5.2584848269257805,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 3,
+      "objective": 0.4505272753871308,
+      "per_snr_loss_rad2": [
+        0.01810228240951271,
+        0.3678998892582094,
+        0.005957398824978009
+      ],
+      "per_snr_tail_mass": [
+        0.0060809503711456055,
+        0.1467640481815726,
+        0.0006053522611266961
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 5.30685657076711,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 4,
+      "objective": 0.4488169149969149,
+      "per_snr_loss_rad2": [
+        0.018062261160443568,
+        0.3655921587834775,
+        0.005944435371655053
+      ],
+      "per_snr_tail_mass": [
+        0.006094176306519765,
+        0.14627373168370145,
+        0.0006028784182871491
+      ],
+      "linear_margin_mm": -6.313051749157462e-16,
+      "cable_margin_mm": 5.461656398197221,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 5,
+      "objective": 0.4476504404850407,
+      "per_snr_loss_rad2": [
+        0.018036504991173114,
+        0.3639927401588702,
+        0.00593548100729141
+      ],
+      "per_snr_tail_mass": [
+        0.006084953034385959,
+        0.14588318395784106,
+        0.0006018384885592645
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 5.724590472589242,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 6,
+      "objective": 0.44627278286182537,
+      "per_snr_loss_rad2": [
+        0.017954294119507375,
+        0.36327496005380083,
+        0.005920282850909004
+      ],
+      "per_snr_tail_mass": [
+        0.006022389482403807,
+        0.14591720453469428,
+        0.0005996890909382821
+      ],
+      "linear_margin_mm": -1.6340957211181072e-18,
+      "cable_margin_mm": 6.004941258782608,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 7,
+      "objective": 0.44508976460110816,
+      "per_snr_loss_rad2": [
+        0.01789557611713309,
+        0.3627948382282393,
+        0.005897334829011988
+      ],
+      "per_snr_tail_mass": [
+        0.005947852332372399,
+        0.14646721341797841,
+        0.0005961302455998658
+      ],
+      "linear_margin_mm": -1.2419278384595823e-15,
+      "cable_margin_mm": 6.230032963697411,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 8,
+      "objective": 0.4440602871223568,
+      "per_snr_loss_rad2": [
+        0.017855341581561827,
+        0.36207208336785746,
+        0.005879939727582535
+      ],
+      "per_snr_tail_mass": [
+        0.005907011350635541,
+        0.14719989086410676,
+        0.0005945383282496609
+      ],
+      "linear_margin_mm": -2.5118795932144167e-15,
+      "cable_margin_mm": 6.406582958050478,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 9,
+      "objective": 0.43929572133365236,
+      "per_snr_loss_rad2": [
+        0.01749225820021485,
+        0.3617512815287026,
+        0.005810048774949042
+      ],
+      "per_snr_tail_mass": [
+        0.005770327984037562,
+        0.147768179965321,
+        0.0005840617523668471
+      ],
+      "linear_margin_mm": -1.6340957211181072e-18,
+      "cable_margin_mm": 6.721287892218726,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 10,
+      "objective": 0.43738083713051545,
+      "per_snr_loss_rad2": [
+        0.017353740561580077,
+        0.36143013496297155,
+        0.005783290111468293
+      ],
+      "per_snr_tail_mass": [
+        0.005773799874477845,
+        0.1478511101247446,
+        0.0005806884261975411
+      ],
+      "linear_margin_mm": -3.138843213969434e-16,
+      "cable_margin_mm": 6.726444031339895,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 11,
+      "objective": 0.5034834807010093,
+      "per_snr_loss_rad2": [
+        0.021635653000591323,
+        0.4092459321414987,
+        0.005974201453304897
+      ],
+      "per_snr_tail_mass": [
+        0.008074873874672402,
+        0.15446375750258726,
+        0.0006232614435061136
+      ],
+      "linear_margin_mm": -2.0682511371910085e-17,
+      "cable_margin_mm": 2.9978215037871507,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": false
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 12,
+      "objective": 0.4323753836305676,
+      "per_snr_loss_rad2": [
+        0.017153950517541046,
+        0.35483519517736073,
+        0.005784271819011354
+      ],
+      "per_snr_tail_mass": [
+        0.005712873384735165,
+        0.14441186031068745,
+        0.0005799308378519508
+      ],
+      "linear_margin_mm": -1.1864166872283245e-15,
+      "cable_margin_mm": 6.2973284493121895,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 13,
+      "objective": 0.42823891290145427,
+      "per_snr_loss_rad2": [
+        0.017166372505744088,
+        0.34652470775733873,
+        0.0057696934171871895
+      ],
+      "per_snr_tail_mass": [
+        0.005694065409594603,
+        0.1400826594747003,
+        0.0005720970937129132
+      ],
+      "linear_margin_mm": -2.0682511371910085e-17,
+      "cable_margin_mm": 6.216900036559949,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 14,
+      "objective": 0.42487858268591394,
+      "per_snr_loss_rad2": [
+        0.017113571574062004,
+        0.3416209243902048,
+        0.00574073028250296
+      ],
+      "per_snr_tail_mass": [
+        0.005645158870213916,
+        0.13748046453528642,
+        0.0005599773920259017
+      ],
+      "linear_margin_mm": -2.0682511371910085e-17,
+      "cable_margin_mm": 6.11013452269664,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 15,
+      "objective": 0.4198942693496389,
+      "per_snr_loss_rad2": [
+        0.016884766466470115,
+        0.337732973742366,
+        0.005684807038526602
+      ],
+      "per_snr_tail_mass": [
+        0.005463926420676684,
+        0.134970397513166,
+        0.0005340040034351403
+      ],
+      "linear_margin_mm": -2.220446049250313e-15,
+      "cable_margin_mm": 6.076343700044347,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 16,
+      "objective": 0.41777446093333076,
+      "per_snr_loss_rad2": [
+        0.01673069806837376,
+        0.33715118848835757,
+        0.005661688856578381
+      ],
+      "per_snr_tail_mass": [
+        0.005372844607747878,
+        0.1355131448455566,
+        0.0005232730486264298
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 5.928347622248353,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 17,
+      "objective": 0.416545639011093,
+      "per_snr_loss_rad2": [
+        0.016660910906233235,
+        0.3368108905279486,
+        0.005638163174590095
+      ],
+      "per_snr_tail_mass": [
+        0.005360561568976166,
+        0.1357716424154742,
+        0.0005156156984629204
+      ],
+      "linear_margin_mm": -2.982382675281992e-16,
+      "cable_margin_mm": 6.074867707901518,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 18,
+      "objective": 0.4149535378415109,
+      "per_snr_loss_rad2": [
+        0.016649849302268763,
+        0.3353688772316948,
+        0.0055932910890910915
+      ],
+      "per_snr_tail_mass": [
+        0.005354407189703164,
+        0.13593813703760552,
+        0.0005006873838767832
+      ],
+      "linear_margin_mm": -1.3322676295501878e-15,
+      "cable_margin_mm": 6.242085309745434,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 19,
+      "objective": 0.41448274266595864,
+      "per_snr_loss_rad2": [
+        0.01667427499933611,
+        0.33463889839191446,
+        0.005573758713814892
+      ],
+      "per_snr_tail_mass": [
+        0.005350784103554039,
+        0.1359649166671371,
+        0.0004939140510239085
+      ],
+      "linear_margin_mm": -1.3322676295501878e-15,
+      "cable_margin_mm": 6.369658596734354,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 20,
+      "objective": 0.41370355698455535,
+      "per_snr_loss_rad2": [
+        0.016680903734002085,
+        0.33442716354969665,
+        0.005532132481203943
+      ],
+      "per_snr_tail_mass": [
+        0.005330197292314969,
+        0.13625991000667678,
+        0.0004797433469075526
+      ],
+      "linear_margin_mm": -1.3322676295501878e-15,
+      "cable_margin_mm": 6.6143739511101955,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 21,
+      "objective": 0.41338321909408127,
+      "per_snr_loss_rad2": [
+        0.01663919966539798,
+        0.33565503191087886,
+        0.005502657958726015
+      ],
+      "per_snr_tail_mass": [
+        0.005307228015423904,
+        0.13683899688114912,
+        0.00047023546692775075
+      ],
+      "linear_margin_mm": -4.440892098500626e-16,
+      "cable_margin_mm": 6.695770631646752,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 22,
+      "objective": 0.41326370760282793,
+      "per_snr_loss_rad2": [
+        0.01661146988813865,
+        0.3364525670351981,
+        0.005488837355712554
+      ],
+      "per_snr_tail_mass": [
+        0.005297355010593163,
+        0.13713828260145203,
+        0.00046569270753754583
+      ],
+      "linear_margin_mm": 0.0,
+      "cable_margin_mm": 6.664877944287284,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 23,
+      "objective": 0.41315617309548125,
+      "per_snr_loss_rad2": [
+        0.016584222838046545,
+        0.3372437379146019,
+        0.0054756113004516506
+      ],
+      "per_snr_tail_mass": [
+        0.005288985231129575,
+        0.1373730138085139,
+        0.0004612174640749893
+      ],
+      "linear_margin_mm": -8.881784197001252e-16,
+      "cable_margin_mm": 6.5912244841996,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": true
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 24,
+      "objective": 0.41309263926588147,
+      "per_snr_loss_rad2": [
+        0.016592180358602732,
+        0.3372420872158855,
+        0.005467917066145838
+      ],
+      "per_snr_tail_mass": [
+        0.0052932564107090185,
+        0.13745234667443754,
+        0.0004584779117400902
+      ],
+      "linear_margin_mm": -2.6645352591003757e-15,
+      "cable_margin_mm": 6.568138007351578,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": false
+    },
+    {
+      "phase": "broad",
+      "stage": 1,
+      "iteration": 25,
+      "objective": 0.41309263926588147,
+      "per_snr_loss_rad2": [
+        0.016592180358602732,
+        0.3372420872158855,
+        0.005467917066145838
+      ],
+      "per_snr_tail_mass": [
+        0.0052932564107090185,
+        0.13745234667443754,
+        0.0004584779117400902
+      ],
+      "linear_margin_mm": -2.6645352591003757e-15,
+      "cable_margin_mm": 6.568138007351578,
+      "projection_distance_mm": 0.0,
+      "accepted_as_best": false
+    }
+  ],
+  "physical": {
+    "feasible": true,
+    "reasons": [],
+    "body_and_acoustic_clear": true,
+    "target_max_route_mm": 145.0,
+    "route_max_mm": 137.4589051390127,
+    "route_total_mm": 1004.0994387130647,
+    "cables": [
+      {
+        "controller_port": "2A",
+        "route_screen_mm": 112.46721397595668,
+        "nominal_length_margin_mm": 37.53278602404332,
+        "controller_mouth_xyz_mm": [
+          -45.4685,
+          -11.334399999999999,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          -65.4685,
+          -11.334399999999999,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          -58.48426816217649,
+          -3.842812410138599,
+          -4.574819754317543
+        ],
+        "module_departure_end_xyz_mm": [
+          -38.905408416247084,
+          0.23986453632987548,
+          -4.574819754317543
+        ],
+        "polyline_xyz_mm": [
+          [
+            -45.4685,
+            -11.334399999999999,
+            -48.3155
+          ],
+          [
+            -65.4685,
+            -11.334399999999999,
+            -48.3155
+          ],
+          [
+            -38.905408416247084,
+            0.23986453632987548,
+            -4.574819754317543
+          ],
+          [
+            -58.48426816217649,
+            -3.842812410138599,
+            -4.574819754317543
+          ]
+        ]
+      },
+      {
+        "controller_port": "2B",
+        "route_screen_mm": 136.97028753675238,
+        "nominal_length_margin_mm": 13.02971246324762,
+        "controller_mouth_xyz_mm": [
+          -45.4685,
+          -31.3344,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          -65.4685,
+          -31.3344,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          -22.704666815003677,
+          -41.581677115788516,
+          3.909972748727885
+        ],
+        "module_departure_end_xyz_mm": [
+          -9.099559870469736,
+          -26.92217285992112,
+          3.909972748727885
+        ],
+        "polyline_xyz_mm": [
+          [
+            -45.4685,
+            -31.3344,
+            -48.3155
+          ],
+          [
+            -65.4685,
+            -31.3344,
+            -48.3155
+          ],
+          [
+            -9.099559870469736,
+            -26.92217285992112,
+            3.909972748727885
+          ],
+          [
+            -22.704666815003677,
+            -41.581677115788516,
+            3.909972748727885
+          ]
+        ]
+      },
+      {
+        "controller_port": "4B",
+        "route_screen_mm": 127.04326001911656,
+        "nominal_length_margin_mm": 22.95673998088344,
+        "controller_mouth_xyz_mm": [
+          43.5315,
+          -31.454400000000003,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          63.5315,
+          -31.454400000000003,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          22.379252903958385,
+          -42.98855954133007,
+          -6.184819754317544
+        ],
+        "module_departure_end_xyz_mm": [
+          11.65461327281072,
+          -26.107146544130547,
+          -6.184819754317544
+        ],
+        "polyline_xyz_mm": [
+          [
+            43.5315,
+            -31.454400000000003,
+            -48.3155
+          ],
+          [
+            63.5315,
+            -31.454400000000003,
+            -48.3155
+          ],
+          [
+            11.65461327281072,
+            -26.107146544130547,
+            -6.184819754317544
+          ],
+          [
+            22.379252903958385,
+            -42.98855954133007,
+            -6.184819754317544
+          ]
+        ]
+      },
+      {
+        "controller_port": "4A",
+        "route_screen_mm": 136.23997697825183,
+        "nominal_length_margin_mm": 13.760023021748168,
+        "controller_mouth_xyz_mm": [
+          43.5315,
+          -11.4544,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          63.5315,
+          -11.4544,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          62.3530555559501,
+          -14.231259170477628,
+          24.990000000000002
+        ],
+        "module_departure_end_xyz_mm": [
+          42.584632096522014,
+          -11.196554254224097,
+          24.990000000000002
+        ],
+        "polyline_xyz_mm": [
+          [
+            43.5315,
+            -11.4544,
+            -48.3155
+          ],
+          [
+            63.5315,
+            -11.4544,
+            -48.3155
+          ],
+          [
+            42.584632096522014,
+            -11.196554254224097,
+            24.990000000000002
+          ],
+          [
+            62.3530555559501,
+            -14.231259170477628,
+            24.990000000000002
+          ]
+        ]
+      },
+      {
+        "controller_port": "3B",
+        "route_screen_mm": 107.89401211477194,
+        "nominal_length_margin_mm": 42.10598788522806,
+        "controller_mouth_xyz_mm": [
+          43.5315,
+          8.5456,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          63.5315,
+          8.5456,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          60.25888084063335,
+          13.369927584183145,
+          -6.174819754317543
+        ],
+        "module_departure_end_xyz_mm": [
+          40.77406615534136,
+          8.859717314159187,
+          -6.174819754317543
+        ],
+        "polyline_xyz_mm": [
+          [
+            43.5315,
+            8.5456,
+            -48.3155
+          ],
+          [
+            63.5315,
+            8.5456,
+            -48.3155
+          ],
+          [
+            40.77406615534136,
+            8.859717314159187,
+            -6.174819754317543
+          ],
+          [
+            60.25888084063335,
+            13.369927584183145,
+            -6.174819754317543
+          ]
+        ]
+      },
+      {
+        "controller_port": "3A",
+        "route_screen_mm": 109.9645952765452,
+        "nominal_length_margin_mm": 40.0354047234548,
+        "controller_mouth_xyz_mm": [
+          43.5315,
+          28.5456,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          63.5315,
+          28.5456,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          52.74725025879523,
+          41.377675430535895,
+          -4.584819754317544
+        ],
+        "module_departure_end_xyz_mm": [
+          39.45609685535066,
+          26.43293584745504,
+          -4.584819754317544
+        ],
+        "polyline_xyz_mm": [
+          [
+            43.5315,
+            28.5456,
+            -48.3155
+          ],
+          [
+            63.5315,
+            28.5456,
+            -48.3155
+          ],
+          [
+            39.45609685535066,
+            26.43293584745504,
+            -4.584819754317544
+          ],
+          [
+            52.74725025879523,
+            41.377675430535895,
+            -4.584819754317544
+          ]
+        ]
+      },
+      {
+        "controller_port": "1B",
+        "route_screen_mm": 137.4589051390127,
+        "nominal_length_margin_mm": 12.5410948609873,
+        "controller_mouth_xyz_mm": [
+          -45.4685,
+          8.6656,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          -65.4685,
+          8.6656,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          -18.95002665125412,
+          32.26286753318825,
+          3.92986570350379
+        ],
+        "module_departure_end_xyz_mm": [
+          -8.647410124801931,
+          15.120636269176138,
+          3.92986570350379
+        ],
+        "polyline_xyz_mm": [
+          [
+            -45.4685,
+            8.6656,
+            -48.3155
+          ],
+          [
+            -65.4685,
+            8.6656,
+            -48.3155
+          ],
+          [
+            -8.647410124801931,
+            15.120636269176138,
+            3.92986570350379
+          ],
+          [
+            -18.95002665125412,
+            32.26286753318825,
+            3.92986570350379
+          ]
+        ]
+      },
+      {
+        "controller_port": "1A",
+        "route_screen_mm": 136.06118767265755,
+        "nominal_length_margin_mm": 13.938812327342447,
+        "controller_mouth_xyz_mm": [
+          -45.4685,
+          28.665599999999998,
+          -48.3155
+        ],
+        "controller_departure_end_xyz_mm": [
+          -65.4685,
+          28.665599999999998,
+          -48.3155
+        ],
+        "module_mouth_xyz_mm": [
+          -64.79057545453733,
+          30.50738459696638,
+          25.0
+        ],
+        "module_departure_end_xyz_mm": [
+          -45.52845098977677,
+          25.12495381672658,
+          25.0
+        ],
+        "polyline_xyz_mm": [
+          [
+            -45.4685,
+            28.665599999999998,
+            -48.3155
+          ],
+          [
+            -65.4685,
+            28.665599999999998,
+            -48.3155
+          ],
+          [
+            -45.52845098977677,
+            25.12495381672658,
+            25.0
+          ],
+          [
+            -64.79057545453733,
+            30.50738459696638,
+            25.0
+          ]
+        ]
+      }
+    ],
+    "cable_model": "3.0mm cable radius, 6.0mm connector-departure radius, expanded-prism obstacles; 20mm connector departures at both ends; 20mm slack/bend allowance plus straight joining segment; mounts and actual bend arcs not modeled",
+    "minimum_nominal_margin_mm": 12.5410948609873
+  },
+  "elapsed_seconds": 64.86623883713037,
+  "parent_phase": "unoptimized",
+  "parent_sha256": null,
+  "maximum_displacement_mm": 18.057942242857163,
+  "source_plan_sha256": "d68c3659ba2c9bdd0d45f15b9beec0378733fc8355a9ce44addc4284365dd941"
+}

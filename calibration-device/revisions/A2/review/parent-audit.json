@@ -1,0 +1,47 @@
+{
+  "status": "CAD review PASS; physical/software qualification pending",
+  "pcb_sha256": "b876fed0d72e4cebc07575944f50c44700ea427086f3691ae8c6af1e2c4c49fd",
+  "kicad_rs_commit": "28fdf4a9fad7a58cd9eec52594b1e2b85a46698a",
+  "native_kicad": "9.0.2",
+  "components": 53,
+  "purchased_parts": 38,
+  "probes": 15,
+  "connected_nodes": 153,
+  "net_partitions": 52,
+  "pcb_mm": [
+    33,
+    40,
+    1.6
+  ],
+  "vias": 44,
+  "tracks": 371,
+  "track_length_mm": 477.10901296911703,
+  "rust_drc_errors": 0,
+  "rust_drc_warnings": {
+    "text_height": 1
+  },
+  "native_drc_errors": 0,
+  "native_unconnected": 0,
+  "native_drc_warnings": {
+    "lib_footprint_mismatch": 18,
+    "text_height": 1
+  },
+  "native_erc_errors": 0,
+  "native_erc_warnings": {
+    "lib_symbol_mismatch": 111
+  },
+  "native_net_partitions_equal": true,
+  "physical_compatibility_copy_equal": true,
+  "all_pad_library_geometry_checked": 53,
+  "explicit_circuit_assertions": true,
+  "dangling_copper": 0,
+  "style_chains_simplified": 27,
+  "mechanical_checks": 1102,
+  "limitations": [
+    "BLE firmware and live sender are specified, not implemented",
+    "1m speech/3\u201310kHz response require closed-case measurement",
+    "High-drain CR2032R window requires current/rail/temperature/cell qualification; ordinary CR2032 unqualified",
+    "TP14 silk number uses0.7mm height vs project0.8mm target;0.15mm stroke retained",
+    "Not a production-qualified or manufacturing release"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "controller_screw_nominal_mm": 20,
+  "same_screw_as": "the only M3 screws in v9 (M3\u00d720 18-8 stainless, McMaster 91292A123); v9 has no tower or crossbar screws",
+  "nominal_protrusion_above_max_4mm_locknut_mm": 9.0845,
+  "allowances_mm": {
+    "screw_length": 0.35,
+    "pcb_thickness": 0.16,
+    "printed_stack": 0.3,
+    "washer_thickness": 0.05
+  },
+  "minimum_protrusion_after_allowances_mm": 8.2245,
+  "nominal_tip_above_frame_bottom_mm": 4.0845,
+  "maximum_upward_tip_allowance_mm": 0.81,
+  "frame_relief": "\u00d85 mm pocket opening onto the bed under any frame material at each controller screw axis, ending in a 45\u00b0 cone (self-supporting). The tip rises into it or into open air; the verifier requires the \u00d84 worst-case tip envelope +1 mm to clear every printed part.",
+  "qualification": "Conservative engineering allowance budget, not certification of actual printed or supplier tolerances. Nominal locknut height uses the catalog maximum 4 mm. Inspect actual seating and thread protrusion on first assembly.",
+  "source_urls": [
+    "https://www.mcmaster.com/91292A123/",
+    "https://www.mcmaster.com/93625A100/",
+    "https://www.mcmaster.com/93475A210/",
+    "https://eshop.boellhoff.de/out/media/pdf/ISO_4762_Stahl_8.8_zdpb1___en.pdf"
+  ]
+}

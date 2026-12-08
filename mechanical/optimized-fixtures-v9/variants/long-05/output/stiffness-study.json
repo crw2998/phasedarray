@@ -1,0 +1,182 @@
+{
+  "method": "v8 versus v9 frame stiffness and mass: 3D beam-frame FE (numpy/scipy, no FreeCAD).\n\nEvery printed member is a straight prismatic beam (12-DOF frame element) with\na rectangular section whose bottom sits on the bed; properties are about each\nmember's own centroid (members joined at one node per intersection; the\noffset/composite effect of different depths is ignored, which is conservative\nfor v9). Two section bases are reported:\n  solid   - full CAD rectangle\n  printed - perimeter walls + top/bottom skins + sparse infill (stiffness of\n            the infill taken as 25% of its volume fraction), i.e. a closed\n            thin-walled box, as the slicer prints a solid-modelled bar.\nv8 joints: the crossbars sit on the bank end bars and are tied to them only at\nthe eight M3 clamp screws (rigid links, generous to v8); elsewhere the stacked\nparts are free to separate, which is the \"rail pulls away from the crossbar\"\nmechanism. The front rods clamp both layers; the rear rod clamps the crossbar.\nv9: one solid; members and depths from parameters.json frame_paths, stubs and\nkeep-out caps (low-board RJ45 bodies, RJ45 departure corridors, and the feet of\nthe towers not in tower_feet_full_depth_stations). A tower foot bar that lies\nalong a path member is the same material and is counted once; elements inside\na tower footprint use the tower print settings (5 walls, 40 %), as the slicer\nmodifiers do.\nJoints: points within TOL (0.25 mm) of each other, or of another member, are\none node, so no near-zero-length element can make the stiffness matrix\nsingular; every solve checks its residual.\nSupports: the three stand rods, pinned (z and in-plane), rotations free.\nLoad cases (10 N):\n  press   - 10 N down shared by H1/H3/H4 of one station (a board pressed down at\n            its tower top: clamp screws, handling); stiffness = F / mean seat deflection\n  twist   - +5 N / -5 N at tower 4 (H3) and tower 8 (H4), the rear-most towers; the couple is reacted by\n            the front rods: torque / relative rotation of the rear edge\n  centre  - 10 N down at the centre seam (v8: shared by both inner rails at y=0;\n            v9: on the spine); plus, for v8, the opening between each inner rail\n            end and the crossbar above it\n  seam    - +5 N / -5 N on the two v8 inner rails at y=0 (v9: same points on the\n            one-piece frame): shear across the centre line\n",
+  "load_N": 10.0,
+  "cad_full_solid_volumes": {
+    "v8_frame_rails_crossbars_cm3": 147.4875089221655,
+    "v8_towers_cm3": 38.70249854282272,
+    "v9_one_piece_cm3": 149.26398962568732,
+    "v8_frame_plus_towers_cm3": 186.1900074649882
+  },
+  "materials": {
+    "PETG": {
+      "E": 2050.0,
+      "rho": 1.27,
+      "nu": 0.38,
+      "source": "Bambu PETG HF TDS: bending modulus 2050 +-120 MPa (X-Y), 1.28 g/cm3; slicer Generic PETG 1.27"
+    },
+    "ABS": {
+      "E": 1880.0,
+      "rho": 1.05,
+      "nu": 0.35,
+      "source": "Bambu ABS TDS V2.0: bending modulus 1880 +-110 MPa, 1.05 g/cm3; slicer Generic ABS 1.04"
+    }
+  },
+  "results": {
+    "v8 PETG solid": {
+      "press_N_per_mm": {
+        "1": 33.14090438123784,
+        "2": 14.213530563328945,
+        "3": 14.864893108239537,
+        "4": 15.409018504122072,
+        "5": 38.43875843857747,
+        "6": 23.241720447899656,
+        "7": 13.163854235576045,
+        "8": 10.892545588886188
+      },
+      "press_min_N_per_mm": 10.892545588886188,
+      "press_mean_N_per_mm": 20.420653158483468,
+      "twist_Nm_per_deg": 0.3829069317585102,
+      "centre_N_per_mm": 25.71709745003918,
+      "centre_inner_rail_to_crossbar_opening_mm_per_10N": 0.14333119070153366,
+      "seam_shear_N_per_mm": 6.211388524767953,
+      "beam_model_mass_g": 214.3637163715056
+    },
+    "v9 PETG solid": {
+      "press_N_per_mm": {
+        "1": 64.41310626116534,
+        "2": 105.27274044719545,
+        "3": 38.253421772571926,
+        "4": 61.30718029025736,
+        "5": 158.1752097668436,
+        "6": 121.22543910284604,
+        "7": 44.24174454260311,
+        "8": 35.26879111138374
+      },
+      "press_min_N_per_mm": 35.26879111138374,
+      "press_mean_N_per_mm": 78.51970416185831,
+      "twist_Nm_per_deg": 1.2212606927111433,
+      "centre_N_per_mm": 116.9917557612403,
+      "centre_inner_rail_to_crossbar_opening_mm_per_10N": 0.0,
+      "seam_shear_N_per_mm": null,
+      "beam_model_mass_g": 172.68254551235506
+    },
+    "v8 PETG printed": {
+      "press_N_per_mm": {
+        "1": 20.545519931430032,
+        "2": 8.687406572859786,
+        "3": 9.549045961674949,
+        "4": 10.13899711434216,
+        "5": 21.81732165322933,
+        "6": 14.648815639717599,
+        "7": 8.193402706196053,
+        "8": 6.806648291171286
+      },
+      "press_min_N_per_mm": 6.806648291171286,
+      "press_mean_N_per_mm": 12.54839473382765,
+      "twist_Nm_per_deg": 0.24287269778301718,
+      "centre_N_per_mm": 15.76541600312392,
+      "centre_inner_rail_to_crossbar_opening_mm_per_10N": 0.22812916813157516,
+      "seam_shear_N_per_mm": 3.908047851882314,
+      "beam_model_mass_g": 111.21063451568195
+    },
+    "v9 PETG printed": {
+      "press_N_per_mm": {
+        "1": 38.11853816243345,
+        "2": 62.70253515004711,
+        "3": 22.24584165583485,
+        "4": 35.303842734452026,
+        "5": 88.5354262464083,
+        "6": 71.33096065489876,
+        "7": 25.334825622238547,
+        "8": 19.91117159326894
+      },
+      "press_min_N_per_mm": 19.91117159326894,
+      "press_mean_N_per_mm": 45.43539272744775,
+      "twist_Nm_per_deg": 0.6902733376105712,
+      "centre_N_per_mm": 69.60920959045137,
+      "centre_inner_rail_to_crossbar_opening_mm_per_10N": 0.0,
+      "seam_shear_N_per_mm": null,
+      "beam_model_mass_g": 100.96275448967789
+    },
+    "v9 ABS solid": {
+      "press_N_per_mm": {
+        "1": 59.58894998545172,
+        "2": 96.88436771486265,
+        "3": 35.465146267848205,
+        "4": 56.90514839245027,
+        "5": 145.46901302618346,
+        "6": 111.73444905642941,
+        "7": 40.975024885457415,
+        "8": 32.74772835262925
+      },
+      "press_min_N_per_mm": 32.74772835262925,
+      "press_mean_N_per_mm": 72.47122846016404,
+      "twist_Nm_per_deg": 1.1366945830984005,
+      "centre_N_per_mm": 107.58451547031507,
+      "centre_inner_rail_to_crossbar_opening_mm_per_10N": 0.0,
+      "seam_shear_N_per_mm": null,
+      "beam_model_mass_g": 142.7690336913172
+    },
+    "v9 ABS printed": {
+      "press_N_per_mm": {
+        "1": 35.27112107761688,
+        "2": 57.72160051452232,
+        "3": 20.633904227386928,
+        "4": 32.784076202453114,
+        "5": 81.43076654688754,
+        "6": 65.76264013452091,
+        "7": 23.468186655772435,
+        "8": 18.490908191573652
+      },
+      "press_min_N_per_mm": 18.490908191573652,
+      "press_mean_N_per_mm": 41.94540044384172,
+      "twist_Nm_per_deg": 0.6425686687468622,
+      "centre_N_per_mm": 64.02955333904895,
+      "centre_inner_rail_to_crossbar_opening_mm_per_10N": 0.0,
+      "seam_shear_N_per_mm": null,
+      "beam_model_mass_g": 83.47314347571793
+    }
+  },
+  "sliced_grams": {
+    "v8_rails_crossbars_g": 90.92,
+    "v8_towers_g": 45.77,
+    "v8_rails_crossbars_towers_g": 136.69,
+    "v9_one_piece_g": 124.97,
+    "v9_one_piece_abs_g": 102.34,
+    "note": "v8 right rail + rear crossbar = plate 4 minus the three feet (v9 plate 3 minus the v8 carrier, 9.6 g; the feet and carrier STLs are byte-identical)."
+  },
+  "v9_over_v8_stiffness_per_gram": {
+    "solid": {
+      "press_min_N_per_mm": 4.019425869066478,
+      "press_mean_N_per_mm": 4.773224503350332,
+      "twist_Nm_per_deg": 3.9592961397312596,
+      "centre_N_per_mm": 5.64723868482889,
+      "absolute": {
+        "press_min_N_per_mm": 3.237883268293958,
+        "press_mean_N_per_mm": 3.845112276892986,
+        "twist_Nm_per_deg": 3.1894452448339634,
+        "centre_N_per_mm": 4.5491819591429845
+      }
+    },
+    "printed": {
+      "press_min_N_per_mm": 3.222171355663968,
+      "press_mean_N_per_mm": 3.9883314443540243,
+      "twist_Nm_per_deg": 3.1305996321065805,
+      "centre_N_per_mm": 4.863471726239208,
+      "absolute": {
+        "press_min_N_per_mm": 2.925253478881106,
+        "press_mean_N_per_mm": 3.6208131550854192,
+        "twist_Nm_per_deg": 2.842119941481699,
+        "centre_N_per_mm": 4.415310676017575
+      }
+    }
+  },
+  "v9_over_v8_per_sliced_gram": {
+    "v8_g": 136.69,
+    "v9_g": 124.97,
+    "press_min_N_per_mm": 3.199591086086728,
+    "press_mean_N_per_mm": 3.960382093051339,
+    "twist_Nm_per_deg": 3.1086610770675636,
+    "centre_N_per_mm": 4.829389583938883
+  }
+}

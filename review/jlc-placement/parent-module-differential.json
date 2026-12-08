@@ -1,0 +1,909 @@
+{
+  "footprints_checked": 7,
+  "pads_checked": 28,
+  "mismatches": [],
+  "comparison": "kicad-rs versus official KiCad for all7 moduleSMT placements",
+  "rows": [
+    {
+      "ref": "R3",
+      "kicad_rs": {
+        "ref": "R3",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "at": [
+          4.0,
+          21.0
+        ],
+        "rotation": 0.0,
+        "side": "front",
+        "courtyard_mm": [
+          3.07,
+          20.53,
+          4.93,
+          21.47
+        ],
+        "bbox_mm": [
+          3.07,
+          20.53,
+          4.93,
+          21.47
+        ],
+        "pads": [
+          {
+            "pin": "1",
+            "ref": "R3.1",
+            "x": 3.49,
+            "y": 21.0,
+            "net": "Net-(J1-SHELL)",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "2",
+            "ref": "R3.2",
+            "x": 4.51,
+            "y": 21.0,
+            "net": "GND",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 0.0
+          }
+        ]
+      },
+      "official": {
+        "at": [
+          4.0,
+          21.0
+        ],
+        "rotation": 0.0,
+        "pads": [
+          {
+            "pin": "1",
+            "at": [
+              3.49,
+              21.0
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "2",
+            "at": [
+              4.51,
+              21.0
+            ],
+            "rotation": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "ref": "R1",
+      "kicad_rs": {
+        "ref": "R1",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "at": [
+          9.7,
+          24.36
+        ],
+        "rotation": 270.0,
+        "side": "front",
+        "courtyard_mm": [
+          9.23,
+          23.43,
+          10.17,
+          25.29
+        ],
+        "bbox_mm": [
+          9.23,
+          23.43,
+          10.17,
+          25.29
+        ],
+        "pads": [
+          {
+            "pin": "1",
+            "ref": "R1.1",
+            "x": 9.7,
+            "y": 23.85,
+            "net": "/MIC_CLK",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 270.0
+          },
+          {
+            "pin": "2",
+            "ref": "R1.2",
+            "x": 9.7,
+            "y": 24.87,
+            "net": "GND",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 270.0
+          }
+        ]
+      },
+      "official": {
+        "at": [
+          9.7,
+          24.36
+        ],
+        "rotation": -90.0,
+        "pads": [
+          {
+            "pin": "1",
+            "at": [
+              9.7,
+              23.85
+            ],
+            "rotation": 270.0
+          },
+          {
+            "pin": "2",
+            "at": [
+              9.7,
+              24.87
+            ],
+            "rotation": 270.0
+          }
+        ]
+      }
+    },
+    {
+      "ref": "C3",
+      "kicad_rs": {
+        "ref": "C3",
+        "footprint": "Capacitor_SMD:C_0603_1608Metric",
+        "at": [
+          4.0,
+          19.5
+        ],
+        "rotation": 0.0,
+        "side": "front",
+        "courtyard_mm": [
+          2.52,
+          18.77,
+          5.48,
+          20.23
+        ],
+        "bbox_mm": [
+          2.52,
+          18.77,
+          5.48,
+          20.23
+        ],
+        "pads": [
+          {
+            "pin": "1",
+            "ref": "C3.1",
+            "x": 3.225,
+            "y": 19.5,
+            "net": "Net-(J1-SHELL)",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "2",
+            "ref": "C3.2",
+            "x": 4.775,
+            "y": 19.5,
+            "net": "GND",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 0.0
+          }
+        ]
+      },
+      "official": {
+        "at": [
+          4.0,
+          19.5
+        ],
+        "rotation": 0.0,
+        "pads": [
+          {
+            "pin": "1",
+            "at": [
+              3.225,
+              19.5
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "2",
+            "at": [
+              4.775,
+              19.5
+            ],
+            "rotation": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "ref": "R2",
+      "kicad_rs": {
+        "ref": "R2",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "at": [
+          9.5,
+          22.15
+        ],
+        "rotation": 180.0,
+        "side": "front",
+        "courtyard_mm": [
+          8.57,
+          21.68,
+          10.43,
+          22.62
+        ],
+        "bbox_mm": [
+          8.57,
+          21.68,
+          10.43,
+          22.62
+        ],
+        "pads": [
+          {
+            "pin": "1",
+            "ref": "R2.1",
+            "x": 10.01,
+            "y": 22.15,
+            "net": "/MIC_DATA",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 180.0
+          },
+          {
+            "pin": "2",
+            "ref": "R2.2",
+            "x": 8.99,
+            "y": 22.15,
+            "net": "Net-(J1-DATA)",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 180.0
+          }
+        ]
+      },
+      "official": {
+        "at": [
+          9.5,
+          22.15
+        ],
+        "rotation": 180.0,
+        "pads": [
+          {
+            "pin": "1",
+            "at": [
+              10.01,
+              22.15
+            ],
+            "rotation": 180.0
+          },
+          {
+            "pin": "2",
+            "at": [
+              8.99,
+              22.15
+            ],
+            "rotation": 180.0
+          }
+        ]
+      }
+    },
+    {
+      "ref": "MK1",
+      "kicad_rs": {
+        "ref": "MK1",
+        "footprint": "nfc-mic:Infineon_IM73D122_PG-LLGA-5-3",
+        "at": [
+          14.0,
+          23.0
+        ],
+        "rotation": 0.0,
+        "side": "front",
+        "courtyard_mm": [
+          11.75,
+          21.25,
+          16.25,
+          24.75
+        ],
+        "bbox_mm": [
+          11.61,
+          21.11,
+          16.25,
+          24.75
+        ],
+        "pads": [
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 12.5,
+            "y": 22.275,
+            "net": "",
+            "layer": "",
+            "layers": [
+              "F.Paste"
+            ],
+            "copper": false,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 12.5,
+            "y": 23.725,
+            "net": "",
+            "layer": "",
+            "layers": [
+              "F.Paste"
+            ],
+            "copper": false,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 13.2,
+            "y": 22.275,
+            "net": "",
+            "layer": "",
+            "layers": [
+              "F.Paste"
+            ],
+            "copper": false,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 13.2,
+            "y": 23.725,
+            "net": "",
+            "layer": "",
+            "layers": [
+              "F.Paste"
+            ],
+            "copper": false,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 13.88,
+            "y": 23.0,
+            "net": "",
+            "layer": "",
+            "layers": [
+              "F.Paste"
+            ],
+            "copper": false,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 14.28,
+            "y": 22.307,
+            "net": "",
+            "layer": "",
+            "layers": [
+              "F.Paste"
+            ],
+            "copper": false,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 14.28,
+            "y": 23.693,
+            "net": "",
+            "layer": "",
+            "layers": [
+              "F.Paste"
+            ],
+            "copper": false,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 14.68,
+            "y": 23.0,
+            "net": "",
+            "layer": "F.Cu,B.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "B.Cu",
+              "B.Mask"
+            ],
+            "copper": true,
+            "type": "np_thru_hole",
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 15.08,
+            "y": 22.307,
+            "net": "",
+            "layer": "",
+            "layers": [
+              "F.Paste"
+            ],
+            "copper": false,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 15.08,
+            "y": 23.693,
+            "net": "",
+            "layer": "",
+            "layers": [
+              "F.Paste"
+            ],
+            "copper": false,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "ref": "MK1.(unnumbered)",
+            "x": 15.48,
+            "y": 23.0,
+            "net": "",
+            "layer": "",
+            "layers": [
+              "F.Paste"
+            ],
+            "copper": false,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "1",
+            "ref": "MK1.1",
+            "x": 12.5,
+            "y": 22.15,
+            "net": "/MIC_DATA",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "2",
+            "ref": "MK1.2",
+            "x": 13.2,
+            "y": 22.15,
+            "net": "+1V8_MIC",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "3",
+            "ref": "MK1.3",
+            "x": 12.5,
+            "y": 23.85,
+            "net": "/MIC_CLK",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "4",
+            "ref": "MK1.4",
+            "x": 13.2,
+            "y": 23.85,
+            "net": "Net-(J1-LR)",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 0.0
+          },
+          {
+            "pin": "5",
+            "ref": "MK1.5",
+            "x": 14.68,
+            "y": 22.19,
+            "net": "GND",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 0.0
+          }
+        ]
+      },
+      "official": {
+        "at": [
+          14.0,
+          23.0
+        ],
+        "rotation": 0.0,
+        "pads": [
+          {
+            "pin": "",
+            "at": [
+              12.5,
+              22.275
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "at": [
+              12.5,
+              23.725
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "at": [
+              13.2,
+              22.275
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "at": [
+              13.2,
+              23.725
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "at": [
+              13.88,
+              23.0
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "at": [
+              14.28,
+              22.307
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "at": [
+              14.28,
+              23.693
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "at": [
+              14.68,
+              23.0
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "at": [
+              15.08,
+              22.307
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "at": [
+              15.08,
+              23.693
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "",
+            "at": [
+              15.48,
+              23.0
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "1",
+            "at": [
+              12.5,
+              22.15
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "2",
+            "at": [
+              13.2,
+              22.15
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "3",
+            "at": [
+              12.5,
+              23.85
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "4",
+            "at": [
+              13.2,
+              23.85
+            ],
+            "rotation": 0.0
+          },
+          {
+            "pin": "5",
+            "at": [
+              14.68,
+              22.19
+            ],
+            "rotation": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "ref": "C2",
+      "kicad_rs": {
+        "ref": "C2",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "at": [
+          14.4,
+          20.2
+        ],
+        "rotation": 90.0,
+        "side": "front",
+        "courtyard_mm": [
+          13.94,
+          19.29,
+          14.86,
+          21.11
+        ],
+        "bbox_mm": [
+          13.94,
+          19.29,
+          14.86,
+          21.11
+        ],
+        "pads": [
+          {
+            "pin": "1",
+            "ref": "C2.1",
+            "x": 14.4,
+            "y": 20.68,
+            "net": "+1V8_MIC",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 90.0
+          },
+          {
+            "pin": "2",
+            "ref": "C2.2",
+            "x": 14.4,
+            "y": 19.72,
+            "net": "GND",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 90.0
+          }
+        ]
+      },
+      "official": {
+        "at": [
+          14.4,
+          20.2
+        ],
+        "rotation": 90.0,
+        "pads": [
+          {
+            "pin": "1",
+            "at": [
+              14.4,
+              20.68
+            ],
+            "rotation": 90.0
+          },
+          {
+            "pin": "2",
+            "at": [
+              14.4,
+              19.72
+            ],
+            "rotation": 90.0
+          }
+        ]
+      }
+    },
+    {
+      "ref": "C1",
+      "kicad_rs": {
+        "ref": "C1",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "at": [
+          12.9,
+          20.2
+        ],
+        "rotation": 90.0,
+        "side": "front",
+        "courtyard_mm": [
+          12.44,
+          19.29,
+          13.36,
+          21.11
+        ],
+        "bbox_mm": [
+          12.44,
+          19.29,
+          13.36,
+          21.11
+        ],
+        "pads": [
+          {
+            "pin": "1",
+            "ref": "C1.1",
+            "x": 12.9,
+            "y": 20.68,
+            "net": "+1V8_MIC",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 90.0
+          },
+          {
+            "pin": "2",
+            "ref": "C1.2",
+            "x": 12.9,
+            "y": 19.72,
+            "net": "GND",
+            "layer": "F.Cu",
+            "layers": [
+              "F.Cu",
+              "F.Mask",
+              "F.Paste"
+            ],
+            "copper": true,
+            "type": "smd",
+            "rotation": 90.0
+          }
+        ]
+      },
+      "official": {
+        "at": [
+          12.9,
+          20.2
+        ],
+        "rotation": 90.0,
+        "pads": [
+          {
+            "pin": "1",
+            "at": [
+              12.9,
+              20.68
+            ],
+            "rotation": 90.0
+          },
+          {
+            "pin": "2",
+            "at": [
+              12.9,
+              19.72
+            ],
+            "rotation": 90.0
+          }
+        ]
+      }
+    }
+  ],
+  "angle_normalization": "Angles compared modulo360; kicad-rs270deg and officialKiCad-90deg represent the same orientation."
+}

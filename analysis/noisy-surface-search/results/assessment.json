@@ -1,0 +1,2570 @@
+{
+  "plan_sha256": "05cd7d3ece788c5d02215784cd5b16f4581ffddcfbdccadda4d6b0b430fcc4b3",
+  "screen_sha256": "cb9d02ad5012fc8bc2176a217fa08895c96cb15a1c8d17188560ca1de36af835",
+  "confirmation_sha256": "d44cc17b1abb85d7459c4183e76c0c3df11eab5c213397f0a20f921b3230aaa2",
+  "original_confirmation_sha256": "22f8dde3069395e65e720e09b740f4dcf5839a17f9652fef601f8be284171178",
+  "supplement_plan_sha256": "6fc372c961c0d8905f086c4dbcb53b737335eec75b9f65a60a8055b85d641e15",
+  "selection": {
+    "screen_sha256": "cb9d02ad5012fc8bc2176a217fa08895c96cb15a1c8d17188560ca1de36af835",
+    "finalists": [
+      "surface-0-t0.1-tail0",
+      "surface-1-t0.1-tail0"
+    ],
+    "screen_weak_mse_deg2": {
+      "surface-0-t0.01-tail0": 495.91133089862734,
+      "surface-0-t0.01-tail1": 512.4338843758603,
+      "surface-0-t0.03-tail0": 434.8200814040766,
+      "surface-0-t0.03-tail1": 392.2458998460513,
+      "surface-0-t0.1-tail0": 382.7425205981763,
+      "surface-0-t0.1-tail1": 405.08335061327375,
+      "surface-1-t0.01-tail0": 672.4849975339562,
+      "surface-1-t0.01-tail1": 660.4624039937804,
+      "surface-1-t0.03-tail0": 574.5756135983012,
+      "surface-1-t0.03-tail1": 570.2190643052941,
+      "surface-1-t0.1-tail0": 389.96760954242063,
+      "surface-1-t0.1-tail1": 576.2589068583776
+    },
+    "rule": "Minimum matched weak (-18 and -15 dB) mean squared angular error within each starting-layout family; frozen before fresh confirmation."
+  },
+  "supplement_geometry": "surface-0-t0.03-tail1",
+  "screen_comparisons": [
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.01-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -3.067626364987561,
+        "rate_ge20": -0.01833333333333334,
+        "rms_deg": -2.9759162327088866
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -16.37057850908234,
+          3.9891923316102056
+        ],
+        "rate_ge20": [
+          -0.04333333333333332,
+          0.006666666666666682
+        ],
+        "rms_deg": [
+          -6.894925201483095,
+          1.051656231119971
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 57
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.01-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.34865162553612095,
+        "rate_ge20": -0.0050000000000000044,
+        "rms_deg": -0.21220911814007692
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -11.817271085429356,
+          9.912028083989052
+        ],
+        "rate_ge20": [
+          -0.03,
+          0.01999999999999999
+        ],
+        "rms_deg": [
+          -3.706477249778944,
+          3.5478410999485464
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 55
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.03-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -2.8005725913341166,
+        "rate_ge20": -0.01833333333333334,
+        "rms_deg": -2.2571498408298964
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -20.4451298901865,
+          7.288016233453448
+        ],
+        "rate_ge20": [
+          -0.04999999999999999,
+          0.009999999999999981
+        ],
+        "rms_deg": [
+          -7.031622112572299,
+          2.1965568411194014
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 85
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -4.172003732133561,
+        "rate_ge20": -0.020000000000000018,
+        "rms_deg": -3.468983641185819
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -19.23396358182574,
+          2.9561523087853026
+        ],
+        "rate_ge20": [
+          -0.05166666666666665,
+          0.008333333333333331
+        ],
+        "rms_deg": [
+          -8.00561953843652,
+          0.7679341698468003
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 88
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.1-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -8.80988628522492,
+        "rate_ge20": -0.013333333333333336,
+        "rms_deg": -3.558769509999948
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -27.215733883659283,
+          1.3353289242824218
+        ],
+        "rate_ge20": [
+          -0.04500000000000001,
+          0.01999999999999999
+        ],
+        "rms_deg": [
+          -8.858459271754729,
+          1.1108238493091465
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 108
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.1-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -4.803388876789143,
+        "rate_ge20": -0.026666666666666672,
+        "rms_deg": -3.4602155038926945
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -24.385378558022854,
+          2.3354055680690995
+        ],
+        "rate_ge20": [
+          -0.05666666666666667,
+          0.0033333333333333414
+        ],
+        "rms_deg": [
+          -8.404146516365033,
+          1.1553907957945269
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 96
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.01-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 17.896158385970878,
+        "rate_ge20": 0.011666666666666686,
+        "rms_deg": 4.092257947157535
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.5548535603591087,
+          29.640357721674913
+        ],
+        "rate_ge20": [
+          -0.010000000000000009,
+          0.03504166666666663
+        ],
+        "rms_deg": [
+          0.17202256558071644,
+          7.8330399460989275
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 49
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.01-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 13.016199154355263,
+        "rate_ge20": 0.01833333333333334,
+        "rms_deg": 3.2152808619055193
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -3.601953274778822,
+          27.22184978057487
+        ],
+        "rate_ge20": [
+          -0.003333333333333327,
+          0.043333333333333335
+        ],
+        "rms_deg": [
+          0.04070549801234617,
+          6.74927609564654
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 49
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.03-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 12.745880778891944,
+        "rate_ge20": -0.011666666666666659,
+        "rms_deg": 1.0679925736411775
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -7.061480691934617,
+          25.552338762996992
+        ],
+        "rate_ge20": [
+          -0.03499999999999999,
+          0.013333333333333336
+        ],
+        "rms_deg": [
+          -2.5330121037377875,
+          4.758227220488192
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 55
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.03-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 6.691557318845653,
+        "rate_ge20": -0.016666666666666663,
+        "rms_deg": 0.3694231450839105
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -12.826084195989699,
+          24.50578201223822
+        ],
+        "rate_ge20": [
+          -0.04000000000000001,
+          0.008333333333333331
+        ],
+        "rms_deg": [
+          -3.2387369777134847,
+          4.0292362027235855
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 58
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.1-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -7.312943767034952,
+        "rate_ge20": -0.039999999999999994,
+        "rms_deg": -4.270673774463699
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -25.316620173459906,
+          6.373429052604386
+        ],
+        "rate_ge20": [
+          -0.06666666666666667,
+          -0.013333333333333308
+        ],
+        "rms_deg": [
+          -8.747001365327153,
+          0.175004965010198
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 72
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.1-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.0,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.0
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.0,
+          0.0
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.0,
+          0.0
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-0-t0.01-tail0",
+      "alternative": "surface-0-t0.01-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 3.4162779905236818,
+        "rate_ge20": 0.013333333333333336,
+        "rms_deg": 2.7637071145688097
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -7.010656576864826,
+          14.49957355100287
+        ],
+        "rate_ge20": [
+          -0.010000000000000009,
+          0.035041666666666645
+        ],
+        "rms_deg": [
+          -1.433460942636171,
+          6.8278121669821275
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 56
+    },
+    {
+      "reference": "surface-0-t0.03-tail0",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -1.3714311407994444,
+        "rate_ge20": -0.0016666666666666774,
+        "rms_deg": -1.2118338003559224
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -13.811953855657714,
+          13.563969933078207
+        ],
+        "rate_ge20": [
+          -0.023333333333333345,
+          0.01833333333333334
+        ],
+        "rms_deg": [
+          -4.973335417124982,
+          2.189072512522201
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 45
+    },
+    {
+      "reference": "surface-0-t0.1-tail0",
+      "alternative": "surface-0-t0.1-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 4.006497408435777,
+        "rate_ge20": -0.013333333333333336,
+        "rms_deg": 0.0985540061072534
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -12.094098259943555,
+          17.163467574027212
+        ],
+        "rate_ge20": [
+          -0.04166666666666666,
+          0.013333333333333336
+        ],
+        "rms_deg": [
+          -4.082059669206566,
+          4.423968067400965
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 76
+    },
+    {
+      "reference": "surface-0-t0.01-tail0",
+      "alternative": "surface-0-t0.03-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.2670537736534442,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.7187663918789902
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -17.003311202811407,
+          13.171449999428967
+        ],
+        "rate_ge20": [
+          -0.026666666666666672,
+          0.028333333333333335
+        ],
+        "rms_deg": [
+          -4.153529880672974,
+          4.988638109030838
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 76
+    },
+    {
+      "reference": "surface-0-t0.01-tail0",
+      "alternative": "surface-0-t0.1-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -5.742259920237359,
+        "rate_ge20": 0.0050000000000000044,
+        "rms_deg": -0.5828532772910613
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -20.98307220628764,
+          6.064252354171829
+        ],
+        "rate_ge20": [
+          -0.024999999999999994,
+          0.035
+        ],
+        "rms_deg": [
+          -5.539156105143225,
+          3.796470547100456
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 95
+    },
+    {
+      "reference": "surface-0-t0.01-tail1",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -4.520655357669682,
+        "rate_ge20": -0.015000000000000013,
+        "rms_deg": -3.256774523045742
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -18.364770828802747,
+          5.230619994413695
+        ],
+        "rate_ge20": [
+          -0.04170833333333333,
+          0.013333333333333336
+        ],
+        "rms_deg": [
+          -7.591020846224149,
+          0.8688629443985387
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 77
+    },
+    {
+      "reference": "surface-0-t0.01-tail1",
+      "alternative": "surface-0-t0.1-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -5.152040502325264,
+        "rate_ge20": -0.021666666666666667,
+        "rms_deg": -3.2480063857526176
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -21.908260509323924,
+          3.6163763107554328
+        ],
+        "rate_ge20": [
+          -0.05170833333333334,
+          0.008333333333333331
+        ],
+        "rms_deg": [
+          -7.872037230567445,
+          1.0662952459917612
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 89
+    },
+    {
+      "reference": "surface-1-t0.01-tail0",
+      "alternative": "surface-1-t0.01-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -4.879959231615615,
+        "rate_ge20": 0.006666666666666654,
+        "rms_deg": -0.8769770852520153
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -14.70637031532187,
+          6.897792735582734
+        ],
+        "rate_ge20": [
+          -0.011666666666666659,
+          0.026666666666666672
+        ],
+        "rms_deg": [
+          -4.079580996265436,
+          2.5474028002871596
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 30
+    },
+    {
+      "reference": "surface-1-t0.03-tail0",
+      "alternative": "surface-1-t0.03-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -6.054323460046291,
+        "rate_ge20": -0.0050000000000000044,
+        "rms_deg": -0.698569428557267
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -11.49364225595425,
+          0.2549219423918262
+        ],
+        "rate_ge20": [
+          -0.01170833333333335,
+          0.0016666666666666774
+        ],
+        "rms_deg": [
+          -1.5362693833694192,
+          -0.017869461669915036
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 5
+    },
+    {
+      "reference": "surface-1-t0.1-tail0",
+      "alternative": "surface-1-t0.1-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 7.312943767034952,
+        "rate_ge20": 0.039999999999999994,
+        "rms_deg": 4.270673774463699
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -6.3734290526043935,
+          25.316620173459906
+        ],
+        "rate_ge20": [
+          0.013333333333333308,
+          0.06666666666666667
+        ],
+        "rms_deg": [
+          -0.17500496501019866,
+          8.74700136532715
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 72
+    },
+    {
+      "reference": "surface-1-t0.01-tail0",
+      "alternative": "surface-1-t0.03-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -5.150277607078934,
+        "rate_ge20": -0.023333333333333345,
+        "rms_deg": -3.024265373516357
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -20.31126168887004,
+          5.579319843109912
+        ],
+        "rate_ge20": [
+          -0.04333333333333332,
+          -0.003333333333333327
+        ],
+        "rms_deg": [
+          -6.618378139002217,
+          0.4237500741874022
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 34
+    },
+    {
+      "reference": "surface-1-t0.01-tail0",
+      "alternative": "surface-1-t0.1-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -25.20910215300583,
+        "rate_ge20": -0.05166666666666668,
+        "rms_deg": -8.362931721621234
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -35.2811031655708,
+          -8.960462968479984
+        ],
+        "rate_ge20": [
+          -0.07999999999999999,
+          -0.01999999999999999
+        ],
+        "rms_deg": [
+          -12.729992860827888,
+          -4.041533528689437
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 83
+    },
+    {
+      "reference": "surface-1-t0.01-tail1",
+      "alternative": "surface-1-t0.03-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -6.32464183550961,
+        "rate_ge20": -0.035,
+        "rms_deg": -2.845857716821609
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -18.97558442485812,
+          6.681625102593269
+        ],
+        "rate_ge20": [
+          -0.05499999999999999,
+          -0.016666666666666663
+        ],
+        "rms_deg": [
+          -5.838467753175113,
+          -0.3838537961801183
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 35
+    },
+    {
+      "reference": "surface-1-t0.01-tail1",
+      "alternative": "surface-1-t0.1-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -18.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -13.016199154355263,
+        "rate_ge20": -0.01833333333333334,
+        "rms_deg": -3.2152808619055193
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -27.221849780574875,
+          3.6019532747788108
+        ],
+        "rate_ge20": [
+          -0.043333333333333335,
+          0.003333333333333327
+        ],
+        "rms_deg": [
+          -6.749276095646542,
+          -0.04070549801234718
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 49
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.01-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.13783614826132506,
+        "rate_ge20": 0.011666666666666669,
+        "rms_deg": 3.8848849550292606
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -2.0608035614924254,
+          2.508846472501163
+        ],
+        "rate_ge20": [
+          0.001666666666666667,
+          0.02333333333333333
+        ],
+        "rms_deg": [
+          0.26533883953259796,
+          8.117305309686238
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 11
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.01-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.4605296491349389,
+        "rate_ge20": -0.0033333333333333322,
+        "rms_deg": -1.308302221308356
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -3.025467911514359,
+          1.82937079336158
+        ],
+        "rate_ge20": [
+          -0.013374999999999998,
+          0.008333333333333333
+        ],
+        "rms_deg": [
+          -5.4667859291163055,
+          2.868597964867534
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 12
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.03-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.3311573008968871,
+        "rate_ge20": -0.004999999999999999,
+        "rms_deg": -3.2941103143510047
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -3.173316426106565,
+          0.9865561547881132
+        ],
+        "rate_ge20": [
+          -0.016666666666666666,
+          0.006666666666666666
+        ],
+        "rms_deg": [
+          -7.175191797467045,
+          0.5957437011836416
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 13
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -1.292775523290615,
+        "rate_ge20": -0.009999999999999998,
+        "rms_deg": -4.534407195412212
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -3.796319738925814,
+          -0.014894912308245405
+        ],
+        "rate_ge20": [
+          -0.02,
+          -0.0016666666666666661
+        ],
+        "rms_deg": [
+          -8.503235025083429,
+          -0.8544466054295006
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 8
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.1-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 1.4464489500352347,
+        "rate_ge20": -0.006666666666666666,
+        "rms_deg": -5.732397194773245
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -1.658485590752318,
+          3.355412698167666
+        ],
+        "rate_ge20": [
+          -0.018333333333333333,
+          0.003333333333333334
+        ],
+        "rms_deg": [
+          -8.939722212279719,
+          -2.3950913022204
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 12
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.1-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.22133908963375326,
+        "rate_ge20": -0.008333333333333331,
+        "rms_deg": -2.8203611226694605
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -2.5285086484500394,
+          2.3107924292682602
+        ],
+        "rate_ge20": [
+          -0.018375,
+          0.001666666666666667
+        ],
+        "rms_deg": [
+          -7.2861708288811915,
+          1.0279856007249675
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 9
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.01-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.8935486585492898,
+        "rate_ge20": -0.006666666666666666,
+        "rms_deg": -3.51492166404584
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -2.315331432978212,
+          0.1654626532226886
+        ],
+        "rate_ge20": [
+          -0.01666666666666667,
+          0.001666666666666667
+        ],
+        "rms_deg": [
+          -8.489119973905742,
+          1.4457627050627633
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 8
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.01-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.3430394408485897,
+        "rate_ge20": 0.0,
+        "rms_deg": -1.7507170356388109
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -1.9803061837908864,
+          1.2080214248290577
+        ],
+        "rate_ge20": [
+          -0.011666666666666667,
+          0.011666666666666667
+        ],
+        "rms_deg": [
+          -6.7221373547290915,
+          3.687683705990558
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 14
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.03-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.2451302567055036,
+        "rate_ge20": -0.006666666666666666,
+        "rms_deg": -3.059912323529634
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -1.6445486468194421,
+          1.109529765322009
+        ],
+        "rate_ge20": [
+          -0.01666666666666667,
+          0.001666666666666667
+        ],
+        "rms_deg": [
+          -8.359259719142427,
+          2.223261569434548
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 8
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.03-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.07841608072403883,
+        "rate_ge20": -0.003333333333333334,
+        "rms_deg": -1.4157570686118621
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -1.4690678762536997,
+          1.4763985511831135
+        ],
+        "rate_ge20": [
+          -0.015,
+          0.006666666666666668
+        ],
+        "rms_deg": [
+          -6.600556202242186,
+          4.227926099658307
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 10
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.1-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.1889029745169193,
+        "rate_ge20": -0.01,
+        "rms_deg": -6.097623689753617
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -1.4281882453952184,
+          1.8419932664286334
+        ],
+        "rate_ge20": [
+          -0.021666666666666667,
+          0.0016666666666666661
+        ],
+        "rms_deg": [
+          -11.437737979134708,
+          -1.0652829370350423
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 12
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.1-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.0,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.0
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.0,
+          0.0
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.0,
+          0.0
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-0-t0.01-tail0",
+      "alternative": "surface-0-t0.01-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.5983657973962639,
+        "rate_ge20": -0.015000000000000001,
+        "rms_deg": -5.1931871763376165
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -3.937621247323192,
+          2.0162407807495986
+        ],
+        "rate_ge20": [
+          -0.03,
+          -0.001666666666666667
+        ],
+        "rms_deg": [
+          -10.203174879529199,
+          -0.5256938433633842
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 19
+    },
+    {
+      "reference": "surface-0-t0.03-tail0",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.961618222393728,
+        "rate_ge20": -0.005,
+        "rms_deg": -1.240296881061207
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -2.11052577856105,
+          0.5593172879533137
+        ],
+        "rate_ge20": [
+          -0.015,
+          0.003333333333333334
+        ],
+        "rms_deg": [
+          -4.826603674598792,
+          2.4299100088923278
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 9
+    },
+    {
+      "reference": "surface-0-t0.1-tail0",
+      "alternative": "surface-0-t0.1-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -1.2251098604014814,
+        "rate_ge20": -0.0016666666666666661,
+        "rms_deg": 2.912036072103785
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -3.3426500118127915,
+          0.981064977424114
+        ],
+        "rate_ge20": [
+          -0.011666666666666665,
+          0.006666666666666667
+        ],
+        "rms_deg": [
+          -0.6575748842784813,
+          6.284770494199146
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 9
+    },
+    {
+      "reference": "surface-0-t0.01-tail0",
+      "alternative": "surface-0-t0.03-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.4689934491582122,
+        "rate_ge20": -0.01666666666666667,
+        "rms_deg": -7.178995269380265
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -3.62934515746082,
+          1.453428734944256
+        ],
+        "rate_ge20": [
+          -0.03166666666666666,
+          -0.00495833333333337
+        ],
+        "rms_deg": [
+          -11.4255895636937,
+          -3.2588727249158045
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 18
+    },
+    {
+      "reference": "surface-0-t0.01-tail0",
+      "alternative": "surface-0-t0.1-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 1.3086128017739096,
+        "rate_ge20": -0.018333333333333333,
+        "rms_deg": -9.617282149802506
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -2.150453354818731,
+          4.032011068534119
+        ],
+        "rate_ge20": [
+          -0.03333333333333333,
+          -0.004999999999999999
+        ],
+        "rms_deg": [
+          -13.434726814336369,
+          -5.4204535154509195
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 21
+    },
+    {
+      "reference": "surface-0-t0.01-tail1",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.8322458741556762,
+        "rate_ge20": -0.006666666666666667,
+        "rms_deg": -3.2261049741038557
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -3.376917169995772,
+          1.0180411666079374
+        ],
+        "rate_ge20": [
+          -0.016666666666666666,
+          0.003333333333333333
+        ],
+        "rms_deg": [
+          -6.806395352811767,
+          0.5440689383881709
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 10
+    },
+    {
+      "reference": "surface-0-t0.01-tail1",
+      "alternative": "surface-0-t0.1-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.6818687387686921,
+        "rate_ge20": -0.005,
+        "rms_deg": -1.5120589013611045
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -2.1795990726131724,
+          3.1309092094622595
+        ],
+        "rate_ge20": [
+          -0.016666666666666666,
+          0.005000000000000001
+        ],
+        "rms_deg": [
+          -6.351427759540684,
+          3.083283055588387
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 11
+    },
+    {
+      "reference": "surface-1-t0.01-tail0",
+      "alternative": "surface-1-t0.01-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.5505092177007,
+        "rate_ge20": 0.006666666666666666,
+        "rms_deg": 1.764204628407029
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.21338249801180575,
+          1.7833012609655663
+        ],
+        "rate_ge20": [
+          0.0,
+          0.016666666666666663
+        ],
+        "rms_deg": [
+          -0.680500333797615,
+          4.885507086833452
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 6
+    },
+    {
+      "reference": "surface-1-t0.03-tail0",
+      "alternative": "surface-1-t0.03-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.16671417598146476,
+        "rate_ge20": 0.0033333333333333322,
+        "rms_deg": 1.6441552549177718
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.10088790462650365,
+          1.0214628604976892
+        ],
+        "rate_ge20": [
+          0.0,
+          0.009999999999999998
+        ],
+        "rms_deg": [
+          0.006202312531908306,
+          4.574065935984711
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 2
+    },
+    {
+      "reference": "surface-1-t0.1-tail0",
+      "alternative": "surface-1-t0.1-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.1889029745169193,
+        "rate_ge20": 0.01,
+        "rms_deg": 6.097623689753617
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -1.8419932664286334,
+          1.4281882453952182
+        ],
+        "rate_ge20": [
+          -0.0016666666666666661,
+          0.021666666666666667
+        ],
+        "rms_deg": [
+          1.0652829370350416,
+          11.437737979134708
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 12
+    },
+    {
+      "reference": "surface-1-t0.01-tail0",
+      "alternative": "surface-1-t0.03-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.6484184018437862,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.4550093405162059
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.1350367592012192,
+          1.7756795894115598
+        ],
+        "rate_ge20": [
+          -0.004999999999999999,
+          0.004999999999999999
+        ],
+        "rms_deg": [
+          -2.3237744615250686,
+          3.2429596544951322
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 2
+    },
+    {
+      "reference": "surface-1-t0.01-tail0",
+      "alternative": "surface-1-t0.1-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 1.082451633066209,
+        "rate_ge20": -0.003333333333333334,
+        "rms_deg": -2.5827020257077775
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.059834919277922366,
+          2.9084908516058205
+        ],
+        "rate_ge20": [
+          -0.011666666666666667,
+          0.006666666666666666
+        ],
+        "rms_deg": [
+          -5.894244338169416,
+          0.6313882976810342
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 8
+    },
+    {
+      "reference": "surface-1-t0.01-tail1",
+      "alternative": "surface-1-t0.03-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.2646233601245509,
+        "rate_ge20": -0.003333333333333334,
+        "rms_deg": 0.33495996702694875
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.9178022046006398,
+          1.4914499004118726
+        ],
+        "rate_ge20": [
+          -0.013333333333333334,
+          0.005000000000000001
+        ],
+        "rms_deg": [
+          -3.5408204206165355,
+          4.012467050461401
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 8
+    },
+    {
+      "reference": "surface-1-t0.01-tail1",
+      "alternative": "surface-1-t0.1-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -15.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.3430394408485897,
+        "rate_ge20": 0.0,
+        "rms_deg": 1.7507170356388109
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -1.2080214248290584,
+          1.9803061837908864
+        ],
+        "rate_ge20": [
+          -0.011666666666666667,
+          0.011666666666666667
+        ],
+        "rms_deg": [
+          -3.6876837059905583,
+          6.7221373547290915
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 14
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.01-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.30595693122210044,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.027204962131815336
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.11018681014494563,
+          0.6430223755193907
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.049634611531556135,
+          0.11003536160375313
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.01-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.17856200868385397,
+        "rate_ge20": 0.0,
+        "rms_deg": -0.012725416449567595
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.5896858132662148,
+          0.1550952443664535
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.11106211238781148,
+          0.09423226134860327
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.03-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.1491690328338655,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.06467782765795116
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.35527256185831124,
+          0.4681196949386975
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.07653205753003718,
+          0.21138032771714496
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.01345169196677709,
+        "rate_ge20": 0.0,
+        "rms_deg": -0.010182857137940982
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.4474897600380197,
+          0.3538391799664979
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.13472788936855523,
+          0.12920628115900554
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.1-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 1.4470022748897282,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.76648844188632
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.7578581113999091,
+          2.462830506008741
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.5048094146948187,
+          1.0470116826152498
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.1-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.6256283971735974,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.4298520474802028
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.0642698657697545,
+          1.541498605669471
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.20454781860323815,
+          0.6939481749402627
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.01-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.13165141975402284,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.0509102237318968
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.040413193593909484,
+          0.3322939750597351
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.004769672516204815,
+          0.10062898557220654
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.01-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.1114876337998365,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.03533213460055595
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.1295299968255227,
+          0.33412948165132167
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.024367200298040938,
+          0.10011952294117364
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.03-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.2798193769384332,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.1352322823931711
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.07332409390123057,
+          0.6220041570519329
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.05791035505561233,
+          0.21306378724885508
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.03-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.28475424816916517,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.13959772569671847
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.08879152869692244,
+          0.6294074763226255
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.05971823614964394,
+          0.21952514048087252
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.1-tail0",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.47756405888224407,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.21510761330711725
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.12387286375219046,
+          0.8730609975482359
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.10605149848731993,
+          0.31816146317081295
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.1-tail1",
+      "comparison": "optimized versus its starting layout",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.0,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.0
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.0,
+          0.0
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.0,
+          0.0
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-0-t0.01-tail0",
+      "alternative": "surface-0-t0.01-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.4845189399059544,
+        "rate_ge20": 0.0,
+        "rms_deg": -0.03993037858138293
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.8512473811571789,
+          -0.05693954347566292
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.14446073985876165,
+          0.06415984876959695
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-0-t0.03-tail0",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.1626207248006426,
+        "rate_ge20": 0.0,
+        "rms_deg": -0.07486068479589214
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.34825810656748857,
+          0.1613930884191864
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.17083256967524502,
+          0.01727549267198529
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-0-t0.1-tail0",
+      "alternative": "surface-0-t0.1-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.8213738777161308,
+        "rate_ge20": 0.0,
+        "rms_deg": -0.33663639440611726
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -1.6256233964014697,
+          0.017277064015791762
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.6009267438609398,
+          -0.05643483409755171
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-0-t0.01-tail0",
+      "alternative": "surface-0-t0.03-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.15678789838823493,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.03747286552613582
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.6208463013249438,
+          0.2897922072346207
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.08166802640800004,
+          0.16828165837691209
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-0-t0.01-tail0",
+      "alternative": "surface-0-t0.1-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 1.1410453436676278,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.7392834797545047
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.5672592363393942,
+          2.2355517261287243
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.49174961656223054,
+          0.9949760807496913
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-0-t0.01-tail1",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.16511031671707688,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.002542559311626613
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.19019259889190732,
+          0.48945347306335824
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.10373343248876163,
+          0.11264634733693367
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-0-t0.01-tail1",
+      "alternative": "surface-0-t0.1-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.8041904058574514,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.4425774639297704
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.27819831977142184,
+          1.7272349418373507
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.22825807569779913,
+          0.7007552420481586
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-1-t0.01-tail0",
+      "alternative": "surface-1-t0.01-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.02016378595418633,
+        "rate_ge20": 0.0,
+        "rms_deg": -0.015578089131340844
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.18654699927831753,
+          0.13957037861831445
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.054446671142322614,
+          0.02104536600460514
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-1-t0.03-tail0",
+      "alternative": "surface-1-t0.03-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.004934871230731996,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.004365443303547378
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.07894631406868324,
+          0.09862337960639896
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.0027062179413511857,
+          0.011486659541149994
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-1-t0.1-tail0",
+      "alternative": "surface-1-t0.1-tail1",
+      "comparison": "tail penalty 1 versus 0",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.47756405888224407,
+        "rate_ge20": 0.0,
+        "rms_deg": -0.21510761330711725
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.873060997548236,
+          -0.12387286375219049
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.31816146317081295,
+          -0.10605149848731994
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-1-t0.01-tail0",
+      "alternative": "surface-1-t0.03-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.14816795718441034,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.08432205866127429
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.024273260045134096,
+          0.4290644078140075
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.024951435217670615,
+          0.14117311071967392
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-1-t0.01-tail0",
+      "alternative": "surface-1-t0.1-tail0",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.34591263912822123,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.16419738957522045
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.01946058353225329,
+          0.7341820247074969
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.06326472496819854,
+          0.2682709270541467
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-1-t0.01-tail1",
+      "alternative": "surface-1-t0.03-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.17326661436932866,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.10426559109616251
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.018801830049058898,
+          0.48823762830913664
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          0.041964542910464024,
+          0.17359497023797044
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "surface-1-t0.01-tail1",
+      "alternative": "surface-1-t0.1-tail1",
+      "comparison": "higher temperature versus 0.01",
+      "snr_db": -10.0,
+      "samples": 600,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.1114876337998365,
+        "rate_ge20": 0.0,
+        "rms_deg": -0.03533213460055595
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.33412948165132167,
+          0.12952999682552266
+        ],
+        "rate_ge20": [
+          -0.0049804433803613485,
+          0.0049804433803613485
+        ],
+        "rms_deg": [
+          -0.10011952294117366,
+          0.02436720029804093
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    }
+  ],
+  "confirmation_comparisons": [
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.1-tail0",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -15.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 2.475277570528892,
+        "rate_ge20": 0.002,
+        "rms_deg": -2.6643649095498834
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          1.823045845558055,
+          3.2418913198605
+        ],
+        "rate_ge20": [
+          -0.0030083333333333338,
+          0.007333333333333334
+        ],
+        "rms_deg": [
+          -5.004741540292635,
+          -0.025669390396852457
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 66
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-1-t0.1-tail0",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -15.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.9319256423384523,
+        "rate_ge20": 0.0033333333333333322,
+        "rms_deg": -0.34859587487036947
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -1.6476162807249237,
+          -0.3369916452160077
+        ],
+        "rate_ge20": [
+          -0.001666666666666667,
+          0.009000000000000001
+        ],
+        "rms_deg": [
+          -2.743369877064095,
+          2.3637377900738126
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 68
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -15.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.3070945419717823,
+        "rate_ge20": -0.001333333333333334,
+        "rms_deg": -2.193385769088831
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.8800557044385865,
+          0.2246443526703381
+        ],
+        "rate_ge20": [
+          -0.005666666666666667,
+          0.00334166666666666
+        ],
+        "rms_deg": [
+          -4.557357383648462,
+          0.2845905742380062
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 50
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-0-t0.1-tail0",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -15.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 3.9759754768009925,
+        "rate_ge20": -0.006666666666666666,
+        "rms_deg": -3.562601741165752
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          3.3112052518969928,
+          4.850879942423463
+        ],
+        "rate_ge20": [
+          -0.012666666666666666,
+          -0.00033333333333333305
+        ],
+        "rms_deg": [
+          -5.9047836214134,
+          -1.194235896555281
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 90
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.1-tail0",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -15.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.5687722639336483,
+        "rate_ge20": -0.005333333333333334,
+        "rms_deg": -1.246832706486238
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.06934441127257694,
+          1.2377109310637038
+        ],
+        "rate_ge20": [
+          -0.010666666666666666,
+          -0.0003250000000000056
+        ],
+        "rms_deg": [
+          -3.4011847334878467,
+          0.8180242563758265
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 70
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -15.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 1.1936033643003183,
+        "rate_ge20": -0.01,
+        "rms_deg": -3.0916226007046994
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.6151888620149198,
+          1.9315364691235917
+        ],
+        "rate_ge20": [
+          -0.015666666666666666,
+          -0.004333333333333332
+        ],
+        "rms_deg": [
+          -5.484383843963663,
+          -0.7424098093199755
+        ]
+      },
+      "rate_interval_method": "type-stratified paired bootstrap",
+      "discordant_calls": 80
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.1-tail0",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -10.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 1.6995869890118547,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.7328089130681468
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          1.4226469511903252,
+          2.0228456776720596
+        ],
+        "rate_ge20": [
+          -0.000998079011996587,
+          0.000998079011996587
+        ],
+        "rms_deg": [
+          0.6340954740879824,
+          0.8309813662102151
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-1-t0.1-tail0",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -10.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.48238939929521996,
+        "rate_ge20": 0.0,
+        "rms_deg": -0.19881835093756983
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.6551054890672058,
+          -0.29419328534961803
+        ],
+        "rate_ge20": [
+          -0.000998079011996587,
+          0.000998079011996587
+        ],
+        "rms_deg": [
+          -0.26514314515211496,
+          -0.1317891341383724
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "current-split",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -10.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": -0.1449807845554809,
+        "rate_ge20": 0.0,
+        "rms_deg": -0.06069630721769981
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          -0.31528469303826345,
+          0.0027376618067223237
+        ],
+        "rate_ge20": [
+          -0.000998079011996587,
+          0.000998079011996587
+        ],
+        "rms_deg": [
+          -0.11366941247683164,
+          -0.005283955708566473
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-0-t0.1-tail0",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -10.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 2.3831567240266485,
+        "rate_ge20": 0.0,
+        "rms_deg": 1.0923351452380998
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          2.110723367947439,
+          2.767335905230083
+        ],
+        "rate_ge20": [
+          -0.000998079011996587,
+          0.000998079011996587
+        ],
+        "rms_deg": [
+          0.9858628696602524,
+          1.190110434884856
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-1-t0.1-tail0",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -10.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.20118033571957383,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.16070788123238322
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.057129073373237194,
+          0.40898405578065156
+        ],
+        "rate_ge20": [
+          -0.000998079011996587,
+          0.000998079011996587
+        ],
+        "rms_deg": [
+          0.11777796312899219,
+          0.2055147112774886
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    },
+    {
+      "reference": "gradient-global-random-07",
+      "alternative": "surface-0-t0.03-tail1",
+      "comparison": "fresh finalist or predeclared supplement versus reference",
+      "snr_db": -10.0,
+      "samples": 3000,
+      "difference_alternative_minus_reference": {
+        "p95_deg": 0.5385889504593129,
+        "rate_ge20": 0.0,
+        "rms_deg": 0.29882992495225325
+      },
+      "individual_paired_95_intervals": {
+        "p95_deg": [
+          0.37412313051701884,
+          0.7279603061333075
+        ],
+        "rate_ge20": [
+          -0.000998079011996587,
+          0.000998079011996587
+        ],
+        "rms_deg": [
+          0.24411051852816554,
+          0.3549110911311724
+        ]
+      },
+      "rate_interval_method": "exact upper bound on unseen discordances",
+      "discordant_calls": 0
+    }
+  ],
+  "all_physical_feasible": true,
+  "successful_optimizer_stages": 2,
+  "total_optimizer_stages": 24,
+  "unchanged_start_trials": [
+    "surface-1-t0.1-tail1"
+  ],
+  "unchanged_start_interpretation": "These trials found no improving exactly feasible iterate within the finite budget; their capture results describe the retained seed and do not isolate a hyperparameter effect.",
+  "fresh_numerical_audit_passed": true,
+  "intervals": "1,000 type-stratified paired bootstrap replicates; Wilson absolute rates; individual nominal95%, no simultaneous or post-selection coverage claim",
+  "interpretation": "Pilot hyperparameter effects from two local starting basins; uncertainty includes sampling noise, not optimization initialization variability.",
+  "limitations": [
+    "100 unique training calls and 600 screening calls; rare-error screening ranks are uncertain.",
+    "Finite 18-iteration stages, quadrature error and fixed-noise fitting can affect results.",
+    "Ideal single-source far-field upper hemisphere; no wind, reverberation, scattering or calibration mismatch.",
+    "Fixed board yaw; actual mounts and cable bends not qualified. No CAD change or automatic acceptance."
+  ]
+}

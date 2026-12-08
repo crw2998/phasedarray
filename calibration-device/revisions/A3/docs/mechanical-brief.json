@@ -1,0 +1,63 @@
+{
+  "status": "initial interface for case and placement study; freeze after both agents agree",
+  "units": "mm",
+  "pcb": {
+    "width": 33,
+    "length": 48,
+    "thickness": 1.6,
+    "assembly_face": "B.Cu",
+    "front_z": 0,
+    "note": "May grow modestly if routing/body/antenna proof requires it."
+  },
+  "speaker": {
+    "mpn": "AS01508MR-6-R",
+    "center": [
+      16.5,
+      34
+    ],
+    "front_diameter": 15,
+    "depth": 4.4,
+    "nominal_impedance_ohm": 8,
+    "baffle_clear_diameter": 22.4,
+    "note": "Independent sealed rear cup with separately printed 1.2 mm cap, RTV perimeter seal and positive mechanical retention. Ordinary tented PCB vias may lie below it; front side remains free of mounted components. Final actual poses and cap clearances come from enclosure-A3/interface.json.",
+    "pcb_drill_keepout_required": false
+  },
+  "battery": {
+    "product": "Adafruit 4237",
+    "pack_maximum": [
+      32.5,
+      25.5,
+      5.7
+    ],
+    "orientation": "long dimension across PCB width",
+    "minimum_cavity": [
+      34,
+      27,
+      7.5
+    ],
+    "suggested_y_start": 20,
+    "wire_pocket_minimum": [
+      8,
+      8,
+      6
+    ],
+    "note": "Include external film NTC on broad face, swelling clearance, lead bend radius >=3, service slack and strain relief; no clamping screws pressing on cell."
+  },
+  "radio": {
+    "module": "ESP32-C3-MINI-1",
+    "antenna_end": "top edge / negative Y",
+    "note": "Use vendor module-over-board-edge recommendation and actual antenna outline. No cell, screws, USB metal, wiring or copper in required antenna keepout. Case roof/plastic only near antenna."
+  },
+  "usb": {
+    "function": "charging + native USB Serial/JTAG",
+    "suggestion": "side edge away from antenna and outside acoustic seal. Do not put connector mounting drills through speaker chamber."
+  },
+  "case": {
+    "materials": [
+      "PETG prototype",
+      "PLA for indoor fit testing"
+    ],
+    "preferences": "two printable halves, ordinary M2 screws/nuts, no costly locator hardware, accessible switch/boot/reset/USB and serviceable pack",
+    "acoustics": "Separate rear cup/cap preserves >=1 cm3 net rear air and >=3 mm driver rear-vent clearance under tolerances; seal wire feedthroughs. PCB does not serve as the chamber wall."
+  }
+}

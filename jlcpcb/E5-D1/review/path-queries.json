@@ -1,0 +1,294 @@
+[
+  {
+    "name": "SD CMD",
+    "from": "U5.31",
+    "to": "J12.3"
+  },
+  {
+    "name": "SD D0",
+    "from": "U5.33",
+    "to": "J12.7"
+  },
+  {
+    "name": "SD D1",
+    "from": "U5.34",
+    "to": "J12.8"
+  },
+  {
+    "name": "SD D2",
+    "from": "U5.35",
+    "to": "J12.1"
+  },
+  {
+    "name": "SD D3",
+    "from": "U5.12",
+    "to": "J12.2"
+  },
+  {
+    "name": "SD CLK",
+    "from": "U5.32",
+    "to": "J12.5",
+    "bridges": [
+      [
+        "R58.1",
+        "R58.2"
+      ]
+    ]
+  },
+  {
+    "name": "USB DN A",
+    "from": "U5.13",
+    "to": "J1.A7",
+    "bridges": [
+      [
+        "R65.1",
+        "R65.2"
+      ]
+    ]
+  },
+  {
+    "name": "USB DN B",
+    "from": "U5.13",
+    "to": "J1.B7",
+    "bridges": [
+      [
+        "R65.1",
+        "R65.2"
+      ]
+    ]
+  },
+  {
+    "name": "USB DP A",
+    "from": "U5.14",
+    "to": "J1.A6",
+    "bridges": [
+      [
+        "R64.1",
+        "R64.2"
+      ]
+    ]
+  },
+  {
+    "name": "USB DP B",
+    "from": "U5.14",
+    "to": "J1.B6",
+    "bridges": [
+      [
+        "R64.1",
+        "R64.2"
+      ]
+    ]
+  },
+  {
+    "name": "CLOCK source->1",
+    "from": "U5.18",
+    "to": "U32.2"
+  },
+  {
+    "name": "CLOCK output->1",
+    "from": "U32.4",
+    "to": "J14.1",
+    "bridges": [
+      [
+        "R17.1",
+        "R17.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA port1->AXC",
+    "from": "J14.3",
+    "to": "U40.3"
+  },
+  {
+    "name": "CLOCK source->2",
+    "from": "U5.18",
+    "to": "U33.2"
+  },
+  {
+    "name": "CLOCK output->2",
+    "from": "U33.4",
+    "to": "J15.1",
+    "bridges": [
+      [
+        "R18.1",
+        "R18.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA port2->AXC",
+    "from": "J15.3",
+    "to": "U40.3"
+  },
+  {
+    "name": "CLOCK source->3",
+    "from": "U5.18",
+    "to": "U34.2"
+  },
+  {
+    "name": "CLOCK output->3",
+    "from": "U34.4",
+    "to": "J16.1",
+    "bridges": [
+      [
+        "R19.1",
+        "R19.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA port3->AXC",
+    "from": "J16.3",
+    "to": "U41.3"
+  },
+  {
+    "name": "CLOCK source->4",
+    "from": "U5.18",
+    "to": "U35.2"
+  },
+  {
+    "name": "CLOCK output->4",
+    "from": "U35.4",
+    "to": "J17.1",
+    "bridges": [
+      [
+        "R20.1",
+        "R20.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA port4->AXC",
+    "from": "J17.3",
+    "to": "U41.3"
+  },
+  {
+    "name": "CLOCK source->5",
+    "from": "U5.18",
+    "to": "U36.2"
+  },
+  {
+    "name": "CLOCK output->5",
+    "from": "U36.4",
+    "to": "J18.1",
+    "bridges": [
+      [
+        "R22.1",
+        "R22.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA port5->AXC",
+    "from": "J18.3",
+    "to": "U42.3"
+  },
+  {
+    "name": "CLOCK source->6",
+    "from": "U5.18",
+    "to": "U37.2"
+  },
+  {
+    "name": "CLOCK output->6",
+    "from": "U37.4",
+    "to": "J19.1",
+    "bridges": [
+      [
+        "R16.1",
+        "R16.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA port6->AXC",
+    "from": "J19.3",
+    "to": "U42.3"
+  },
+  {
+    "name": "CLOCK source->7",
+    "from": "U5.18",
+    "to": "U38.2"
+  },
+  {
+    "name": "CLOCK output->7",
+    "from": "U38.4",
+    "to": "J20.1",
+    "bridges": [
+      [
+        "R32.1",
+        "R32.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA port7->AXC",
+    "from": "J20.3",
+    "to": "U43.3"
+  },
+  {
+    "name": "CLOCK source->8",
+    "from": "U5.18",
+    "to": "U39.2"
+  },
+  {
+    "name": "CLOCK output->8",
+    "from": "U39.4",
+    "to": "J21.1",
+    "bridges": [
+      [
+        "R33.1",
+        "R33.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA port8->AXC",
+    "from": "J21.3",
+    "to": "U43.3"
+  },
+  {
+    "name": "DATA AXC1->ESP",
+    "from": "U40.4",
+    "to": "U5.5",
+    "bridges": [
+      [
+        "R34.1",
+        "R34.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA AXC2->ESP",
+    "from": "U41.4",
+    "to": "U5.6",
+    "bridges": [
+      [
+        "R35.1",
+        "R35.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA AXC3->ESP",
+    "from": "U42.4",
+    "to": "U5.7",
+    "bridges": [
+      [
+        "R21.1",
+        "R21.2"
+      ]
+    ]
+  },
+  {
+    "name": "DATA AXC4->ESP",
+    "from": "U43.4",
+    "to": "U5.8",
+    "bridges": [
+      [
+        "R14.1",
+        "R14.2"
+      ]
+    ]
+  }
+]

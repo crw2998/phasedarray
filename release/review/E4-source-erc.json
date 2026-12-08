@@ -1,0 +1,72 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-09-30T11:53:38+0000",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.99.0",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd",
+            "violations": []
+        },
+        {
+            "path": "/USB power/",
+            "uuid_path": "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/8f9435bb-d788-4a29-87c3-1f224d176a84",
+            "violations": []
+        },
+        {
+            "path": "/ESP32-S3 MCU/",
+            "uuid_path": "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/20f991b6-ad4d-4a9b-9d21-ea71accb4648",
+            "violations": []
+        },
+        {
+            "path": "/Storage and environment sensors/",
+            "uuid_path": "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/6b07a076-fc08-4ad0-9488-30967f0db566",
+            "violations": []
+        },
+        {
+            "path": "/Native PDM acquisition/",
+            "uuid_path": "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4",
+            "violations": []
+        },
+        {
+            "path": "/Native PDM acquisition/Clock distribution/",
+            "uuid_path": "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/87a2d520-fd9b-4242-8362-31fa5dfc024f",
+            "violations": []
+        },
+        {
+            "path": "/Native PDM acquisition/Microphone ports/",
+            "uuid_path": "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/56e03ba2-c6a7-4fa1-ba6f-0dcf2881443d",
+            "violations": []
+        },
+        {
+            "path": "/Native PDM acquisition/Data translation/",
+            "uuid_path": "/4e09f0bf-ac27-487b-a8a9-8ccf33529cdd/7c9acaff-29cc-4b6f-85a4-0165553a70e4/2b340e8e-69a3-4ad1-ae07-eeea00e5066f",
+            "violations": []
+        }
+    ],
+    "source": "mic-controller.kicad_sch"
+}

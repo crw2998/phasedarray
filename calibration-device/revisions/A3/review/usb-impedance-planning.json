@@ -1,0 +1,34 @@
+{
+  "status": "planning analytical screen, not a fabrication requirement or impedance signoff",
+  "main_pair_layer": "F.Cu",
+  "reference_layer": "In1.Cu continuous GND",
+  "width_mm": 0.27,
+  "edge_gap_mm": 0.15,
+  "outer_dielectric_mm": 0.2104,
+  "outer_copper_mm": 0.035,
+  "Dk": 4.4,
+  "stackup": "JLC04161H-7628 standard nominal1.6mm",
+  "finite_thickness_approximation_ohm": 92.94014287960373,
+  "alternative_coupling_ratio_approximation_ohm": 96.10668440730063,
+  "effective_width_mm": 0.30049357568553886,
+  "effective_gap_mm": 0.11950642431446118,
+  "assumptions": [
+    "Main coupled section only; short pad, probe and via launches excluded",
+    "Pour-only keepout removes ground between traces and approximately0.65mm outside main pair",
+    "No adjacent-plane splits or unrelated routed copper beneath pair"
+  ],
+  "omitted": [
+    "Soldermask",
+    "Etched conductor profile and copper tolerance",
+    "Launches and short nearby metal",
+    "Material/lamination tolerances",
+    "Frequency dispersion"
+  ],
+  "sources": [
+    "https://jlcpcb.com/impedance",
+    "https://qucs.sourceforge.net/tech/node75.html",
+    "https://qucs.sourceforge.net/tech/node77.html"
+  ],
+  "model_source": "tools/screen_controller_e7_impedance.py",
+  "conclusion": "Nominal approximately90ohm planning geometry for a short12Mbit/s USBFS link. No controlled-impedance purchase/coupon requirement is introduced; validate USB operation on prototype."
+}

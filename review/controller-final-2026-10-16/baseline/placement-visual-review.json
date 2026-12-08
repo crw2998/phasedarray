@@ -1,0 +1,1032 @@
+{
+  "scope": "Independent visual inspection of Oct15 supplier corrected placement image, plus classification of Oct16 DFM exports. No approvals.",
+  "image_header": "6756809A_Y4_SMT026100864536 [TOP] - Corrected Part Placement [20261015160327125]",
+  "image_date": "2026-10-15",
+  "inputs": {
+    "review/order-E7-U24-2026-10-15/supplier-placement.png": "7f038e8d94ffebcb6da253658daf9bda5ce1dd2dfdf69a28172201de0e981b09",
+    "review/controller-final-2026-10-16/supplier/dfm-placement-top.png": "a08bb293e64426a8a29721110116f1ea955d0cf7024e059f821d60f4f7da91aa",
+    "review/controller-final-2026-10-16/supplier/dfm-placement-export-1.png": "259aa0cb13718a5dcbef12803a0852c08de17749211f4ea1a21f9e800bab85a0"
+  },
+  "supplier_image_orientation_sensitive": [
+    {
+      "ref": "D1",
+      "MPN": "SMF5.0A",
+      "expected": "cathode/pad 1 right; VBUS_FUSED",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "D2",
+      "MPN": "CTL0603FGR3T",
+      "expected": "cathode/pad 1 left; GND",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U1",
+      "MPN": "USBLC6-2SC6",
+      "expected": "lower-right",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U2",
+      "MPN": "AP63203WU-7",
+      "expected": "upper-left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U4",
+      "MPN": "TPS2553DBVR",
+      "expected": "upper-left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U5",
+      "MPN": "ESP32-S3-WROOM-1-N16R8",
+      "expected": "upper-left perimeter; antenna north",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U24",
+      "MPN": "BMP388",
+      "expected": "upper-right",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U25",
+      "MPN": "SRV05-4.TCT",
+      "expected": "upper-left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U26",
+      "MPN": "TPS22918DBVR",
+      "expected": "upper-left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U31",
+      "MPN": "TPS7A2018PDBVR",
+      "expected": "upper-left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U32",
+      "MPN": "SN74AUC1G125DCKR",
+      "expected": "lower-right; three leads on right",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U33",
+      "MPN": "SN74AUC1G125DCKR",
+      "expected": "lower-right; three leads on right",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U34",
+      "MPN": "SN74AUC1G125DCKR",
+      "expected": "lower-right; three leads on right",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U35",
+      "MPN": "SN74AUC1G125DCKR",
+      "expected": "lower-right; three leads on right",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U36",
+      "MPN": "SN74AUC1G125DCKR",
+      "expected": "upper-left; three leads on left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U37",
+      "MPN": "SN74AUC1G125DCKR",
+      "expected": "upper-left; three leads on left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U38",
+      "MPN": "SN74AUC1G125DCKR",
+      "expected": "upper-left; three leads on left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U39",
+      "MPN": "SN74AUC1G125DCKR",
+      "expected": "upper-left; three leads on left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U40",
+      "MPN": "SN74AXC1T45DBVR",
+      "expected": "upper-left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U41",
+      "MPN": "SN74AXC1T45DBVR",
+      "expected": "upper-left",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U42",
+      "MPN": "SN74AXC1T45DBVR",
+      "expected": "lower-right",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "U43",
+      "MPN": "SN74AXC1T45DBVR",
+      "expected": "lower-right",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "J1",
+      "MPN": "TYPE-C-31-M-12",
+      "expected": "opening north; signal row south/rear",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "J12",
+      "MPN": "DM3AT-SF-PEJM5",
+      "expected": "card opening south; pin 1 at right end of north signal row",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    },
+    {
+      "ref": "J13",
+      "MPN": "SM04B-SRSS-TB(LF)(SN)",
+      "expected": "cable opening south; pin 1 left end of north signal row",
+      "observed": "agrees at available image resolution",
+      "verdict": "no visible rotation or body/terminal alignment problem"
+    }
+  ],
+  "passives": [
+    {
+      "ref": "C1",
+      "center_mm": [
+        34.0,
+        25.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "22uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C2",
+      "center_mm": [
+        40.0,
+        83.0
+      ],
+      "CAD_angle_deg": -90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C3",
+      "center_mm": [
+        41.0,
+        72.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "10uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C4",
+      "center_mm": [
+        41.0,
+        68.95
+      ],
+      "CAD_angle_deg": 180.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C5",
+      "center_mm": [
+        47.2,
+        66.85
+      ],
+      "CAD_angle_deg": 0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C6",
+      "center_mm": [
+        54.0,
+        70.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "22uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C7",
+      "center_mm": [
+        55.5,
+        74.5
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "22uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C8",
+      "center_mm": [
+        53.0,
+        74.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C10",
+      "center_mm": [
+        46.0,
+        90.0
+      ],
+      "CAD_angle_deg": -90.0,
+      "value": "2.2uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C11",
+      "center_mm": [
+        38.0,
+        81.0
+      ],
+      "CAD_angle_deg": 180.0,
+      "value": "10uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C12",
+      "center_mm": [
+        48.0,
+        88.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "22uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C13",
+      "center_mm": [
+        49.0,
+        84.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C14",
+      "center_mm": [
+        31.0,
+        3.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "22uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C15",
+      "center_mm": [
+        34.0,
+        3.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "10uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C16",
+      "center_mm": [
+        33.5,
+        6.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C17",
+      "center_mm": [
+        33.5,
+        9.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C18",
+      "center_mm": [
+        34.0,
+        15.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "1uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C19",
+      "center_mm": [
+        28.0,
+        45.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C20",
+      "center_mm": [
+        28.0,
+        49.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C21",
+      "center_mm": [
+        28.0,
+        53.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C22",
+      "center_mm": [
+        28.0,
+        57.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C23",
+      "center_mm": [
+        63.0,
+        47.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C24",
+      "center_mm": [
+        63.0,
+        51.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C25",
+      "center_mm": [
+        41.53,
+        87.3
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "4.7uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C28",
+      "center_mm": [
+        63.0,
+        55.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C29",
+      "center_mm": [
+        63.0,
+        59.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C30",
+      "center_mm": [
+        26.0,
+        30.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C31",
+      "center_mm": [
+        32.0,
+        30.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C32",
+      "center_mm": [
+        20.0,
+        56.5
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C33",
+      "center_mm": [
+        26.0,
+        56.5
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C34",
+      "center_mm": [
+        64.0,
+        29.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C43",
+      "center_mm": [
+        71.0,
+        65.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "4.7nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C45",
+      "center_mm": [
+        43.2,
+        25.45
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "10uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C46",
+      "center_mm": [
+        54.0,
+        57.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C47",
+      "center_mm": [
+        56.9,
+        56.8
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C48",
+      "center_mm": [
+        25.0,
+        25.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C49",
+      "center_mm": [
+        24.7,
+        26.5
+      ],
+      "CAD_angle_deg": 0,
+      "value": "4.7uF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C50",
+      "center_mm": [
+        31.2,
+        28.5
+      ],
+      "CAD_angle_deg": 0,
+      "value": "1nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C54",
+      "center_mm": [
+        44.475,
+        28.2
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C55",
+      "center_mm": [
+        58.0,
+        30.47
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C56",
+      "center_mm": [
+        70.0,
+        53.5
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C57",
+      "center_mm": [
+        66.0,
+        57.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "C59",
+      "center_mm": [
+        19.8,
+        12.8
+      ],
+      "CAD_angle_deg": 180.0,
+      "value": "100nF",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R1",
+      "center_mm": [
+        20.0,
+        5.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "5.1k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R2",
+      "center_mm": [
+        20.0,
+        7.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "5.1k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R3",
+      "center_mm": [
+        49.0,
+        74.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "0R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R4",
+      "center_mm": [
+        40.0,
+        86.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "100k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R5",
+      "center_mm": [
+        47.0,
+        83.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "49.9k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R6",
+      "center_mm": [
+        43.0,
+        87.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R7",
+      "center_mm": [
+        34.0,
+        13.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R8",
+      "center_mm": [
+        57.5,
+        15.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R10",
+      "center_mm": [
+        37.0,
+        24.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R11",
+      "center_mm": [
+        39.0,
+        24.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "1k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R14",
+      "center_mm": [
+        64.5,
+        53.0
+      ],
+      "CAD_angle_deg": 90.0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R16",
+      "center_mm": [
+        63.0,
+        52.95
+      ],
+      "CAD_angle_deg": 0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R17",
+      "center_mm": [
+        28.0,
+        43.05
+      ],
+      "CAD_angle_deg": 180.0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R18",
+      "center_mm": [
+        28.0,
+        47.05
+      ],
+      "CAD_angle_deg": 180.0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R19",
+      "center_mm": [
+        28.0,
+        51.05
+      ],
+      "CAD_angle_deg": 180.0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R20",
+      "center_mm": [
+        28.0,
+        55.05
+      ],
+      "CAD_angle_deg": 180.0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R21",
+      "center_mm": [
+        58.0,
+        29.05
+      ],
+      "CAD_angle_deg": 180.0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R22",
+      "center_mm": [
+        63.0,
+        48.95
+      ],
+      "CAD_angle_deg": 0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R32",
+      "center_mm": [
+        63.0,
+        56.95
+      ],
+      "CAD_angle_deg": 0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R33",
+      "center_mm": [
+        63.0,
+        60.83
+      ],
+      "CAD_angle_deg": 0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R34",
+      "center_mm": [
+        32.0,
+        31.95
+      ],
+      "CAD_angle_deg": 0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R35",
+      "center_mm": [
+        26.0,
+        58.45
+      ],
+      "CAD_angle_deg": 0,
+      "value": "33R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R36",
+      "center_mm": [
+        50.0,
+        24.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R38",
+      "center_mm": [
+        41.0,
+        22.8
+      ],
+      "CAD_angle_deg": 0,
+      "value": "100k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R50",
+      "center_mm": [
+        71.0,
+        68.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "1M",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R53",
+      "center_mm": [
+        45.575,
+        27.0
+      ],
+      "CAD_angle_deg": -90.0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R54",
+      "center_mm": [
+        41.175,
+        27.0
+      ],
+      "CAD_angle_deg": -90.0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R55",
+      "center_mm": [
+        40.075,
+        27.0
+      ],
+      "CAD_angle_deg": -90.0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R56",
+      "center_mm": [
+        47.775,
+        27.0
+      ],
+      "CAD_angle_deg": -90.0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R57",
+      "center_mm": [
+        46.675,
+        27.0
+      ],
+      "CAD_angle_deg": -90.0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R58",
+      "center_mm": [
+        56.0,
+        12.9
+      ],
+      "CAD_angle_deg": 0,
+      "value": "22R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R59",
+      "center_mm": [
+        38.975,
+        27.0
+      ],
+      "CAD_angle_deg": -90.0,
+      "value": "10k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R60",
+      "center_mm": [
+        58.0,
+        65.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "2.2k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R61",
+      "center_mm": [
+        61.0,
+        65.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "2.2k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R62",
+      "center_mm": [
+        19.0,
+        14.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "100k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R63",
+      "center_mm": [
+        22.0,
+        14.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "100k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R64",
+      "center_mm": [
+        25.0,
+        11.45
+      ],
+      "CAD_angle_deg": 0,
+      "value": "0R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R65",
+      "center_mm": [
+        25.0,
+        9.55
+      ],
+      "CAD_angle_deg": 0,
+      "value": "0R",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    },
+    {
+      "ref": "R66",
+      "center_mm": [
+        25.0,
+        28.0
+      ],
+      "CAD_angle_deg": 0,
+      "value": "100k",
+      "visual_result": "present, axis matches corresponding lands; no obvious body/terminal offset"
+    }
+  ],
+  "other_nonpolar": [
+    "F1 body/end contacts align with lands",
+    "L1 body/end contacts align with lands",
+    "SW1/SW2 bodies and four-terminal axes align with lands"
+  ],
+  "assembly_exclusions": [
+    "J3 and J14\u2013J21 empty as intended",
+    "R67\u2013R70 empty as intended",
+    "test pads/fiducials/mounting features are not component omissions"
+  ],
+  "DFM_exports": {
+    "top": "PCB copper/mask/pads and reference lines only; actual assembled component bodies are absent, so cannot independently confirm current placement from this export.",
+    "bottom": "No bottom-side assemblies visible, consistent with top-only scope; this is not an underside solder-joint inspection."
+  },
+  "findings": [],
+  "limits": [
+    "Oct15 email image is not established as the current Oct16 final placement state.",
+    "Visual presence and approximate alignment are not measured placement tolerances, selected-part authenticity or hidden-joint quality.",
+    "No claim that visually similar C/R value labels independently prove actual manufacturer part number.",
+    "U24 underside contacts hidden; prior Bosch numbered-pad/datasheet check provides its orientation evidence.",
+    "Do not use absent components in current DFM top export as evidence of missing BOM placements; component bodies are absent globally."
+  ],
+  "approval_sent": false
+}

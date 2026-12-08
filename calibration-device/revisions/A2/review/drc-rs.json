@@ -1,0 +1,47 @@
+{
+  "count": 1,
+  "errors": 0,
+  "warnings": 1,
+  "unrouted": 0,
+  "unconnected": 0,
+  "complete": true,
+  "shown": 1,
+  "truncated": false,
+  "limit": 500,
+  "by_type": {
+    "text_height": 1
+  },
+  "by_rule": {
+    "text_height: board setup constraints silk text height": 1
+  },
+  "rules": {
+    "project": "hardware/cal-source-a2.kicad_pro",
+    "rule_file": null
+  },
+  "scope": {
+    "counts": "all_violations",
+    "types": null,
+    "includes_unconnected": true,
+    "quick": false,
+    "region": null
+  },
+  "violations": [
+    {
+      "severity": "Warning",
+      "comment": "",
+      "type": "text_height",
+      "message": "(board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+      "at": [
+        {
+          "what": "Graphic on F.Silkscreen",
+          "x": 2.9,
+          "y": 27.8,
+          "uuid": "67c26575-338b-5964-bfdd-97efa00b678a"
+        }
+      ],
+      "rule": "board setup constraints silk text height"
+    }
+  ],
+  "clearance_overrides": [],
+  "tag": "solar-thrush-33"
+}

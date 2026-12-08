@@ -1,0 +1,12 @@
+Narrow gaps between copper edges (notches a fabricator's CAM may fill with copper), F.Cu, D2
+   gaps narrower than 0.050 mm: 11 places, 0.00035 mm2 in total; 5 of them near MK1 (largest 0.00011 mm2)
+   gaps narrower than 0.100 mm: 42 places, 0.00226 mm2 in total; 9 of them near MK1 (largest 0.00052 mm2)
+   gaps narrower than 0.127 mm: 73 places, 0.00495 mm2 in total; 10 of them near MK1 (largest 0.00055 mm2)
+   fills of gaps up to 0.127 mm that would join two different nets: none
+
+Key gaps after JLC's line compensation (measured on the D1 production data as +7.5 um on every copper edge)
+   LR track to ground ring: 0.3050 mm as drawn, 0.2900 mm compensated
+   LR pad 4 to ground ring: 0.2409 mm as drawn, 0.2259 mm compensated
+   LR pad 4 to CLK pad 3 (smallest gap on the board, as in D1): 0.1500 mm as drawn, 0.1350 mm compensated
+   VDD pad 2 to DATA pad 1 (same): 0.1500 mm as drawn, 0.1350 mm compensated
+   LR track to ground pour: 0.2005 mm as drawn (JLC does not compensate pour-to-track gaps below their own minimum)

@@ -1,0 +1,49 @@
+{
+  "conditional_pass": true,
+  "preserved_precision_values": {
+    "R1": "2.94k",
+    "R10": "560k"
+  },
+  "adc": {
+    "nominal_ratio": 0.16666666666666666,
+    "ratio_corner": [
+      0.16390728476821192,
+      0.16946308724832215
+    ],
+    "maximum_input_V_at4_24V": 0.718523489932886,
+    "calibrated_0dB_upper_V": 0.75,
+    "static_error_estimate_V_at3_65V": 0.12124161073825515,
+    "retained_static_guard_V": 0.16,
+    "battery_nominal_RC_s": 0.016666666666666666,
+    "CC_nominal_RC_s": 0.0007833333333333333
+  },
+  "amp_SD": {
+    "series_ohm": 1000,
+    "pulldown_ohm": 2200,
+    "high_minimum_V": 1.6274425306513682,
+    "low_maximum_V": 0.06874216583196738,
+    "power_off_leakage_maximum_V": 0.021772060024314567,
+    "high_required_over_V": 1.5,
+    "shutdown_required_below_V": 0.08,
+    "abnormal_series_current_bound_A": 0.0034343434343434343
+  },
+  "buck_enable": {
+    "isolation_ohm": 10000,
+    "minimum_high_V_with_output_and_input_leakage": 2.3162007332722276
+  },
+  "USB_series": {
+    "nominal_ohm": 22,
+    "tolerance_used": 0.05,
+    "range_ohm": [
+      20.9,
+      23.1
+    ]
+  },
+  "input_cap_nominal_upper_F": 6.74e-06,
+  "limitations": [
+    "ADC calibrated error assumes the datasheet test conditions; RF-active noise, source impedance and latency require measurements.",
+    "Discrete Schmitt threshold data do not create an independently guaranteed interpolation over all gate supplies; verify enable/mute with slow ramps.",
+    "SD input absolute-current comparison is not a general fault-voltage or arbitrary-sequencing guarantee.",
+    "Capacitance bias/aging screening uses typical manufacturer curves, not guaranteed minima; verify actual transient stability."
+  ]
+}

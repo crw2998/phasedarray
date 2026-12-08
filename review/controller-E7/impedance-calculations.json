@@ -1,0 +1,100 @@
+{
+  "board_sha256": "364307e33fc007aa36418acc8b6bf958a1db51c36a82d9edc0e1bad65df0c681",
+  "supplier_table_sha256": "5cb5b488e70cd9b9f674ad6ccf933f3d272018894189e4ed10560abeddd14630",
+  "stackup": "JLC04161H-3313",
+  "dielectric_height_mm": 0.0994,
+  "copper_thickness_mm": 0.035,
+  "dielectric_constant": 4.1,
+  "sources": [
+    "https://jlcpcb.com/impedance",
+    "https://qucs.sourceforge.net/tech/node75.html",
+    "https://qucs.sourceforge.net/tech/node77.html"
+  ],
+  "rows": [
+    {
+      "map_label": "A",
+      "signal_layer": "L1",
+      "reference_layer": "L2",
+      "width_mm": 0.18288,
+      "edge_gap_mm": 1.0871199999999999,
+      "target_ohm": 90.0,
+      "acceptance_band_ohm": [
+        81.0,
+        99.00000000000001
+      ],
+      "single_line_ohm": 48.79834431869499,
+      "estimate_ohm": 97.59668863738997,
+      "edge_gap_over_h": 10.936820925553318,
+      "method": "Weak-coupling approximation: 2 * isolated-line impedance",
+      "caveat": "Coupled formula range exceeded; residual coupling omitted.",
+      "nominal_within_target_band": true
+    },
+    {
+      "map_label": "B",
+      "signal_layer": "L4",
+      "reference_layer": "L3",
+      "width_mm": 0.17526,
+      "edge_gap_mm": 0.39042543199999996,
+      "target_ohm": 90.0,
+      "acceptance_band_ohm": [
+        81.0,
+        99.00000000000001
+      ],
+      "single_line_ohm": 49.92503658527317,
+      "estimate_ohm": 97.40602297837803,
+      "edge_gap_over_h": 3.927821247484909,
+      "isolated_line_differential_limit_ohm": 99.85007317054634,
+      "alternative_coupling_ratio_estimate_ohm": 97.65180688216965,
+      "method": "Odd-mode screen with effective width at fixed center pitch",
+      "caveat": "Finite-thickness approximation; alternate result is a model cross-check, not an uncertainty bound.",
+      "nominal_within_target_band": true
+    },
+    {
+      "map_label": "C",
+      "signal_layer": "L1",
+      "reference_layer": "L2",
+      "width_mm": 0.15239999999999998,
+      "edge_gap_mm": null,
+      "target_ohm": 50.0,
+      "acceptance_band_ohm": [
+        45.0,
+        55.00000000000001
+      ],
+      "single_line_ohm": 53.669803559307546,
+      "estimate_ohm": 53.669803559307546,
+      "method": "Finite-thickness isolated microstrip",
+      "nominal_within_target_band": true
+    },
+    {
+      "map_label": "D",
+      "signal_layer": "L4",
+      "reference_layer": "L3",
+      "width_mm": 0.15239999999999998,
+      "edge_gap_mm": null,
+      "target_ohm": 50.0,
+      "acceptance_band_ohm": [
+        45.0,
+        55.00000000000001
+      ],
+      "single_line_ohm": 53.669803559307546,
+      "estimate_ohm": 53.669803559307546,
+      "method": "Finite-thickness isolated microstrip",
+      "nominal_within_target_band": true
+    }
+  ],
+  "omitted_effects": [
+    "Solder mask",
+    "Etched conductor shape / finished copper variation",
+    "Same-layer nearby copper",
+    "Pads / vias / component launches",
+    "Frequency dispersion",
+    "Manufacturing tolerance corners"
+  ],
+  "supplier_published_mask_parameters_not_modeled": {
+    "coating_above_substrate_mm": 0.030479999999999997,
+    "coating_above_trace_mm": 0.015239999999999998,
+    "coating_between_traces_mm": 0.030479999999999997,
+    "dielectric_constant": 3.8
+  },
+  "conclusion": "All nominal estimates are inside target bands but near their upper ends. This is not finished-board impedance approval; request JLCPCB coated-geometry recalculation and coupons."
+}

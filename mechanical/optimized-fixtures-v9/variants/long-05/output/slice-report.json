@@ -1,0 +1,93 @@
+{
+ "printer": "Bambu Lab P2S 0.4 nozzle, 0.20mm Standard @BBL P2S, Textured PEI",
+ "slicer": "Bambu Studio 02.09.01.70 CLI via the bambu-printer skill (slice.sh); config identical to the v8 slices (612 keys, no difference)",
+ "gcode_dir": "/mnt/agent/scratch/phasedarray-v9-2026-11-30",
+ "plates": [
+  {
+   "plate": 1,
+   "file": "bambu-p2s-plate-1-trial-towers.3mf",
+   "material": "Generic PETG @BBL P2S",
+   "time": "1h 20m 29s",
+   "time_s": 4829,
+   "filament_g": 16.14,
+   "layers": 279,
+   "gcode": "v9-plate-1-trial-towers-petg.gcode.3mf",
+   "note": "optional trial"
+  },
+  {
+   "plate": 2,
+   "file": "bambu-p2s-plate-2-array-frame-one-piece.3mf",
+   "material": "Generic PETG @BBL P2S",
+   "time": "5h 20m 7s",
+   "time_s": 19207,
+   "filament_g": 124.97,
+   "layers": 279,
+   "gcode": "v9-plate-2-array-frame-one-piece-petg.gcode.3mf",
+   "bed_bbox_xy": [
+    54.0,
+    36.0,
+    202.0,
+    220.0
+   ]
+  },
+  {
+   "plate": 2,
+   "file": "bambu-p2s-plate-2-array-frame-one-piece.3mf",
+   "material": "Generic ABS @BBL P2S (comparison only)",
+   "time": "5h 2m 28s",
+   "time_s": 18148,
+   "filament_g": 102.34,
+   "layers": 279,
+   "gcode": "v9-plate-2-array-frame-one-piece-abs.gcode.3mf",
+   "bed_bbox_xy": [
+    54.0,
+    36.0,
+    202.0,
+    220.0
+   ]
+  },
+  {
+   "plate": 3,
+   "file": "bambu-p2s-plate-3-controller-carrier-feet.3mf",
+   "material": "Generic PETG @BBL P2S",
+   "time": "54m 56s",
+   "time_s": 3296,
+   "filament_g": 19.78,
+   "layers": 100,
+   "gcode": "v9-plate-3-controller-carrier-feet-petg.gcode.3mf",
+   "note": "same STLs as v8: reuse the printed v8 carrier and feet"
+  }
+ ],
+ "v8_sliced": {
+  "plate_2_towers_1_3_g": 10.27,
+  "plate_3_left_rail_front_crossbar_g": 45.9,
+  "plate_4_right_rail_rear_crossbar_3_feet_g": 55.2,
+  "plate_5_towers_2_4_5_6_7_8_g": 35.5,
+  "plate_6_carrier_g": 9.6,
+  "source": "v8 PETG slices of 2026-11-29 (same P2S PETG profile, 3 walls/15% frame, 5 walls/40% towers), /mnt/agent/context/phasedarray-printing-handoff-2026-11-28.md",
+  "three_feet_g": 10.18
+ },
+ "mass_basis": {
+  "v8_rails_crossbars_g": 90.92,
+  "v8_towers_g": 45.77,
+  "v8_rails_crossbars_towers_g": 136.69,
+  "v9_one_piece_g": 124.97,
+  "v9_one_piece_abs_g": 102.34,
+  "note": "v8 right rail + rear crossbar = plate 4 minus the three feet (v9 plate 3 minus the v8 carrier, 9.6 g; the feet and carrier STLs are byte-identical)."
+ },
+ "revision_note": "2026-12-01: tower 7 to tower 8 tie added (tower 8 tie to the left diagonal removed), tall-tower feet raised to the 16 mm member depth, right rail and the cross-tie end around tower 1 removed. Plates 1-2 re-sliced (PETG and ABS); plate 3 unchanged. Previous slices kept in pre-t7t8-2026-12-01/. 2026-11-30 late: rear ring corners removed (previous slices in pre-corner-trim/).",
+ "variant_slices_2026_12_01": {
+  "note": "Plate 2 (PETG, same profile and tower modifiers) for the frame variants compared in the 2026-12-01 study; geometry built from this revision with one parameter changed.",
+  "chosen_tall_feet_full_depth_no_right_rail_g": 124.97,
+  "chosen_time_s": 19207,
+  "tall_tower_caps_kept_g": 121.74,
+  "tall_tower_caps_kept_time_s": 18791,
+  "all_members_12mm_g": 108.78,
+  "all_members_12mm_time_s": 17256,
+  "right_rail_kept_g": 134.21,
+  "right_rail_kept_time_s": 20232,
+  "cb07399_g": 131.23,
+  "f49093c_g": 145.58,
+  "gcode_dir": "/mnt/agent/scratch/phasedarray-v9-2026-11-30/edit-2026-12-01/alt-slices"
+ }
+}

@@ -1,0 +1,171 @@
+{
+  "units": "mm",
+  "purpose": "Conservative fixture geometry for current controller E7, module D2, and 150mm patch leads; dimensions checked against both boards.",
+  "operating_axes": "X = PCB drawing X, Y = minus PCB drawing Y, Z upward toward listening hemisphere. PCB bottom/acoustic face is the position reference; components extend downward.",
+  "controller": {
+    "size_xy": [
+      90,
+      94
+    ],
+    "pcb_thickness": 1.6,
+    "bottom_face_xyz_default": [
+      -0.9685,
+      2.1056,
+      -38.3155
+    ],
+    "mouth_z_below_bottom_face": 7,
+    "antenna_expanded_box_relative_bottom": {
+      "x": [
+        -24,
+        24
+      ],
+      "y": [
+        30.75,
+        66.75
+      ],
+      "z": [
+        -20.6,
+        13.4
+      ]
+    },
+    "reference": "Current E7 interface geometry verified against the reviewed controller snapshot; PCB centered at (45,47), Y reversed. Antenna envelope retains the conservative expanded exclusion.",
+    "port_mouths_xy": {
+      "1A": [
+        -44.5,
+        26.56
+      ],
+      "1B": [
+        -44.5,
+        6.56
+      ],
+      "2A": [
+        -44.5,
+        -13.44
+      ],
+      "2B": [
+        -44.5,
+        -33.44
+      ],
+      "3A": [
+        44.5,
+        26.44
+      ],
+      "3B": [
+        44.5,
+        6.44
+      ],
+      "4A": [
+        44.5,
+        -13.56
+      ],
+      "4B": [
+        44.5,
+        -33.56
+      ]
+    },
+    "port_departure_directions_xy": {
+      "1A": [
+        -1,
+        0
+      ],
+      "1B": [
+        -1,
+        0
+      ],
+      "2A": [
+        -1,
+        0
+      ],
+      "2B": [
+        -1,
+        0
+      ],
+      "3A": [
+        1,
+        0
+      ],
+      "3B": [
+        1,
+        0
+      ],
+      "4A": [
+        1,
+        0
+      ],
+      "4B": [
+        1,
+        0
+      ]
+    },
+    "conservative_component_height_below_component_face": 14.0,
+    "component_envelope_qualification": "Conservative whole-board envelope down14mm from component face, rather than exact component STEP models. May reject feasible placements; not detailed CAD qualification."
+  },
+  "module": {
+    "pcb_local_xy_bounds": [
+      [
+        0,
+        30
+      ],
+      [
+        0,
+        34
+      ]
+    ],
+    "pcb_thickness": 1.6,
+    "acoustic_port_local_xy": [
+      14.68,
+      23
+    ],
+    "rj45_body_local_xy_bounds": [
+      [
+        4.305,
+        20.815
+      ],
+      [
+        0.5,
+        16.25
+      ]
+    ],
+    "rj45_height_below_component_face": 14,
+    "rj45_mouth_local_xy": [
+      12.56,
+      0.5
+    ],
+    "mouth_z_below_bottom_face": 7,
+    "rj45_departure_local_xy": [
+      0,
+      -1
+    ],
+    "mems_local_xy_bounds": [
+      [
+        12,
+        16
+      ],
+      [
+        21.5,
+        24.5
+      ]
+    ],
+    "mems_height_below_component_face": 1.5,
+    "maximum_other_component_height_below_component_face": 2.5,
+    "pose_convention": "For yaw beta, local +X maps to (cos beta,sin beta,0); local +Y maps to (sin beta,-cos beta,0); local +Z maps to (0,0,-1). Translate so local acoustic port lands at candidate XYZ.",
+    "acoustic_vertical_clearance_radius": 1.5,
+    "reference": "Current D2 geometry matches reviewed module snapshot; jack height and connector mouth height remain conservative estimates. Exact package/boot fit and PCB tolerances need physical qualification."
+  },
+  "cables": {
+    "nominal_length": 150,
+    "target_max_route_screen": 145,
+    "controller_straight_departure": 20,
+    "module_straight_departure": 20,
+    "extra_slack_and_bend_allowance": 20,
+    "formula": "20+20+20+norm((module_mouth+20*module_outward_unit)-(controller_mouth+20*controller_outward_unit))",
+    "qualification": "CAD screen <=145mm including20mm straight departures at both ends and20mm slack. Verify actual boot geometry, usable lead length, smooth bends, stiffness and mating access.",
+    "strict_screen_cable_radius_mm": 3.0,
+    "strict_screen_connector_departure_radius_mm": 6.0,
+    "strict_screen_acoustic_clearance": "All cable and connector departure segments must avoid upward 1.5mm-radius acoustic clearance columns; code uses conservative square prism columns expanded by the relevant cable/connector radius."
+  },
+  "source_board_sha256": {
+    "controller": "364307e33fc007aa36418acc8b6bf958a1db51c36a82d9edc0e1bad65df0c681",
+    "module": "ded1b596aab767d13a2dfcb709a50b6cf72007a70df2baf36b0dca63fd5db723"
+  }
+}

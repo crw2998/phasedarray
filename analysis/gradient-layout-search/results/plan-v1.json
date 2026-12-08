@@ -1,0 +1,91 @@
+{
+  "source_sha256": {
+    "analysis/gradient-layout-search/core.py": "f19fcb76bd971d137ef88eeb8aad3d638a2fee294a30e9255bbfd8195259a240",
+    "analysis/gradient-layout-search/corridor.py": "64ffe9ac7328d97c3ed8249f346b2cdc3d0d140e5bb03c75c11c11dc08c9809f",
+    "analysis/gradient-layout-search/optimize.py": "abdb4e7b33583e626ab37e199a76d5ca7c73e056a511ef49dc6dd29fd9815ae7",
+    "analysis/analytical-array-loss/loss.py": "e3991cbca5c6bd44fe413aef3ebce95084d03a5a21c51592a6008ca2f0fe4220",
+    "analysis/call-localization/simulate.py": "cbf7b71c4ec4750af3e2e7633e60e4e2bc1d6f391b24ac264bc4330312fd8783",
+    "analysis/narrowband-array/narrowband.py": "1ede50898ed6ae348f5d45aa38079a14953524528a6e8480d7828b758ca9635f",
+    "analysis/geometry-search/physical.py": "a518a5ff67359742d84f6bd0b17688380085187f385e5bd29a6766ecadd72397",
+    "analysis/geometry-search/hardware_constraints.json": "8edeff07a67db29bf378ab4db6826250a1bf5e072aaa429f3ae1125825d7fefd",
+    "mechanical/prototype-fixture-v5/inputs/operating-pose.json": "fddfeb8683c685a70c8a770b9bc9e0cbdc552d79f82b0d539d72236e3ce62874",
+    "analysis/full-width-search/results/catalog.json": "5f25eebcbfacae3eefc17c4234ead4d87c750870aecf5a0862017f9bec5e7144",
+    "analysis/gradient-layout-search/results/training-calls.json": "52fdb3622d9b8353a1987cf7e06bdee4556674755cb8434544a47242923db62a",
+    "analysis/gradient-layout-search/results/training-kernels.npz": "d79a66d4715c14ef129971ac2b9c9f3856208048c4c05a298ed68fc6dc278c46"
+  },
+  "training_seeds": [
+    100873,
+    100907,
+    100913,
+    100927,
+    100931,
+    100943
+  ],
+  "holdout_seeds": [
+    201007,
+    201019,
+    201031,
+    201037,
+    201049,
+    201073
+  ],
+  "training_calls": 3000,
+  "holdout_calls": 3000,
+  "call_type_weights": {
+    "double-upsweep": 0.2,
+    "single-upsweep": 0.2,
+    "sibilant": 0.2,
+    "thrush-upsweep": 0.2,
+    "thrush-steady": 0.2
+  },
+  "starting_layouts": [
+    "current-split",
+    "x-stretch-140-mixed-jacks",
+    "wide-irregular-ellipse",
+    "wide-irregular-corners",
+    "random-ellipse-0041",
+    "random-ellipse-0001"
+  ],
+  "stages": 3,
+  "iterations_per_stage": 60,
+  "reference_global_ambiguity": [
+    0.6750087620828946,
+    0.9186378361217796
+  ],
+  "settings": {
+    "objective_snr_db": -10,
+    "height_bounds_mm": [
+      0,
+      32
+    ],
+    "pcb_frame_bounds_mm": {
+      "x": [
+        -112,
+        112
+      ],
+      "y": [
+        -78,
+        78
+      ]
+    },
+    "maximum_cable_allowance_mm": 145,
+    "ambiguity_mean_and_worst10_margin": 0.005,
+    "temperature": 0.002,
+    "global_grid_deg": 5,
+    "source_exclusion_deg": 20,
+    "stage_trust_radius_per_coordinate_mm": 12
+  },
+  "selection_policy": "On600 training calls, rank moderate-SNR p95 among candidates with -15dB >=20deg rate no more than0.5pp above current; preselect primary and secondary before holdout.",
+  "holdout_snrs_db": [
+    -15,
+    -10,
+    0
+  ],
+  "stress_snr_db": -20,
+  "stress_calls": 1000,
+  "limitations": [
+    "Fixed board yaws per start; all24 acoustic coordinates vary.",
+    "Convex conservative separating corridors may exclude otherwise feasible placements.",
+    "Global hard coherence checks are grid-based surrogates, not a guarantee about true noise-induced failures."
+  ]
+}

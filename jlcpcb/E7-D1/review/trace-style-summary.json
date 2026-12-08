@@ -1,0 +1,83 @@
+{
+  "baseline_counts": {
+    "footprint": 157,
+    "segment": 1137,
+    "arc": 0,
+    "via": 348,
+    "zone": 8
+  },
+  "final_counts": {
+    "footprint": 157,
+    "segment": 1148,
+    "arc": 0,
+    "via": 344,
+    "zone": 8
+  },
+  "baseline_total_track_length_mm": 3350.570289897655,
+  "final_total_track_length_mm": 3346.1051366681377,
+  "pad_approaches_inspected": 489,
+  "footprints_inspected": 157,
+  "remaining_axial_offsets": [
+    {
+      "uuid": "f8b1aa7d-5a44-4104-8ee3-34fe3fe7dc18",
+      "ref": "TP15",
+      "pad": "1",
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "axis": "H",
+      "offset_mm": 0.08999999999999986,
+      "center_mm": [
+        44.6,
+        26.4
+      ]
+    },
+    {
+      "uuid": "6ca0fcf5-80c5-4ee6-94b5-7fefd2c68670",
+      "ref": "TP15",
+      "pad": "1",
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "axis": "H",
+      "offset_mm": 0.08999999999999986,
+      "center_mm": [
+        44.6,
+        26.4
+      ]
+    },
+    {
+      "uuid": "a7598aa8-4dbb-4242-8fd8-29c7495abf38",
+      "ref": "TP14",
+      "pad": "1",
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "axis": "V",
+      "offset_mm": 0.15000000000000568,
+      "center_mm": [
+        32.95,
+        7.03
+      ]
+    }
+  ],
+  "style_operations_by_reason": {
+    "Remove parallel SDA branch and small trunk jogs; enter and leave U25.1 on its centerline": 1,
+    "Replace the two skewed R60 power entries with a centered shared lead; retain both supply vias": 1,
+    "Centered U41/C22 supply ends with clearance-preserving trunk beneath C33": 1,
+    "Join U36 OE branch to the pad center": 1,
+    "Centered pad lead before clearance-constrained trunk": 3,
+    "Centered 45-degree ESP32 IO16 escape, clearing the adjacent fault via and IO17 pad": 1,
+    "Center ESP32 I2C clock pad escape and remove its corner stub": 1,
+    "Center U39 output and R33 input; replace the angled neck and displaced lead": 1,
+    "Replace C54 corner entry and tiny ground jogs with a centered lead and one 45-degree connection": 1,
+    "Replace old SOT-23 output neck with centered SC-70-to-resistor route": 7,
+    "Straighten left SC-70 enable bus and center all four pad taps": 1,
+    "Straighten right SC-70 enable bus and center all four pad taps": 1,
+    "Replace right-buffer supply hairpins with one straight trunk and centered supply taps": 1,
+    "Remove three redundant enable vias with no bottom-layer routes": 1,
+    "Straighten an oblique clock neck": 2,
+    "Replace two skewed clock-entry bends with one 45-degree lead": 1,
+    "Remove a shorter track completely covered by the same-net, same-width segment": 12,
+    "Center axial pad approach": 34,
+    "Replace an oblique pad/via lead with orthogonal and 45-degree segments": 4,
+    "Remove a tiny redundant segment inside same-net pad/via copper": 22
+  }
+}

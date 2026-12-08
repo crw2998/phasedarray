@@ -1,0 +1,454 @@
+{
+ "label": "D2 release Gerbers",
+ "rule_mm": 0.15,
+ "layers": {
+  "F_Cu": {
+   "pairs_under_0.25": [
+    {
+     "a": "+1V8_MIC",
+     "b": "/MIC_DATA",
+     "gap_mm": 0.15,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      12.85,
+      21.725
+     ]
+    },
+    {
+     "a": "+1V8_MIC",
+     "b": "GND",
+     "gap_mm": 0.15,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      14.785,
+      20.54
+     ]
+    },
+    {
+     "a": "/MIC_CLK",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 0.15,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      12.85,
+      23.425
+     ]
+    },
+    {
+     "a": "/MIC_CLK",
+     "b": "GND",
+     "gap_mm": 0.17121,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      7.6818,
+      22.9538
+     ]
+    },
+    {
+     "a": "/MIC_CLK",
+     "b": "Net-(J1-DATA)",
+     "gap_mm": 0.2,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      8.1793,
+      7.6793
+     ]
+    },
+    {
+     "a": "GND",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 0.2,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      16.962,
+      10.28
+     ]
+    },
+    {
+     "a": "Net-(J1-DATA)",
+     "b": "Net-(J1-SHELL)",
+     "gap_mm": 0.2,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      7.9843,
+      7.3086
+     ]
+    },
+    {
+     "a": "Net-(J1-LR)",
+     "b": "Net-(J1-SHELL)",
+     "gap_mm": 0.2,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      15.697,
+      7.899
+     ]
+    },
+    {
+     "a": "/MIC_DATA",
+     "b": "GND",
+     "gap_mm": 0.2005,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      11.233,
+      22.433
+     ]
+    },
+    {
+     "a": "GND",
+     "b": "Net-(J1-DATA)",
+     "gap_mm": 0.2005,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      10.4874,
+      7.6722
+     ]
+    },
+    {
+     "a": "GND",
+     "b": "Net-(J1-SHELL)",
+     "gap_mm": 0.2005,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      3.5857,
+      10.5175
+     ]
+    }
+   ],
+   "min_gap_mm": 0.15,
+   "below_rule": [],
+   "lr_pairs": [
+    {
+     "a": "/MIC_CLK",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 0.15,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      12.85,
+      23.425
+     ]
+    },
+    {
+     "a": "GND",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 0.2,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      16.962,
+      10.28
+     ]
+    },
+    {
+     "a": "Net-(J1-LR)",
+     "b": "Net-(J1-SHELL)",
+     "gap_mm": 0.2,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      15.697,
+      7.899
+     ]
+    },
+    {
+     "a": "+1V8_MIC",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 0.85,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      12.925,
+      23.0
+     ]
+    },
+    {
+     "a": "/MIC_DATA",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 0.86313,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      12.85,
+      23.0
+     ]
+    },
+    {
+     "a": "Net-(J1-DATA)",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 2.564,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      13.064,
+      8.5
+     ]
+    },
+    {
+     "a": "(no net) FID3. #1",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 4.60585,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      15.8396,
+      26.776
+     ]
+    },
+    {
+     "a": "(no net) FID2. #3",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 9.11,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      20.445,
+      17.0
+     ]
+    },
+    {
+     "a": "(no net) FID1. #2",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 10.18783,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      21.1764,
+      6.5494
+     ]
+    }
+   ],
+   "copper_to_board_edge_mm": 0.2005,
+   "npth": [
+    {
+     "hole_top_view": [
+      14.68,
+      23.0
+     ],
+     "tool": "T1 d0.8",
+     "kind": "drill",
+     "copper_gap_mm": 0.2
+    },
+    {
+     "hole_top_view": [
+      4.0,
+      25.0
+     ],
+     "tool": "T2 d2",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      4.0,
+      30.0
+     ],
+     "tool": "T3 d2.4",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      26.0,
+      30.0
+     ],
+     "tool": "T3 d2.4",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      6.21,
+      5.96
+     ],
+     "tool": "T4 d3.25",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      18.91,
+      5.96
+     ],
+     "tool": "T4 d3.25",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      26.0,
+      25.0
+     ],
+     "tool": "T2 d2",
+     "kind": "slot",
+     "copper_gap_mm": 0.2005
+    }
+   ]
+  },
+  "B_Cu": {
+   "pairs_under_0.25": [
+    {
+     "a": "/MIC_CLK",
+     "b": "GND",
+     "gap_mm": 0.17121,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      7.6818,
+      22.9538
+     ]
+    },
+    {
+     "a": "+1V8_MIC",
+     "b": "GND",
+     "gap_mm": 0.2005,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      12.2139,
+      11.1139
+     ]
+    },
+    {
+     "a": "GND",
+     "b": "Net-(J1-DATA)",
+     "gap_mm": 0.2005,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      11.1979,
+      7.6661
+     ]
+    },
+    {
+     "a": "GND",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 0.2005,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      15.4214,
+      9.2855
+     ]
+    },
+    {
+     "a": "GND",
+     "b": "Net-(J1-SHELL)",
+     "gap_mm": 0.2005,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      5.6803,
+      9.39
+     ]
+    }
+   ],
+   "min_gap_mm": 0.17121,
+   "below_rule": [],
+   "lr_pairs": [
+    {
+     "a": "GND",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 0.2005,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      15.4214,
+      9.2855
+     ]
+    },
+    {
+     "a": "+1V8_MIC",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 2.0298,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      13.5681,
+      9.3834
+     ]
+    },
+    {
+     "a": "Net-(J1-DATA)",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 2.564,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      13.064,
+      8.5
+     ]
+    },
+    {
+     "a": "Net-(J1-LR)",
+     "b": "Net-(J1-SHELL)",
+     "gap_mm": 3.76449,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      17.6962,
+      8.9091
+     ]
+    },
+    {
+     "a": "/MIC_CLK",
+     "b": "Net-(J1-LR)",
+     "gap_mm": 4.596,
+     "overlap_mm2": 0.0,
+     "at_top_view": [
+      12.048,
+      8.5
+     ]
+    }
+   ],
+   "copper_to_board_edge_mm": 0.2005,
+   "npth": [
+    {
+     "hole_top_view": [
+      14.68,
+      23.0
+     ],
+     "tool": "T1 d0.8",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      4.0,
+      25.0
+     ],
+     "tool": "T2 d2",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      4.0,
+      30.0
+     ],
+     "tool": "T3 d2.4",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      26.0,
+      30.0
+     ],
+     "tool": "T3 d2.4",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      6.21,
+      5.96
+     ],
+     "tool": "T4 d3.25",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      18.91,
+      5.96
+     ],
+     "tool": "T4 d3.25",
+     "kind": "drill",
+     "copper_gap_mm": 0.2005
+    },
+    {
+     "hole_top_view": [
+      26.0,
+      25.0
+     ],
+     "tool": "T2 d2",
+     "kind": "slot",
+     "copper_gap_mm": 0.2005
+    }
+   ]
+  }
+ }
+}

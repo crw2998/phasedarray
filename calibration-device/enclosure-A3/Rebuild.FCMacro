@@ -1,0 +1,5 @@
+# Open this macro from its source directory in FreeCAD, or set A3_CASE_DIRECTORY.
+import os,runpy
+from pathlib import Path
+root=Path(os.environ.get('A3_CASE_DIRECTORY',Path(__file__).resolve().parent))
+runpy.run_path(str(root/'build_enclosure.py'),run_name='__main__')

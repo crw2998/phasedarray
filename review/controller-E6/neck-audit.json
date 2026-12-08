@@ -1,0 +1,8 @@
+{
+  "board": "cad/kicad9-pcb/controller-E6/mic-controller.kicad_pcb",
+  "method": "Screen physical signal/power copper for narrow joins missed by track-width DRC.\n\nErodes the union of tracks, pads, vias and filled zones by half a chosen minimum\nwidth, with a 2 um diameter allowance for polygon approximation. Splitting of an\noriginal connected region identifies a neck for review. This is a geometric\nscreen, not an etch/process guarantee or a substitute for official DRC.\nUnnamed/unconnected copper and GND pours are excluded; ground-plane thermal\nand return-path integrity require their separate fabrication/placement audits.\n\nUsage: audit_necks.py KICAD9_PCB [MINIMUM_WIDTH_MM=0.127]\n",
+  "minimum_width_mm": 0.127,
+  "erosion_radius_mm": 0.0625,
+  "connected_regions_checked": 262,
+  "narrow_join_review": []
+}

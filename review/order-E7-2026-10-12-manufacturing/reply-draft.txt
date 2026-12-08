@@ -1,0 +1,70 @@
+Subject: Re: Confirmation Required for Manufacturing Requirements - SMT026100864536
+
+Hello Jasper,
+
+Thank you for reviewing the controller E7 order. Please use the attached
+E7-manufacturing-clarification-v2.zip, which supersedes our earlier ESP
+stencil instructions. It contains a PCB geometry drawing, hole coordinates,
+and exact copies of the relevant submitted solder-mask layers.
+This is an engineering clarification, not replacement PCB fabrication data.
+
+1. ESP stencil
+
+We accept your datasheet-based ESP32-S3-WROOM-1 stencil approach. No custom
+U5 stencil pattern is required from us. Please select suitable apertures,
+reductions, stencil thickness and paste volume based on the module datasheet,
+your assembly process and the actual E7 central land/thermal-hole geometry.
+The existing central land is continuous 3.90 x 3.90 mm copper; the attached
+drawing describes the PCB geometry, not required paste-aperture dimensions.
+
+This supersedes our earlier instruction to preserve the exact ESP paste
+windows and any associated restriction on aperture reduction for U5.
+The U5 F.Paste data in the original upload is reference geometry; it need
+not be reproduced exactly for the ESP stencil.
+
+Please have PCB engineering preserve the bottom mask coverage over the
+ESP thermal holes and confirm that the twelve 0.20 mm thermal holes are
+included in the ordered epoxy-filled/capped via treatment.
+
+2. Manufacturing service
+
+The scope is Standard PCBA, top side only, for TWO controller boards from
+the FIVE fabricated PCBs. Populate the submitted 111-reference BOM/CPL on
+each assembly; the other three boards remain bare.
+
+After the single lead-free SMT reflow, solder and inspect all four J1 USB-C
+shield tabs on each assembled board. These plated slots have no stencil
+paste. Please confirm this work is included or quote the additional service.
+J14-J21 RJ45 sockets and J3 GPIO header are excluded from your assembly;
+we will install those ourselves. No firmware programming or board-level
+functional test is requested. Please depanel before delivery with proper
+support and provide normal assembly inspection and ESD packaging.
+
+Retain no-clean processing, no liquid board cleaning or conformal coating,
+and an unobstructed BMP388 vent. Please confirm the BMP388 solder-height
+target and any additional inspection charge as described in the drawing.
+Follow the ESP moisture-handling and single-reflow requirements.
+
+Please use the revised E7 F1/D1 positions in the existing CPL. D1's banded
+cathode is the pad on VBUS_FUSED, facing board +X. Details are in the PDF.
+
+3. DFM Confirmation Service
+
+We want the DFM Confirmation Service you requested for this existing
+controller order. We checked JLCONE and could not find a separate purchase
+option under that name. The existing PCBA parameters show Confirm Parts
+Placement = Yes; its help describes engineer review of placement/polarity
+followed by customer confirmation. We also selected Do not confirm
+automatically when submitting the order.
+
+Please confirm whether this is the DFM Confirmation Service you mean. If
+an additional purchase is required, please send its ordering link/instructions
+and price, or explain how to add it to SMT026100864536.
+
+Please make the final DFM files available for our review of component
+positions, orientations and polarities before production. Keep manual
+confirmation enabled. This reply clarifies requirements; it does not
+approve unseen DFM files, changed fabrication data or release production.
+
+Best regards,
+Cole

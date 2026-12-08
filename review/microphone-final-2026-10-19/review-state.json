@@ -1,0 +1,224 @@
+{
+  "reviewed_at_utc": "2026-10-19T22:36:26.368286+00:00",
+  "order": "W2026101503097481",
+  "pcb": "Y5-6756809A",
+  "pcba": "SMT026101464468",
+  "fabricated_qty": 10,
+  "assembled_qty": 8,
+  "supplier_placement_revision_time": "2026-10-19 14:35:39.222",
+  "PCB_production_confirmation_submitted": false,
+  "PCBA_placement_confirmation_submitted": false,
+  "supplier_message_sent": false,
+  "payment_made": false,
+  "source_modified": false,
+  "jlcone_closed": true,
+  "temporary_debug_port_closed": true,
+  "recommendation": "Leave both confirmations pending. Request fabrication-mask correction/engineering disposition, then recheck revised CAM.",
+  "placement_passes": true,
+  "DFM_correct_count": 7,
+  "DFM_warning_count": 0,
+  "mask_findings": {
+    "release": {
+      "central_F_mask_opening_diameter_mm": 0.7931559999999998,
+      "minimum_mask_web_to_ground_ring_mm": 0.1932869315305615,
+      "signal_mask_openings": [
+        {
+          "bounds": [
+            12.275,
+            11.475000000000001,
+            12.725,
+            12.225000000000001
+          ],
+          "width": 0.4499999999999993,
+          "height": 0.75
+        },
+        {
+          "bounds": [
+            12.975,
+            11.475000000000001,
+            13.425,
+            12.225000000000001
+          ],
+          "width": 0.45000000000000107,
+          "height": 0.75
+        },
+        {
+          "bounds": [
+            12.275,
+            9.774999999999999,
+            12.725,
+            10.524999999999999
+          ],
+          "width": 0.4499999999999993,
+          "height": 0.75
+        },
+        {
+          "bounds": [
+            12.975,
+            9.774999999999999,
+            13.425,
+            10.524999999999999
+          ],
+          "width": 0.45000000000000107,
+          "height": 0.75
+        }
+      ],
+      "ground_ring_mask_bounds": [
+        13.640008,
+        9.960007999999998,
+        15.719992,
+        12.039992000000002
+      ]
+    },
+    "CAM": {
+      "central_F_mask_opening_diameter_mm": 1.0539983999999976,
+      "minimum_mask_web_to_ground_ring_mm": 0.0628240220318239,
+      "signal_mask_openings": [
+        {
+          "bounds": [
+            12.217458419999996,
+            11.41742954,
+            12.782456019999994,
+            12.282426540000003
+          ],
+          "width": 0.5649975999999981,
+          "height": 0.8649970000000025
+        },
+        {
+          "bounds": [
+            12.917457020000004,
+            11.41742954,
+            13.482454620000002,
+            12.282426540000003
+          ],
+          "width": 0.5649975999999981,
+          "height": 0.8649970000000025
+        },
+        {
+          "bounds": [
+            12.217458419999996,
+            9.717432939999998,
+            12.782456019999994,
+            10.58242994
+          ],
+          "width": 0.5649975999999981,
+          "height": 0.8649970000000025
+        },
+        {
+          "bounds": [
+            12.917457020000004,
+            9.717432939999998,
+            13.482454620000002,
+            10.58242994
+          ],
+          "width": 0.5649975999999981,
+          "height": 0.8649970000000025
+        }
+      ],
+      "ground_ring_mask_bounds": [
+        13.637521619999998,
+        9.957475640000002,
+        15.722455219999997,
+        12.042409239999998
+      ]
+    },
+    "ODB": {
+      "central_F_mask_opening_diameter_mm": 1.0540009400000017,
+      "minimum_mask_web_to_ground_ring_mm": 0.0628047915195779,
+      "signal_mask_openings": [
+        {
+          "bounds": [
+            12.21751303,
+            11.417501929999998,
+            12.78243697,
+            12.28242527
+          ],
+          "width": 0.5649239399999999,
+          "height": 0.8649233400000007
+        },
+        {
+          "bounds": [
+            12.91751163,
+            11.417501929999998,
+            13.48243557,
+            12.28242527
+          ],
+          "width": 0.5649239399999999,
+          "height": 0.8649233400000007
+        },
+        {
+          "bounds": [
+            12.21751303,
+            9.717505329999998,
+            12.78243697,
+            10.582428669999999
+          ],
+          "width": 0.5649239399999999,
+          "height": 0.8649233400000007
+        },
+        {
+          "bounds": [
+            12.91751163,
+            9.717505329999998,
+            13.48243557,
+            10.582428669999999
+          ],
+          "width": 0.5649239399999999,
+          "height": 0.8649233400000007
+        }
+      ],
+      "ground_ring_mask_bounds": [
+        13.637514,
+        9.9574858,
+        15.722447599999999,
+        12.0424194
+      ]
+    }
+  },
+  "independent_connectivity": {
+    "release": {
+      "islands": {
+        "F_Cu": 15,
+        "B_Cu": 7
+      },
+      "pad_layer_observations": 46,
+      "net_count": 7,
+      "lost_pads": [],
+      "pads_across_islands": [],
+      "open_nets": {},
+      "shorts": []
+    },
+    "CAM": {
+      "islands": {
+        "F_Cu": 15,
+        "B_Cu": 7
+      },
+      "pad_layer_observations": 46,
+      "net_count": 7,
+      "lost_pads": [],
+      "pads_across_islands": [],
+      "open_nets": {},
+      "shorts": []
+    },
+    "ODB": {
+      "islands": {
+        "F_Cu": 15,
+        "B_Cu": 7
+      },
+      "pad_layer_observations": 46,
+      "net_count": 7,
+      "lost_pads": [],
+      "pads_across_islands": [],
+      "open_nets": {},
+      "shorts": []
+    }
+  },
+  "observed_order_total_USD": 200.59,
+  "observed_total_is_not_evidence_of_additional_charge": true,
+  "hashes": {
+    "supplier/microphone-production-Y5.zip": "4edee059fa429d98395f1fbdb51ee57577d7efbb92170366289a8ba7beb12afb",
+    "supplier/final-placement-data.json": "98fb2390fb0aa5e9d909910ffdb8cf4b58da87e6011c02e34ced2edb0320824c",
+    "cam/critical-mask-differences.json": "236fa4fdc1078681c66da3031642bf3085cfbf1a79c6dec0a02c0e8637816e3c",
+    "microphone-D2-mask-clarification.zip": "a854efc74cfa617e6cf69b4158fcffb310ff5f59ed1a012a7890edc669c98bef"
+  }
+}

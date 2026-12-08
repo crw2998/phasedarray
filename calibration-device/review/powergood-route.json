@@ -1,0 +1,173 @@
+{
+  "attempted": 3,
+  "connected": 2,
+  "unconnected": 1,
+  "no_path": 0,
+  "no_copper": 0,
+  "laid_not_connected": 0,
+  "refused_conflict": 1,
+  "refused_edge": 0,
+  "unroutable": 0,
+  "skipped_detour": 0,
+  "length_mm_total": 19.027847871890312,
+  "vias_total": 1,
+  "excessive_detours": 0,
+  "detour": {
+    "max": 3.0,
+    "default": 3.0,
+    "dip_try_ratio": 1.35,
+    "dip_try_excess_mm": 3.0,
+    "skipped": 0,
+    "excessive_kept": 0
+  },
+  "locked": 0,
+  "alt_pairs": {
+    "k": 3,
+    "used": 1,
+    "tried_rows": 1
+  },
+  "rip_up": {
+    "stuck": 1,
+    "not_eligible": 0,
+    "no_victims": 1,
+    "no_victims_in_scope": 1,
+    "out_of_scope": [
+      {
+        "connection": "U1.2-U2.2",
+        "net_name": "/BLE controller/POWER_OK",
+        "blocking_nets": [
+          "/BLE controller/AUDIO_EN",
+          "/BLE controller/DCC",
+          "/BLE controller/DEC4",
+          "GND",
+          "Net-(L1-Pad2)",
+          "VDD"
+        ],
+        "commands": [
+          "pcbr rip --net /BLE controller/AUDIO_EN",
+          "pcbr rip --net /BLE controller/DCC",
+          "pcbr rip --net /BLE controller/DEC4",
+          "pcbr rip --net GND",
+          "pcbr rip --net Net-(L1-Pad2)",
+          "pcbr rip --net VDD"
+        ],
+        "why": "blocked by copper of other nets that THIS pass did not commit (/BLE controller/AUDIO_EN, /BLE controller/DCC, /BLE controller/DEC4, GND, Net-(L1-Pad2), VDD) — rip-up can only rip connections it committed itself, so widen the pass (drop --nets/--except, or add /BLE controller/AUDIO_EN,/BLE controller/DCC,/BLE controller/DEC4,GND,Net-(L1-Pad2),VDD) or free them first: pcbr rip --net /BLE controller/AUDIO_EN ; pcbr rip --net /BLE controller/DCC ; pcbr rip --net /BLE controller/DEC4 ; pcbr rip --net GND ; pcbr rip --net Net-(L1-Pad2) ; pcbr rip --net VDD — or pass --rip-up-any to let rip-up try it",
+        "rip_up_any": null,
+        "locked_nets": [],
+        "too_big_nets": []
+      }
+    ],
+    "still_blocked": 0,
+    "victim_lost": 0,
+    "conflict": 0,
+    "no_gain": 0,
+    "recovered": 0,
+    "timed_out": 0,
+    "recovered_outside": [],
+    "k": 2,
+    "enabled": true
+  },
+  "staging": {
+    "power_last": true,
+    "order": "short",
+    "stages": [
+      {
+        "stage": "first",
+        "connections": 0
+      },
+      {
+        "stage": "signal",
+        "connections": 3
+      },
+      {
+        "stage": "power",
+        "connections": 0
+      },
+      {
+        "stage": "last",
+        "connections": 0
+      }
+    ],
+    "power_nets": []
+  },
+  "timed_out": false,
+  "not_attempted": 0,
+  "failed": [
+    {
+      "connection": "U1.2-U2.2",
+      "planned_connection": "U1.2-U2.2",
+      "alt_pair": 0,
+      "net": 8,
+      "net_name": "/BLE controller/POWER_OK",
+      "stage": "signal",
+      "attempt": 1,
+      "status": "refused_conflict",
+      "reason": "backed out: would add an inter-net conflict (clearance/short)",
+      "length_mm": 0.0,
+      "vias": 0,
+      "shoved": 0,
+      "layer": "F.Cu->B.Cu",
+      "new_conflicts": [
+        {
+          "type": "shorting_items",
+          "severity": "Error",
+          "message": "Items shorting two nets (nets /BLE controller/DEC4 and /BLE controller/POWER_OK)",
+          "at": [
+            {
+              "what": "Track [/BLE controller/DEC4] on F.Cu, length 1.2728 mm",
+              "x": 7.985,
+              "y": 13.1
+            },
+            {
+              "what": "Via [/BLE controller/POWER_OK] F.Cu - B.Cu",
+              "x": 8.285,
+              "y": 13.075
+            }
+          ]
+        },
+        {
+          "type": "hole_clearance",
+          "severity": "Error",
+          "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0764 mm)",
+          "at": [
+            {
+              "what": "Track [/BLE controller/DEC4] on F.Cu, length 1.2728 mm",
+              "x": 7.985,
+              "y": 13.1
+            },
+            {
+              "what": "Via [/BLE controller/POWER_OK] F.Cu - B.Cu",
+              "x": 8.285,
+              "y": 13.075
+            }
+          ]
+        },
+        {
+          "type": "shorting_items",
+          "severity": "Error",
+          "message": "Items shorting two nets (nets /BLE controller/DEC4 and /BLE controller/POWER_OK)",
+          "at": [
+            {
+              "what": "Track [/BLE controller/DEC4] on F.Cu, length 1.4150 mm",
+              "x": 8.285,
+              "y": 13.1
+            },
+            {
+              "what": "Via [/BLE controller/POWER_OK] F.Cu - B.Cu",
+              "x": 8.285,
+              "y": 13.075
+            }
+          ]
+        }
+      ],
+      "new_conflicts_count": 5,
+      "reason_as_of": "attempt",
+      "reason_note": "measured against the board as it stood at attempt 1 of 3 (the connections committed before it); copper committed later in the pass is not reflected",
+      "straight_mm": 6.0009504455544365,
+      "detour_ratio": null,
+      "detour_excessive": false
+    }
+  ],
+  "tag": "rapid-lark-30",
+  "parent": "lunar-pebble-66"
+}

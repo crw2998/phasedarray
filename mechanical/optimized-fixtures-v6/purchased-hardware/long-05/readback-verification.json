@@ -1,0 +1,92 @@
+{
+  "checks": [
+    "Side_rail_left retained geometry/pose",
+    "Side_rail_right retained geometry/pose",
+    "crossbar_front retained geometry/pose",
+    "crossbar_rear retained geometry/pose",
+    "Cradle_1 retained geometry/pose",
+    "Cradle_2 retained geometry/pose",
+    "Cradle_3 retained geometry/pose",
+    "Cradle_4 retained geometry/pose",
+    "Cradle_5 retained geometry/pose",
+    "Cradle_6 retained geometry/pose",
+    "Cradle_7 retained geometry/pose",
+    "Cradle_8 retained geometry/pose",
+    "Controller_carrier retained geometry/pose",
+    "Bench_foot_1 retained geometry/pose",
+    "Bench_foot_2 retained geometry/pose",
+    "Bench_foot_3 retained geometry/pose",
+    "Microphone_board_1 retained geometry/pose",
+    "Module_RJ45_1 retained geometry/pose",
+    "MEMS_body_1 retained geometry/pose",
+    "Microphone_board_2 retained geometry/pose",
+    "Module_RJ45_2 retained geometry/pose",
+    "MEMS_body_2 retained geometry/pose",
+    "Microphone_board_3 retained geometry/pose",
+    "Module_RJ45_3 retained geometry/pose",
+    "MEMS_body_3 retained geometry/pose",
+    "Microphone_board_4 retained geometry/pose",
+    "Module_RJ45_4 retained geometry/pose",
+    "MEMS_body_4 retained geometry/pose",
+    "Microphone_board_5 retained geometry/pose",
+    "Module_RJ45_5 retained geometry/pose",
+    "MEMS_body_5 retained geometry/pose",
+    "Microphone_board_6 retained geometry/pose",
+    "Module_RJ45_6 retained geometry/pose",
+    "MEMS_body_6 retained geometry/pose",
+    "Microphone_board_7 retained geometry/pose",
+    "Module_RJ45_7 retained geometry/pose",
+    "MEMS_body_7 retained geometry/pose",
+    "Microphone_board_8 retained geometry/pose",
+    "Module_RJ45_8 retained geometry/pose",
+    "MEMS_body_8 retained geometry/pose",
+    "Controller_board retained geometry/pose",
+    "Controller_components retained geometry/pose",
+    "All 226 rigid purchased parts counted; old metal removed",
+    "E7 footprints and pads clear all three controller head/washer neighborhoods",
+    "Every rigid part clears printed geometry and electronics",
+    "All purchased hardware clears expanded antenna exclusion; 90 mm rods clear cable envelopes"
+  ],
+  "passed": true,
+  "controller_pcb_sha256": "364307e33fc007aa36418acc8b6bf958a1db51c36a82d9edc0e1bad65df0c681",
+  "controller_mount_clearance": [
+    {
+      "hole": "H1",
+      "nearest_footprint": "J1",
+      "conservative_distance_mm": 3.578414390026933,
+      "hardware_radius_mm": 3
+    },
+    {
+      "hole": "H2",
+      "nearest_footprint": "J18",
+      "conservative_distance_mm": 5.780000000000001,
+      "hardware_radius_mm": 3
+    },
+    {
+      "hole": "H3",
+      "nearest_footprint": "J17",
+      "conservative_distance_mm": 8.25,
+      "hardware_radius_mm": 3
+    }
+  ],
+  "supplier_cad_complete": false,
+  "missing_supplier_models": [
+    "90940A411",
+    "91274A107",
+    "91274A109",
+    "91292A833",
+    "91595A005",
+    "91595A100",
+    "93625A223",
+    "97773A111",
+    "97773A114",
+    "98269A121",
+    "98269A123"
+  ],
+  "limitations": [
+    "Most hardware remains explicitly labeled dimensional proxies until McMaster CAD can be retrieved.",
+    "No physical fit, tolerances, acoustic scattering or printer qualification.",
+    "Clamped mating hardware/threads are not interference-checked against one another.",
+    "Controller whole-board envelope is relieved only at PCB-verified head/washer neighborhoods; actual component heights are not modeled."
+  ]
+}

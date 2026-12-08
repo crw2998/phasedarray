@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-10-15T16:09:46.941072+00:00",
+  "order": "W2026100905412200",
+  "pcb_order": "Y4-6756809A",
+  "pcba_order": "SMT026100864536",
+  "supplier_image_header": "6756809A_Y4_SMT026100864536 [TOP] - Corrected Part Placement [20261015160327125]",
+  "component": "U24",
+  "part": "Bosch BMP388",
+  "JLC_code": "C779278",
+  "verdict": "U24 placement and orientation correct in supplied image; no correction required",
+  "source_board_sha256": "364307e33fc007aa36418acc8b6bf958a1db51c36a82d9edc0e1bad65df0c681",
+  "supplier_image_sha256": "7f038e8d94ffebcb6da253658daf9bda5ce1dd2dfdf69a28172201de0e981b09",
+  "official_datasheet": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp388-ds001.pdf",
+  "official_datasheet_sha256": "1ab21c90aaf15542751be6b970d53dc57893a4ea948f45f9fe96e844789fdec2",
+  "datasheet_revision": "1.7, November 2020",
+  "datasheet_pages_checked": [
+    46,
+    49,
+    50
+  ],
+  "checks": {
+    "pin1_top_view": "upper-right, matches supplier red triangle and CAD pin1",
+    "row_pattern": "two pads at top/bottom, three at left/right, centered on corresponding PCB lands",
+    "CAD_center_mm": [
+      56,
+      59
+    ],
+    "CAD_rotation_deg": 0,
+    "uploaded_CPL": {
+      "x_mm": 56,
+      "y_mm": -58.999949,
+      "rotation_deg": 0,
+      "side": "Top"
+    },
+    "pins": {
+      "1": "VDDIO -> +3V3, top-right of two upper pads",
+      "2": "SCK -> I2C_SCL, top-left of two upper pads",
+      "3": "VSS -> GND, upper left-side pad",
+      "4": "SDI -> I2C_SDA, middle left-side pad",
+      "5": "SDO -> +3V3, lower left-side pad; selects I2C 0x77",
+      "6": "CSB -> +3V3, bottom-left of two lower pads",
+      "7": "INT intentionally unconnected, bottom-right of two lower pads",
+      "8": "VSS -> GND, lower right-side pad",
+      "9": "VSS -> GND, middle right-side pad",
+      "10": "VDD -> +3V3, upper right-side pad"
+    }
+  },
+  "limits": [
+    "Review scope is the U24 placement question; other assembly and fabrication confirmations are separate.",
+    "Image verifies intended placement, not physical assembly accuracy or solder-joint quality."
+  ],
+  "supplier_reply_sent": false,
+  "supplier_production_approval_performed": false
+}

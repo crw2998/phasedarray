@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-06",
+  "selected_pack": {
+    "supplier": "Adafruit",
+    "sku": "4237",
+    "native_cell": "PKCELL LP552530",
+    "capacity_typ_mAh": 350,
+    "capacity_min_mAh": 332,
+    "nominal_voltage_V": 3.7,
+    "charge_voltage_V": 4.2,
+    "charge_max_mA": 350,
+    "charge_target_mA": 303,
+    "charge_temperature_C": [
+      0,
+      45
+    ],
+    "discharge_temperature_C": [
+      -20,
+      60
+    ],
+    "discharge_max_continuous_mA": 525,
+    "separate_pulse_rating_published": false,
+    "A3_battery_current_ceiling_mA": 500,
+    "factory_protected": true,
+    "ntc_builtin": false,
+    "body_max_mm": {
+      "length": 32.5,
+      "width": 25.5,
+      "thickness": 5.7
+    },
+    "wire": {
+      "length_mm": 25,
+      "tolerance_mm": 5,
+      "awg": 26,
+      "type": "UL1007"
+    },
+    "plug": "JST PHR-2",
+    "red_wire": "BAT+",
+    "black_wire": "GND",
+    "intended_pcb_pin_assignment": {
+      "1": "BAT+",
+      "2": "GND"
+    },
+    "header_pad_number_check": "required against exact chosen header and keyed plug",
+    "url": "https://www.adafruit.com/product/4237",
+    "charge_max_design_worstcase_mA": 335,
+    "usb_default_input_limit_mA": 100,
+    "charger": "BQ24072TRGTR",
+    "ISET_ohm": 2940,
+    "ISET_tolerance_pct": 1,
+    "charge_note": "About303mA programmed fast charge; default100mA USB input limits actual charge until source permits500mA. Setting uses2.94k1% within recommended programming resistor range.",
+    "low_voltage_shutdown": {
+      "hardware_monitor": "TPS3839G33",
+      "monitored_node": "SYS",
+      "falling_threshold_V": [
+        3.003,
+        3.126
+      ],
+      "software_stop_approx_V": 3.3,
+      "prototype_validation": "required"
+    }
+  },
+  "case_allocation": {
+    "battery_cavity_clear_mm": [
+      34,
+      27,
+      7.5
+    ],
+    "adjacent_wire_plug_pocket_clear_mm": [
+      8,
+      8,
+      6
+    ],
+    "wire_bend_radius_min_mm": 3,
+    "allowance_origin": "A3 engineering allowance, not manufacturer specification",
+    "no_rigid_cell_compression": true,
+    "swollen_cell": "remove and replace; cavity allowance is not swelling acceptance"
+  },
+  "ntc": {
+    "mechanical_candidate": "Semitec 103JT-025",
+    "resistance_ohm": 10000,
+    "resistance_tolerance_pct": 1,
+    "beta25_85_K": 3435,
+    "beta_tolerance_pct": 1,
+    "max_thickness_mm": 0.5,
+    "nominal_length_mm": 25,
+    "nominal_width_mm": 3.6,
+    "electrical_selection_status": "BQ24072T,39.0k/30.0k/100k network; computed2.23\u20136.49C cold and33.08\u201337.83C hot trips. Unbounded TS input leakage and physical contact require bench verification; see ../review/temperature-window-check.json.",
+    "attachment": "insulated film tip taped to broad cell face, without squeezing; leads strain relieved",
+    "insulated_film_length_nominal_mm": 25,
+    "bare_termination_length_nominal_mm": 5,
+    "total_length_maximum_mm": 32
+  },
+  "release_gates": [
+    "retain final BQ24072T TS worst-case calculation",
+    "exact physical header-to-plug pad numbering",
+    "battery-side coincident radio/audio peak <=500mA",
+    "validate SYS hardware cutoff and approximately3.3V softwarestop",
+    "purchased-sample fit check"
+  ]
+}

@@ -1,0 +1,72 @@
+A1 independent parent review — 2026-11-03
+
+Disposition: complete prototype electrical CAD. Firmware, the BLE host sender
+and acoustic calibration software remain separate implementation work. The
+source's speech intelligibility, usable calibration distance, battery behavior
+and amplifier stability require measurements before a manufacturing release.
+
+The design uses custom BLE, one CR2032, an nRF52832 module and a hardware-timed
+12-bit DAC with a differential piezo driver. Its 31,250 Hz playback rate covers
+the requested calibration band; the existing array still records at 48 kHz.
+This is a custom application protocol, without conventional Bluetooth speaker
+pairing or Wi-Fi. The board is 33 x 40 mm with an approximately 9 mm bare-device
+envelope, excluding enclosure and battery replacement clearance.
+
+Review changes incorporated
+- Replaced interrupt-sensitive sample scheduling with double-buffered I2S.
+  Verified aligned stereo half-frame selection, clock inversion, DAC word
+  packing and explicit crystal-clock startup in the implementation brief.
+- Added local DAC bulk decoupling and moved bypass capacitors close to their
+  actual supply pins. Corrected three imported footprint instances whose pad
+  coordinates initially disagreed with their origins.
+- Checked the DAC, amplifier, logic, supervisor, module and PMOS pin mappings
+  against manufacturer documentation. Checked all footprint pad centers,
+  sizes, shapes and drill geometry against the installed library definitions.
+- Corrected the module's self-conflicting small top-layer keepout while
+  retaining the separate all-layer antenna exclusion across the board width.
+  Kept the coin and retainer well outside the antenna region.
+- Repaired a battery-holder courtyard roundtrip defect without changing its
+  copper or body geometry. Required ENIG for its exposed pressure contact and
+  no paste on that contact, following the manufacturer's drawing.
+- Finished ordinary through-via fanouts and removed disconnected remnants.
+  C16 uses a tented 0.20 mm drill under its body, outside its paste land; its
+  0.46 mm diameter meets the selected annular-ring and clearance rules.
+- Checked the apparent switch/retainer overlap in three dimensions: the switch
+  posts extend about 0.5 mm from the front into a 1.6 mm board, so they do not
+  reach the rear retainer. Its lever needs top access in the future case.
+- Improved schematic feedback-loop drawings, label/field placement, silkscreen
+  legibility and routed trace style. Crowded passive references remain in the
+  assembly drawing. Earlier placement previews are archived under exploration.
+
+Verification
+The final machine-readable parent-audit.json binds this review to exact CAD
+hashes. Rust ERC/DRC have zero reported violations and no open connections.
+Independent KiCad 9 checks load all 50 components and 150 logical nodes; all
+55 net partitions agree with the source. Board DRC has zero errors/opens.
+The compatibility copy preserves pad primitives, tracks, vias, layer stackup,
+outline, complete zone fills and board graphics. Native library comparison
+warnings remain visible: 12 footprint-instance and 94 cached-symbol warnings.
+They reflect intentional drawing/keepout/courtyard changes and library metadata;
+they are not being described as a warning-free native-library match.
+
+The native check initially exported an empty hierarchy because newer symbol
+syntax was unsupported. The converter now translates that syntax, and explicit
+component/node count gates prevent an empty export from passing comparison.
+Quoted-string handling was also corrected to preserve newlines and escapes.
+
+Open physical and software checks
+- Build firmware and a host sender; prove sustained BLE throughput, bounded DMA
+  refill timing, cache partition fit and clean behavior on underrun/disconnect.
+- Measure loaded-cell voltage/current with representative streaming and chirps,
+  including aged cells. Nominal coin-cell capacity does not establish runtime
+  at the allocated 3–7 mA average load; bulk capacitors only buffer short peaks.
+- Test 2.5–10 kHz sine/chirp output, useful range, distortion, amplifier stability
+  and spoken instructions in the actual enclosure. The selected sounder is
+  resonant; the manufacturer's typical 10 kHz output is roughly 24 dB below
+  its 4 kHz peak. A broader-band transducer/driver may be needed for speech.
+- Measure midpoint noise with the radio active. The cell is the DAC reference,
+  so ripple can appear differentially. Prefer cached PCM calibration chirps
+  with radio traffic paused, and use streamed speech as a separate mode.
+- Confirm component availability and assembly-house matching before purchase;
+  the selected piezo family has a scheduled end of life. No fabrication ZIP,
+  purchasing allocation or manufacturing order is implied by this CAD review.

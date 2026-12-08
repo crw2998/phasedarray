@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "timestamp": "2026-11-06T20:07:41.010110+00:00",
+  "scope": "A4 schematic/generator battery integration checkpoint before inventory reuse substitutions",
+  "fresh_directory": "/root/workspace/.calibration-a4-repro",
+  "current_and_fresh_erc": {
+    "kicad_rs": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "native_kicad9": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "pcb_connectivity": {
+    "components": 90,
+    "nodes": 264,
+    "net_partitions": 63,
+    "native_memberships_equal": true
+  },
+  "offboard_battery": {
+    "reference": "BT1",
+    "mpn": "FLY.502728.390",
+    "lcsc": "C5154896",
+    "included_in_bom": true,
+    "has_pcb_footprint": false,
+    "explicit_pack_to_J2_wires_checked": true
+  },
+  "procurement": {
+    "line_items": 63,
+    "smt_placements": 60,
+    "smt_mpns": 30,
+    "hand_parts": 3
+  },
+  "source_hashes": {
+    "exports/bom.csv": "721b9c1e88f4379d0005105e785145797c78ed4dac4414126e7f72ecc7d592e2",
+    "generator/export_pcb_netlist.py": "302f90fc4797eed1d61535e45df814658da839fbd43bfa2061f3a9cee768d0d7",
+    "generator/src/main.rs": "c92d9906b60ffccfbf5160bca004816385a3e8de87dd5fb3e16b41cbf38af8fd",
+    "hardware/CalSource.kicad_sym": "5055e32d8ace4ca86755b34697792020dfedf174a9225aa2895c6736270ea571",
+    "hardware/audio.kicad_sch": "da3994476d50635e8ecaa22d52b34b5ae07f34dc83c9ac57fbb736352d3f7634",
+    "hardware/cal-source-a4.kicad_pcb": "ab95a01329e0b248ccb0b640e060cfe314a9c2fd2ca197026c7045a09b04f37a",
+    "hardware/cal-source-a4.kicad_sch": "fdeb1717a0d26ca7745e7a15aab7d65726f4ac57aa8f62fdc9e8f0312cbbe226",
+    "hardware/cal-source-a4.net": "f3766308fdfdd2fb2512c836cb07a089486d9fcae7ac1066000648e77f021b51",
+    "hardware/power.kicad_sch": "d0c4b7624ca6c0bbaeed2dbb11057509f63b5bfe7de199538ad7a8ca53130ad8",
+    "hardware/radio.kicad_sch": "baa28c927a86ba1c43747a8224c9d6aa150affd5112c88ef0e7a3f3773f112e9",
+    "hardware/regulator.kicad_sch": "bebc46f95329d97332412db67d7d65c0b69901f685b6f25abe37eb2d1ec6c22c",
+    "hardware/symbols/Connector.kicad_sym": "33e25085c0a2e239c8321328e7d81280357a2b011d7788865d3729a156ad58f3",
+    "hardware/symbols/Connector_Generic.kicad_sym": "264559d6f4023710cd91c715459ecd7ff73b79c76add80d6c47f0d9c709a7f9f",
+    "hardware/symbols/Device.kicad_sym": "793b1475df7592949275c3c221ed7b23d90859f456aa0a2ae80e798a30ef33f0",
+    "hardware/symbols/Switch.kicad_sym": "f540cff91a880da56dbeba73b06ecb33cfebdd7ecffc246b338cef487dce52cf",
+    "hardware/symbols/power.kicad_sym": "e36345896a2b2af156d02e4eefdbf94384aed3928cbb7385170a1a712945b330",
+    "hardware/usb.kicad_sch": "6d8610994ae7a6e08c58b3a5439e01c17fec63f2ae7cc94a8efe18215108f4f0"
+  },
+  "limitations": [
+    "No electrical measurements claimed. Battery-only RF current, ADC cutoff, regulator efficiency, float voltage and temperature network need prototype qualification.",
+    "Independent schematic/PCB style review and inventory-reuse substitutions are pending.",
+    "PCB file not edited by this schematic integration."
+  ]
+}

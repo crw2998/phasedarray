@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<title>Array calibration</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">Array calibration</div>
+  <div id="devpill" class="pill off" title="Device stream">device offline</div>
+</header>
+
+<main>
+  <section id="signin" class="card hidden">
+    <h2>Sign in</h2>
+    <p class="muted">This page controls the phased-array calibration. Sign in to continue.</p>
+    <a id="oidcbtn" class="btn primary hidden" href="/auth/login">Sign in with login.east</a>
+    <form id="codeform" class="hidden">
+      <label for="code">Access key</label>
+      <input id="code" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="xxxxxx-xxxxxx-xxxxxx-xxxxxx">
+      <button class="btn primary" type="submit">Sign in</button>
+      <p class="muted small">Create a key in your own shell (it is printed once; only its hash is stored):<br><code>PACAL_DATA_DIR=/mnt/agent/appdata/phasedarray-cal /mnt/agent/apps/phasedarray-cal/pacal-server access-key-add my-phone</code><br>Don't paste the key into a chat.</p>
+      <p id="codeerr" class="err"></p>
+    </form>
+  </section>
+
+  <div id="app" class="hidden">
+    <section class="card" id="devicecard">
+      <div class="row between">
+        <h2>Device</h2>
+        <span id="devdetail" class="muted small"></span>
+      </div>
+      <div id="meters" class="meters" aria-label="Channel levels"></div>
+      <div class="row gap capctl">
+        <button id="capbtn" class="btn" disabled>Start capture</button>
+        <span id="capnote" class="small muted"></span>
+      </div>
+      <p id="devwarn" class="warn small hidden"></p>
+      <details id="diag" class="diag" open>
+        <summary><span class="small strong">Diagnostics</span> <span id="diagsum" class="small muted"></span></summary>
+        <div id="diaggrid" class="kv"></div>
+        <div class="small muted loghead">Recent log (newest first)</div>
+        <ul id="diaglog" class="loglist"></ul>
+      </details>
+    </section>
+
+    <section class="card" id="setupcard">
+      <h2>Calibration run</h2>
+      <div class="grid2">
+        <label>Room temperature (&deg;C)<input id="temp" type="number" step="0.1" value="21" inputmode="decimal"></label>
+        <label>Hard surface below the ports
+          <select id="surface">
+            <option value="">40 cm or more (recommended)</option>
+            <option value="250">about 25 cm</option>
+            <option value="150">about 15 cm</option>
+            <option value="100">about 10 cm</option>
+          </select>
+        </label>
+        <label>Call
+          <select id="calltype">
+            <option value="chirp">Chirp 2&ndash;10 kHz, 50 ms</option>
+            <option value="wide">Chirp 1&ndash;11 kHz, 60 ms</option>
+            <option value="low">Chirp 1&ndash;8 kHz, 80 ms (weak phone speaker)</option>
+            <option value="noise">Noise burst 2&ndash;10 kHz, 60 ms</option>
+            <optgroup label="Bird tests (realistic, not for calibration)">
+              <option value="bird">Bird test: tonal sweep 5&ndash;7 kHz, 80 ms (realistic, not for calibration)</option>
+              <option value="sibilant">Bird test: sibilant 6 kHz &plusmn;750 Hz, 4 FM cycles, 100 ms (realistic, not for calibration)</option>
+              <option value="thrush">Bird test: thrush whistle 2&ndash;3.5 kHz, 250 ms (realistic, not for calibration)</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>Every (s)<input id="interval" type="number" step="0.25" min="1" max="5" value="1.5" inputmode="decimal"><span id="intnote" class="small warn"></span></label>
+        <label>Run for (min)<input id="duration" type="number" step="0.5" min="0.5" max="15" value="4" inputmode="decimal"></label>
+        <label>Volume<input id="volume" type="range" min="0.1" max="1" step="0.05" value="1"></label>
+      </div>
+      <div class="tempdev small">
+        <label class="inline"><input type="checkbox" id="tempdev" checked> Use the device's temperature sensor</label>
+        <span id="tempsrc" class="muted"></span>
+        <details class="tempcal"><summary>Correct the sensor with a room thermometer</summary>
+          <div class="row gap"><input id="roomtemp" type="number" step="0.1" inputmode="decimal" placeholder="thermometer &deg;C"><button id="roomtempbtn" class="btn">Set offset</button></div>
+          <p class="muted">The sensor is on the controller board and reads warm while the board runs. Once the board has been on for 10+ minutes, enter a room thermometer reading near the array; the server stores the difference and applies it from then on.</p>
+        </details>
+      </div>
+      <div class="row gap">
+        <button id="testbtn" class="btn">Test sound</button>
+        <button id="startbtn" class="btn primary grow">Start</button>
+        <button id="stopbtn" class="btn danger grow hidden">Finish</button>
+      </div>
+      <div id="runstate" class="small muted"></div>
+      <div id="sync" class="small muted"></div>
+    </section>
+
+    <section class="card" id="skycard">
+      <div class="row between">
+        <h2>Directions</h2>
+        <span id="verdict" class="badge">no data</span>
+      </div>
+      <div class="skywrap"><canvas id="sky" width="600" height="600" aria-label="Hemisphere plot of call directions"></canvas></div>
+      <div id="latest" class="small"></div>
+      <div class="progress"><div id="scorebar"></div></div>
+      <p id="hint" class="hint"></p>
+      <ul id="checks" class="checks"></ul>
+      <details class="small muted"><summary>How to read this plot</summary>
+        <p>Seen from above. Centre = straight up, edge = horizon (level with the ports). Top = rear (+Y), bottom = front (&minus;Y, the side with the two front stand rods), right = +X. Each dot is one detected call; the ring around it is its 95% error cone. The shaded heat patch is the latest call's probability map. Sky cells turn green once a call came from them; the hatched ones are still missing.</p>
+      </details>
+    </section>
+
+    <!-- Returns mode (single chirp, no calibration run): web/returns.js -->
+    <section class="card" id="retcard">
+      <div class="row between">
+        <h2>Returns (single chirp)</h2>
+        <span id="retbadge" class="badge">no probe</span>
+      </div>
+      <div class="grid2">
+        <label>Call
+          <select id="retcall">
+            <optgroup label="Calibration calls">
+              <option value="chirp">Chirp 2&ndash;10 kHz, 50 ms</option>
+              <option value="wide">Chirp 1&ndash;11 kHz, 60 ms</option>
+              <option value="low">Chirp 1&ndash;8 kHz, 80 ms</option>
+              <option value="noise">Noise burst 2&ndash;10 kHz, 60 ms</option>
+            </optgroup>
+            <optgroup label="Motion (each third has the same spectrum)">
+              <option value="motion60">Motion: 3 sweeps 2&ndash;10 kHz, 60 ms</option>
+              <option value="motion90">Motion: 3 sweeps 2&ndash;10 kHz, 90 ms</option>
+              <option value="motion150">Motion: 3 sweeps 2&ndash;10 kHz, 150 ms</option>
+              <option value="noise150">Noise 2&ndash;10 kHz, 150 ms</option>
+              <option value="chirp150">Chirp 2&ndash;10 kHz, 150 ms (thirds are different bands)</option>
+            </optgroup>
+            <optgroup label="Bird tests (realistic, not for calibration)">
+              <option value="bird">Bird test: tonal sweep 5&ndash;7 kHz, 80 ms (realistic, not for calibration)</option>
+              <option value="sibilant">Bird test: sibilant 6 kHz &plusmn;750 Hz, 4 FM cycles, 100 ms (realistic, not for calibration)</option>
+              <option value="thrush">Bird test: thrush whistle 2&ndash;3.5 kHz, 250 ms (realistic, not for calibration)</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>Geometry
+          <select id="retgeom">
+            <option value="auto">Latest calibration (else nominal)</option>
+            <option value="nominal">Nominal (CAD)</option>
+          </select>
+        </label>
+        <label>Volume<input id="retvol" type="range" min="0.1" max="1" step="0.05" value="1"></label>
+      </div>
+      <div class="row gap">
+        <button id="retchirp" class="btn primary grow">Chirp</button>
+        <button id="retprev" class="btn" aria-label="Previous probe" disabled>&lsaquo;</button>
+        <span id="retpos" class="small muted retpos">&ndash;</span>
+        <button id="retnext" class="btn" aria-label="Next probe" disabled>&rsaquo;</button>
+      </div>
+      <div id="retstate" class="small"></div>
+      <div id="retviews" class="seg views" role="group" aria-label="View">
+        <button type="button" data-v="echo" class="on">Echogram</button><button type="button" data-v="cg">Correlogram</button><button type="button" data-v="srp">Spatial</button><button type="button" data-v="motion">Motion</button>
+      </div>
+      <div id="retopts" class="retopts"></div>
+      <!-- Motion view controls (experimental): early vs late part of one call; web/returns.js -->
+      <div id="retmotionopts" class="retmotion hidden">
+        <label class="slider" for="retfrac">Part of the call in each segment
+          <span class="row sliderrow"><input id="retfrac" type="range" min="10" max="50" step="1" value="33"><span id="retfracval" class="strong">33 %</span></span>
+        </label>
+        <div id="retfracnote" class="small muted"></div>
+        <label class="inline"><input type="checkbox" id="retstill"> This chirp: holding still (bias calibration)</label>
+        <div id="retbias" class="small"></div>
+        <div class="row gap">
+          <button type="button" class="btn" id="retmarkstill" disabled>Mark this probe as still</button>
+          <button type="button" class="btn" id="retbiasclear">Clear still calls</button>
+        </div>
+      </div>
+      <div class="retwrap"><canvas id="retcanvas" aria-label="Returns of the selected probe"></canvas></div>
+      <div id="retinfo" class="retinfo"></div>
+    </section>
+
+    <!-- Dataset screen (recordings of randomized bird-like calls labelled by reference chirps): web/dataset.js -->
+    <section class="card" id="dscard">
+      <div class="row between">
+        <h2>Dataset</h2>
+        <span id="dsbadge" class="badge">&ndash;</span>
+      </div>
+      <p class="small muted">Records real bird-like calls with a ground-truth direction: reference chirp, the call(s), reference chirp. Start plays samples back to back until you pause: hold the phone still during each sample, and move it to a new spot in the pause between samples.</p>
+      <div class="grid2">
+        <label>Dataset<select id="dsname"></select></label>
+        <label>Calls per sample
+          <select id="dscalls"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+        </label>
+        <label>Gap between items (s)<input id="dsgap" type="number" step="0.1" min="0.9" max="2.5" value="1.0" inputmode="decimal"></label>
+        <label>Flag as moved above (&deg;)<input id="dsthr" type="number" step="0.1" min="0.1" max="20" value="1" inputmode="decimal"></label>
+        <label>Time to move between samples (s)<input id="dsmove" type="number" step="0.5" min="1.5" max="15" value="2.5" inputmode="decimal"></label>
+        <label>Volume<input id="dsvol" type="range" min="0.1" max="1" step="0.05" value="1"></label>
+      </div>
+      <label class="inline small dscue"><input type="checkbox" id="dscue" checked> Soft tick just before each sample (time to hold still)</label>
+      <p id="dsgen" class="small muted dsgen"></p>
+      <details id="dsedit" class="small dsedit"><summary>New dataset, or change the ranges</summary>
+        <form id="dsform" class="dsform">
+          <div class="grid2">
+            <label>Name<input id="dsnew" autocapitalize="off" spellcheck="false" placeholder="e.g. thrush-low" maxlength="40"></label>
+            <label>Kind
+              <select id="dskind"><option value="thrush">Thrush whistle</option><option value="warbler">Warbler (FM)</option></select>
+            </label>
+            <label>Duration (ms)<input id="dsdur" type="number" step="5" min="10" max="300" inputmode="decimal"></label>
+            <label>Mean pitch from (Hz)<input id="dspmin" type="number" step="50" inputmode="decimal"></label>
+            <label>Mean pitch to (Hz)<input id="dspmax" type="number" step="50" inputmode="decimal"></label>
+            <label data-kind="thrush">Glide span (Hz)<input id="dsspan" type="number" step="50" min="1500" inputmode="decimal"></label>
+            <label data-kind="thrush">2nd harmonic (0&ndash;0.5)<input id="dsharm" type="number" step="0.05" min="0" max="0.5" inputmode="decimal"></label>
+            <label data-kind="warbler">FM deviation &plusmn; (Hz)<input id="dsdev" type="number" step="50" inputmode="decimal"></label>
+            <label data-kind="warbler">FM cycles from<input id="dscmin" type="number" step="0.5" min="1" max="60" inputmode="decimal"></label>
+            <label data-kind="warbler">FM cycles to<input id="dscmax" type="number" step="0.5" min="1" max="60" inputmode="decimal"></label>
+            <label data-kind="warbler">FM cycles drawn
+              <select id="dscdist"><option value="log_uniform">log-uniform (even over 3&ndash;6 and 25&ndash;50)</option><option value="uniform">uniform</option></select>
+            </label>
+          </div>
+          <p class="muted">Mean pitch: the glide's arithmetic centre (thrush) or the FM carrier (warbler), drawn uniformly per call. A dataset's ranges can change only while it has no samples; for other ranges create a new dataset.</p>
+          <div class="row gap">
+            <button type="button" class="btn" id="dsfill">Use the selected dataset's ranges</button>
+            <button type="submit" class="btn primary">Save dataset</button>
+          </div>
+          <p id="dsformerr" class="err"></p>
+        </form>
+      </details>
+      <div class="row gap">
+        <button id="dsrec" class="btn primary grow">Start recording</button>
+      </div>
+      <div id="dsphase" class="dsphase hidden" aria-live="polite"></div>
+      <div class="progress"><div id="dsbar"></div></div>
+      <div id="dsstate" class="small"></div>
+      <div id="dsnote" class="small dsnote"></div>
+      <div id="dscounts" class="small muted dscounts"></div>
+      <div class="skywrap"><canvas id="dssky" width="600" height="600" aria-label="Sky plot of the dataset's label directions"></canvas></div>
+      <div id="dslast" class="small dslast"></div>
+      <details id="dsrecentbox" class="small dsrecent"><summary>Recent samples (delete any of them)</summary><ul id="dsrecent" class="toklist"></ul></details>
+      <div class="row gap">
+        <a id="dsdl" class="btn" href="#" download>Download dataset (.tar)</a>
+      </div>
+      <details class="small muted"><summary>How to record a good dataset</summary>
+        <p>Each sample plays a reference chirp, the randomized call(s) and the chirp again. The two chirps give the label (where the phone was); if they disagree by more than the limit, or one is rejected, the sample is kept but flagged. Hold the phone still for the whole sample (the screen says <b>Hold still</b>; the soft tick comes just before the first chirp), and move it to the next spot when it says <b>Move</b>. Go back to a spot whose sample was flagged.</p>
+        <p>Recording runs until you pause. Pausing stops the sample being played; it is not saved. Samples already played are still saved, and their results appear a few seconds later, while you carry on.</p>
+        <p>Cover the sky: green cells already have samples, red ones are still empty. Vary the distance (about 0.7&ndash;3 m), the height and the side, and keep the array where it will be used. Points on the rim are at or below the horizon.</p>
+      </details>
+    </section>
+
+    <section class="card hidden" id="resultcard">
+      <div class="row between">
+        <h2>Calibration</h2>
+        <span id="calmeta" class="muted small"></span>
+      </div>
+      <div class="tablewrap"><table id="caltable"></table></div>
+      <ul id="calwarn" class="warnlist"></ul>
+      <div id="exports" class="row gap hidden">
+        <a id="dljson" class="btn" href="#">Download JSON</a>
+        <a id="dlcsv" class="btn" href="#">Download CSV</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <details id="devtokens"><summary><h2 class="inline">Device tokens</h2></summary>
+        <p class="small muted">The firmware uploads with a bearer token. Create one, copy it once, and set it on the device over USB serial (<code>set token &lt;token&gt;</code>). Only a hash is stored here.</p>
+        <div class="row gap"><input id="toklabel" placeholder="label, e.g. E7 #1"><button id="tokbtn" class="btn">Create token</button></div>
+        <div id="newtok" class="newtok hidden"></div>
+        <ul id="toklist" class="toklist"></ul>
+      </details>
+    </section>
+
+    <section class="card">
+      <details id="past"><summary><h2 class="inline">Past runs</h2></summary>
+        <ul id="sesslist" class="toklist"></ul>
+      </details>
+    </section>
+
+    <p class="center small muted"><a href="#" id="logout">Sign out</a></p>
+  </div>
+</main>
+<script src="/app.js"></script>
+<script src="/returns.js"></script>
+<script src="/dataset.js"></script>
+</body>
+</html>

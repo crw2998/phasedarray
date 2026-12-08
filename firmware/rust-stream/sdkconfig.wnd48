@@ -1,0 +1,10 @@
+# Experimental (0.4.3): TCP window scaling and a 112 kB send buffer, so the
+# uplink is not capped at 64 kB in flight (64 kB / ~150 ms gateway RTT is
+# ~430 kB/s; 48 kHz raw is 768 kB/s). lwIP limits the send buffer to
+# < 2 x (65535 - 4 MSS) = ~117 kB (TCP_SNDLOWAT sanity check). Buffers live in PSRAM
+# (SPIRAM_TRY_ALLOCATE_WIFI_LWIP). Window scaling requires PSRAM to be
+# mandatory (no IGNORE_NOTFOUND); the E7 always has it.
+# CONFIG_SPIRAM_IGNORE_NOTFOUND is not set
+CONFIG_LWIP_WND_SCALE=y
+CONFIG_LWIP_TCP_RCV_SCALE=0
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=114688

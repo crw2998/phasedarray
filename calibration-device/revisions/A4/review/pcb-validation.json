@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "authoritative_board_sha256": "e0d8cfe03349d48329ad107184ae1a56eef000d57e7be99f2e7fc30bf7020826",
+  "native_board_sha256": "3e0575539ee343ab5ca69a6ba1cc262d2bef6908dad9950888d449c4283d4a5f",
+  "rust_drc_errors": 0,
+  "rust_drc_warnings": 0,
+  "native_drc_errors": 0,
+  "native_drc_warnings": 0,
+  "unconnected": 0,
+  "footprints": 95,
+  "logical_nodes": 274,
+  "net_partitions": 66,
+  "physical_pads": 301,
+  "segments": 567,
+  "vias": 114,
+  "ground_pads": 97,
+  "ground_regions": 1,
+  "exact_duplicate_segments": 0,
+  "zero_length_segments": 0,
+  "via_tenting": {
+    "total": 114,
+    "front_and_back_tented": 114,
+    "untented": []
+  },
+  "drill_paste_minimum_gap_mm": 0.22123106,
+  "minimum_annulus_mm": 0.13,
+  "usb_reference": {
+    "layer": "In1.Cu",
+    "actual_filled_ground_samples": 4920,
+    "step_mm": 0.05,
+    "trace_width_sampled_mm": 0.27,
+    "missing_under_trace_samples": 0,
+    "failures": [],
+    "extra_normal_band_mm": 0.7662,
+    "extra_band_missing_samples": 0,
+    "extra_band_missing_locations": [],
+    "scope": "Coupled F.Cu main section only; connector/resistor/ESD launches are explicitly nonuniform. Wider band is diagnostic, while ground directly beneath both traces is mandatory."
+  },
+  "scope": "Final prototype PCB geometry and independent native load/DRC; supplier assembly preview and physical testing remain separate"
+}

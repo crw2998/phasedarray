@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "review_date_UTC": "2026-10-09",
+  "subject": "JLCPCB production files for D1 microphone PCB item Y3-6756809A (order W2026100304598090)",
+  "supplier_package": {
+    "path": "supplier-final/jlc-production-files-Y3-6756809A.zip",
+    "received_as": "mic-module-E4-D1-gerbers_Y3 (1).zip",
+    "bytes": 1420469,
+    "sha256": "ac8a87dfd9b724eb0d0643f5233157ec3ae7c48d64d253b14069caf8e6a52cb1",
+    "contains": "fabrication CAM output, ODB++ job, CAM job archive with logs, stored upload, order parameters",
+    "does_not_contain": "PCBA placement or DFM data, matched BOM, PCBA parameters, assembly remark, advanced-option disposition, quantities, live order status"
+  },
+  "baseline_sha256_verified": {
+    "cad/kicad9-pcb/module/mic-module.kicad_pcb": "c93cde10f9fc0dfc9647c74d383bb54ede736c36f1c77c758b87a24aac60e962",
+    "cad/native/module/mic-module.kicad_pcb": "26fc16b704ba31f360e2d5b490d88a7e26e9cf38b4dfba503f50c085ec82bf41",
+    "jlcpcb/E4-D1/module/jlc-gerbers.zip": "2be69ebe4fc83515ebe7776261c5a8c61a6777904d68a83961de7f54255096eb",
+    "jlcpcb/E4-D1/module/jlc-smt-bom.csv": "ac52423cbd30ac50589a7a7a6be060954d835002bc141540d662dd86f8e2cf49",
+    "review/jlc-placement/candidate/module/jlc-smt-cpl.csv": "57319ed42f1b0829f81cefaaa5848d158d4e1e86941d25e791cc367f9bad5131"
+  },
+  "recommendation": {
+    "fabrication_files": "DO_NOT_CONFIRM",
+    "placement": "NOT_REVIEWABLE_FROM_THIS_PACKAGE",
+    "process_acceptance": "UNVERIFIED",
+    "summary": "Released D1 copper shorts Net-(J1-LR) to GND at the MK1 ground ring; corrected Gerbers are required. JLC CAM additionally V-cuts both long edges, enlarges the mask openings of the four MK1 signal lands and leaves a 0.063 mm mask web at the acoustic port."
+  },
+  "actions_taken_on_order": {
+    "jlcone_opened": false, "production_file_confirmed": false, "placement_confirmed": false, "payment": false,
+    "order_changed_or_cancelled": false, "supplier_message_sent": false, "controller_order_touched": false, "release_inputs_modified": false
+  },
+  "blocking_findings": [
+    {
+      "id": "F1", "origin": "released design (not a CAM change)", "verdict": "CORRECTION_REQUIRED",
+      "title": "Net-(J1-LR) shorted to GND at MK1 pad 5",
+      "layer": "F.Cu",
+      "geometry_mm_top_view": {
+        "track_width": 0.2, "track_centreline_radius_from_acoustic_axis": 1.11, "track_edge_radius": 1.01,
+        "ring_plotted_radii": [0.6, 1.04], "overlap_depth": 0.03,
+        "overlap_patches": [[15.70, 23.00], [15.40, 23.72], [14.68, 24.02]], "overlap_area_um2_each_release": 8235,
+        "bonded_joint_area_um2_in_jlc_final_incl_neck_fills": 53934
+      },
+      "why_drc_passed": "KiCad 9.0.2 and kicad-rs DRC measure clearance to the unfilled 0.44 mm stroked circle primitive of pad 5 as a zero-width circle of radius 0.82 mm; the track edge at 1.01 mm reads as 0.19 mm clearance",
+      "consequence": "Controller ports 1B-4B (J15, J17, J19, J21) tie pin 7 to +1V8_MIC, so a D1 module there shorts the microphone rail; both microphones of a DATA pair would sit at LR = GND",
+      "evidence": ["evidence/09-net-connectivity.txt", "evidence/10-lr-gnd-overlap.txt", "evidence/16-lr-net-intent.txt", "evidence/17-kicad-drc-blind-spot.txt",
+                   "evidence/figures/01-mk1-release-vs-final.png", "evidence/figures/02-lr-gnd-short-zoom.png", "evidence/figures/14-kicad-drc-blind-spot.png"]
+    },
+    {
+      "id": "F2", "origin": "JLC CAM", "verdict": "CORRECTION_REQUIRED",
+      "title": "V-cut panelization on both 34 mm edges of the unit",
+      "detail": "Panel 70 x 70 mm, one unit at (20, 18); V-cut lines at panel X = 20.00 and 50.00 over the full height; top and bottom edges routed with 2 mm slots; copper pulled back from 0.20 to 0.40 mm on the V-cut edges",
+      "requirement": "PANELIZATION.md: supported routed depanelization, no snapping",
+      "evidence": ["evidence/03-jlc-cam-command-log-digest.txt", "evidence/15-panel-mask-silk-bom.txt", "evidence/figures/13-panel-vcut.png"]
+    },
+    {
+      "id": "F3", "origin": "JLC CAM", "verdict": "CORRECTION_REQUIRED",
+      "title": "MK1 signal-land mask openings enlarged, lands no longer mask-defined",
+      "layer": "F.Mask", "pads_top_view_mm": [[12.5, 22.15], [13.2, 22.15], [12.5, 23.85], [13.2, 23.85]],
+      "opening_release_mm": [0.45, 0.75], "opening_final_mm": [0.565, 0.865], "copper_land_mm": [0.55, 0.85],
+      "evidence": ["evidence/13-pad-table.txt", "evidence/figures/05-mk1-signal-pad-mask.png"]
+    },
+    {
+      "id": "F4", "origin": "JLC CAM", "verdict": "CORRECTION_REQUIRED",
+      "title": "Mask web between acoustic-hole opening and ground-annulus opening reduced to 0.063 mm; annulus inner copper radius trimmed 0.600 to 0.625 mm",
+      "layers": ["F.Mask", "F.Cu"], "at_top_view_mm": [14.68, 23.0],
+      "mask_web_release_mm": 0.19, "mask_web_final_mm": 0.063, "hole_mask_opening_diameter_mm": [0.8, 1.054],
+      "evidence": ["evidence/12-acoustic-port-profile.txt", "evidence/figures/03-port-radial-profile.png", "evidence/figures/04-port-mask-plan.png"]
+    }
+  ],
+  "passes": [
+    "order holds the released Gerbers (12/12 entries byte-identical; KiCad re-plot identical apart from date headers)",
+    "unit transform: one unit, offset (20.000, 18.000) mm, no rotation/mirror/scale",
+    "acoustic opening: NON_PLATED, finish 0.80 / drill 0.85, position exact, not in plug layer, mask open both sides",
+    "datum A H1, clamp H3/H4, J1 holes: positions exact, plating types correct; datum B remains a routed 3.000 x 2.000 slot",
+    "bottom bearing regions S1-S3 unchanged; bottom silkscreen empty",
+    "six vias plated and covered; no net other than LR/GND shorted or open in release or final",
+    "silkscreen only clipped at mask openings; nothing added",
+    "panel rails 20/16 mm; four asymmetric fiducials 3.85 mm from the edge on both sides; unit fiducials unchanged",
+    "paste layer held in JLC's PCB job unchanged within 0.002 mm (stencil itself unverified)"
+  ],
+  "unverified": [
+    "quantities (10 fabricated, 8 assembled)",
+    "supplier final placement, pin 1 and port alignment of MK1, passive placements, BOM match",
+    "stencil thickness and apertures, no-wash / no-vacuum handling, reflow profile, depaneling support, port protection",
+    "live order status and any confirmation deadline"
+  ]
+}

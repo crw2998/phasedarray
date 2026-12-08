@@ -1,0 +1,152 @@
+{
+  "ok": true,
+  "dry_run": false,
+  "old_mm": [
+    0.0,
+    0.0,
+    28.0,
+    40.0
+  ],
+  "new_mm": [
+    0.0,
+    0.0,
+    32.0,
+    40.0
+  ],
+  "size_mm": [
+    32.0,
+    40.0
+  ],
+  "copper_edge_clearance_mm": 0.5,
+  "zones": [
+    {
+      "zone": "zone #0 net=GND layers=F.Cu",
+      "index": 0,
+      "action": "fitted_to_new_edge",
+      "outline_bbox_mm": [
+        0.0,
+        0.0,
+        32.0,
+        40.0
+      ]
+    },
+    {
+      "zone": "zone #1 (keepout) net=- layers=F.Cu,B.Cu,In1.Cu,In2.Cu",
+      "index": 1,
+      "action": "unchanged",
+      "outline_bbox_mm": [
+        3.0,
+        0.0,
+        25.0,
+        4.8
+      ]
+    },
+    {
+      "zone": "zone #2 net=GND layers=B.Cu",
+      "index": 2,
+      "action": "fitted_to_new_edge",
+      "outline_bbox_mm": [
+        0.0,
+        0.0,
+        32.0,
+        40.0
+      ]
+    },
+    {
+      "zone": "zone #3 net=GND layers=In1.Cu",
+      "index": 3,
+      "action": "fitted_to_new_edge",
+      "outline_bbox_mm": [
+        0.0,
+        0.0,
+        32.0,
+        40.0
+      ]
+    }
+  ],
+  "refilled_zones": 4,
+  "pre_existing": [
+    {
+      "kind": "footprint",
+      "ref": "C14",
+      "what": "footprint C14 (pads + graphics)",
+      "side": "right",
+      "overhang_mm": 9.46,
+      "bbox_mm": [
+        40.54,
+        -5.71,
+        41.46,
+        -3.89
+      ]
+    },
+    {
+      "kind": "footprint",
+      "ref": "C17",
+      "what": "footprint C17 (pads + graphics)",
+      "side": "bottom",
+      "overhang_mm": 4.91,
+      "bbox_mm": [
+        9.04,
+        43.09,
+        9.96,
+        44.91
+      ]
+    },
+    {
+      "kind": "copper_outside",
+      "what": "pad C14.1 [VDD]",
+      "side": "right",
+      "clearance_mm": -9.31,
+      "required_mm": 0.5,
+      "bbox_mm": [
+        40.69,
+        -5.56,
+        41.31,
+        -5.0
+      ]
+    },
+    {
+      "kind": "copper_outside",
+      "what": "pad C14.2 [GND]",
+      "side": "right",
+      "clearance_mm": -9.31,
+      "required_mm": 0.5,
+      "bbox_mm": [
+        40.69,
+        -4.6,
+        41.31,
+        -4.04
+      ]
+    },
+    {
+      "kind": "copper_outside",
+      "what": "pad C17.1 [VDD]",
+      "side": "bottom",
+      "clearance_mm": -4.76,
+      "required_mm": 0.5,
+      "bbox_mm": [
+        9.19,
+        44.2,
+        9.81,
+        44.76
+      ]
+    },
+    {
+      "kind": "copper_outside",
+      "what": "pad C17.2 [GND]",
+      "side": "bottom",
+      "clearance_mm": -3.8,
+      "required_mm": 0.5,
+      "bbox_mm": [
+        9.19,
+        43.24,
+        9.81,
+        43.8
+      ]
+    }
+  ],
+  "declared_offboard": {},
+  "out": "hardware/cal-source-a1.kicad_pcb",
+  "tag": "brave-marten-88",
+  "parent": "happy-tamarin-47"
+}

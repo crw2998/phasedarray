@@ -1,0 +1,6888 @@
+{
+  "checks": [
+    {
+      "check": "builder digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "parameters digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "fixture_config.py source digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frame_layout.py source digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "board-compatibility.json source digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "geometry_file digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "cables_file digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "hardware_file digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "component_courtyards_file digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "assessed_geometry_file digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "connector_endpoints digest current",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame-one-piece STL manifold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame-one-piece STEP valid single solid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame-one-piece print bed Z0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame-one-piece fits P2S 256 mm bed with >=8 mm margin",
+      "passed": true,
+      "detail": [
+        148.0,
+        184.0,
+        55.75
+      ]
+    },
+    {
+      "check": "array-frame-one-piece mesh/STEP bounds agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "array-frame-one-piece bed contact >20mm2",
+      "passed": true,
+      "detail": 8010.543
+    },
+    {
+      "check": "bench-foot-print-three STL manifold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bench-foot-print-three STEP valid single solid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bench-foot-print-three print bed Z0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bench-foot-print-three fits P2S 256 mm bed with >=8 mm margin",
+      "passed": true,
+      "detail": [
+        24.0,
+        24.0,
+        20.0
+      ]
+    },
+    {
+      "check": "bench-foot-print-three mesh/STEP bounds agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bench-foot-print-three bed contact >20mm2",
+      "passed": true,
+      "detail": 452.389
+    },
+    {
+      "check": "controller-carrier STL manifold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-carrier STEP valid single solid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-carrier print bed Z0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-carrier fits P2S 256 mm bed with >=8 mm margin",
+      "passed": true,
+      "detail": [
+        146.0,
+        182.0,
+        4.82
+      ]
+    },
+    {
+      "check": "controller-carrier mesh/STEP bounds agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller-carrier bed contact >20mm2",
+      "passed": true,
+      "detail": 3152.196
+    },
+    {
+      "check": "station-1-trial-tower-test-only STL manifold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station-1-trial-tower-test-only STEP valid single solid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station-1-trial-tower-test-only print bed Z0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station-1-trial-tower-test-only fits P2S 256 mm bed with >=8 mm margin",
+      "passed": true,
+      "detail": [
+        15.3,
+        34.76,
+        55.75
+      ]
+    },
+    {
+      "check": "station-1-trial-tower-test-only mesh/STEP bounds agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station-1-trial-tower-test-only bed contact >20mm2",
+      "passed": true,
+      "detail": 296.213
+    },
+    {
+      "check": "station-3-trial-tower-test-only STL manifold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station-3-trial-tower-test-only STEP valid single solid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station-3-trial-tower-test-only print bed Z0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station-3-trial-tower-test-only fits P2S 256 mm bed with >=8 mm margin",
+      "passed": true,
+      "detail": [
+        15.75,
+        34.47,
+        23.75
+      ]
+    },
+    {
+      "check": "station-3-trial-tower-test-only mesh/STEP bounds agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "station-3-trial-tower-test-only bed contact >20mm2",
+      "passed": true,
+      "detail": 323.572
+    },
+    {
+      "check": "5 unique print models: one-piece frame, carrier, foot, two trial towers",
+      "passed": true,
+      "detail": [
+        "array-frame-one-piece",
+        "bench-foot-print-three",
+        "controller-carrier",
+        "station-1-trial-tower-test-only",
+        "station-3-trial-tower-test-only"
+      ]
+    },
+    {
+      "check": "native solids valid",
+      "passed": true,
+      "detail": 98
+    },
+    {
+      "check": "GUI metadata covers all objects",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "GUI property counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "assembly STEP matches native solids",
+      "passed": true,
+      "detail": 98
+    },
+    {
+      "check": "array frame is one printed solid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exported frame STL/STEP matches assembled frame volume",
+      "passed": true,
+      "detail": [
+        149263.9892015414,
+        149263.9896256873
+      ]
+    },
+    {
+      "check": "Metal_M3_stand_rod_1 clears Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Metal_M3_stand_rod_1 clears Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Metal_M3_stand_rod_1 clears Bench_foot_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Metal_M3_stand_rod_2 clears Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Metal_M3_stand_rod_2 clears Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Metal_M3_stand_rod_2 clears Bench_foot_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Metal_M3_stand_rod_3 clears Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Metal_M3_stand_rod_3 clears Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Metal_M3_stand_rod_3 clears Bench_foot_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "component snapshot tied to reviewed module",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller: four M3 screws on the real H1-H4 holes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "real acoustic port (MK1 NPTH, KiCad 14.68, 23) mirrored to seat frame (15.32, 23) is the placement origin",
+      "passed": true,
+      "detail": [
+        [
+          15.32,
+          23.0
+        ],
+        [
+          15.32,
+          23
+        ]
+      ]
+    },
+    {
+      "check": "controller port 1A on the real side (right)",
+      "passed": true,
+      "detail": 44.5
+    },
+    {
+      "check": "controller port 1B on the real side (right)",
+      "passed": true,
+      "detail": 44.5
+    },
+    {
+      "check": "controller port 2A on the real side (right)",
+      "passed": true,
+      "detail": 44.5
+    },
+    {
+      "check": "controller port 2B on the real side (right)",
+      "passed": true,
+      "detail": 44.5
+    },
+    {
+      "check": "controller port 3A on the real side (left)",
+      "passed": true,
+      "detail": -44.5
+    },
+    {
+      "check": "controller port 3B on the real side (left)",
+      "passed": true,
+      "detail": -44.5
+    },
+    {
+      "check": "controller port 4A on the real side (left)",
+      "passed": true,
+      "detail": -44.5
+    },
+    {
+      "check": "controller port 4B on the real side (left)",
+      "passed": true,
+      "detail": -44.5
+    },
+    {
+      "check": "carrier contacts the controller only on the four hole pads",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "check": "carrier plate >=1.5 mm off the controller back face away from the seats",
+      "passed": true,
+      "detail": 1.8155
+    },
+    {
+      "check": "Controller_carrier below all acoustic planes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Bench_foot_1 below all acoustic planes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Bench_foot_2 below all acoustic planes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Bench_foot_3 below all acoustic planes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frame below every acoustic face it supports",
+      "passed": true,
+      "detail": 31.75
+    },
+    {
+      "check": "1 exact assessed nominal coordinates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 channel: station -> port plan",
+      "passed": true,
+      "detail": "2B"
+    },
+    {
+      "check": "1 exported bore exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 actual exported bore center",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 printed edge stops below acoustic face",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame clear courtyard 1 J1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 1 R3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 1 R1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 1 C3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 1 R2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 1 MK1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 1 C2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 1 C1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1 three component-face seats (4, 25)",
+      "passed": true,
+      "detail": 0.0081995568258591
+    },
+    {
+      "check": "1 three component-face seats (4, 30)",
+      "passed": true,
+      "detail": 0.00804247719318109
+    },
+    {
+      "check": "1 three component-face seats (26, 30)",
+      "passed": true,
+      "detail": 0.00804247719318108
+    },
+    {
+      "check": "1 no fourth seat under the real H1 (seat frame 26, 25)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 seat at real H2 clear of J1 courtyard",
+      "passed": true,
+      "detail": 9.025
+    },
+    {
+      "check": "1 seat at real H2 clear of R3 courtyard",
+      "passed": true,
+      "detail": 21.364
+    },
+    {
+      "check": "1 seat at real H2 clear of R1 courtyard",
+      "passed": true,
+      "detail": 15.83
+    },
+    {
+      "check": "1 seat at real H2 clear of C3 courtyard",
+      "passed": true,
+      "detail": 21.067
+    },
+    {
+      "check": "1 seat at real H2 clear of R2 courtyard",
+      "passed": true,
+      "detail": 15.751
+    },
+    {
+      "check": "1 seat at real H2 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.753
+    },
+    {
+      "check": "1 seat at real H2 clear of C2 courtyard",
+      "passed": true,
+      "detail": 11.8
+    },
+    {
+      "check": "1 seat at real H2 clear of C1 courtyard",
+      "passed": true,
+      "detail": 13.225
+    },
+    {
+      "check": "1 seat at real H4 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.746
+    },
+    {
+      "check": "1 seat at real H4 clear of R3 courtyard",
+      "passed": true,
+      "detail": 22.731
+    },
+    {
+      "check": "1 seat at real H4 clear of R1 courtyard",
+      "passed": true,
+      "detail": 16.516
+    },
+    {
+      "check": "1 seat at real H4 clear of C3 courtyard",
+      "passed": true,
+      "detail": 22.727
+    },
+    {
+      "check": "1 seat at real H4 clear of R2 courtyard",
+      "passed": true,
+      "detail": 17.23
+    },
+    {
+      "check": "1 seat at real H4 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 11.074
+    },
+    {
+      "check": "1 seat at real H4 clear of C2 courtyard",
+      "passed": true,
+      "detail": 14.252
+    },
+    {
+      "check": "1 seat at real H4 clear of C1 courtyard",
+      "passed": true,
+      "detail": 15.453
+    },
+    {
+      "check": "1 seat at real H3 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.25
+    },
+    {
+      "check": "1 seat at real H3 clear of R3 courtyard",
+      "passed": true,
+      "detail": 8.53
+    },
+    {
+      "check": "1 seat at real H3 clear of R1 courtyard",
+      "passed": true,
+      "detail": 7.038
+    },
+    {
+      "check": "1 seat at real H3 clear of C3 courtyard",
+      "passed": true,
+      "detail": 9.77
+    },
+    {
+      "check": "1 seat at real H3 clear of R2 courtyard",
+      "passed": true,
+      "detail": 8.68
+    },
+    {
+      "check": "1 seat at real H3 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.361
+    },
+    {
+      "check": "1 seat at real H3 clear of C2 courtyard",
+      "passed": true,
+      "detail": 13.336
+    },
+    {
+      "check": "1 seat at real H3 clear of C1 courtyard",
+      "passed": true,
+      "detail": 12.258
+    },
+    {
+      "check": "1_M2_4_head clear electronics Microphone_board_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1_M2_4_shaft clear electronics Microphone_board_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1_M2_4 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1_M2_4 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1_M2_4 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "1_M2_4 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "1_M2_4 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "1_M2_4 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1_M2_26_head clear electronics Microphone_board_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1_M2_26_shaft clear electronics Microphone_board_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1_M2_26 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1_M2_26 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1_M2_26 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "1_M2_26 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "1_M2_26 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "1_M2_26 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 tie slot 10",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1 tie slot 20",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1 foot top at 16.0 mm above the bed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 continuous seat column to bed (4, 25, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 continuous seat column to bed (4, 25, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 continuous seat column to bed (4, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 continuous seat column to bed (4, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 continuous seat column to bed (26, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 continuous seat column to bed (26, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 exact assessed nominal coordinates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 channel: station -> port plan",
+      "passed": true,
+      "detail": "2A"
+    },
+    {
+      "check": "2 exported bore exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 actual exported bore center",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 printed edge stops below acoustic face",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame clear courtyard 2 J1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 2 R3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 2 R1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 2 C3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 2 R2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 2 MK1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 2 C2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 2 C1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2 three component-face seats (4, 25)",
+      "passed": true,
+      "detail": 0.008199556825870546
+    },
+    {
+      "check": "2 three component-face seats (4, 30)",
+      "passed": true,
+      "detail": 0.008042477193191351
+    },
+    {
+      "check": "2 three component-face seats (26, 30)",
+      "passed": true,
+      "detail": 0.008042477193191351
+    },
+    {
+      "check": "2 no fourth seat under the real H1 (seat frame 26, 25)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 seat at real H2 clear of J1 courtyard",
+      "passed": true,
+      "detail": 9.025
+    },
+    {
+      "check": "2 seat at real H2 clear of R3 courtyard",
+      "passed": true,
+      "detail": 21.364
+    },
+    {
+      "check": "2 seat at real H2 clear of R1 courtyard",
+      "passed": true,
+      "detail": 15.83
+    },
+    {
+      "check": "2 seat at real H2 clear of C3 courtyard",
+      "passed": true,
+      "detail": 21.067
+    },
+    {
+      "check": "2 seat at real H2 clear of R2 courtyard",
+      "passed": true,
+      "detail": 15.751
+    },
+    {
+      "check": "2 seat at real H2 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.753
+    },
+    {
+      "check": "2 seat at real H2 clear of C2 courtyard",
+      "passed": true,
+      "detail": 11.8
+    },
+    {
+      "check": "2 seat at real H2 clear of C1 courtyard",
+      "passed": true,
+      "detail": 13.225
+    },
+    {
+      "check": "2 seat at real H4 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.746
+    },
+    {
+      "check": "2 seat at real H4 clear of R3 courtyard",
+      "passed": true,
+      "detail": 22.731
+    },
+    {
+      "check": "2 seat at real H4 clear of R1 courtyard",
+      "passed": true,
+      "detail": 16.516
+    },
+    {
+      "check": "2 seat at real H4 clear of C3 courtyard",
+      "passed": true,
+      "detail": 22.727
+    },
+    {
+      "check": "2 seat at real H4 clear of R2 courtyard",
+      "passed": true,
+      "detail": 17.23
+    },
+    {
+      "check": "2 seat at real H4 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 11.074
+    },
+    {
+      "check": "2 seat at real H4 clear of C2 courtyard",
+      "passed": true,
+      "detail": 14.252
+    },
+    {
+      "check": "2 seat at real H4 clear of C1 courtyard",
+      "passed": true,
+      "detail": 15.453
+    },
+    {
+      "check": "2 seat at real H3 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.25
+    },
+    {
+      "check": "2 seat at real H3 clear of R3 courtyard",
+      "passed": true,
+      "detail": 8.53
+    },
+    {
+      "check": "2 seat at real H3 clear of R1 courtyard",
+      "passed": true,
+      "detail": 7.038
+    },
+    {
+      "check": "2 seat at real H3 clear of C3 courtyard",
+      "passed": true,
+      "detail": 9.77
+    },
+    {
+      "check": "2 seat at real H3 clear of R2 courtyard",
+      "passed": true,
+      "detail": 8.68
+    },
+    {
+      "check": "2 seat at real H3 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.361
+    },
+    {
+      "check": "2 seat at real H3 clear of C2 courtyard",
+      "passed": true,
+      "detail": 13.336
+    },
+    {
+      "check": "2 seat at real H3 clear of C1 courtyard",
+      "passed": true,
+      "detail": 12.258
+    },
+    {
+      "check": "2_M2_4_head clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2_M2_4_head clear electronics Microphone_board_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2_M2_4_shaft clear electronics Microphone_board_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2_M2_4 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2_M2_4 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2_M2_4 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "2_M2_4 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "2_M2_4 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "2_M2_4 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2_M2_26_head clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2_M2_26_head clear electronics Microphone_board_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2_M2_26_shaft clear electronics Microphone_board_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2_M2_26 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2_M2_26 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2_M2_26 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "2_M2_26 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "2_M2_26 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "2_M2_26 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 tie slot 10",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2 tie slot 20",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2 foot top at 12.0 mm above the bed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 continuous seat column to bed (4, 25, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 continuous seat column to bed (4, 25, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 continuous seat column to bed (4, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 continuous seat column to bed (4, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 continuous seat column to bed (26, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 continuous seat column to bed (26, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 exact assessed nominal coordinates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 channel: station -> port plan",
+      "passed": true,
+      "detail": "1B"
+    },
+    {
+      "check": "3 exported bore exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 actual exported bore center",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 printed edge stops below acoustic face",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame clear courtyard 3 J1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 3 R3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 3 R1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 3 C3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 3 R2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 3 MK1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 3 C2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 3 C1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3 three component-face seats (4, 25)",
+      "passed": true,
+      "detail": 0.008199556825866905
+    },
+    {
+      "check": "3 three component-face seats (4, 30)",
+      "passed": true,
+      "detail": 0.008042477193187776
+    },
+    {
+      "check": "3 three component-face seats (26, 30)",
+      "passed": true,
+      "detail": 0.008042477193187783
+    },
+    {
+      "check": "3 no fourth seat under the real H1 (seat frame 26, 25)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 seat at real H2 clear of J1 courtyard",
+      "passed": true,
+      "detail": 9.025
+    },
+    {
+      "check": "3 seat at real H2 clear of R3 courtyard",
+      "passed": true,
+      "detail": 21.364
+    },
+    {
+      "check": "3 seat at real H2 clear of R1 courtyard",
+      "passed": true,
+      "detail": 15.83
+    },
+    {
+      "check": "3 seat at real H2 clear of C3 courtyard",
+      "passed": true,
+      "detail": 21.067
+    },
+    {
+      "check": "3 seat at real H2 clear of R2 courtyard",
+      "passed": true,
+      "detail": 15.751
+    },
+    {
+      "check": "3 seat at real H2 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.753
+    },
+    {
+      "check": "3 seat at real H2 clear of C2 courtyard",
+      "passed": true,
+      "detail": 11.8
+    },
+    {
+      "check": "3 seat at real H2 clear of C1 courtyard",
+      "passed": true,
+      "detail": 13.225
+    },
+    {
+      "check": "3 seat at real H4 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.746
+    },
+    {
+      "check": "3 seat at real H4 clear of R3 courtyard",
+      "passed": true,
+      "detail": 22.731
+    },
+    {
+      "check": "3 seat at real H4 clear of R1 courtyard",
+      "passed": true,
+      "detail": 16.516
+    },
+    {
+      "check": "3 seat at real H4 clear of C3 courtyard",
+      "passed": true,
+      "detail": 22.727
+    },
+    {
+      "check": "3 seat at real H4 clear of R2 courtyard",
+      "passed": true,
+      "detail": 17.23
+    },
+    {
+      "check": "3 seat at real H4 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 11.074
+    },
+    {
+      "check": "3 seat at real H4 clear of C2 courtyard",
+      "passed": true,
+      "detail": 14.252
+    },
+    {
+      "check": "3 seat at real H4 clear of C1 courtyard",
+      "passed": true,
+      "detail": 15.453
+    },
+    {
+      "check": "3 seat at real H3 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.25
+    },
+    {
+      "check": "3 seat at real H3 clear of R3 courtyard",
+      "passed": true,
+      "detail": 8.53
+    },
+    {
+      "check": "3 seat at real H3 clear of R1 courtyard",
+      "passed": true,
+      "detail": 7.038
+    },
+    {
+      "check": "3 seat at real H3 clear of C3 courtyard",
+      "passed": true,
+      "detail": 9.77
+    },
+    {
+      "check": "3 seat at real H3 clear of R2 courtyard",
+      "passed": true,
+      "detail": 8.68
+    },
+    {
+      "check": "3 seat at real H3 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.361
+    },
+    {
+      "check": "3 seat at real H3 clear of C2 courtyard",
+      "passed": true,
+      "detail": 13.336
+    },
+    {
+      "check": "3 seat at real H3 clear of C1 courtyard",
+      "passed": true,
+      "detail": 12.258
+    },
+    {
+      "check": "3_M2_4_head clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3_M2_4_shaft clear electronics Microphone_board_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3_M2_4 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3_M2_4 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3_M2_4 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "3_M2_4 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "3_M2_4 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "3_M2_4 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3_M2_26_head clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3_M2_26_shaft clear electronics Microphone_board_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3_M2_26 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3_M2_26 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3_M2_26 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "3_M2_26 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "3_M2_26 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "3_M2_26 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 tie slot 10",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3 tie slot 20",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3 foot top at 12.0 mm above the bed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 continuous seat column to bed (4, 25, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 continuous seat column to bed (4, 25, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 continuous seat column to bed (4, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 continuous seat column to bed (4, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 continuous seat column to bed (26, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 continuous seat column to bed (26, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 exact assessed nominal coordinates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 channel: station -> port plan",
+      "passed": true,
+      "detail": "1A"
+    },
+    {
+      "check": "4 exported bore exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 actual exported bore center",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 printed edge stops below acoustic face",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame clear courtyard 4 J1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 4 R3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 4 R1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 4 C3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 4 R2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 4 MK1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 4 C2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 4 C1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4 three component-face seats (4, 25)",
+      "passed": true,
+      "detail": 0.008199556825861364
+    },
+    {
+      "check": "4 three component-face seats (4, 30)",
+      "passed": true,
+      "detail": 0.008042477193181085
+    },
+    {
+      "check": "4 three component-face seats (26, 30)",
+      "passed": true,
+      "detail": 0.008042477193181083
+    },
+    {
+      "check": "4 no fourth seat under the real H1 (seat frame 26, 25)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 seat at real H2 clear of J1 courtyard",
+      "passed": true,
+      "detail": 9.025
+    },
+    {
+      "check": "4 seat at real H2 clear of R3 courtyard",
+      "passed": true,
+      "detail": 21.364
+    },
+    {
+      "check": "4 seat at real H2 clear of R1 courtyard",
+      "passed": true,
+      "detail": 15.83
+    },
+    {
+      "check": "4 seat at real H2 clear of C3 courtyard",
+      "passed": true,
+      "detail": 21.067
+    },
+    {
+      "check": "4 seat at real H2 clear of R2 courtyard",
+      "passed": true,
+      "detail": 15.751
+    },
+    {
+      "check": "4 seat at real H2 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.753
+    },
+    {
+      "check": "4 seat at real H2 clear of C2 courtyard",
+      "passed": true,
+      "detail": 11.8
+    },
+    {
+      "check": "4 seat at real H2 clear of C1 courtyard",
+      "passed": true,
+      "detail": 13.225
+    },
+    {
+      "check": "4 seat at real H4 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.746
+    },
+    {
+      "check": "4 seat at real H4 clear of R3 courtyard",
+      "passed": true,
+      "detail": 22.731
+    },
+    {
+      "check": "4 seat at real H4 clear of R1 courtyard",
+      "passed": true,
+      "detail": 16.516
+    },
+    {
+      "check": "4 seat at real H4 clear of C3 courtyard",
+      "passed": true,
+      "detail": 22.727
+    },
+    {
+      "check": "4 seat at real H4 clear of R2 courtyard",
+      "passed": true,
+      "detail": 17.23
+    },
+    {
+      "check": "4 seat at real H4 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 11.074
+    },
+    {
+      "check": "4 seat at real H4 clear of C2 courtyard",
+      "passed": true,
+      "detail": 14.252
+    },
+    {
+      "check": "4 seat at real H4 clear of C1 courtyard",
+      "passed": true,
+      "detail": 15.453
+    },
+    {
+      "check": "4 seat at real H3 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.25
+    },
+    {
+      "check": "4 seat at real H3 clear of R3 courtyard",
+      "passed": true,
+      "detail": 8.53
+    },
+    {
+      "check": "4 seat at real H3 clear of R1 courtyard",
+      "passed": true,
+      "detail": 7.038
+    },
+    {
+      "check": "4 seat at real H3 clear of C3 courtyard",
+      "passed": true,
+      "detail": 9.77
+    },
+    {
+      "check": "4 seat at real H3 clear of R2 courtyard",
+      "passed": true,
+      "detail": 8.68
+    },
+    {
+      "check": "4 seat at real H3 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.361
+    },
+    {
+      "check": "4 seat at real H3 clear of C2 courtyard",
+      "passed": true,
+      "detail": 13.336
+    },
+    {
+      "check": "4 seat at real H3 clear of C1 courtyard",
+      "passed": true,
+      "detail": 12.258
+    },
+    {
+      "check": "4_M2_4_head clear electronics Microphone_board_4",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4_M2_4_shaft clear electronics Microphone_board_4",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4_M2_4 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4_M2_4 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4_M2_4 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "4_M2_4 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "4_M2_4 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "4_M2_4 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4_M2_26_head clear electronics Microphone_board_4",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4_M2_26_shaft clear electronics Microphone_board_4",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4_M2_26 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4_M2_26 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4_M2_26 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "4_M2_26 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "4_M2_26 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "4_M2_26 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 tie slot 10",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4 tie slot 20",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4 foot top at 16.0 mm above the bed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 continuous seat column to bed (4, 25, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 continuous seat column to bed (4, 25, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 continuous seat column to bed (4, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 continuous seat column to bed (4, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 continuous seat column to bed (26, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 continuous seat column to bed (26, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 exact assessed nominal coordinates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 channel: station -> port plan",
+      "passed": true,
+      "detail": "4B"
+    },
+    {
+      "check": "5 exported bore exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 actual exported bore center",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 printed edge stops below acoustic face",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame clear courtyard 5 J1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 5 R3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 5 R1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 5 C3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 5 R2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 5 MK1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 5 C2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 5 C1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5 three component-face seats (4, 25)",
+      "passed": true,
+      "detail": 0.008199556825859091
+    },
+    {
+      "check": "5 three component-face seats (4, 30)",
+      "passed": true,
+      "detail": 0.00804247719318109
+    },
+    {
+      "check": "5 three component-face seats (26, 30)",
+      "passed": true,
+      "detail": 0.008042477193181085
+    },
+    {
+      "check": "5 no fourth seat under the real H1 (seat frame 26, 25)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 seat at real H2 clear of J1 courtyard",
+      "passed": true,
+      "detail": 9.025
+    },
+    {
+      "check": "5 seat at real H2 clear of R3 courtyard",
+      "passed": true,
+      "detail": 21.364
+    },
+    {
+      "check": "5 seat at real H2 clear of R1 courtyard",
+      "passed": true,
+      "detail": 15.83
+    },
+    {
+      "check": "5 seat at real H2 clear of C3 courtyard",
+      "passed": true,
+      "detail": 21.067
+    },
+    {
+      "check": "5 seat at real H2 clear of R2 courtyard",
+      "passed": true,
+      "detail": 15.751
+    },
+    {
+      "check": "5 seat at real H2 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.753
+    },
+    {
+      "check": "5 seat at real H2 clear of C2 courtyard",
+      "passed": true,
+      "detail": 11.8
+    },
+    {
+      "check": "5 seat at real H2 clear of C1 courtyard",
+      "passed": true,
+      "detail": 13.225
+    },
+    {
+      "check": "5 seat at real H4 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.746
+    },
+    {
+      "check": "5 seat at real H4 clear of R3 courtyard",
+      "passed": true,
+      "detail": 22.731
+    },
+    {
+      "check": "5 seat at real H4 clear of R1 courtyard",
+      "passed": true,
+      "detail": 16.516
+    },
+    {
+      "check": "5 seat at real H4 clear of C3 courtyard",
+      "passed": true,
+      "detail": 22.727
+    },
+    {
+      "check": "5 seat at real H4 clear of R2 courtyard",
+      "passed": true,
+      "detail": 17.23
+    },
+    {
+      "check": "5 seat at real H4 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 11.074
+    },
+    {
+      "check": "5 seat at real H4 clear of C2 courtyard",
+      "passed": true,
+      "detail": 14.252
+    },
+    {
+      "check": "5 seat at real H4 clear of C1 courtyard",
+      "passed": true,
+      "detail": 15.453
+    },
+    {
+      "check": "5 seat at real H3 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.25
+    },
+    {
+      "check": "5 seat at real H3 clear of R3 courtyard",
+      "passed": true,
+      "detail": 8.53
+    },
+    {
+      "check": "5 seat at real H3 clear of R1 courtyard",
+      "passed": true,
+      "detail": 7.038
+    },
+    {
+      "check": "5 seat at real H3 clear of C3 courtyard",
+      "passed": true,
+      "detail": 9.77
+    },
+    {
+      "check": "5 seat at real H3 clear of R2 courtyard",
+      "passed": true,
+      "detail": 8.68
+    },
+    {
+      "check": "5 seat at real H3 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.361
+    },
+    {
+      "check": "5 seat at real H3 clear of C2 courtyard",
+      "passed": true,
+      "detail": 13.336
+    },
+    {
+      "check": "5 seat at real H3 clear of C1 courtyard",
+      "passed": true,
+      "detail": 12.258
+    },
+    {
+      "check": "5_M2_4_head clear electronics Microphone_board_5",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5_M2_4_shaft clear electronics Microphone_board_5",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5_M2_4 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5_M2_4 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5_M2_4 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "5_M2_4 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "5_M2_4 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 43.99
+    },
+    {
+      "check": "5_M2_4 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5_M2_26_head clear electronics Microphone_board_5",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5_M2_26_shaft clear electronics Microphone_board_5",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5_M2_26 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5_M2_26 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5_M2_26 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "5_M2_26 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "5_M2_26 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 43.99
+    },
+    {
+      "check": "5_M2_26 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 tie slot 10",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5 tie slot 20",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5 foot top at 16.0 mm above the bed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 continuous seat column to bed (4, 25, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 continuous seat column to bed (4, 25, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 continuous seat column to bed (4, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 continuous seat column to bed (4, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 continuous seat column to bed (26, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 continuous seat column to bed (26, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 exact assessed nominal coordinates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 channel: station -> port plan",
+      "passed": true,
+      "detail": "4A"
+    },
+    {
+      "check": "6 exported bore exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 actual exported bore center",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 printed edge stops below acoustic face",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame clear courtyard 6 J1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 6 R3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 6 R1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 6 C3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 6 R2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 6 MK1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 6 C2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 6 C1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6 three component-face seats (4, 25)",
+      "passed": true,
+      "detail": 0.008199556825859093
+    },
+    {
+      "check": "6 three component-face seats (4, 30)",
+      "passed": true,
+      "detail": 0.008042477193181087
+    },
+    {
+      "check": "6 three component-face seats (26, 30)",
+      "passed": true,
+      "detail": 0.008042477193181085
+    },
+    {
+      "check": "6 no fourth seat under the real H1 (seat frame 26, 25)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 seat at real H2 clear of J1 courtyard",
+      "passed": true,
+      "detail": 9.025
+    },
+    {
+      "check": "6 seat at real H2 clear of R3 courtyard",
+      "passed": true,
+      "detail": 21.364
+    },
+    {
+      "check": "6 seat at real H2 clear of R1 courtyard",
+      "passed": true,
+      "detail": 15.83
+    },
+    {
+      "check": "6 seat at real H2 clear of C3 courtyard",
+      "passed": true,
+      "detail": 21.067
+    },
+    {
+      "check": "6 seat at real H2 clear of R2 courtyard",
+      "passed": true,
+      "detail": 15.751
+    },
+    {
+      "check": "6 seat at real H2 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.753
+    },
+    {
+      "check": "6 seat at real H2 clear of C2 courtyard",
+      "passed": true,
+      "detail": 11.8
+    },
+    {
+      "check": "6 seat at real H2 clear of C1 courtyard",
+      "passed": true,
+      "detail": 13.225
+    },
+    {
+      "check": "6 seat at real H4 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.746
+    },
+    {
+      "check": "6 seat at real H4 clear of R3 courtyard",
+      "passed": true,
+      "detail": 22.731
+    },
+    {
+      "check": "6 seat at real H4 clear of R1 courtyard",
+      "passed": true,
+      "detail": 16.516
+    },
+    {
+      "check": "6 seat at real H4 clear of C3 courtyard",
+      "passed": true,
+      "detail": 22.727
+    },
+    {
+      "check": "6 seat at real H4 clear of R2 courtyard",
+      "passed": true,
+      "detail": 17.23
+    },
+    {
+      "check": "6 seat at real H4 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 11.074
+    },
+    {
+      "check": "6 seat at real H4 clear of C2 courtyard",
+      "passed": true,
+      "detail": 14.252
+    },
+    {
+      "check": "6 seat at real H4 clear of C1 courtyard",
+      "passed": true,
+      "detail": 15.453
+    },
+    {
+      "check": "6 seat at real H3 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.25
+    },
+    {
+      "check": "6 seat at real H3 clear of R3 courtyard",
+      "passed": true,
+      "detail": 8.53
+    },
+    {
+      "check": "6 seat at real H3 clear of R1 courtyard",
+      "passed": true,
+      "detail": 7.038
+    },
+    {
+      "check": "6 seat at real H3 clear of C3 courtyard",
+      "passed": true,
+      "detail": 9.77
+    },
+    {
+      "check": "6 seat at real H3 clear of R2 courtyard",
+      "passed": true,
+      "detail": 8.68
+    },
+    {
+      "check": "6 seat at real H3 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.361
+    },
+    {
+      "check": "6 seat at real H3 clear of C2 courtyard",
+      "passed": true,
+      "detail": 13.336
+    },
+    {
+      "check": "6 seat at real H3 clear of C1 courtyard",
+      "passed": true,
+      "detail": 12.258
+    },
+    {
+      "check": "6_M2_4_head clear electronics Microphone_board_6",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6_M2_4_shaft clear electronics Microphone_board_6",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6_M2_4 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6_M2_4 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6_M2_4 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "6_M2_4 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "6_M2_4 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "6_M2_4 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6_M2_26_head clear electronics Microphone_board_6",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6_M2_26_shaft clear electronics Microphone_board_6",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6_M2_26 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6_M2_26 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6_M2_26 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "6_M2_26 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "6_M2_26 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "6_M2_26 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 tie slot 10",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6 tie slot 20",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6 foot top at 16.0 mm above the bed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 continuous seat column to bed (4, 25, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 continuous seat column to bed (4, 25, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 continuous seat column to bed (4, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 continuous seat column to bed (4, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 continuous seat column to bed (26, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 continuous seat column to bed (26, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 exact assessed nominal coordinates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 channel: station -> port plan",
+      "passed": true,
+      "detail": "3B"
+    },
+    {
+      "check": "7 exported bore exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 actual exported bore center",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 printed edge stops below acoustic face",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame clear courtyard 7 J1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 7 R3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 7 R1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 7 C3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 7 R2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 7 MK1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 7 C2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 7 C1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7 three component-face seats (4, 25)",
+      "passed": true,
+      "detail": 0.008199556825865083
+    },
+    {
+      "check": "7 three component-face seats (4, 30)",
+      "passed": true,
+      "detail": 0.008042477193185996
+    },
+    {
+      "check": "7 three component-face seats (26, 30)",
+      "passed": true,
+      "detail": 0.008042477193185994
+    },
+    {
+      "check": "7 no fourth seat under the real H1 (seat frame 26, 25)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 seat at real H2 clear of J1 courtyard",
+      "passed": true,
+      "detail": 9.025
+    },
+    {
+      "check": "7 seat at real H2 clear of R3 courtyard",
+      "passed": true,
+      "detail": 21.364
+    },
+    {
+      "check": "7 seat at real H2 clear of R1 courtyard",
+      "passed": true,
+      "detail": 15.83
+    },
+    {
+      "check": "7 seat at real H2 clear of C3 courtyard",
+      "passed": true,
+      "detail": 21.067
+    },
+    {
+      "check": "7 seat at real H2 clear of R2 courtyard",
+      "passed": true,
+      "detail": 15.751
+    },
+    {
+      "check": "7 seat at real H2 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.753
+    },
+    {
+      "check": "7 seat at real H2 clear of C2 courtyard",
+      "passed": true,
+      "detail": 11.8
+    },
+    {
+      "check": "7 seat at real H2 clear of C1 courtyard",
+      "passed": true,
+      "detail": 13.225
+    },
+    {
+      "check": "7 seat at real H4 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.746
+    },
+    {
+      "check": "7 seat at real H4 clear of R3 courtyard",
+      "passed": true,
+      "detail": 22.731
+    },
+    {
+      "check": "7 seat at real H4 clear of R1 courtyard",
+      "passed": true,
+      "detail": 16.516
+    },
+    {
+      "check": "7 seat at real H4 clear of C3 courtyard",
+      "passed": true,
+      "detail": 22.727
+    },
+    {
+      "check": "7 seat at real H4 clear of R2 courtyard",
+      "passed": true,
+      "detail": 17.23
+    },
+    {
+      "check": "7 seat at real H4 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 11.074
+    },
+    {
+      "check": "7 seat at real H4 clear of C2 courtyard",
+      "passed": true,
+      "detail": 14.252
+    },
+    {
+      "check": "7 seat at real H4 clear of C1 courtyard",
+      "passed": true,
+      "detail": 15.453
+    },
+    {
+      "check": "7 seat at real H3 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.25
+    },
+    {
+      "check": "7 seat at real H3 clear of R3 courtyard",
+      "passed": true,
+      "detail": 8.53
+    },
+    {
+      "check": "7 seat at real H3 clear of R1 courtyard",
+      "passed": true,
+      "detail": 7.038
+    },
+    {
+      "check": "7 seat at real H3 clear of C3 courtyard",
+      "passed": true,
+      "detail": 9.77
+    },
+    {
+      "check": "7 seat at real H3 clear of R2 courtyard",
+      "passed": true,
+      "detail": 8.68
+    },
+    {
+      "check": "7 seat at real H3 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.361
+    },
+    {
+      "check": "7 seat at real H3 clear of C2 courtyard",
+      "passed": true,
+      "detail": 13.336
+    },
+    {
+      "check": "7 seat at real H3 clear of C1 courtyard",
+      "passed": true,
+      "detail": 12.258
+    },
+    {
+      "check": "7_M2_4_head clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7_M2_4_head clear electronics Microphone_board_7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7_M2_4_shaft clear electronics Microphone_board_7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7_M2_4 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7_M2_4 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7_M2_4 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "7_M2_4 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "7_M2_4 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 12.001
+    },
+    {
+      "check": "7_M2_4 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7_M2_26_head clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7_M2_26_head clear electronics Microphone_board_7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7_M2_26_shaft clear electronics Microphone_board_7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7_M2_26 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7_M2_26 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7_M2_26 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "7_M2_26 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "7_M2_26 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 12.001
+    },
+    {
+      "check": "7_M2_26 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 tie slot 10",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7 tie slot 20",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7 foot top at 12.0 mm above the bed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 continuous seat column to bed (4, 25, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 continuous seat column to bed (4, 25, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 continuous seat column to bed (4, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 continuous seat column to bed (4, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 continuous seat column to bed (26, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 continuous seat column to bed (26, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 exact assessed nominal coordinates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 channel: station -> port plan",
+      "passed": true,
+      "detail": "3A"
+    },
+    {
+      "check": "8 exported bore exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 actual exported bore center",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 printed edge stops below acoustic face",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame clear courtyard 8 J1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 8 R3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 8 R1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 8 C3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 8 R2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 8 MK1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 8 C2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clear courtyard 8 C1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8 three component-face seats (4, 25)",
+      "passed": true,
+      "detail": 0.008199556825861366
+    },
+    {
+      "check": "8 three component-face seats (4, 30)",
+      "passed": true,
+      "detail": 0.008042477193190607
+    },
+    {
+      "check": "8 three component-face seats (26, 30)",
+      "passed": true,
+      "detail": 0.008042477193190609
+    },
+    {
+      "check": "8 no fourth seat under the real H1 (seat frame 26, 25)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 seat at real H2 clear of J1 courtyard",
+      "passed": true,
+      "detail": 9.025
+    },
+    {
+      "check": "8 seat at real H2 clear of R3 courtyard",
+      "passed": true,
+      "detail": 21.364
+    },
+    {
+      "check": "8 seat at real H2 clear of R1 courtyard",
+      "passed": true,
+      "detail": 15.83
+    },
+    {
+      "check": "8 seat at real H2 clear of C3 courtyard",
+      "passed": true,
+      "detail": 21.067
+    },
+    {
+      "check": "8 seat at real H2 clear of R2 courtyard",
+      "passed": true,
+      "detail": 15.751
+    },
+    {
+      "check": "8 seat at real H2 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.753
+    },
+    {
+      "check": "8 seat at real H2 clear of C2 courtyard",
+      "passed": true,
+      "detail": 11.8
+    },
+    {
+      "check": "8 seat at real H2 clear of C1 courtyard",
+      "passed": true,
+      "detail": 13.225
+    },
+    {
+      "check": "8 seat at real H4 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.746
+    },
+    {
+      "check": "8 seat at real H4 clear of R3 courtyard",
+      "passed": true,
+      "detail": 22.731
+    },
+    {
+      "check": "8 seat at real H4 clear of R1 courtyard",
+      "passed": true,
+      "detail": 16.516
+    },
+    {
+      "check": "8 seat at real H4 clear of C3 courtyard",
+      "passed": true,
+      "detail": 22.727
+    },
+    {
+      "check": "8 seat at real H4 clear of R2 courtyard",
+      "passed": true,
+      "detail": 17.23
+    },
+    {
+      "check": "8 seat at real H4 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 11.074
+    },
+    {
+      "check": "8 seat at real H4 clear of C2 courtyard",
+      "passed": true,
+      "detail": 14.252
+    },
+    {
+      "check": "8 seat at real H4 clear of C1 courtyard",
+      "passed": true,
+      "detail": 15.453
+    },
+    {
+      "check": "8 seat at real H3 clear of J1 courtyard",
+      "passed": true,
+      "detail": 13.25
+    },
+    {
+      "check": "8 seat at real H3 clear of R3 courtyard",
+      "passed": true,
+      "detail": 8.53
+    },
+    {
+      "check": "8 seat at real H3 clear of R1 courtyard",
+      "passed": true,
+      "detail": 7.038
+    },
+    {
+      "check": "8 seat at real H3 clear of C3 courtyard",
+      "passed": true,
+      "detail": 9.77
+    },
+    {
+      "check": "8 seat at real H3 clear of R2 courtyard",
+      "passed": true,
+      "detail": 8.68
+    },
+    {
+      "check": "8 seat at real H3 clear of MK1 courtyard",
+      "passed": true,
+      "detail": 9.361
+    },
+    {
+      "check": "8 seat at real H3 clear of C2 courtyard",
+      "passed": true,
+      "detail": 13.336
+    },
+    {
+      "check": "8 seat at real H3 clear of C1 courtyard",
+      "passed": true,
+      "detail": 12.258
+    },
+    {
+      "check": "8_M2_4_head clear electronics Microphone_board_8",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8_M2_4_shaft clear electronics Microphone_board_8",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8_M2_4 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8_M2_4 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8_M2_4 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "8_M2_4 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "8_M2_4 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "8_M2_4 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8_M2_26_head clear electronics Microphone_board_8",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8_M2_26_shaft clear electronics Microphone_board_8",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8_M2_26 pilot open along screw and >=1.5 mm below tip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8_M2_26 pilot diameter is m2_pilot_diameter_mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8_M2_26 thread engagement in solid PETG >=8 mm",
+      "passed": true,
+      "detail": 8.178
+    },
+    {
+      "check": "8_M2_26 solid column >= \u00d86.0 around pilot from screw tip to 1 mm below seat",
+      "passed": true,
+      "detail": 7.4
+    },
+    {
+      "check": "8_M2_26 pilot bottom >=5 mm above bed (no elephant-foot layers in the thread)",
+      "passed": true,
+      "detail": 44.0
+    },
+    {
+      "check": "8_M2_26 no cavity anywhere below the pilot (solid to the bed)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 tie slot 10",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8 tie slot 20",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8 foot top at 16.0 mm above the bed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 continuous seat column to bed (4, 25, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 continuous seat column to bed (4, 25, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 continuous seat column to bed (4, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 continuous seat column to bed (4, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 continuous seat column to bed (26, 30, -2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 continuous seat column to bed (26, 30, 2.65)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-66.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-62.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-58.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-54.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-50.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-46.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-42.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-38.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-34.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-30.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-26.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-22.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-18.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-14.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-10.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-6.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (-2.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (2.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (6.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (10.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (14.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (18.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (22.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (26.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (30.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (34.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (38.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (42.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (46.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (50.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (54.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (58.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (62.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member front_beam solid core to its allowed depth at (66.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -79.9)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -75.8)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -71.7)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -67.6)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -63.5)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -59.4)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -55.3)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -51.2)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -47.1)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -43.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -38.9)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -34.8)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -30.7)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -26.6)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -22.5)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -18.4)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -14.3)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -10.2)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -6.1)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, -2.01)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, 2.09)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, 6.19)",
+      "passed": true,
+      "detail": 8.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, 10.29)",
+      "passed": true,
+      "detail": 8.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, 14.39)",
+      "passed": true,
+      "detail": 8.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, 18.49)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_rail solid core to its allowed depth at (-66.0, 22.59)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -79.95)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -75.9)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -71.85)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -67.8)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -63.75)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -59.7)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -55.65)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -51.6)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -47.55)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -43.5)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -39.45)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -35.4)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -31.35)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -27.3)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -23.25)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -19.2)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -15.15)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -11.1)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -7.05)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, -3.0)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 1.05)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 5.1)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 9.15)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 13.2)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 17.25)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 21.3)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 25.35)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 29.4)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 33.45)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 37.5)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 41.55)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 45.6)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 49.65)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 53.7)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 57.75)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 61.8)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 65.85)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 69.9)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 73.95)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 78.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-3.0, 78.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (-1.5, 81.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member spine solid core to its allowed depth at (0.0, 84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (0.0, 84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (2.71, 80.5)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (5.42, 76.99)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (8.13, 73.49)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (10.84, 69.98)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (13.55, 66.48)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (16.26, 62.97)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (18.97, 59.47)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (21.68, 55.96)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (24.39, 52.46)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (24.39, 52.46)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (24.33, 48.06)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (24.27, 43.66)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (24.21, 39.26)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (24.15, 34.86)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (24.09, 30.46)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (24.09, 30.46)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (29.24, 28.96)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (34.4, 27.47)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (34.4, 27.47)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (34.67, 23.08)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (34.93, 18.68)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (35.2, 14.29)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (35.47, 9.9)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (35.74, 5.51)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (35.74, 5.51)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (37.83, 1.61)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (39.93, -2.28)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (42.03, -6.18)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (44.12, -10.07)",
+      "passed": true,
+      "detail": 10.5
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (46.22, -13.96)",
+      "passed": true,
+      "detail": 10.5
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (48.31, -17.86)",
+      "passed": true,
+      "detail": 10.5
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (50.41, -21.75)",
+      "passed": true,
+      "detail": 10.5
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (52.51, -25.65)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (54.6, -29.54)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (54.6, -29.54)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (55.0, -33.93)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (55.4, -38.31)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (55.79, -42.69)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (56.19, -47.07)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (56.59, -51.45)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (56.59, -51.45)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (57.76, -55.52)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (58.94, -59.59)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (60.12, -63.66)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (61.29, -67.73)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (62.47, -71.8)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (63.65, -75.86)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (64.82, -79.93)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member right_diagonal solid core to its allowed depth at (66.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (0.0, 84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-1.15, 80.09)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-2.3, 76.19)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-3.45, 72.28)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-4.6, 68.37)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-5.75, 64.47)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-6.9, 60.56)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-8.06, 56.65)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-9.21, 52.75)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-10.36, 48.84)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-11.51, 44.93)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-12.66, 41.03)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-13.81, 37.12)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-14.96, 33.21)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-16.11, 29.31)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-17.26, 25.4)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-18.41, 21.5)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-19.56, 17.59)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-20.71, 13.68)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-21.87, 9.78)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-23.02, 5.87)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-24.17, 1.96)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-25.32, -1.94)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-26.47, -5.85)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-26.47, -5.85)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-27.23, -10.18)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-28.0, -14.52)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-28.76, -18.85)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-29.53, -23.18)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-30.29, -27.52)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-30.29, -27.52)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-32.52, -31.05)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-34.75, -34.58)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-36.99, -38.11)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-39.22, -41.64)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-41.45, -45.17)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-43.68, -48.7)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-45.91, -52.23)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-48.15, -55.76)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-50.38, -59.29)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-52.61, -62.82)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-54.84, -66.35)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-57.07, -69.88)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-59.3, -73.41)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-61.54, -76.94)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-63.77, -80.47)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member left_diagonal solid core to its allowed depth at (-66.0, -84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-66.0, 0.63)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-61.8, 0.63)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-57.61, 0.63)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-53.41, 0.63)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-53.41, 0.63)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-48.92, -0.45)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-44.43, -1.53)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-39.94, -2.61)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-35.45, -3.69)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-30.96, -4.77)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-26.47, -5.85)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-26.47, -5.85)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-21.77, -6.08)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-17.08, -6.31)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-12.39, -6.54)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-7.69, -6.77)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-3.0, -7.0)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-3.0, -7.0)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (-0.7, -7.67)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (1.61, -8.34)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (1.61, -8.34)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (5.4, -6.8)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (9.19, -5.26)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (12.98, -3.72)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (16.78, -2.18)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (20.57, -0.65)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (24.36, 0.89)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (28.15, 2.43)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (31.94, 3.97)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member cross_tie solid core to its allowed depth at (35.74, 5.51)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member t7_t8 solid core to its allowed depth at (-66.0, 22.59)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t7_t8 solid core to its allowed depth at (-60.3, 22.59)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member t7_t8 solid core to its allowed depth at (-54.61, 22.59)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member t7_t8 solid core to its allowed depth at (-54.61, 22.59)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member t7_t8 solid core to its allowed depth at (-52.47, 26.74)",
+      "passed": true,
+      "detail": 12.0
+    },
+    {
+      "check": "frame member t7_t8 solid core to its allowed depth at (-50.34, 30.89)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t7_t8 solid core to its allowed depth at (-48.21, 35.04)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t7_t8 solid core to its allowed depth at (-46.08, 39.19)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-48.74, 61.03)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-44.99, 62.79)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-41.24, 64.56)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-37.49, 66.33)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-33.74, 68.09)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-29.99, 69.86)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-26.25, 71.63)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-22.5, 73.4)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-18.75, 75.16)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-15.0, 76.93)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-11.25, 78.7)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-7.5, 80.47)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (-3.75, 82.23)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "frame member t8_boss solid core to its allowed depth at (0.0, 84.0)",
+      "passed": true,
+      "detail": 16.0
+    },
+    {
+      "check": "rod boss solid around hole (-66.0, -84.0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "rod hole clear (-66.0, -84.0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "rod boss solid around hole (66.0, -84.0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "rod hole clear (66.0, -84.0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "rod boss solid around hole (0.0, 84.0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "rod hole clear (0.0, 84.0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 TP1_CLOCK 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1 TP2_DATA 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1 TP5_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1 TP3_1V8 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1 TP6_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2 TP1_CLOCK 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2 TP2_DATA 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2 TP5_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2 TP3_1V8 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2 TP6_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3 TP1_CLOCK 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3 TP2_DATA 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3 TP5_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3 TP3_1V8 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "3 TP6_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4 TP1_CLOCK 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4 TP2_DATA 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4 TP5_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4 TP3_1V8 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4 TP6_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5 TP1_CLOCK 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5 TP2_DATA 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5 TP5_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5 TP3_1V8 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5 TP6_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6 TP1_CLOCK 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6 TP2_DATA 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6 TP5_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6 TP3_1V8 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6 TP6_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7 TP1_CLOCK 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7 TP2_DATA 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7 TP5_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7 TP3_1V8 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7 TP6_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8 TP1_CLOCK 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8 TP2_DATA 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8 TP5_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8 TP3_1V8 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8 TP6_GND 20mm fine-tip approach clear Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0_shaft clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0_shaft clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0_shaft clear electronics Controller_board",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0_head clear electronics Controller_board",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0_carrier_washer clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0 locknut protrusion >=1mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller_0 worst-tip allowance +1mm clears Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0 conservative locknut protrusion >=1.5mm",
+      "passed": true,
+      "detail": 8.224499999999999
+    },
+    {
+      "check": "controller_1_shaft clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_1_shaft clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_1_shaft clear electronics Controller_board",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_1_head clear electronics Controller_board",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_1_carrier_washer clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_1 locknut protrusion >=1mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller_1 worst-tip allowance +1mm clears Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_1 conservative locknut protrusion >=1.5mm",
+      "passed": true,
+      "detail": 8.224499999999999
+    },
+    {
+      "check": "controller_2_shaft clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_2_shaft clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_2_shaft clear electronics Controller_board",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_2_head clear electronics Controller_board",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_2_carrier_washer clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_2 locknut protrusion >=1mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller_2 worst-tip allowance +1mm clears Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_2 conservative locknut protrusion >=1.5mm",
+      "passed": true,
+      "detail": 8.224499999999999
+    },
+    {
+      "check": "controller_3_shaft clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_3_shaft clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_3_shaft clear electronics Controller_board",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_3_head clear electronics Controller_board",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_3_carrier_washer clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_3 locknut protrusion >=1mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller_3 worst-tip allowance +1mm clears Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_3 conservative locknut protrusion >=1.5mm",
+      "passed": true,
+      "detail": 8.224499999999999
+    },
+    {
+      "check": "M3washer_0carrier_upper clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0carrier_upper clear rod Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0carrier_upper clear rod Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0carrier_lower clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0carrier_lower clear rod Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0carrier_lower clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0carrier_lower clear rod Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0frame_upper clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0frame_upper clear rod Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0frame_upper clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0frame_upper clear rod Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0frame_lower clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0frame_lower clear rod Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0frame_lower clear rod Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3footnut_0 clear fixture Bench_foot_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3footnut_0 clear rod Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "rod 0 frame clamp faces touch the boss",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "M3washer_1carrier_upper clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1carrier_upper clear rod Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1carrier_upper clear rod Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1carrier_lower clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1carrier_lower clear rod Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1carrier_lower clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1carrier_lower clear rod Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1frame_upper clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1frame_upper clear rod Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1frame_upper clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1frame_upper clear rod Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1frame_lower clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1frame_lower clear rod Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1frame_lower clear rod Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3footnut_1 clear fixture Bench_foot_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3footnut_1 clear rod Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "rod 1 frame clamp faces touch the boss",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "M3washer_2carrier_upper clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2carrier_upper clear rod Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2carrier_upper clear rod Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2carrier_lower clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2carrier_lower clear rod Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2carrier_lower clear fixture Controller_carrier",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2carrier_lower clear rod Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2frame_upper clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2frame_upper clear rod Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2frame_upper clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2frame_upper clear rod Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2frame_lower clear fixture Array_frame",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2frame_lower clear rod Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2frame_lower clear rod Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3footnut_2 clear fixture Bench_foot_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3footnut_2 clear rod Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "rod 2 frame clamp faces touch the boss",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 cable controller mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 cable controller departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 cable module departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 cable module mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 route length plus20mm slack consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 screened cable within145mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 cable controller mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 cable controller departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 cable module departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 cable module mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 route length plus20mm slack consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "2 screened cable within145mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 cable controller mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 cable controller departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 cable module departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 cable module mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 route length plus20mm slack consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3 screened cable within145mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 cable controller mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 cable controller departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 cable module departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 cable module mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 route length plus20mm slack consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "4 screened cable within145mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 cable controller mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 cable controller departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 cable module departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 cable module mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 route length plus20mm slack consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5 screened cable within145mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 cable controller mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 cable controller departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 cable module departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 cable module mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 route length plus20mm slack consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "6 screened cable within145mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 cable controller mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 cable controller departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 cable module departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 cable module mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 route length plus20mm slack consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7 screened cable within145mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 cable controller mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 cable controller departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 cable module departure matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 cable module mouth matches operating pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 route length plus20mm slack consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "8 screened cable within145mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame clears cable (0, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier clears cable (0, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (1, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier clears cable (1, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (1, 2)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (1, 3)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (2, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier clears cable (2, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (2, 2)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (3, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier clears cable (3, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (3, 2)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (4, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier clears cable (4, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (4, 2)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (4, 3)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (5, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier clears cable (5, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (5, 2)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (5, 3)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (6, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier clears cable (6, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (7, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier clears cable (7, 1)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame clears cable (7, 2)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Controller_carrier expanded antenna exclusion",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1_M2_4_shaft hardware pair 1_M2_4_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "1_M2_26_shaft hardware pair 1_M2_26_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2_M2_4_shaft hardware pair 2_M2_4_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "2_M2_26_shaft hardware pair 2_M2_26_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4_M2_4_shaft hardware pair 4_M2_4_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "4_M2_26_shaft hardware pair 4_M2_26_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5_M2_4_shaft hardware pair 5_M2_4_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "5_M2_26_shaft hardware pair 5_M2_26_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6_M2_4_shaft hardware pair 6_M2_4_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "6_M2_26_shaft hardware pair 6_M2_26_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7_M2_4_shaft hardware pair 7_M2_4_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "7_M2_26_shaft hardware pair 7_M2_26_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8_M2_4_shaft hardware pair 8_M2_4_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "8_M2_26_shaft hardware pair 8_M2_26_head",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0_head hardware pair controller_0_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0_nut hardware pair controller_0_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0_carrier_washer hardware pair controller_0_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_0_carrier_washer hardware pair controller_0_nut",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_1_head hardware pair controller_1_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_1_nut hardware pair controller_1_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_1_carrier_washer hardware pair controller_1_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_1_carrier_washer hardware pair controller_1_nut",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_2_head hardware pair controller_2_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_2_nut hardware pair controller_2_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_2_carrier_washer hardware pair controller_2_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_2_carrier_washer hardware pair controller_2_nut",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_3_head hardware pair controller_3_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_3_nut hardware pair controller_3_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_3_carrier_washer hardware pair controller_3_shaft",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "controller_3_carrier_washer hardware pair controller_3_nut",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0carrier_upper hardware pair Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0carrier_upper hardware pair Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0carrier_upper hardware pair M3washer_0carrier_upper",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0carrier_lower hardware pair Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0carrier_lower hardware pair Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0carrier_lower hardware pair M3washer_0carrier_lower",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0frame_upper hardware pair Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0frame_upper hardware pair Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0frame_upper hardware pair M3washer_0frame_upper",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_0frame_lower hardware pair Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0frame_lower hardware pair Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_0frame_lower hardware pair M3washer_0frame_lower",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3footnut_0 hardware pair Metal_M3_stand_rod_1",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1carrier_upper hardware pair Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1carrier_upper hardware pair Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1carrier_upper hardware pair M3washer_1carrier_upper",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1carrier_lower hardware pair Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1carrier_lower hardware pair Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1carrier_lower hardware pair M3washer_1carrier_lower",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1frame_upper hardware pair Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1frame_upper hardware pair Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1frame_upper hardware pair M3washer_1frame_upper",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_1frame_lower hardware pair Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1frame_lower hardware pair Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_1frame_lower hardware pair M3washer_1frame_lower",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3footnut_1 hardware pair Metal_M3_stand_rod_2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2carrier_upper hardware pair Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2carrier_upper hardware pair Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2carrier_upper hardware pair M3washer_2carrier_upper",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2carrier_lower hardware pair Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2carrier_lower hardware pair Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2carrier_lower hardware pair M3washer_2carrier_lower",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2frame_upper hardware pair Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2frame_upper hardware pair Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2frame_upper hardware pair M3washer_2frame_upper",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3washer_2frame_lower hardware pair Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2frame_lower hardware pair Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3nut_2frame_lower hardware pair M3washer_2frame_lower",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "M3footnut_2 hardware pair Metal_M3_stand_rod_3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "microphone geometry unchanged from assessed layout",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "controller raised exactly3mm for cable clearance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Array_frame upward acoustic clearance 2",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame upward acoustic clearance 3",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Array_frame upward acoustic clearance 7",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "check": "evaluated coordinate CSV hash unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "evaluated coordinates exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "1 channel: evaluated port 4B is the physical jack now labelled 2B",
+      "passed": true,
+      "detail": "2B"
+    },
+    {
+      "check": "2 channel: evaluated port 4A is the physical jack now labelled 2A",
+      "passed": true,
+      "detail": "2A"
+    },
+    {
+      "check": "3 channel: evaluated port 3B is the physical jack now labelled 1B",
+      "passed": true,
+      "detail": "1B"
+    },
+    {
+      "check": "4 channel: evaluated port 3A is the physical jack now labelled 1A",
+      "passed": true,
+      "detail": "1A"
+    },
+    {
+      "check": "5 channel: evaluated port 2B is the physical jack now labelled 4B",
+      "passed": true,
+      "detail": "4B"
+    },
+    {
+      "check": "6 channel: evaluated port 2A is the physical jack now labelled 4A",
+      "passed": true,
+      "detail": "4A"
+    },
+    {
+      "check": "7 channel: evaluated port 1B is the physical jack now labelled 3B",
+      "passed": true,
+      "detail": "3B"
+    },
+    {
+      "check": "8 channel: evaluated port 1A is the physical jack now labelled 3A",
+      "passed": true,
+      "detail": "3A"
+    },
+    {
+      "check": "mirrored-CAD mouth 1A and real 3A are the same jack (<=0.12 mm)",
+      "passed": true,
+      "detail": 0.12
+    },
+    {
+      "check": "mirrored-CAD mouth 1B and real 3B are the same jack (<=0.12 mm)",
+      "passed": true,
+      "detail": 0.12
+    },
+    {
+      "check": "mirrored-CAD mouth 2A and real 4A are the same jack (<=0.12 mm)",
+      "passed": true,
+      "detail": 0.12
+    },
+    {
+      "check": "mirrored-CAD mouth 2B and real 4B are the same jack (<=0.12 mm)",
+      "passed": true,
+      "detail": 0.12
+    },
+    {
+      "check": "mirrored-CAD mouth 3A and real 1A are the same jack (<=0.12 mm)",
+      "passed": true,
+      "detail": 0.12
+    },
+    {
+      "check": "mirrored-CAD mouth 3B and real 1B are the same jack (<=0.12 mm)",
+      "passed": true,
+      "detail": 0.12
+    },
+    {
+      "check": "mirrored-CAD mouth 4A and real 2A are the same jack (<=0.12 mm)",
+      "passed": true,
+      "detail": 0.12
+    },
+    {
+      "check": "mirrored-CAD mouth 4B and real 2B are the same jack (<=0.12 mm)",
+      "passed": true,
+      "detail": 0.12
+    },
+    {
+      "check": "v9 vs v8 station 1 acoustic port identical",
+      "passed": true,
+      "detail": [
+        [
+          62.595404,
+          -40.186381,
+          32.0
+        ],
+        [
+          62.595404,
+          -40.186381,
+          32.0
+        ]
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 1 clamp holes = v8 + seat shift -0.64 mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 1 board outline = v8 + seat shift (every outline vertex)",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check": "v9 vs v8 station 1 board yaw identical",
+      "passed": true,
+      "detail": [
+        -84.83180000000002,
+        -84.83180000000002
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 1 CSV port and yaw identical; channel = v8 label relabelled",
+      "passed": true,
+      "detail": [
+        "2B",
+        "4B"
+      ]
+    },
+    {
+      "check": "as built station 1: port = assessed + 0.64 mm along seat-frame +x",
+      "passed": true,
+      "detail": 0.64
+    },
+    {
+      "check": "as built station 1: board outline identical to v8 (same seats)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 2 acoustic port identical",
+      "passed": true,
+      "detail": [
+        [
+          10.10617,
+          -18.58106,
+          -0.0
+        ],
+        [
+          10.10617,
+          -18.58106,
+          -0.0
+        ]
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 2 clamp holes = v8 + seat shift -0.64 mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 2 board outline = v8 + seat shift (every outline vertex)",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check": "v9 vs v8 station 2 board yaw identical",
+      "passed": true,
+      "detail": [
+        -82.05450000000003,
+        -82.05450000000003
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 2 CSV port and yaw identical; channel = v8 label relabelled",
+      "passed": true,
+      "detail": [
+        "2A",
+        "4A"
+      ]
+    },
+    {
+      "check": "as built station 2: port = assessed + 0.64 mm along seat-frame +x",
+      "passed": true,
+      "detail": 0.64
+    },
+    {
+      "check": "as built station 2: board outline identical to v8 (same seats)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 3 acoustic port identical",
+      "passed": true,
+      "detail": [
+        [
+          42.073372,
+          16.594798,
+          -0.0
+        ],
+        [
+          42.073372,
+          16.594798,
+          -0.0
+        ]
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 3 clamp holes = v8 + seat shift -0.64 mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 3 board outline = v8 + seat shift (every outline vertex)",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check": "v9 vs v8 station 3 board yaw identical",
+      "passed": true,
+      "detail": [
+        -86.51050000000006,
+        -86.51050000000006
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 3 CSV port and yaw identical; channel = v8 label relabelled",
+      "passed": true,
+      "detail": [
+        "1B",
+        "3B"
+      ]
+    },
+    {
+      "check": "as built station 3: port = assessed + 0.64 mm along seat-frame +x",
+      "passed": true,
+      "detail": 0.64
+    },
+    {
+      "check": "as built station 3: board outline identical to v8 (same seats)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 4 acoustic port identical",
+      "passed": true,
+      "detail": [
+        [
+          31.232032,
+          41.044327,
+          32.0
+        ],
+        [
+          31.232032,
+          41.044327,
+          32.0
+        ]
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 4 clamp holes = v8 + seat shift -0.64 mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 4 board outline = v8 + seat shift (every outline vertex)",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check": "v9 vs v8 station 4 board yaw identical",
+      "passed": true,
+      "detail": [
+        89.2161,
+        89.2161
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 4 CSV port and yaw identical; channel = v8 label relabelled",
+      "passed": true,
+      "detail": [
+        "1A",
+        "3A"
+      ]
+    },
+    {
+      "check": "as built station 4: port = assessed + 0.64 mm along seat-frame +x",
+      "passed": true,
+      "detail": 0.64
+    },
+    {
+      "check": "as built station 4: board outline identical to v8 (same seats)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 5 acoustic port identical",
+      "passed": true,
+      "detail": [
+        [
+          -14.55011,
+          -57.932125,
+          31.99
+        ],
+        [
+          -14.55011,
+          -57.932125,
+          31.99
+        ]
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 5 clamp holes = v8 + seat shift -0.64 mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 5 board outline = v8 + seat shift (every outline vertex)",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check": "v9 vs v8 station 5 board yaw identical",
+      "passed": true,
+      "detail": [
+        -88.61359999999999,
+        -88.61359999999999
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 5 CSV port and yaw identical; channel = v8 label relabelled",
+      "passed": true,
+      "detail": [
+        "4B",
+        "2B"
+      ]
+    },
+    {
+      "check": "as built station 5: port = assessed + 0.64 mm along seat-frame +x",
+      "passed": true,
+      "detail": 0.64
+    },
+    {
+      "check": "as built station 5: board outline identical to v8 (same seats)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 6 acoustic port identical",
+      "passed": true,
+      "detail": [
+        [
+          -35.217722,
+          -15.151734,
+          32.0
+        ],
+        [
+          -35.217722,
+          -15.151734,
+          32.0
+        ]
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 6 clamp holes = v8 + seat shift -0.64 mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 6 board outline = v8 + seat shift (every outline vertex)",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check": "v9 vs v8 station 6 board yaw identical",
+      "passed": true,
+      "detail": [
+        79.99420000000003,
+        79.99420000000003
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 6 CSV port and yaw identical; channel = v8 label relabelled",
+      "passed": true,
+      "detail": [
+        "4A",
+        "2A"
+      ]
+    },
+    {
+      "check": "as built station 6: port = assessed + 0.64 mm along seat-frame +x",
+      "passed": true,
+      "detail": 0.64
+    },
+    {
+      "check": "as built station 6: board outline identical to v8 (same seats)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 7 acoustic port identical",
+      "passed": true,
+      "detail": [
+        [
+          -61.0135,
+          11.54813,
+          0.00113
+        ],
+        [
+          -61.0135,
+          11.54813,
+          0.00113
+        ]
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 7 clamp holes = v8 + seat shift -0.64 mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 7 board outline = v8 + seat shift (every outline vertex)",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check": "v9 vs v8 station 7 board yaw identical",
+      "passed": true,
+      "detail": [
+        -86.88009999999998,
+        -86.88009999999998
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 7 CSV port and yaw identical; channel = v8 label relabelled",
+      "passed": true,
+      "detail": [
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "check": "as built station 7: port = assessed + 0.64 mm along seat-frame +x",
+      "passed": true,
+      "detail": 0.64
+    },
+    {
+      "check": "as built station 7: board outline identical to v8 (same seats)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 8 acoustic port identical",
+      "passed": true,
+      "detail": [
+        [
+          -54.397908,
+          49.577474,
+          32.0
+        ],
+        [
+          -54.397908,
+          49.577474,
+          32.0
+        ]
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 8 clamp holes = v8 + seat shift -0.64 mm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "v9 vs v8 station 8 board outline = v8 + seat shift (every outline vertex)",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check": "v9 vs v8 station 8 board yaw identical",
+      "passed": true,
+      "detail": [
+        -83.04910000000001,
+        -83.04910000000001
+      ]
+    },
+    {
+      "check": "v9 vs v8 station 8 CSV port and yaw identical; channel = v8 label relabelled",
+      "passed": true,
+      "detail": [
+        "3A",
+        "1A"
+      ]
+    },
+    {
+      "check": "as built station 8: port = assessed + 0.64 mm along seat-frame +x",
+      "passed": true,
+      "detail": 0.64
+    },
+    {
+      "check": "as built station 8: board outline identical to v8 (same seats)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "pairwise port distance (1, 2) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        65.160645,
+        65.160645,
+        65.160645
+      ]
+    },
+    {
+      "check": "pairwise port distance (1, 3) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        68.331955,
+        68.331955,
+        68.331955
+      ]
+    },
+    {
+      "check": "pairwise port distance (1, 4) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        87.075192,
+        87.075192,
+        87.075192
+      ]
+    },
+    {
+      "check": "pairwise port distance (1, 5) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        79.160229,
+        79.160229,
+        79.160229
+      ]
+    },
+    {
+      "check": "pairwise port distance (1, 6) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        100.966041,
+        100.966041,
+        100.966041
+      ]
+    },
+    {
+      "check": "pairwise port distance (1, 7) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        137.766283,
+        137.766283,
+        137.766283
+      ]
+    },
+    {
+      "check": "pairwise port distance (1, 8) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        147.461808,
+        147.461808,
+        147.461808
+      ]
+    },
+    {
+      "check": "pairwise port distance (2, 3) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        47.531495,
+        47.531495,
+        47.531495
+      ]
+    },
+    {
+      "check": "pairwise port distance (2, 4) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        70.890682,
+        70.890682,
+        70.890682
+      ]
+    },
+    {
+      "check": "pairwise port distance (2, 5) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        56.389703,
+        56.389703,
+        56.389703
+      ]
+    },
+    {
+      "check": "pairwise port distance (2, 6) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        55.587908,
+        55.587908,
+        55.587908
+      ]
+    },
+    {
+      "check": "pairwise port distance (2, 7) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        77.238433,
+        77.238433,
+        77.238433
+      ]
+    },
+    {
+      "check": "pairwise port distance (2, 8) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        99.148181,
+        99.148181,
+        99.148181
+      ]
+    },
+    {
+      "check": "pairwise port distance (3, 4) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        41.705085,
+        41.705085,
+        41.705085
+      ]
+    },
+    {
+      "check": "pairwise port distance (3, 5) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        98.913301,
+        98.913301,
+        98.913301
+      ]
+    },
+    {
+      "check": "pairwise port distance (3, 6) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        89.474888,
+        89.474888,
+        89.474888
+      ]
+    },
+    {
+      "check": "pairwise port distance (3, 7) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        103.210329,
+        103.210329,
+        103.210329
+      ]
+    },
+    {
+      "check": "pairwise port distance (3, 8) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        106.857685,
+        106.857685,
+        106.857685
+      ]
+    },
+    {
+      "check": "pairwise port distance (4, 5) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        109.052018,
+        109.052018,
+        109.052018
+      ]
+    },
+    {
+      "check": "pairwise port distance (4, 6) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        87.026244,
+        87.026244,
+        87.026244
+      ]
+    },
+    {
+      "check": "pairwise port distance (4, 7) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        101.996037,
+        101.996037,
+        101.996037
+      ]
+    },
+    {
+      "check": "pairwise port distance (4, 8) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        86.054059,
+        86.054059,
+        86.054059
+      ]
+    },
+    {
+      "check": "pairwise port distance (5, 6) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        47.51118,
+        47.51118,
+        47.51118
+      ]
+    },
+    {
+      "check": "pairwise port distance (5, 7) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        89.496594,
+        89.496594,
+        89.496594
+      ]
+    },
+    {
+      "check": "pairwise port distance (5, 8) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        114.65671,
+        114.65671,
+        114.65671
+      ]
+    },
+    {
+      "check": "pairwise port distance (6, 7) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        49.012576,
+        49.012576,
+        49.012576
+      ]
+    },
+    {
+      "check": "pairwise port distance (6, 8) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        67.511109,
+        67.511109,
+        67.511109
+      ]
+    },
+    {
+      "check": "pairwise port distance (7, 8) identical to v8 and assessed layout",
+      "passed": true,
+      "detail": [
+        50.139054,
+        50.139054,
+        50.139054
+      ]
+    }
+  ],
+  "limitations": [
+    "Readback uses separate coordinate algebra; conservative electronics/cable dimensions are shared inputs.",
+    "No slicer, measured printer tolerances or acoustic scattering model here; stiffness is in stiffness-study.json (beam model)."
+  ],
+  "removed_v8_checks": {
+    "tower key / receiver and crossbar key checks": "v9 has no printed keys: towers and crossbars are one printed part with the frame.",
+    "tower M3 screw, washer, locknut envelopes and locking engagement": "the 16 tower screws, 16 locknuts and 32 washers are gone.",
+    "crossbar joint screw, washer and locknut envelopes": "the 8 crossbar screws, locknuts and 16 washers are gone (crossbars are integral).",
+    "M2 nut protrusion and nut side-passage insertion": "no M2 nuts or nut passages; screws thread into pilots (new engagement checks).",
+    "tower pair separation >=0.5 mm": "towers are fused into one solid; replaced by one-solid and seat-column-to-bed checks.",
+    "tower starts directly on frame / seat wall bears on bank": "replaced by continuous seat columns from every seat to the print bed.",
+    "brace joined to rail / continuous beam core / support between brace endpoints": "v8 slat-and-rail layout is gone; replaced by member-core checks along every v9 frame path.",
+    "16 unique print models": "v9 exports 5 STLs (one-piece frame, carrier, foot, two trial-tower cuts)."
+  },
+  "frame_member_core_samples": {
+    "samples": 254,
+    "full_depth_samples": 215,
+    "depth_mm": 16.0
+  },
+  "mic_geometry_vs_v8": {
+    "v8_reference": "optimized-fixtures-v8/variants/long-05/output/optimized-fixture-v8-long-05.FCStd",
+    "v8_reference_sha256": "f5870f4db6d355b475b14fa937af9eb8ac746fe66ac494708bcf74a770f16ef6",
+    "max_port_difference_mm": 7.944109290391274e-15,
+    "max_pairwise_difference_mm": 2.842170943040401e-14,
+    "seat_shift_mm": -0.6400000000000006,
+    "stations": [
+      {
+        "station": 1,
+        "tower_shift_from_da116f5_xy_mm": [
+          -0.057651,
+          0.637398
+        ],
+        "as_built_port_offset_mm": 0.64
+      },
+      {
+        "station": 2,
+        "tower_shift_from_da116f5_xy_mm": [
+          -0.088468,
+          0.633856
+        ],
+        "as_built_port_offset_mm": 0.64
+      },
+      {
+        "station": 3,
+        "tower_shift_from_da116f5_xy_mm": [
+          -0.038954,
+          0.638813
+        ],
+        "as_built_port_offset_mm": 0.64
+      },
+      {
+        "station": 4,
+        "tower_shift_from_da116f5_xy_mm": [
+          0.008756,
+          0.63994
+        ],
+        "as_built_port_offset_mm": 0.64
+      },
+      {
+        "station": 5,
+        "tower_shift_from_da116f5_xy_mm": [
+          0.015485,
+          -0.639813
+        ],
+        "as_built_port_offset_mm": 0.64
+      },
+      {
+        "station": 6,
+        "tower_shift_from_da116f5_xy_mm": [
+          -0.111199,
+          -0.630266
+        ],
+        "as_built_port_offset_mm": 0.64
+      },
+      {
+        "station": 7,
+        "tower_shift_from_da116f5_xy_mm": [
+          0.034832,
+          -0.639051
+        ],
+        "as_built_port_offset_mm": 0.64
+      },
+      {
+        "station": 8,
+        "tower_shift_from_da116f5_xy_mm": [
+          0.077452,
+          -0.635296
+        ],
+        "as_built_port_offset_mm": 0.64
+      }
+    ],
+    "as_built_max_pairwise_change_mm": 1.1573203457926127,
+    "pairs": [
+      {
+        "stations": [
+          1,
+          2
+        ],
+        "v9_mm": 65.16064505064496,
+        "v8_mm": 65.16064505064496,
+        "assessed_mm": 65.16064505064494,
+        "as_built_mm": 65.13699856151686
+      },
+      {
+        "stations": [
+          1,
+          3
+        ],
+        "v9_mm": 68.33195531041558,
+        "v8_mm": 68.33195531041558,
+        "assessed_mm": 68.33195531041557,
+        "as_built_mm": 68.33639694252993
+      },
+      {
+        "stations": [
+          1,
+          4
+        ],
+        "v9_mm": 87.07519228835359,
+        "v8_mm": 87.07519228835358,
+        "assessed_mm": 87.07519228835359,
+        "as_built_mm": 87.09676258253027
+      },
+      {
+        "stations": [
+          1,
+          5
+        ],
+        "v9_mm": 79.16022912219854,
+        "v8_mm": 79.16022912219853,
+        "assessed_mm": 79.16022912219853,
+        "as_built_mm": 78.95525682370753
+      },
+      {
+        "stations": [
+          1,
+          6
+        ],
+        "v9_mm": 100.96604057795653,
+        "v8_mm": 100.96604057795653,
+        "assessed_mm": 100.96604057795653,
+        "as_built_mm": 101.23609492909746
+      },
+      {
+        "stations": [
+          1,
+          7
+        ],
+        "v9_mm": 137.76628257901544,
+        "v8_mm": 137.7662825790154,
+        "assessed_mm": 137.76628257901544,
+        "as_built_mm": 138.3333764532859
+      },
+      {
+        "stations": [
+          1,
+          8
+        ],
+        "v9_mm": 147.4618078775755,
+        "v8_mm": 147.46180787757547,
+        "assessed_mm": 147.4618078775755,
+        "as_built_mm": 148.346617704024
+      },
+      {
+        "stations": [
+          2,
+          3
+        ],
+        "v9_mm": 47.531494691273316,
+        "v8_mm": 47.531494691273316,
+        "assessed_mm": 47.53149469127332,
+        "as_built_mm": 47.49453715039065
+      },
+      {
+        "stations": [
+          2,
+          4
+        ],
+        "v9_mm": 70.89068200638329,
+        "v8_mm": 70.89068200638329,
+        "assessed_mm": 70.89068200638329,
+        "as_built_mm": 70.85665018285285
+      },
+      {
+        "stations": [
+          2,
+          5
+        ],
+        "v9_mm": 56.389702869716984,
+        "v8_mm": 56.38970286971698,
+        "assessed_mm": 56.389702869716984,
+        "as_built_mm": 55.554634009221004
+      },
+      {
+        "stations": [
+          2,
+          6
+        ],
+        "v9_mm": 55.587907723589794,
+        "v8_mm": 55.587907723589794,
+        "assessed_mm": 55.58790772358979,
+        "as_built_mm": 55.66168955943629
+      },
+      {
+        "stations": [
+          2,
+          7
+        ],
+        "v9_mm": 77.23843291681402,
+        "v8_mm": 77.23843291681402,
+        "assessed_mm": 77.23843291681402,
+        "as_built_mm": 77.85661503678934
+      },
+      {
+        "stations": [
+          2,
+          8
+        ],
+        "v9_mm": 99.14818069326785,
+        "v8_mm": 99.14818069326785,
+        "assessed_mm": 99.14818069326786,
+        "as_built_mm": 100.13197355196816
+      },
+      {
+        "stations": [
+          3,
+          4
+        ],
+        "v9_mm": 41.70508524071441,
+        "v8_mm": 41.70508524071441,
+        "assessed_mm": 41.705085240714425,
+        "as_built_mm": 41.716852696539505
+      },
+      {
+        "stations": [
+          3,
+          5
+        ],
+        "v9_mm": 98.91330092340985,
+        "v8_mm": 98.91330092340984,
+        "assessed_mm": 98.91330092340985,
+        "as_built_mm": 97.98499800083793
+      },
+      {
+        "stations": [
+          3,
+          6
+        ],
+        "v9_mm": 89.47488799210049,
+        "v8_mm": 89.47488799210049,
+        "assessed_mm": 89.4748879921005,
+        "as_built_mm": 88.96980333433837
+      },
+      {
+        "stations": [
+          3,
+          7
+        ],
+        "v9_mm": 103.21032942060133,
+        "v8_mm": 103.21032942060133,
+        "assessed_mm": 103.21032942060135,
+        "as_built_mm": 103.22947921451903
+      },
+      {
+        "stations": [
+          3,
+          8
+        ],
+        "v9_mm": 106.85768461926209,
+        "v8_mm": 106.85768461926209,
+        "assessed_mm": 106.8576846192621,
+        "as_built_mm": 107.3625093832825
+      },
+      {
+        "stations": [
+          4,
+          5
+        ],
+        "v9_mm": 109.05201844405018,
+        "v8_mm": 109.05201844405018,
+        "assessed_mm": 109.0520184440502,
+        "as_built_mm": 107.89469809825759
+      },
+      {
+        "stations": [
+          4,
+          6
+        ],
+        "v9_mm": 87.02624373652598,
+        "v8_mm": 87.02624373652598,
+        "assessed_mm": 87.02624373652598,
+        "as_built_mm": 86.11905640105815
+      },
+      {
+        "stations": [
+          4,
+          7
+        ],
+        "v9_mm": 101.99603677696375,
+        "v8_mm": 101.99603677696375,
+        "assessed_mm": 101.99603677696375,
+        "as_built_mm": 101.65720885354705
+      },
+      {
+        "stations": [
+          4,
+          8
+        ],
+        "v9_mm": 86.05405943373228,
+        "v8_mm": 86.05405943373228,
+        "assessed_mm": 86.05405943373226,
+        "as_built_mm": 86.25810407084391
+      },
+      {
+        "stations": [
+          5,
+          6
+        ],
+        "v9_mm": 47.51117998554056,
+        "v8_mm": 47.51117998554056,
+        "assessed_mm": 47.51117998554055,
+        "as_built_mm": 47.447603043398225
+      },
+      {
+        "stations": [
+          5,
+          7
+        ],
+        "v9_mm": 89.49659406509525,
+        "v8_mm": 89.49659406509525,
+        "assessed_mm": 89.49659406509525,
+        "as_built_mm": 89.50604928810445
+      },
+      {
+        "stations": [
+          5,
+          8
+        ],
+        "v9_mm": 114.65670965540897,
+        "v8_mm": 114.65670965540896,
+        "assessed_mm": 114.65670965540899,
+        "as_built_mm": 114.67402631918905
+      },
+      {
+        "stations": [
+          6,
+          7
+        ],
+        "v9_mm": 49.01257561056434,
+        "v8_mm": 49.01257561056434,
+        "assessed_mm": 49.01257561056435,
+        "as_built_mm": 49.09436925412908
+      },
+      {
+        "stations": [
+          6,
+          8
+        ],
+        "v9_mm": 67.51110905958653,
+        "v8_mm": 67.51110905958653,
+        "assessed_mm": 67.51110905958654,
+        "as_built_mm": 67.56976691416457
+      },
+      {
+        "stations": [
+          7,
+          8
+        ],
+        "v9_mm": 50.13905441812477,
+        "v8_mm": 50.13905441812477,
+        "assessed_mm": 50.13905441812477,
+        "as_built_mm": 50.130600237872684
+      }
+    ]
+  },
+  "verification_script_sha256": "1d1238e58d766750dfd8abb14653ee8f1e419df606ff378116b5054851309a0a",
+  "artifact_sha256": {
+    "array-frame-one-piece.step": "e94ebc9a870b7da635451bba6d520d0094ce41346aa9a7ed6cba1c45451fe2d6",
+    "array-frame-one-piece.stl": "d577093de5e0e15e3bad876af48760aaa905279308e709d5cf34cc5b37523602",
+    "as-built-microphone-coordinates.csv": "c38a94102d11fa511285d351caa1661b2c4a27b232f0ece2a839d418dc858e48",
+    "assembly-reference.step": "66e0a873b0487738a76a83f12e54c9c1316243d3bef71070ba94dffa33c9aa23",
+    "bench-foot-print-three.step": "644fe617d2a295f6569fd690412fb912e2ea012a51e9677376be986450a60417",
+    "bench-foot-print-three.stl": "1155aed9ebb9016b0057240a68aceab4acc3b0ee3b58c402e53aec1824d3e33f",
+    "calibration-registration-template.csv": "585657434ca8f381df9c71466a3c464d9fb39f03fb5ea6b5296a9d1acccffc58",
+    "controller-carrier.step": "f59e0072c59bec0726d0f13b73c32119d419d1c9f5f2f7af8954582f8fd28250",
+    "controller-carrier.stl": "cbae3a88194b017be5b58409a0ef9c2a14befc1f2f2d9f02962dce75a6a3b57a",
+    "fastener-bom.csv": "3a744f9b2c454434d1971a87b211e4c744bdf50df84b2fa9de49e287e4da7ff2",
+    "nominal-microphone-coordinates.csv": "27d70fb347b4573a31842b963809acbf76bca86c947b49081d1f5d8da3b40586",
+    "optimized-fixture-v9-long-05.FCStd": "9a5e7cbb4b4e243a9635f4d5c891ce43853dbaf3bf4c1aa06d38c44175f3725d",
+    "optional-check-datums.csv": "1ea2a5f2cd194f521dc7494158ed70ec2574076fad73cb24c50ef674d3a53e90",
+    "print-plan.csv": "5f1f59e80be837553afa3061424749d96faf222c46bb5801e0ff91b9261d194f",
+    "station-1-trial-tower-test-only.step": "908c967f2dd2947eab704093087d5c08f0827f567f0a2a9e94688e4b4cdd931d",
+    "station-1-trial-tower-test-only.stl": "bdf7922b405d0429f46280d19b41034a423f5414c12de9f6dfd29fd8fdd3a99f",
+    "station-3-trial-tower-test-only.step": "817c899b39aacec2d33d9ca1874183af8a6487c759c745c2d9597adeea560fe1",
+    "station-3-trial-tower-test-only.stl": "75fd1bebcaa0f7d8e0f4bede4217b1b00a54f0970680bd16d90ce5b2ddcf9c6d"
+  },
+  "source_builder_checks": 190,
+  "hardware_envelopes_checked": 75
+}

@@ -1,0 +1,128 @@
+
+================ F_Cu
+--- release Gerber
+  # 19 flash  DARK  R,0.55X0.85                                  pos=(12.5, 22.15) bbox_top=[12.225, 21.725, 12.775, 22.575] area=0.46750 {'.P': ('MK1', '1'), '.N': ('/MIC_DATA',)}
+  # 20 flash  DARK  R,0.55X0.85                                  pos=(13.2, 22.15) bbox_top=[12.925, 21.725, 13.475, 22.575] area=0.46750 {'.P': ('MK1', '2'), '.N': ('+1V8_MIC',)}
+  # 21 flash  DARK  R,0.55X0.85                                  pos=(12.5, 23.85) bbox_top=[12.225, 23.425, 12.775, 24.275] area=0.46750 {'.P': ('MK1', '3'), '.N': ('/MIC_CLK',)}
+  # 22 flash  DARK  R,0.55X0.85                                  pos=(13.2, 23.85) bbox_top=[12.925, 23.425, 13.475, 24.275] area=0.46750 {'.P': ('MK1', '4'), '.N': ('Net-(J1-LR)',)}
+  # 23 flash  DARK  FreePoly0,0                                  pos=(14.68, 22.19) bbox_top=[13.645, 21.965, 15.715, 24.035] area=2.23868 {'.P': ('MK1', '5'), '.N': ('GND',)}
+  # 25 flash  DARK  RoundRect,0.14X0.17X-0.14X0.17X0.14X-0.17X0. pos=(14.4, 20.68) bbox_top=[14.09, 20.4, 14.71, 20.96] area=0.33037 {'.P': ('C2', '1'), '.N': ('+1V8_MIC',)}
+  # 29 flash  DARK  RoundRect,0.14X0.17X-0.14X0.17X0.14X-0.17X0. pos=(12.9, 20.68) bbox_top=[12.59, 20.4, 13.21, 20.96] area=0.33037 {'.P': ('C1', '1'), '.N': ('+1V8_MIC',)}
+  # 37 flash  DARK  C,0.6                                        pos=(11.8, 23.0) bbox_top=[11.5, 22.7, 12.1, 23.3] area=0.28271 {'.N': ('GND',)}
+  # 38 flash  DARK  C,0.6                                        pos=(17.5218, 22.7926) bbox_top=[17.2218, 22.4926, 17.8218, 23.0926] area=0.28271 {'.N': ('GND',)}
+  # 39 flash  DARK  C,0.6                                        pos=(14.0082, 21.5182) bbox_top=[13.7082, 21.2182, 14.3082, 21.8182] area=0.28271 {'.N': ('GND',)}
+  # 43 draw   DARK  C,0.15                                       pos=None bbox_top=[8.8373, 23.775, 12.575, 23.925] area=0.55582 {'.N': ('/MIC_CLK',)}
+  # 46 draw   DARK  C,0.4                                        pos=None bbox_top=[14.48, 21.71, 15.16, 22.39] area=0.28404 {'.N': ('GND',)}
+  # 47 draw   DARK  C,0.2                                        pos=None bbox_top=[14.86, 20.18, 15.06, 22.01] area=0.35741 {'.N': ('GND',)}
+  # 54 draw   DARK  C,0.2                                        pos=None bbox_top=[12.8, 20.58, 14.5, 20.78] area=0.33141 {'.N': ('+1V8_MIC',)}
+  # 56 draw   DARK  C,0.2                                        pos=None bbox_top=[13.1, 20.88, 13.3, 22.25] area=0.26541 {'.N': ('+1V8_MIC',)}
+  # 57 draw   DARK  C,0.2                                        pos=None bbox_top=[12.8, 20.58, 13.3, 21.08] area=0.11627 {'.N': ('+1V8_MIC',)}
+  # 59 draw   DARK  C,0.2                                        pos=None bbox_top=[15.0398, 23.3598, 15.89, 24.21] area=0.21532 {'.N': ('Net-(J1-LR)',)}
+  # 62 draw   DARK  C,0.2                                        pos=None bbox_top=[15.69, 11.9869, 15.89, 23.5598] area=2.30598 {'.N': ('Net-(J1-LR)',)}
+  # 64 draw   DARK  C,0.2                                        pos=None bbox_top=[13.36, 24.01, 15.2398, 24.21] area=0.36737 {'.N': ('Net-(J1-LR)',)}
+  # 73 draw   DARK  C,0.2                                        pos=None bbox_top=[9.91, 22.05, 12.6, 22.25] area=0.52941 {'.N': ('/MIC_DATA',)}
+  # 74 region DARK  region                                       pos=None bbox_top=(pour) area=744.86563 {'.N': ('GND',)}
+  # 75 region DARK  region                                       pos=None bbox_top=[7.5005, 8.0918, 12.8995, 21.8495] area=48.99105 {'.N': ('GND',)}
+  # 76 region DARK  region                                       pos=None bbox_top=[8.4511, 22.4505, 13.4363, 23.5745] area=3.71085 {'.N': ('GND',)}
+  # 78 region DARK  region                                       pos=None bbox_top=[12.3485, 9.0647, 16.8615, 22.1032] area=31.90657 {'.N': ('GND',)}
+--- JLC ODB edit step
+  # 19 flash  DARK  rect22.2441x34.0551                          pos=(12.5, 22.15) bbox_top=[12.2175, 21.7175, 12.7825, 22.5825] area=0.48872 
+  # 20 flash  DARK  rect22.2441x34.0551                          pos=(13.2, 22.15) bbox_top=[12.9175, 21.7175, 13.4825, 22.5825] area=0.48872 
+  # 21 flash  DARK  rect22.2441x34.0551                          pos=(12.5, 23.85) bbox_top=[12.2175, 23.4175, 12.7825, 24.2825] area=0.48872 
+  # 22 flash  DARK  rect22.2441x34.0551                          pos=(13.2, 23.85) bbox_top=[12.9175, 23.4175, 13.4825, 24.2825] area=0.48872 
+  # 23 flash  DARK  edit.tl.aperture.d4                          pos=(14.68, 22.19) bbox_top=[13.6375, 21.9576, 15.7224, 24.0425] area=2.31596 
+  # 25 flash  DARK  edit.tl.aperture.d5                          pos=(14.4, 20.68) bbox_top=[14.0825, 20.3926, 14.7175, 20.9675] area=0.34539 
+  # 29 flash  DARK  edit.tl.aperture.d5                          pos=(12.9, 20.68) bbox_top=[12.5825, 20.3926, 13.2175, 20.9675] area=0.34539 
+  # 37 flash  DARK  r24.2126                                     pos=(11.8, 23.0) bbox_top=[11.4925, 22.6925, 12.1075, 23.3075] area=0.29703 
+  # 38 flash  DARK  r24.2126                                     pos=(17.5217, 22.7926) bbox_top=[17.2142, 22.4851, 17.8292, 23.1001] area=0.29703 
+  # 39 flash  DARK  r24.2126                                     pos=(14.0082, 21.5183) bbox_top=[13.7007, 21.2108, 14.3157, 21.8258] area=0.29703 
+  # 43 draw   DARK  r6.49606                                     pos=None bbox_top=[8.8298, 23.7675, 12.5825, 23.9325] area=0.61335 
+  # 46 draw   DARK  r16.3386                                     pos=None bbox_top=[14.4725, 21.7025, 15.1675, 22.3975] area=0.29959 
+  # 47 draw   DARK  r8.46457                                     pos=None bbox_top=[14.8525, 20.1725, 15.0675, 22.0175] area=0.38675 
+  # 54 draw   DARK  r8.46457                                     pos=None bbox_top=[12.7925, 20.5725, 14.5075, 20.7875] area=0.35880 
+  # 56 draw   DARK  r8.46457                                     pos=None bbox_top=[13.0925, 20.8725, 13.3075, 22.2575] area=0.28785 
+  # 57 draw   DARK  r8.46457                                     pos=None bbox_top=[12.7925, 20.5725, 13.3075, 21.0875] area=0.12752 
+  # 59 draw   DARK  r8.46457                                     pos=None bbox_top=[15.0323, 23.3523, 15.8975, 24.2175] area=0.23400 
+  # 62 draw   DARK  r8.46457                                     pos=None bbox_top=[15.6825, 11.9795, 15.8975, 23.5673] area=2.48147 
+  # 64 draw   DARK  r8.46457                                     pos=None bbox_top=[13.3525, 24.0025, 15.2473, 24.2175] area=0.39745 
+  # 73 draw   DARK  r8.46457                                     pos=None bbox_top=[9.9025, 22.0425, 12.6075, 22.2575] area=0.57165 
+  # 76 region DARK  surface                                      pos=None bbox_top=[8.4437, 22.443, 13.4437, 23.582] area=3.80307 
+  # 77 region DARK  surface                                      pos=None bbox_top=[12.341, 9.0568, 16.869, 22.111] area=32.24666 
+  # 78 region DARK  surface                                      pos=None bbox_top=[7.493, 8.0841, 12.907, 21.857] area=49.29990 
+  # 79 region DARK  surface                                      pos=None bbox_top=(pour) area=744.90839 
+  # 80 flash  CLEAR r49.2126                                     pos=(14.68, 23.0) bbox_top=[14.055, 22.375, 15.305, 23.625] area=1.22706 {'.drill': '1'}
+  # 96 region DARK  surface                                      pos=None bbox_top=[14.7057, 21.7602, 14.8137, 21.84] area=0.00324 {'.silver_neckfill': True}
+  # 97 region DARK  surface                                      pos=None bbox_top=[15.5968, 22.4739, 15.6875, 22.7016] area=0.00970 {'.silver_neckfill': True}
+  # 98 region DARK  surface                                      pos=None bbox_top=[14.1537, 23.917, 14.3814, 24.0076] area=0.00969 {'.silver_neckfill': True}
+  # 99 region DARK  surface                                      pos=None bbox_top=[15.5968, 23.2971, 15.6888, 23.501] area=0.00722 {'.silver_neckfill': True}
+  #100 region DARK  surface                                      pos=None bbox_top=[14.9771, 23.9168, 15.1809, 24.0088] area=0.00722 {'.silver_neckfill': True}
+  #103 region DARK  surface                                      pos=None bbox_top=[14.7032, 21.7577, 14.8162, 21.8425] area=0.00406 {'.silver_neckfill': True}
+
+================ F_Mask
+--- release Gerber
+  #  7 region DARK  region                                       pos=None bbox_top=[12.275, 23.475, 12.725, 24.225] area=0.33750 
+  #  8 region DARK  region                                       pos=None bbox_top=[12.975, 23.475, 13.425, 24.225] area=0.33750 
+  # 11 region DARK  region                                       pos=None bbox_top=[14.2834, 22.6034, 15.0766, 23.3966] area=0.49693 
+  # 12 region DARK  region                                       pos=None bbox_top=[13.64, 21.96, 15.72, 24.04] area=2.30951 
+  # 14 region DARK  region                                       pos=None bbox_top=[12.275, 21.775, 12.725, 22.525] area=0.33750 
+  # 15 region DARK  region                                       pos=None bbox_top=[12.975, 21.775, 13.425, 22.525] area=0.33750 
+  # 21 region DARK  region                                       pos=None bbox_top=[12.59, 20.4, 13.21, 20.96] area=0.32880 
+  # 22 region DARK  region                                       pos=None bbox_top=[14.09, 20.4, 14.71, 20.96] area=0.32880 
+--- JLC ODB edit step
+  #  7 flash  DARK  rect22.2411x34.0521                          pos=(12.5, 23.85) bbox_top=[12.2175, 23.4176, 12.7824, 24.2825] area=0.48862 
+  #  8 flash  DARK  rect22.2411x34.0521                          pos=(13.2, 23.85) bbox_top=[12.9175, 23.4176, 13.4824, 24.2825] area=0.48862 
+  # 11 flash  DARK  r41.4134                                     pos=(14.68, 23.0) bbox_top=[14.154, 22.4741, 15.2059, 23.526] area=0.86895 
+  # 12 flash  DARK  edit.ts.jlc.diy+2                            pos=(14.68, 23.0) bbox_top=[13.64, 21.9601, 15.72, 24.04] area=2.30961 
+  # 14 flash  DARK  rect22.2411x34.0521                          pos=(12.5, 22.15) bbox_top=[12.2175, 21.7176, 12.7824, 22.5825] area=0.48862 
+  # 15 flash  DARK  rect22.2411x34.0521                          pos=(13.2, 22.15) bbox_top=[12.9175, 21.7176, 13.4824, 22.5825] area=0.48862 
+  # 21 flash  DARK  edit.ts.jlc.diy+5+inc0.8+1                   pos=(12.9, 20.68) bbox_top=[12.5798, 20.3898, 13.2202, 20.9703] area=0.35075 
+  # 22 flash  DARK  edit.ts.jlc.diy+5+inc0.8+1                   pos=(14.4, 20.68) bbox_top=[14.0798, 20.3898, 14.7202, 20.9703] area=0.35075 
+  # 51 flash  DARK  r41.4961                                     pos=(14.68, 23.0) bbox_top=[14.153, 22.473, 15.207, 23.527] area=0.87243 {'.drill': '1'}
+
+================ F_Paste
+--- release Gerber
+  #  8 flash  DARK  FreePoly0,0                                  pos=(12.5, 22.275) bbox_top=[12.3, 21.825, 12.7, 22.475] area=0.22246 {'.C': ('MK1',)}
+  #  9 flash  DARK  FreePoly1,0                                  pos=(12.5, 23.725) bbox_top=[12.3, 23.525, 12.7, 24.175] area=0.22246 {'.C': ('MK1',)}
+  # 10 flash  DARK  FreePoly0,0                                  pos=(13.2, 22.275) bbox_top=[13.0, 21.825, 13.4, 22.475] area=0.22246 {'.C': ('MK1',)}
+  # 11 flash  DARK  FreePoly1,0                                  pos=(13.2, 23.725) bbox_top=[13.0, 23.525, 13.4, 24.175] area=0.22246 {'.C': ('MK1',)}
+  # 12 flash  DARK  FreePoly2,0                                  pos=(13.88, 23.0) bbox_top=[13.6823, 22.6374, 14.0753, 23.3626] area=0.24409 {'.C': ('MK1',)}
+  # 13 flash  DARK  FreePoly3,0                                  pos=(14.28, 22.307) bbox_top=[13.9457, 22.04, 14.6282, 22.5931] area=0.24409 {'.C': ('MK1',)}
+  # 14 flash  DARK  FreePoly4,0                                  pos=(14.28, 23.693) bbox_top=[13.9457, 23.4069, 14.6282, 23.96] area=0.24409 {'.C': ('MK1',)}
+  # 15 flash  DARK  FreePoly5,0                                  pos=(15.08, 22.307) bbox_top=[14.7318, 22.04, 15.4143, 22.5931] area=0.24409 {'.C': ('MK1',)}
+  # 16 flash  DARK  FreePoly6,0                                  pos=(15.08, 23.693) bbox_top=[14.7318, 23.4069, 15.4143, 23.96] area=0.24409 {'.C': ('MK1',)}
+  # 17 flash  DARK  FreePoly7,0                                  pos=(15.48, 23.0) bbox_top=[15.2847, 22.6374, 15.6777, 23.3626] area=0.24409 {'.C': ('MK1',)}
+  # 18 flash  DARK  RoundRect,0.14X0.17X-0.14X0.17X0.14X-0.17X0. pos=(14.4, 20.68) bbox_top=[14.09, 20.4, 14.71, 20.96] area=0.33037 {'.C': ('C2',)}
+  # 20 flash  DARK  RoundRect,0.14X0.17X-0.14X0.17X0.14X-0.17X0. pos=(12.9, 20.68) bbox_top=[12.59, 20.4, 13.21, 20.96] area=0.33037 {'.C': ('C1',)}
+--- JLC ODB edit step
+  #  8 flash  DARK  edit.gtp.i274x.freepoly0.d14                 pos=(12.5, 22.275) bbox_top=[12.3, 21.8251, 12.7, 22.475] area=0.22242 
+  #  9 flash  DARK  edit.gtp.i274x.freepoly1.d15                 pos=(12.5, 23.725) bbox_top=[12.3, 23.5251, 12.7, 24.175] area=0.22242 
+  # 10 flash  DARK  edit.gtp.i274x.freepoly0.d14                 pos=(13.2, 22.275) bbox_top=[13.0, 21.8251, 13.4, 22.475] area=0.22242 
+  # 11 flash  DARK  edit.gtp.i274x.freepoly1.d15                 pos=(13.2, 23.725) bbox_top=[13.0, 23.5251, 13.4, 24.175] area=0.22242 
+  # 12 flash  DARK  edit.gtp.i274x.freepoly2.d16                 pos=(13.88, 23.0) bbox_top=[13.6835, 22.6374, 14.0764, 23.3627] area=0.24405 
+  # 13 flash  DARK  edit.gtp.i274x.freepoly3.d17                 pos=(14.28, 22.307) bbox_top=[13.9457, 22.04, 14.6281, 22.5931] area=0.24404 
+  # 14 flash  DARK  edit.gtp.i274x.freepoly4.d18                 pos=(14.28, 23.693) bbox_top=[13.9457, 23.407, 14.6281, 23.96] area=0.24404 
+  # 15 flash  DARK  edit.gtp.i274x.freepoly5.d19                 pos=(15.08, 22.307) bbox_top=[14.7318, 22.04, 15.4143, 22.5931] area=0.24405 
+  # 16 flash  DARK  edit.gtp.i274x.freepoly6.d20                 pos=(15.08, 23.693) bbox_top=[14.7318, 23.4069, 15.4143, 23.96] area=0.24404 
+  # 17 flash  DARK  edit.gtp.i274x.freepoly7.d21                 pos=(15.48, 23.0) bbox_top=[15.2835, 22.6374, 15.6764, 23.3626] area=0.24405 
+  # 18 flash  DARK  edit.gtp.i274x.roundrect.d22                 pos=(14.4, 20.68) bbox_top=[14.09, 20.4001, 14.71, 20.96] area=0.32990 
+  # 20 flash  DARK  edit.gtp.i274x.roundrect.d22                 pos=(12.9, 20.68) bbox_top=[12.59, 20.4001, 13.21, 20.96] area=0.32990 
+
+================ B_Cu
+--- release Gerber
+  # 11 flash  DARK  C,0.6                                        pos=(11.8, 23.0) bbox_top=[11.5, 22.7, 12.1, 23.3] area=0.28271 {'.N': ('GND',)}
+  # 12 flash  DARK  C,0.6                                        pos=(17.5218, 22.7926) bbox_top=[17.2218, 22.4926, 17.8218, 23.0926] area=0.28271 {'.N': ('GND',)}
+  # 13 flash  DARK  C,0.6                                        pos=(14.0082, 21.5182) bbox_top=[13.7082, 21.2182, 14.3082, 21.8182] area=0.28271 {'.N': ('GND',)}
+  # 18 region DARK  region                                       pos=None bbox_top=(pour) area=905.45347 {'.N': ('GND',)}
+--- JLC ODB edit step
+  # 11 flash  DARK  r24.2126                                     pos=(11.8, 23.0) bbox_top=[11.4925, 22.6925, 12.1075, 23.3075] area=0.29703 
+  # 12 flash  DARK  r24.2126                                     pos=(17.5217, 22.7926) bbox_top=[17.2142, 22.4851, 17.8292, 23.1001] area=0.29703 
+  # 13 flash  DARK  r24.2126                                     pos=(14.0082, 21.5183) bbox_top=[13.7007, 21.2108, 14.3157, 21.8258] area=0.29703 
+  # 18 region DARK  surface                                      pos=None bbox_top=(pour) area=904.87812 
+  # 19 flash  CLEAR r49.2126                                     pos=(14.68, 23.0) bbox_top=[14.055, 22.375, 15.305, 23.625] area=1.22706 {'.drill': '1'}
+
+================ B_Mask
+--- release Gerber
+  #  4 region DARK  region                                       pos=None bbox_top=[14.2834, 22.6034, 15.0766, 23.3966] area=0.49693 
+--- JLC ODB edit step
+  #  4 flash  DARK  r41.4134                                     pos=(14.68, 23.0) bbox_top=[14.154, 22.4741, 15.2059, 23.526] area=0.86895 
+  # 25 flash  DARK  r41.4961                                     pos=(14.68, 23.0) bbox_top=[14.153, 22.473, 15.207, 23.527] area=0.87243 {'.drill': '1'}
