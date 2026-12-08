@@ -1,0 +1,65 @@
+2026-11-06: five-second SD WAV save validation
+============================================
+
+Actual ESP32-S3 target build: PASS
+--------------------------------
+ESP-IDF v5.5.1, Xtensa GCC 14.2.0 (esp-14.2.0_20241119), Python 3.12.14.
+Clean build of the application, bootloader and partition table. The new SDMMC
+mounting code, FAT filesystem driver and shared PDM engine were compiled and
+linked against the real pinned ESP-IDF headers/libraries, without SDK patches.
+
+Confirmed configuration: native USB Serial/JTAG console, 16 MB flash, octal
+8 MB PSRAM at 40 MHz, 8 KiB main-task stack. Four-bit SDMMC at 20 MHz is set
+explicitly in sd_save.c. Automatic card formatting is disabled. Application
+size is 0x562d0 bytes (352976), within the 1 MiB app partition.
+
+This VM uses the same space-limited SDK/toolchain installation as the earlier
+USB-capture build, with IDF_SKIP_CHECK_SUBMODULES=1. Configuration warns that
+optional ROM debug ELFs are absent, so ROM GDB initialization is unavailable.
+The application/bootloader build succeeds; there are no C compiler warnings or
+errors in the application. This warning does not affect the flash images.
+
+SHA256 of this VM's build (timestamps and build paths can change other builds):
+54a7d01bed06517c6a0a4d3147622d40b20f57a56c79429072371b0535acfc79  array_sd_capture_bringup.bin
+3253dfa418edd0c2cb809f5078f31f72b23fdef424824347c205a829ebf4380e  bootloader.bin
+7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820  partition-table.bin
+
+Host validation: PASS
+---------------------
+- Eight tests compile and run the actual C WAV storage and CRC implementation
+  with real host files. Python independently parses a complete five-second,
+  240000-frame, eight-channel WAV and compares every PCM byte and metadata.
+- Existing folders/recordings are preserved; subsequent saves choose new names.
+- A wrong readback CRC refuses publication of AUDIO.WAV. A failed directory is
+  not reused on the next attempt.
+- Injected disk-full, data flush, metadata flush and rename errors return
+  failure and do not publish AUDIO.WAV or successful metadata.
+- Short writes and EINTR are completed; invalid durations and undersized
+  buffers are rejected before making a recording folder.
+- Incremental CRC agrees with Python zlib across chunk boundaries.
+- All eight existing USB codec/protocol/PCM tests still pass.
+- The shared main.c also compiles in its original USB-only mode against the
+  actual target SDK/configuration. Its BOOT action remains a three-second
+  PSRAM capture; the new separate SD image selects five-second capture/save.
+- Native PDM suite passes all 255 microphone masks and its overflow, partial
+  read, ordering, cleanup and invalid-configuration scenarios.
+- All 14 existing controller power-test scenarios pass.
+- git diff --check passes.
+
+Hardware boundary
+-----------------
+The user has demonstrated a valid five-second eight-stream PSRAM capture on
+controller 2, with matching USB CRC and no clipping. GPIO mapping for SD was
+checked against the E7 PCB and its ESP32-S3-WROOM-1 schematic symbol:
+CMD38, CLK39, D0=40, D1=41, D2=42, D3=8, card-detect48 active low.
+
+No physical controller or SD card is attached to this VM. This new SD image
+has not yet been run on hardware. Card detect, mounting, actual bus operation,
+write/read integrity, card current draw and removal/reinsertion remain bench
+checks. Host failure injection does not simulate the full ESP FAT/SDMMC stack.
+
+Success on the board must include ARRAY SD DONE with verified=1 and
+card_unmounted, followed by a readable 3840044-byte AUDIO.WAV on the Mac.
+Writes happen after acquisition stops. Continuous acquisition with SD writes,
+card stall buffering, Wi-Fi load and power-loss recovery are not implemented
+or qualified by this test.

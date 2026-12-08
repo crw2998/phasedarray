@@ -1,4 +1,4 @@
-/* Short, explicitly requested bench captures. No SD writes or Wi-Fi.
+/* Short, explicitly requested bench captures. SD image saves after acquisition.
  * Slot numbers describe DMA word positions, not yet-calibrated physical ports.
  */
 #include <errno.h>
@@ -22,6 +22,13 @@
 #include "freertos/task.h"
 #include "native_pdm.h"
 #include "codec.h"
+
+#ifndef ARRAY_CAPTURE_SD
+#define ARRAY_CAPTURE_SD 0
+#endif
+#if ARRAY_CAPTURE_SD
+#include "sd_save.h"
+#endif
 
 #define RATE 48000U
 #define SLOTS 8U
@@ -101,7 +108,11 @@ static void info(void)
     printf("ARRAY INFO {\"protocol\":1,\"sample_rate\":%u,\"slots\":%u,"
            "\"bits\":16,\"clock_hz_nominal\":3072000,\"mapping\":\"unverified\","
            "\"max_seconds\":%u,\"chunk_bytes\":%u,\"capture_id\":%" PRIu32 ","
-           "\"frames\":%zu,\"bytes\":%zu,\"crc32\":%" PRIu32 ",\"elapsed_us\":%" PRId64 "}\n",
+           "\"frames\":%zu,\"bytes\":%zu,\"crc32\":%" PRIu32 ",\"elapsed_us\":%" PRId64
+#if ARRAY_CAPTURE_SD
+           ",\"sd_save\":true"
+#endif
+           "}\n",
            RATE, SLOTS, MAX_SECONDS, CHUNK_BYTES, capture_id, recorded_frames,
            recorded_frames * SLOTS * sizeof(int16_t), recording_crc, elapsed_us);
 }
@@ -205,6 +216,33 @@ static void record_audio(unsigned seconds)
     printf("ARRAY DONE %" PRIu32 "\n", capture_id);
 }
 
+#if ARRAY_CAPTURE_SD
+static void sd_operation(bool take_recording)
+{
+    ignore_boot_until_released = true;
+    if (!take_recording && !recorded_frames) {
+        puts("ARRAY ERROR no_retained_recording; use record_sd first");
+        return;
+    }
+    /* Fail before powering microphones if the card cannot be mounted. No SD
+     * transfers are made while record_audio drains the PDM DMA descriptors. */
+    if (sd_save_mount() != ESP_OK) return;
+    if (take_recording) record_audio(5);
+    char folder[9] = {0};
+    esp_err_t saved = ESP_FAIL;
+    if (recorded_frames) {
+        saved = sd_save_recording(recording, recorded_frames, capture_id,
+                                  recording_crc, elapsed_us, folder);
+    }
+    const esp_err_t unmounted = sd_save_unmount();
+    if (saved == ESP_OK && unmounted == ESP_OK) {
+        printf("ARRAY SD DONE %s/AUDIO.WAV frames=%zu pcm_bytes=%zu crc32=%" PRIu32
+               " verified=1; card_unmounted\n", folder, recorded_frames,
+               recorded_frames * SLOTS * sizeof(int16_t), recording_crc);
+    }
+}
+#endif
+
 static void send_chunk(unsigned offset)
 {
     const size_t total = recorded_frames * SLOTS * sizeof(int16_t);
@@ -224,12 +262,20 @@ static void command(const char *line)
     unsigned value;
     char extra;
     if (!strcmp(line, "info")) info();
+#if ARRAY_CAPTURE_SD
+    else if (!strcmp(line, "record_sd")) sd_operation(true);
+    else if (!strcmp(line, "save")) sd_operation(false);
+#endif
     else if (sscanf(line, "record %u %c", &value, &extra) == 1) record_audio(value);
     else if (sscanf(line, "get %u %c", &value, &extra) == 1) send_chunk(value);
     else if (!strcmp(line, "off")) {
         native_pdm_stop();
         puts("ARRAY NOTE microphone power and clocks OFF.");
-    } else puts("ARRAY ERROR command_use_info_record_SECONDS_get_OFFSET_or_off");
+    } else puts("ARRAY ERROR command_use_info_record_SECONDS_get_OFFSET_or_off"
+#if ARRAY_CAPTURE_SD
+                "_record_sd_or_save"
+#endif
+    );
 }
 
 void app_main(void)
@@ -237,9 +283,20 @@ void app_main(void)
     safe_controls_init();
     setvbuf(stdout, NULL, _IONBF, 0);
     adc_init();
-    printf("\nARRAY READY capture_bringup PSRAM=%zu bytes; power_and_clocks_off\n",
+    printf("\nARRAY READY "
+#if ARRAY_CAPTURE_SD
+           "sd_capture_bringup"
+#else
+           "capture_bringup"
+#endif
+           " PSRAM=%zu bytes; power_and_clocks_off\n",
            esp_psram_get_size());
+#if ARRAY_CAPTURE_SD
+    puts("ARRAY NOTE short BOOT press (0.15..1.5 s) records 5 seconds and saves to SD; hold during capture to abort.");
+    puts("ARRAY NOTE FAT32 card; no automatic format. Wait for ARRAY SD DONE before powering off.");
+#else
     puts("ARRAY NOTE short BOOT press (0.15..1.5 s) records 3 seconds; hold during capture to abort.");
+#endif
     puts("ARRAY NOTE first test: one mic on 1A; unpopulated slots are invalid, not silence references.");
     info();
     char line[64];
@@ -266,7 +323,13 @@ void app_main(void)
             if (!pressed) {pressed = true; pressed_at = now;}
         } else if (pressed) {
             pressed = false;
-            if (now - pressed_at >= 150000 && now - pressed_at <= 1500000) record_audio(3);
+            if (now - pressed_at >= 150000 && now - pressed_at <= 1500000) {
+#if ARRAY_CAPTURE_SD
+                sd_operation(true);
+#else
+                record_audio(3);
+#endif
+            }
         }
         vTaskDelay(pdMS_TO_TICKS(10));
     }

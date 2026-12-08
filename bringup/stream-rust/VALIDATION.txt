@@ -1,0 +1,128 @@
+2026-11-06: complete Rust application rewrite for SD and HTTPS recording
+======================================================================
+
+Hardware boundary
+-----------------
+This VM has no attached ESP32. The user must flash and run the delivered image
+to establish PDM + SD read/write + Wi-Fi/TLS performance on the actual controller.
+Rust and larger network buffers are not a guarantee of sufficient uplink speed.
+
+The supplied C v0.3.2 hardware log obtained RSSI -47 dBm and 5700 bytes minimum
+free event stack. It uploaded 20512768 PCM bytes, source CRC32 4131507859, at
+average 613859 B/s. The full PSRAM network queue stopped capture after 26718769 us
+/ 1282048 frames. SD high-water was one 16 KiB block; max SD write 28805 us.
+The Rust test preserves the board wiring, 48 kHz / eight-slot PCM format and
+independent source/SD/receiver CRC checks, but changes network buffering and
+decouples upload backlog from the finite capture pool by using the SD file.
+Independent readback of the receiver's retained AUDIO.PART confirmed exactly
+20512768 PCM bytes and CRC32 4131507859, matching that hardware source prefix.
+
+Implementation/review
+---------------------
+Application firmware is Rust throughout: hardware PDM setup/read/overflow/abort,
+calibrated source gate, capability-aware allocation, ownership pool, configuration,
+SD mount/publication, spool coordination, Wi-Fi sessions, HTTPS upload and final
+verification. ESP-IDF C SDK drivers and the Rust crates' startup bridge remain.
+No project firmware/native_pdm.c or bringup/stream C application sources are built.
+Receiver stays the already tested Python service and uses the same authenticated
+protocol. check_capture.py remains compatible with the Rust INFO.TXT metadata.
+
+The task was split into independent Rust core, hardware/storage, and network
+implementations. Root reviewed those modules against pinned SDK headers and the
+receiver protocol, integrated them and reviewed the workers/cleanup. Independent
+integration review caught thread-configuration restoration losing a successful
+handle and missing cooperative upload cancellation; both corrected. SD writer
+copies to an internal DMA-capable scratch buffer and releases PSRAM before I/O.
+The same scratch is borrowed by the scoped writer then reused for verification.
+All workers join before close, verification or card unmount. Upload operations
+never hold the shared file mutex. A network failure leaves SD recording running.
+
+No SDK sources were patched. Build-specific settings include explicit pthread
+locking for mbedTLS before moving its owned TLS context to an upload worker.
+The pinned SDK does not implement TCP_SNDBUF getsockopt/setsockopt despite its
+Kconfig help mentioning it. Rust sets and reads back TCP_NODELAY through the
+public socket API, and reports the actual compiled send-buffer default.
+A proposed 256 KiB send setting was rejected by lwIP's TCP_SNDLOWAT u16 sanity
+check; 115200 bytes (80 x 1440-byte MSS) stays within that implementation's bound.
+TLS outgoing records are 16 KiB; TCP window scaling and PSRAM network allocation
+are enabled. Certificate bundle and hostname verification remain mandatory.
+
+Host checks: PASS
+------------------
+24 tests passed, 0 failed. Rust config, queue, WAV and response modules; real file
+recording/publication/readback and concurrent spool reads/writes are tested.
+- Configuration size and UTF-8 byte bounds, integer duration, malformed/duplicate/
+  unknown fields, credential-free errors, HTTPS authorities and header injection.
+- Actual ownership pool through exhaustion/reuse, failed consumer, simultaneous
+  final Arc drops and two real consumers receiving 2400 ordered blocks.
+- WAV header against a fixed independent fixture; CRC against standard vector.
+- Fragmented/truncated/malformed HTTP, exact bounded Content-Length, duplicate
+  framing/Transfer-Encoding rejection and strict u32 receipt checks.
+- SD recording verified against an independent zlib fixture; corrupt payload,
+  header, length and CRC cannot publish; existing folders/metadata are preserved.
+- Concurrent writer extends the same file while a reader checks all bytes.
+- An uploader is deliberately paused after its first block while the card writer
+  completes the entire recording; resumed reads return exact bytes and CRC.
+- Partial recording wakes the reader at EOF; late writes and invalid offsets fail.
+
+Command (host target explicitly overrides the crate's ESP32-S3 default):
+    cargo +stable test --locked --offline --target x86_64-unknown-linux-gnu --lib
+Root log: /root/workspace/.rust-stream-final-host-tests.log
+
+Target build and delivered package
+---------------------------------
+PASS: ESP32-S3 release ELF, SDK bootloader and custom partition table built from
+source. ESP-IDF v5.5.1; esp-idf-svc 0.53.0, esp-idf-hal 0.47.0, esp-idf-sys 0.38.1.
+Xtensa Rust 1.97.0.0 (rustc 1.97.0-nightly 8ea53bcd7, 2026-07-08), installed with
+espup 0.19.0. SDK GCC 14.2.0 (esp-14.2.0_20241119). SDK required its pinned SPIFFS
+submodule because the stock Rust service crate includes a filesystem adapter;
+no SDK or crate sources were modified. Final target build: zero Rust warnings
+and zero errors. SDK CMake's optional GDB-init and imported-target policy warnings
+are nonfatal build diagnostics, not application compiler warnings.
+
+The portable build script supplies the custom partition's absolute path to the
+generated SDK project. Generated settings were checked: CPU 240 MHz, octal PSRAM
+40 MHz, 32 static Wi-Fi TX buffers, TCP send 115200 / scaling enabled, TLS record 16384,
+event stack 12288, main stack 16384, TLS pthread locking, full CA bundle. Compile
+guards reject stale undersized settings. No receiver secrets occur in the image.
+
+App size: 1547200 bytes, fitting the 3 MiB partition. Bootloader size 20896 bytes.
+esptool independently parsed the app image and verified its checksum and SHA:
+ESP32-S3 / DIO / 80 MHz / 16 MB, project array-stream-rust, version 0.4.0.
+ELF SHA256 is embedded with --elf-sha256-offset 0xb0 and matches the bundled ELF:
+44290ef56f1439d7d1f3ce75b9397203e46cca152b7d892ce6459aa06b9b8dba
+
+Actual target disassembly confirms receive_overflow is a 15-byte IRAM routine
+at 0x403754ac; it loads an IRAM literal and writes a single byte at 0x3fc9c4a8 in
+internal DRAM. It calls no Rust runtime or flash routines. Native C capture
+symbols are absent. DRAM BSS is 17480 bytes; GNU size's larger aggregate includes
+NOLOAD address-space spacer sections, not additional physical SRAM use.
+
+SHA256 of the flash images:
+af7dcb17407a10311d2634b090b9c8322afbbaf852482007a1fd8a5e6c533910  bootloader.bin
+73c0b5c3e5fcba3a151cc70c453c93dd5f4798899e7f2f8cca76da1f32ffc501  partition-table.bin
+656cc652791551be72f14e150c3c48861c0d55ac63c0a769df1bed171056e512  array-stream-rust.bin
+
+The binary partition table was independently parsed and verified: NVS at 0x9000,
+24 KiB, PHY at 0xf000, 4 KiB, factory at 0x10000, 3 MiB. It matches the prior C stream
+table exactly. Packaging includes these three images, matching ELF, manifest,
+README and flash.py. The flash script verifies all image hashes before serial
+access. A corrupted app image was deliberately rejected by --verify-only before
+any serial access. The final package records its source revision in the manifest.
+The archive was extracted to a fresh directory and verified again, including
+ELF SHA256 and manifest source commit 2ca1edcc70d242d7a3146a7d909ccbc3c2f3c548.
+The prebuilt ZIP is committed under releases/ so the Mac can fetch it over the
+existing Git connection without any Rust installation or additional download API.
+ZIP SHA256:
+0b0de1ae64048fa9d9209c6f6382d229736859e64e02472263f57e038ff7cc7a
+
+Acceptance on hardware
+----------------------
+At seconds=60 require 2880000 frames, 46080000 PCM bytes, zero DMA/pool overruns,
+correct acquisition duration, source/SD/server CRC agreement, SD + upload verified
+and card_unmounted=1. Compare full local/downloaded WAV SHA256 with check_capture.
+DONE establishes both complete identical recordings. Evaluate throughput using
+net_Bps, net_lag_at_capture_end_bytes and upload_drain_us separately: a successful
+run may have drained a backlog after capture rather than kept pace in real time.
+Double SD traffic from spooling requires the hardware retest, as do task-stack
+margins, repeated BOOT recordings and actual native USB monitor behavior.
